@@ -1,0 +1,240 @@
+---
+title: 'Tema 5. Bucles'
+description: Cómo repite un programa. while, do-while y for, contadores y acumuladores, centinelas, banderas, bucles anidados y bucles que no terminan.
+sidebar:
+  label: '5. Bucles'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Flujo from '../../../components/Flujo.astro';
+import Paralelo from '../../../components/Paralelo.astro';
+import Programa from '../../../components/Programa.astro';
+import Seguimiento from '../../../components/Seguimiento.astro';
+
+Escribir los números del 5 al 1 son cinco líneas casi iguales. Del 1000 al 1, mil. Y si el número lo dice el usuario, no hay manera: cuando se
+escribe el programa todavía no se sabe cuántas líneas hacen falta.
+
+Un **bucle** repite las mismas instrucciones las veces que haga falta. Con él se completan las tres piezas del tema 1: secuencia, elección
+y repetición.
+
+## Repetir mientras haga falta
+
+<Explica concepto="bucle-while">
+
+El bucle más sencillo es `while`, "mientras". Lleva una condición, como el condicional, pero al terminar el bloque **vuelve a mirarla**:
+
+<Flujo pasos={[
+	{ entrada: { es: 'Leer n', en: 'Read n' } },
+	{ mientras: { es: '¿n mayor que 0?', en: 'Is n greater than 0?' }, hacer: [{ salida: { es: 'Escribir n', en: 'Write n' } }, { accion: { es: 'Restar 1 a n', en: 'Subtract 1 from n' } }] },
+	{ salida: { es: 'Escribir Despegue', en: 'Write Liftoff' } },
+]} />
+
+<Paralelo nombre="tema-5/despegue" grupos="0:2 1:1 1:0 1:1 1:0 1:1 1:1 2:1 1:1 1:1 1:1 1:2" />
+
+Cada repetición se llama **vuelta** o **iteración**. Esto es lo que pasa con un 3:
+
+<Seguimiento nombre="tema-5/despegue" lenguaje="c" />
+
+Dos cosas que se ven en la tabla:
+
+- La condición se mira **una vez más** que vueltas se dan. La última es la que dice que no.
+- Se mira **solo al empezar** cada vuelta. Aunque `n` llegue a 0 en medio del bloque, el bloque se termina.
+
+Si `n` es 0 desde el principio, no se da ninguna vuelta y se pasa directamente al mensaje. Es correcto, y conviene comprobarlo siempre: ¿qué
+hace mi bucle si no hay nada que repetir?
+
+</Explica>
+
+## Bucles que no terminan
+
+<Explica concepto="bucle-infinito">
+
+Quita `n = n - 1;` del programa anterior. `n` vale siempre 3, la condición siempre se cumple y el programa escribe treses hasta que alguien lo para.
+Es un **bucle infinito**.
+
+Para que un bucle termine, algo de dentro tiene que **acercarlo al final**. Al escribir uno, hazte tres preguntas:
+
+1. ¿Qué valor tiene al empezar lo que se mira?
+2. ¿Qué lo cambia en cada vuelta?
+3. ¿Llega seguro a hacer falsa la condición?
+
+La tercera tiene trampas. `while (n != 0)` con `n = n - 2` no para con un 3: pasa de 1 a −1 y sigue bajando. Con `n > 0` sí pararía. Y con reales,
+`while (x != 1.0)` sumando 0,1 no acaba, porque, como se vio en el tema 3, la suma nunca vale exactamente 1.
+
+En esta web, un programa que no termina se detiene solo después de muchos pasos. En tu ordenador se para con Ctrl + C.
+
+</Explica>
+
+## Contar y acumular
+
+<Explica concepto="contador-y-acumulador">
+
+Casi todos los bucles llevan variables que van cambiando:
+
+- Un **contador** suma siempre lo mismo, normalmente 1: `cuantas = cuantas + 1;`.
+- Un **acumulador** va reuniendo valores distintos: `suma = suma + n;`.
+
+Los dos necesitan un **valor inicial, antes del bucle**. Para sumar y contar es 0. Para multiplicar es 1, porque multiplicar por 0 lo
+estropea todo.
+
+Si el valor inicial se pone dentro, se borra en cada vuelta. Y si no se pone, la variable tiene cualquier cosa.
+
+Con un acumulador se busca también el mayor: se guarda el primero y se cambia cada vez que llega uno más grande.
+
+</Explica>
+
+## Parar con una señal
+
+<Explica concepto="centinela">
+
+Este programa suma las compras de un día. No sabe cuántas hay, así que se acuerda una señal: un 0 significa "no hay más". A ese valor se le
+llama **centinela**.
+
+<Paralelo nombre="tema-5/compras" grupos="0:2 1:1 1:0 1:1 1:0 2:2 1:1 1:1 2:2 1:1 1:1 4:1 1:2" />
+
+Se lee **dos veces**: una antes del bucle, para tener algo que mirar, y otra al final de cada vuelta, para la siguiente. Así el 0 llega a la
+condición antes de que nadie lo sume ni lo cuente.
+
+El centinela tiene que ser un valor que no pueda ser un dato. Para compras vale el 0; para temperaturas, no.
+
+</Explica>
+
+## Primero hacer, después preguntar
+
+<Explica concepto="bucle-do-while">
+
+Para pedir un número del 1 al 10 e insistir hasta que esté bien, primero hay que leer y después mirar. C tiene un bucle con la pregunta al final, `do … while`:
+
+<Flujo pasos={[
+	{ repetir: [{ entrada: { es: 'Leer n', en: 'Read n' } }], mientras: { es: '¿n fuera de 1 a 10?', en: 'Is n outside 1 to 10?' } },
+	{ salida: { es: 'Escribir n', en: 'Write n' } },
+]} />
+
+<Paralelo nombre="tema-5/insistir" grupos="0:2 1:1 1:0 1:1 1:0 4:3 2:1 1:2" />
+
+El bloque se ejecuta siempre **al menos una vez**. Es el bucle para validar datos y para los menús. Detrás del último paréntesis sí va `;`.
+
+Nuestro pseudocódigo no lo tiene. Se hace con `while`, leyendo una vez antes del bucle.
+
+</Explica>
+
+## Repetir un número de veces
+
+<Explica concepto="bucle-for">
+
+Cuando se sabe cuántas vueltas hay que dar, hace falta siempre lo mismo: empezar una cuenta, mirar si se ha llegado y avanzar. `for` lo pone todo en una línea:
+
+<Paralelo nombre="tema-5/tabla" grupos="0:2 1:1 1:0 1:1 1:0 1:1 1:1 2:1 1:1 1:2" />
+
+Los paréntesis de C llevan tres partes, separadas por `;`:
+
+| Parte | En el ejemplo | Cuándo se hace |
+|---|---|---|
+| Inicio | `i = 1` | Una vez, antes de empezar |
+| Condición | `i <= 5` | Antes de cada vuelta |
+| Avance | `i++` | Al terminar cada vuelta |
+
+Es un `while` mejor colocado. Hace lo mismo que esto:
+
+```c
+i = 1;
+while (i <= 5) {
+  printf("%d\n", n * i);
+  i++;
+}
+```
+
+En pseudocódigo, `for i := 1 to 5 do` ya dice las tres cosas, y el 5 está incluido. Para avanzar de otra forma se añade `step`: `for i := 10 to 1 step -1 do` cuenta
+hacia atrás. En C se cambia el avance: `for (i = 10; i >= 1; i--)`.
+
+**¿Cuántas vueltas da?** De `a` a `b`, los dos incluidos, son `b - a + 1`. En C es muy corriente empezar en 0 y usar `<`: `for (i = 0; i < 5; i++)` da 5 vueltas, con `i`
+de 0 a 4. Mezclar las dos formas, `i = 0` con `i <= 5`, da 6. Es el fallo más frecuente con los bucles.
+
+En C se puede declarar la variable ahí mismo, `for (int i = 0; i < 5; i++)`. Entonces solo existe dentro del bucle.
+
+</Explica>
+
+## Qué bucle elegir
+
+| Situación | Bucle |
+|---|---|
+| Se sabe cuántas vueltas son | `for` |
+| No se sabe, y puede que no haya ninguna | `while` |
+| No se sabe, y como mínimo hay una | `do … while` |
+
+Los tres pueden hacer lo mismo. Se elige el que se entienda mejor.
+
+## Un bucle dentro de otro
+
+<Explica concepto="bucles-anidados">
+
+Dentro de un bucle cabe otro. Por cada vuelta del de fuera, el de dentro **empieza de nuevo y da todas las suyas**. Este programa dibuja una escalera:
+
+<Paralelo nombre="tema-5/escalera" grupos="0:2 1:1 1:0 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:2" />
+
+Con `n` igual a 4, escribe:
+
+```text
+*
+**
+***
+****
+```
+
+El de fuera elige la fila y el de dentro escribe los asteriscos. Como el límite del de dentro es `fila`, cada fila es más larga que la anterior. En total son 1 + 2 + 3 + 4 = 10 asteriscos.
+
+Si los dos límites son fijos, las vueltas se multiplican: 24 horas de 60 minutos son 1440. Cada bucle necesita su propia variable.
+
+</Explica>
+
+## Recordar lo que ha pasado
+
+<Explica concepto="variable-bandera">
+
+¿Es primo un número? Se buscan divisores, y en cuanto aparece uno la respuesta es no. Una **bandera** es una variable booleana que lo
+recuerda. Aquí se llama `primo`: empieza en verdadero y cambia si se encuentra un divisor.
+
+<Programa nombre="tema-5/primo" />
+
+La bandera está también en la condición del bucle, `primo && d * d <= n`. Así se sale en cuanto se sabe la respuesta. Y basta con probar hasta que `d * d` pase de `n`: si un
+número tiene un divisor mayor que su raíz, tiene otro menor.
+
+Lo que no hay que hacer es poner un `else` que la devuelva a verdadero. Solo quedaría el resultado del último divisor.
+
+</Explica>
+
+## Salir por la puerta de atrás
+
+<Explica concepto="break-y-continue">
+
+C tiene dos atajos para cambiar un bucle desde dentro:
+
+- `break` **sale** del bucle, sin mirar la condición.
+- `continue` **termina esa vuelta** y pasa a la siguiente. En un `for`, haciendo antes el avance.
+
+```c
+for (i = 1; i <= 10; i++) {
+  if (i % 3 == 0) {
+    continue;   /* se salta los múltiplos de 3 */
+  }
+  if (i > 7) {
+    break;      /* termina al llegar a 8 */
+  }
+  printf("%d ", i);
+}
+```
+
+Escribe `1 2 4 5 7`. Los dos actúan solo sobre el bucle **más interior**, y el `break` de un `switch` sale del `switch`, no del bucle.
+
+Úsalos poco. Con una buena condición o una bandera se ve desde la primera línea cuándo termina el bucle. Nuestro pseudocódigo no los tiene.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe un bucle que sume los números del 1 al 100. Tiene que salir 5050.
+2. ¿Cuántas vueltas dan `for (i = 3; i < 12; i++)`, `for (i = 3; i <= 12; i++)` y `for (i = 0; i < 12; i += 3)`?
+3. Escribe un programa que cuente las cifras de un número positivo. Pista: quítale una en cada vuelta.
+4. Cambia el programa de las compras para que diga también cuál es la mayor.
+5. Dibuja con bucles anidados un rectángulo de asteriscos, con las filas y las columnas que diga el usuario.

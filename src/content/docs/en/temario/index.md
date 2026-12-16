@@ -14,7 +14,7 @@ A full explanation of each topic of the subject. Topics are published block by b
 2. [Variables and data types](tema-2/)
 3. [Expressions](tema-3/)
 4. [Conditionals](tema-4/)
-5. Loops
+5. [Loops](tema-5/)
 
 ## Organizing code and data
 

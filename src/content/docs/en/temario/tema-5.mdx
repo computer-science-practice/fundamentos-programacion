@@ -1,0 +1,240 @@
+---
+title: 'Topic 5. Loops'
+description: How a program repeats. while, do-while and for, counters and accumulators, sentinels, flags, nested loops and loops that never end.
+sidebar:
+  label: '5. Loops'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Flujo from '../../../../components/Flujo.astro';
+import Paralelo from '../../../../components/Paralelo.astro';
+import Programa from '../../../../components/Programa.astro';
+import Seguimiento from '../../../../components/Seguimiento.astro';
+
+Writing the numbers from 5 to 1 takes five almost identical lines. From 1000 to 1, a thousand. And if the user chooses the number, there is no way: when
+the program is written, nobody knows yet how many lines are needed.
+
+A **loop** repeats the same statements as many times as needed. It completes the three pieces from topic 1: sequence, choice and
+repetition.
+
+## Repeating while needed
+
+<Explica concepto="bucle-while">
+
+The simplest loop is `while`. It takes a condition, like a conditional, but when the block ends it **checks it again**:
+
+<Flujo pasos={[
+	{ entrada: { es: 'Leer n', en: 'Read n' } },
+	{ mientras: { es: '¿n mayor que 0?', en: 'Is n greater than 0?' }, hacer: [{ salida: { es: 'Escribir n', en: 'Write n' } }, { accion: { es: 'Restar 1 a n', en: 'Subtract 1 from n' } }] },
+	{ salida: { es: 'Escribir Despegue', en: 'Write Liftoff' } },
+]} />
+
+<Paralelo nombre="tema-5/despegue" grupos="0:2 1:1 1:0 1:1 1:0 1:1 1:1 2:1 1:1 1:1 1:1 1:2" />
+
+Each repetition is called an **iteration**. This is what happens with a 3:
+
+<Seguimiento nombre="tema-5/despegue" lenguaje="c" />
+
+The table shows two things:
+
+- The condition is checked **once more** than the number of iterations. The last check is the one that says no.
+- It is checked **only at the start** of each iteration. Even if `n` reaches 0 in the middle of the block, the block is finished.
+
+If `n` is 0 from the start, there are no iterations and the program goes straight to the message. That is correct, and always worth checking: what does my
+loop do if there is nothing to repeat?
+
+</Explica>
+
+## Loops that never end
+
+<Explica concepto="bucle-infinito">
+
+Remove `n = n - 1;` from the program above. `n` is always 3, the condition always holds and the program writes threes until someone stops it. It
+is an **infinite loop**.
+
+For a loop to end, something inside must **bring it closer to the end**. When you write one, ask yourself three questions:
+
+1. What is the starting value of what is checked?
+2. What changes it in each iteration?
+3. Is it sure to make the condition false at some point?
+
+The third one has traps. `while (n != 0)` with `n = n - 2` does not stop with a 3: it goes from 1 to −1 and keeps going down. With `n > 0` it would stop. And with
+reals, `while (x != 1.0)` adding 0,1 never ends because, as seen in topic 3, the sum is never exactly 1.
+
+On this website, a program that does not end stops by itself after many steps. On your computer, you stop it with Ctrl + C.
+
+</Explica>
+
+## Counting and accumulating
+
+<Explica concepto="contador-y-acumulador">
+
+Almost every loop has variables that keep changing:
+
+- A **counter** always adds the same amount, usually 1: `count = count + 1;`.
+- An **accumulator** gathers different values: `sum = sum + n;`.
+
+Both need an **initial value, before the loop**. For adding and counting it is 0. For multiplying it is 1, because multiplying by 0 ruins
+everything.
+
+If the initial value is set inside, it is wiped in each iteration. And if it is not set at all, the variable holds anything.
+
+The same idea finds the largest value: you store the first one and change it every time a larger one arrives.
+
+</Explica>
+
+## Stopping at a signal
+
+<Explica concepto="centinela">
+
+This program adds up a day's purchases. It does not know how many there are, so a signal is agreed: a 0 means "no more". That value is
+called a **sentinel**.
+
+<Paralelo nombre="tema-5/compras" grupos="0:2 1:1 1:0 1:1 1:0 2:2 1:1 1:1 2:2 1:1 1:1 4:1 1:2" />
+
+It reads **in two places**: once before the loop, to have something to check, and again at the end of each iteration, for the next one. That way the 0 reaches the
+condition before anyone adds it or counts it.
+
+The sentinel must be a value that cannot be data. 0 works for purchases; for temperatures, it does not.
+
+</Explica>
+
+## Do first, ask later
+
+<Explica concepto="bucle-do-while">
+
+To ask for a number from 1 to 10 and insist until it is right, you must read first and check afterwards. C has a loop with the question at the end, `do … while`:
+
+<Flujo pasos={[
+	{ repetir: [{ entrada: { es: 'Leer n', en: 'Read n' } }], mientras: { es: '¿n fuera de 1 a 10?', en: 'Is n outside 1 to 10?' } },
+	{ salida: { es: 'Escribir n', en: 'Write n' } },
+]} />
+
+<Paralelo nombre="tema-5/insistir" grupos="0:2 1:1 1:0 1:1 1:0 4:3 2:1 1:2" />
+
+The block is always carried out **at least once**. It is the loop for validating data and for menus. Here there is a `;` after the last parenthesis.
+
+Our pseudocode does not have it. You use `while`, reading once before the loop.
+
+</Explica>
+
+## Repeating a number of times
+
+<Explica concepto="bucle-for">
+
+When the number of iterations is known, the same things are always needed: starting a count, checking whether it has finished and moving on. `for` puts it all on one line:
+
+<Paralelo nombre="tema-5/tabla" grupos="0:2 1:1 1:0 1:1 1:0 1:1 1:1 2:1 1:1 1:2" />
+
+The parentheses in C have three parts, separated by `;`:
+
+| Part | In the example | When it is done |
+|---|---|---|
+| Start | `i = 1` | Once, before starting |
+| Condition | `i <= 5` | Before each iteration |
+| Step | `i++` | At the end of each iteration |
+
+It is a better organised `while`. It does the same as this:
+
+```c
+i = 1;
+while (i <= 5) {
+  printf("%d\n", n * i);
+  i++;
+}
+```
+
+In pseudocode, `for i := 1 to 5 do` already says all three things, and the 5 is included. To move on in another way you add `step`: `for i := 10 to 1 step -1 do` counts
+backwards. In C you change the step: `for (i = 10; i >= 1; i--)`.
+
+**How many iterations are there?** From `a` to `b`, both included, there are `b - a + 1`. In C it is very common to start at 0 and use `<`: `for (i = 0; i < 5; i++)` gives 5 iterations, with `i`
+from 0 to 4. Mixing the two forms, `i = 0` with `i <= 5`, gives 6. It is the most frequent mistake with loops.
+
+In C the variable can be declared right there, `for (int i = 0; i < 5; i++)`. Then it only exists inside the loop.
+
+</Explica>
+
+## Which loop to choose
+
+| Situation | Loop |
+|---|---|
+| The number of iterations is known | `for` |
+| It is not known, and there may be none | `while` |
+| It is not known, and there is at least one | `do … while` |
+
+All three can do the same. Choose the one that is easiest to understand.
+
+## A loop inside another
+
+<Explica concepto="bucles-anidados">
+
+A loop can go inside another. For each iteration of the outer one, the inner one **starts again and goes through all of its own**. This program draws a staircase:
+
+<Paralelo nombre="tema-5/escalera" grupos="0:2 1:1 1:0 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:2" />
+
+When `n` is 4, it writes:
+
+```text
+*
+**
+***
+****
+```
+
+The outer one chooses the row and the inner one writes the asterisks. As the limit of the inner one is `row`, each row is longer than the one before. In total there are 1 + 2 + 3 + 4 = 10 asterisks.
+
+If both limits are fixed, the iterations multiply: 24 hours of 60 minutes are 1440. Each loop needs its own variable.
+
+</Explica>
+
+## Remembering what has happened
+
+<Explica concepto="variable-bandera">
+
+Is a number prime? You look for divisors, and as soon as one appears the answer is no. A **flag** is a Boolean variable that remembers it. Here it is called `prime`: it
+starts as true and changes if a divisor is found.
+
+<Programa nombre="tema-5/primo" />
+
+The flag is also in the condition of the loop, `prime && d * d <= n`. That way the program leaves as soon as the answer is known. And it is enough to try until `d * d` goes past `n`: if a
+number has a divisor greater than its square root, it has another one that is smaller.
+
+What you must not do is write an `else` that sets it back to true. Only the result of the last divisor would remain.
+
+</Explica>
+
+## Leaving by the back door
+
+<Explica concepto="break-y-continue">
+
+C has two shortcuts for changing a loop from the inside:
+
+- `break` **leaves** the loop, without checking the condition.
+- `continue` **ends that iteration** and moves on to the next one. In a `for`, after doing the step.
+
+```c
+for (i = 1; i <= 10; i++) {
+  if (i % 3 == 0) {
+    continue;   /* skips the multiples of 3 */
+  }
+  if (i > 7) {
+    break;      /* ends on reaching 8 */
+  }
+  printf("%d ", i);
+}
+```
+
+It writes `1 2 4 5 7`. Both act only on the **innermost** loop, and the `break` of a `switch` leaves the `switch`, not the loop.
+
+Use them sparingly. With a good condition or a flag, the first line already shows when the loop ends. Our pseudocode does not have them.
+
+</Explica>
+
+## Practice
+
+1. Write a loop that adds the numbers from 1 to 100. The result must be 5050.
+2. How many iterations do `for (i = 3; i < 12; i++)`, `for (i = 3; i <= 12; i++)` and `for (i = 0; i < 12; i += 3)` give?
+3. Write a program that counts the digits of a positive number. Hint: remove one in each iteration.
+4. Change the purchases program so that it also says which is the largest.
+5. Use nested loops to draw a rectangle of asterisks, with the rows and columns the user chooses.
