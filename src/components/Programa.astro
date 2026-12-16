@@ -13,6 +13,7 @@
 // JavaScript se ve el programa coloreado.
 import { highlightLines } from '../language/highlight.js';
 import '../styles/codigo.css';
+import '../styles/figuras.css';
 import '../styles/programa.css';
 
 interface Props {
@@ -113,6 +114,7 @@ const lines = highlightLines(sources[first], first);
 			<thead><tr><th scope="col">{t('variable')}</th><th scope="col">{t('type')}</th><th scope="col">{t('value')}</th></tr></thead>
 			<tbody></tbody>
 		</table>
+		<div class="programa-memoria memoria-marcha" tabindex="0" role="group" aria-label={t('memory')} hidden></div>
 		<p class="programa-ayuda programa-sin-variables">{t('novariables')}</p>
 		<p class="programa-ayuda programa-cortado"></p>
 	</div>

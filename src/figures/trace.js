@@ -21,6 +21,7 @@ export function traceRows(source, language, input = '') {
 	if (!program) throw errors[0];
 	const { steps, output, error, cut } = execute(program, { input, record: MAX_ROWS });
 	if (error) throw error;
+	if (new Set(steps.map(({ depth }) => depth)).size > 1) throw new Error('Tabla de seguimiento: solo sirve para un programa sin funciones. Para verlas, está <Memoria>.');
 	if (cut) throw new Error(`Tabla de seguimiento: el programa da más de ${MAX_ROWS} pasos.`);
 	const names = [...new Set(steps.flatMap(({ variables }) => variables.map(({ name }) => name)))];
 	const rows = steps.slice(0, -1).map(({ line, kind, result, output: before }, index) => {

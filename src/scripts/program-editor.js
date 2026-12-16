@@ -1,5 +1,6 @@
 // @ts-check
 // Lo que hace `Programa.astro` en la página: escribir, ejecutar y el paso a paso.
+import { drawMemory } from '../figures/memory.js';
 import { highlightLines } from '../language/highlight.js';
 import { analyze, describe, execute } from '../language/index.js';
 import { loadTexts } from './texts.js';
@@ -105,7 +106,7 @@ export class ProgramEditor extends HTMLElement {
 		if (event.key !== 'Enter' || event.shiftKey || event.altKey || event.isComposing) return;
 		const { value, selectionStart, selectionEnd } = this.editor;
 		const line = value.slice(value.lastIndexOf('\n', selectionStart - 1) + 1, selectionStart);
-		const opens = this.language === 'c' ? /\{\s*$/ : /\b(then|do|else|record)\s*$|^\s*(algorithm\b.*|var|const|type)\s*$/;
+		const opens = this.language === 'c' ? /\{\s*$/ : /\b(then|do|else|record)\s*$|^\s*((algorithm|function|action)\b.*|var|const|type)\s*$/;
 		const indent = /** @type {RegExpMatchArray} */ (line.match(/^[ \t]*/))[0] + (opens.test(line) ? '  ' : '');
 		event.preventDefault();
 		// `execCommand` es lo único que respeta el historial de deshacer.
@@ -164,6 +165,7 @@ export class ProgramEditor extends HTMLElement {
 		}
 		this.write(result.output);
 		if (result.error) this.notice('error', result.error);
+		for (const warning of result.warnings) this.notice('warning', warning);
 	}
 
 	/** @param {string} output @param {boolean} [partial] */
@@ -174,11 +176,11 @@ export class ProgramEditor extends HTMLElement {
 		box.classList.toggle('programa-vacia', output === '' && !partial);
 	}
 
-	/** @param {'error' | 'warning'} kind @param {import('../language/index.js').ProgramError} error */
-	notice(kind, error) {
+	/** @param {'error' | 'warning'} kind @param {import('../language/index.js').ProgramError} error @param {string} [extra] */
+	notice(kind, error, extra = '') {
 		this.mark(error.line, kind);
 		const item = document.createElement('li');
-		item.className = `programa-${kind}`;
+		item.className = `programa-${kind} ${extra}`.trim();
 		const title = document.createElement('button');
 		title.type = 'button';
 		title.textContent = this.text(kind, { line: error.line });
@@ -224,11 +226,23 @@ export class ProgramEditor extends HTMLElement {
 		const line = failed ? failed.line : current.line;
 		if (failed) this.notice('error', failed);
 		else if (current.kind !== 'end') this.mark(line, 'step');
+		// La memoria sin liberar solo se sabe al terminar.
+		this.find('.programa-avisos').querySelectorAll('.programa-final').forEach((item) => item.remove());
+		if (atEnd && !failed) for (const warning of this.trace.warnings) this.notice('warning', warning, 'programa-final');
 		this.reveal(line);
 		const state = failed ? 'failed' : current.kind === 'end' ? 'end' : current.kind === 'test' ? String(current.result) : 'at';
 		this.find('.programa-estado').textContent = this.text(state, { line });
 
-		this.table(current.variables, steps[this.step - 1]?.variables ?? null);
+		const { memory } = current;
+		const drawing = this.find('.programa-memoria');
+		drawing.hidden = !memory;
+		if (memory) {
+			drawing.innerHTML = drawMemory(memory, document.documentElement.lang === 'en' ? 'en' : 'es', steps[this.step - 1]?.memory ?? null);
+			this.find('table').hidden = true;
+			this.find('.programa-sin-variables').hidden = true;
+		} else {
+			this.table(current.variables, steps[this.step - 1]?.variables ?? null);
+		}
 		// Si el programa se para a mitad de una línea, lo que haya escrito en ella también se ve.
 		this.write(failed ? output : output.slice(0, current.output), true);
 	}

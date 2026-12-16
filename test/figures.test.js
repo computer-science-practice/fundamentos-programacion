@@ -2,8 +2,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { describeFlow, drawFlow } from '../src/figures/flow.js';
+import { drawMemory, memoryAt } from '../src/figures/memory.js';
 import { pairLines } from '../src/figures/parallel.js';
 import { drawTrace, traceRows } from '../src/figures/trace.js';
+import * as interpreter from '../src/language/index.js';
+import { onlyPseudocode, programs } from './helpers.js';
 
 const text = (/** @type {string} */ value) => ({ es: value, en: value });
 const steps = [
@@ -68,4 +71,30 @@ test('la tabla de seguimiento enseña las variables después de cada línea', ()
 	assert.deepEqual(seen, [[3, '2*', 'null', ''], [4, '2', '2*', ''], [5, '5*', '2', ''], [6, '5', '2', '2\n'], [7, '5', '2', '']]);
 	assert.match(drawTrace(source, 'c', 'es'), /sin valor/);
 	assert.throws(() => traceRows('#include <stdio.h>\nint main(void) { int a; printf("%d", a); return 0; }', 'c'));
+});
+
+test('el dibujo de la memoria: nada se sale, en todos los pasos de todos los programas', () => {
+	const sources = [...programs.map(({ c, inputs }) => /** @type {const} */ ([c, 'c', inputs[0]])), ...onlyPseudocode.map(({ pseudocode, inputs }) => /** @type {const} */ ([pseudocode, 'pseudocode', inputs[0]]))];
+	let drawn = 0;
+	for (const [source, language, input] of sources) {
+		const { program } = interpreter.analyze(source, language);
+		assert.ok(program);
+		if (!program.compound) continue;
+		const { steps } = interpreter.execute(program, { input, record: 60 });
+		steps.forEach(({ memory }, index) => {
+			assert.ok(memory);
+			const svg = drawMemory(memory, 'es', steps[index - 1]?.memory ?? null);
+			const [, width, height] = /viewBox="0 0 (\d+) (\d+)"/.exec(svg)?.map(Number) ?? [];
+			for (const [, x, y, w, h] of svg.matchAll(/<rect [^>]*x="([\d.-]+)" y="([\d.-]+)" width="([\d.-]+)" height="([\d.-]+)"/g)) assert.ok(+x >= 0 && +y >= 0 && +x + +w <= width && +y + +h <= height);
+			assert.doesNotMatch(svg, /NaN|undefined|Infinity/);
+			drawn++;
+		});
+	}
+	assert.ok(drawn > 100);
+});
+
+test('el dibujo de la memoria se describe con palabras', () => {
+	const source = '#include <stdio.h>\nvoid zero(int *p) {\n*p = 0;\n}\nint main() {\nint a = 5, v[2] = { 1 };\nchar c;\nzero(&a);\nreturn 0;\n}';
+	assert.match(memoryAt(source, 'c', 'es', { line: 3 }, interpreter), /aria-label="Memoria\. main: a = 5; v = \[1, 0\]; c = sin valor\. zero: p = apunta a a\."/);
+	assert.throws(() => memoryAt(source, 'c', 'es', { line: 3, time: 2 }, interpreter), /no pasa 2 veces/);
 });

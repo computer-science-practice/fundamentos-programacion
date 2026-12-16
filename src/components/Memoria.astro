@@ -1,0 +1,36 @@
+---
+// Dibujo de la memoria de un programa de `src/programs/` justo antes de ejecutar una línea: las variables de
+// cada función en marcha, la memoria reservada y los punteros. Sin `linea`, al terminar.
+//
+//   <Memoria nombre="tema-10/intercambio" lenguaje="c" linea={4} />
+//   <Memoria nombre="tema-15/insertar" lenguaje="c" linea={12} vez={3} pie="Antes de enlazar el nodo" />
+import { memoryAt } from '../figures/memory.js';
+import * as interpreter from '../language/index.js';
+import '../styles/codigo.css';
+import '../styles/figuras.css';
+
+interface Props {
+	nombre: string;
+	lenguaje?: 'pseudocodigo' | 'c';
+	linea?: number;
+	/** Qué vez que pasa por esa línea, desde 1. */
+	vez?: number;
+	entrada?: string;
+	pie?: string;
+}
+
+const { nombre, lenguaje = 'pseudocodigo', linea, vez, pie } = Astro.props;
+const files: Record<string, string> = import.meta.glob('../programs/**/*.{pseudo,c,in}', { query: '?raw', import: 'default', eager: true });
+const lang = Astro.currentLocale === 'en' ? 'en' : 'es';
+const file = (extension: string) => files[`../programs/${nombre}.${lang}.${extension}`] ?? files[`../programs/${nombre}.${extension}`];
+const source = file(lenguaje === 'c' ? 'c' : 'pseudo');
+if (source === undefined) throw new Error(`<Memoria>: no hay ningún programa "${nombre}" en src/programs/.`);
+const input = Astro.props.entrada ?? file('in')?.split('---\n')[0];
+---
+
+<figure class="memoria codigo not-content">
+	<div class="memoria-marcha" tabindex="0" role="group" aria-label={lang === 'en' ? 'Memory' : 'Memoria'}>
+		<Fragment set:html={memoryAt(source, lenguaje === 'c' ? 'c' : 'pseudocode', lang, { input, line: linea, time: vez }, interpreter)} />
+	</div>
+	{pie && <figcaption>{pie}</figcaption>}
+</figure>

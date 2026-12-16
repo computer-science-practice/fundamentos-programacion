@@ -241,3 +241,91 @@
 	font-weight: 600;
 	color: var(--sl-color-text-accent);
 }
+
+/* ── Dibujo de la memoria ──────────────────────────────────────────────────────────────────────── */
+
+.memoria {
+	margin: 1.5rem 0;
+}
+
+.memoria-marcha {
+	overflow-x: auto;
+}
+
+.memoria-marcha:focus-visible {
+	outline: 2px solid var(--sl-color-text-accent);
+	outline-offset: 2px;
+}
+
+.memoria figcaption {
+	margin-top: 0.5rem;
+	font-size: var(--sl-text-sm);
+	text-align: center;
+	color: var(--sl-color-gray-2);
+}
+
+.memoria-dibujo {
+	display: block;
+	margin-inline: auto;
+}
+
+.memoria-dibujo text {
+	font-family: var(--mono);
+	font-size: 13px;
+	fill: var(--sl-color-white);
+}
+
+.memoria-dibujo .memoria-titulo {
+	font-weight: 600;
+}
+
+.memoria-dibujo .memoria-nombre,
+.memoria-dibujo .memoria-vacio {
+	fill: var(--sl-color-gray-2);
+}
+
+.memoria-dibujo .memoria-indice {
+	font-size: 10px;
+	fill: var(--sl-color-gray-2);
+}
+
+.memoria-casilla {
+	fill: var(--sl-color-black);
+	stroke: var(--sl-color-gray-3);
+}
+
+.memoria-cambia {
+	fill: color-mix(in srgb, var(--sl-color-text-accent) 22%, var(--sl-color-black));
+	stroke: var(--sl-color-text-accent);
+}
+
+.memoria-marco {
+	fill: var(--fondo-codigo);
+	stroke: var(--sl-color-gray-4);
+}
+
+.memoria-activo {
+	stroke: var(--sl-color-text-accent);
+	stroke-width: 1.5;
+}
+
+.memoria-estructura,
+.memoria-vector {
+	fill: color-mix(in srgb, var(--sl-color-text-accent) 7%, var(--sl-color-black));
+	stroke: var(--sl-color-gray-3);
+}
+
+.memoria-vector {
+	fill: none;
+	stroke: none;
+}
+
+.memoria-flecha {
+	fill: none;
+	stroke: var(--sl-color-text-accent);
+	stroke-width: 1.5;
+}
+
+.memoria-punta {
+	fill: var(--sl-color-text-accent);
+}
