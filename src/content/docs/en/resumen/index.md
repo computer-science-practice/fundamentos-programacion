@@ -14,7 +14,7 @@ A condensed version of each topic, meant for revision.
 2. [Variables and data types](tema-2/)
 3. [Expressions](tema-3/)
 4. [Conditionals](tema-4/)
-5. Loops
+5. [Loops](tema-5/)
 
 ## Organizing code and data
 

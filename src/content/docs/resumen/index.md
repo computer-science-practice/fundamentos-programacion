@@ -14,7 +14,7 @@ Versión condensada de cada tema, pensada para repasar.
 2. [Variables y tipos de datos](tema-2/)
 3. [Expresiones](tema-3/)
 4. [Condicionales](tema-4/)
-5. Bucles
+5. [Bucles](tema-5/)
 
 ## Organizar el código y los datos
 
