@@ -1,0 +1,14 @@
+algorithm swap
+  var
+    a, b, temp: integer;
+  end var
+  a := 3;
+  b := 8;
+  temp := a;
+  a := b;
+  b := temp;
+  writeInteger(a);
+  writeString(" ");
+  writeInteger(b);
+  writeString("\n");
+end algorithm

@@ -1,0 +1,14 @@
+algorithm cambio
+  var
+    a, b, aux: integer;
+  end var
+  a := 3;
+  b := 8;
+  aux := a;
+  a := b;
+  b := aux;
+  writeInteger(a);
+  writeString(" ");
+  writeInteger(b);
+  writeString("\n");
+end algorithm

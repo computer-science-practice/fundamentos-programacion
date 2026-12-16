@@ -1,0 +1,12 @@
+nombre: { es: "Declaración de una variable", en: "Variable declaration" }
+tipo: regla
+definicion:
+  es: "Instrucción que crea una variable con su nombre y su tipo. En pseudocódigo va en el bloque `var … end var`: `edad: integer;`. En C, el tipo va delante: `int edad;`."
+  en: "Instruction that creates a variable with its name and its type. In pseudocode it goes in the `var … end var` block: `age: integer;`. In C, the type comes first: `int age;`."
+ejemplo:
+  es: "`int alto, ancho;` declara dos enteros de una vez."
+  en: "`int height, width;` declares two integers at once."
+relacionados: [variable, tipo-de-dato, identificador, asignacion]
+errores:
+  - es: "Declarar la misma variable dos veces: para cambiar su valor basta con una asignación."
+    en: "Declaring the same variable twice: to change its value an assignment is enough."

@@ -1,0 +1,13 @@
+nombre: { es: "Constante", en: "Constant" }
+tipo: definicion
+definicion:
+  es: "Nombre de un valor que no cambia en todo el programa. En pseudocódigo va en el bloque `const … end const`; en C se usa `#define NOMBRE valor` o una variable con `const`."
+  en: "Name of a value that does not change anywhere in the program. In pseudocode it goes in the `const … end const` block; in C, `#define NAME value` or a variable with `const` is used."
+ejemplo:
+  es: "`#define PLAZAS 45`. Si el autobús cambia, se toca una sola línea."
+  en: "`#define SEATS 45`. If the bus changes, only one line is edited."
+alias: { es: ["const", "define"], en: ["const", "define"] }
+relacionados: [variable, identificador]
+errores:
+  - es: "Poner `=` o `;` en un `#define`: pasarían a formar parte del valor."
+    en: "Putting `=` or `;` in a `#define`: they would become part of the value."

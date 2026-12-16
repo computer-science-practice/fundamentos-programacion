@@ -1,0 +1,13 @@
+nombre: { es: "Límites de los tipos", en: "Limits of types" }
+tipo: regla
+definicion:
+  es: "Un `int` de 32 bits va de −2147483648 a 2147483647: si un resultado no cabe, hay un desbordamiento. Un real guarda un número limitado de cifras, así que muchos decimales son aproximados."
+  en: "A 32-bit `int` goes from −2147483648 to 2147483647: if a result does not fit, there is an overflow. A real stores a limited number of digits, so many decimals are approximate."
+ejemplo:
+  es: "`0.1` no se puede guardar exacto en un `double`: con 20 decimales se ve `0.10000000000000000555`."
+  en: "`0.1` cannot be stored exactly in a `double`: with 20 decimals you see `0.10000000000000000555`."
+alias: { es: ["desbordamiento", "overflow", "precisión", "rango"], en: ["overflow", "precision", "range"] }
+relacionados: [tipo-de-dato, escribir-valores]
+errores:
+  - es: "Guardar cantidades de dinero en un `float`: con unas 7 cifras, los céntimos de un millón de euros ya no caben bien."
+    en: "Storing amounts of money in a `float`: with about 7 digits, the cents of a million euros no longer fit properly."

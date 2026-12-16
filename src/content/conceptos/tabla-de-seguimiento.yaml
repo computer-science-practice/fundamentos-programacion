@@ -1,0 +1,13 @@
+nombre: { es: "Tabla de seguimiento", en: "Trace table" }
+tipo: metodo
+definicion:
+  es: "Tabla para ejecutar un programa a mano: una fila por cada instrucción, en orden, y una columna por variable con el valor que tiene después."
+  en: "Table for running a program by hand: one row for each instruction, in order, and one column per variable with the value it has afterwards."
+ejemplo:
+  es: "Si `x` vale 2 y se ejecutan `y = x;` y `x = 5;`, las filas de (`x`, `y`) son (2, 2) y (5, 2)."
+  en: "If `x` is 2 and `y = x;` and `x = 5;` are executed, the rows of (`x`, `y`) are (2, 2) and (5, 2)."
+alias: { es: ["traza", "prueba de escritorio"], en: ["trace", "desk check"] }
+relacionados: [asignacion, variable, secuencia, caso-de-prueba]
+errores:
+  - es: "Escribir lo que el programa debería hacer en vez de lo que dice cada línea."
+    en: "Writing what the program should do instead of what each line says."

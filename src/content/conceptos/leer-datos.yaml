@@ -1,0 +1,15 @@
+nombre: { es: "Leer datos", en: "Reading data" }
+tipo: regla
+definicion:
+  es: "Espera un dato de la entrada y lo guarda en una variable. En pseudocódigo, `n := readInteger();`. En C, `scanf(\"%d\", &n);`, con un formato según el tipo y `&` delante de la variable."
+  en: "Waits for data from the input and stores it in a variable. In pseudocode, `n := readInteger();`. In C, `scanf(\"%d\", &n);`, with a format that depends on the type and `&` before the variable."
+ejemplo:
+  es: "Para leer un real en una variable `double`: `scanf(\"%lf\", &altura);`."
+  en: "To read a real into a `double` variable: `scanf(\"%lf\", &height);`."
+alias: { es: ["scanf", "readInteger", "readReal", "readChar", "entrada"], en: ["scanf", "readInteger", "readReal", "readChar", "input"] }
+relacionados: [variable, escribir-valores, tipo-de-dato]
+errores:
+  - es: "Olvidar el `&`: `scanf` necesita saber dónde está la variable."
+    en: "Forgetting the `&`: `scanf` needs to know where the variable is."
+  - es: "Leer un carácter con `%c` después de un número: lee el salto de línea. Con un espacio delante, `\" %c\"`, se lo salta."
+    en: "Reading a character with `%c` after a number: it reads the line break. With a space in front, `\" %c\"`, it skips it."

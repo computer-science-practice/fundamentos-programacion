@@ -1,0 +1,13 @@
+nombre: { es: "Tipo de datos", en: "Data type" }
+tipo: definicion
+definicion:
+  es: "Dice qué valores puede guardar una variable y qué operaciones se pueden hacer con ellos. Los básicos son el entero, el real, el carácter y el booleano."
+  en: "States which values a variable can store and which operations can be done with them. The basic ones are integer, real, character and Boolean."
+ejemplo:
+  es: "Un número de hijos es un entero; una altura en metros, un real; una letra de portal, un carácter, y \"está abierto\", un booleano."
+  en: "A number of children is an integer; a height in metres, a real; the letter of a building, a character; and \"it is open\", a Boolean."
+alias: { es: ["integer", "int", "real", "double", "float", "char", "boolean", "bool", "entero", "carácter"], en: ["integer", "int", "real", "double", "float", "char", "boolean", "bool", "character"] }
+relacionados: [variable, limites-de-los-tipos, tipo-enumerado]
+errores:
+  - es: "Confundir el número 7 con el carácter `'7'`: el segundo es un dibujo, no una cantidad."
+    en: "Confusing the number 7 with the character `'7'`: the second is a symbol, not an amount."

@@ -1,0 +1,16 @@
+algorithm compra
+  var
+    unidades: integer;
+    precio: real;
+    talla: char;
+  end var
+  unidades := readInteger();
+  precio := readReal();
+  talla := readChar();
+  writeInteger(unidades);
+  writeString(" camisetas, talla ");
+  writeChar(talla);
+  writeString(", a ");
+  writeReal(precio);
+  writeString(" euros\n");
+end algorithm

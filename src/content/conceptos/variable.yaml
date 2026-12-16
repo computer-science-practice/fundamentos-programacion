@@ -1,0 +1,12 @@
+nombre: { es: "Variable", en: "Variable" }
+tipo: definicion
+definicion:
+  es: "Espacio de la memoria con un nombre y un tipo, en el que el programa guarda un valor que puede cambiar mientras se ejecuta."
+  en: "Space in memory with a name and a type, in which the program stores a value that can change while it runs."
+ejemplo:
+  es: "La variable `edad`, de tipo entero, puede valer 17 y después 18, pero nunca las dos cosas a la vez."
+  en: "The variable `age`, of integer type, can hold 17 and later 18, but never both at once."
+relacionados: [tipo-de-dato, declaracion, asignacion, constante]
+errores:
+  - es: "Usar una variable antes de darle un valor: no vale 0, no se sabe cuánto vale."
+    en: "Using a variable before giving it a value: it is not 0, its value is unknown."

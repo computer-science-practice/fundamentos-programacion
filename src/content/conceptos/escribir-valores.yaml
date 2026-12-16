@@ -1,0 +1,15 @@
+nombre: { es: "Escribir valores", en: "Writing values" }
+tipo: regla
+definicion:
+  es: "En pseudocódigo hay una acción por tipo, como `writeInteger(n);`. En C, `printf` pone cada valor en el lugar de su formato: `%d` para enteros, `%f` para reales y `%c` para caracteres."
+  en: "Pseudocode has one action per type, such as `writeInteger(n);`. In C, `printf` puts each value in the place of its format: `%d` for integers, `%f` for reals and `%c` for characters."
+ejemplo:
+  es: "`printf(\"%d de %d\\n\", 3, 10);` escribe `3 de 10`."
+  en: "`printf(\"%d of %d\\n\", 3, 10);` writes `3 of 10`."
+alias: { es: ["printf", "formato", "%d", "%f", "%c", "decimales"], en: ["printf", "format", "%d", "%f", "%c", "decimals"] }
+relacionados: [escribir-texto, leer-datos, tipo-de-dato]
+errores:
+  - es: "Usar `%d` con un `double`: en C el resultado no se puede prever."
+    en: "Using `%d` with a `double`: in C the result cannot be predicted."
+  - es: "Poner `&` en `printf`: solo hace falta en `scanf`."
+    en: "Putting `&` in `printf`: it is only needed in `scanf`."

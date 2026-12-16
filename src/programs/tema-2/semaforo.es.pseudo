@@ -1,0 +1,17 @@
+const
+  ESPERA: integer = 30;
+end const
+
+type
+  tLuz = {ROJO, AMBAR, VERDE}
+end type
+
+algorithm semaforo
+  var
+    luz: tLuz;
+    segundos: integer;
+  end var
+  luz := VERDE;
+  segundos := ESPERA;
+  luz := ROJO;
+end algorithm

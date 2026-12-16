@@ -1,0 +1,17 @@
+const
+  WAIT: integer = 30;
+end const
+
+type
+  tLight = {RED, AMBER, GREEN}
+end type
+
+algorithm crossing
+  var
+    light: tLight;
+    seconds: integer;
+  end var
+  light := GREEN;
+  seconds := WAIT;
+  light := RED;
+end algorithm

@@ -1,0 +1,13 @@
+nombre: { es: "Identificador", en: "Identifier" }
+tipo: regla
+definicion:
+  es: "Nombre que se da a una variable, a una constante o a otra cosa del programa. Lleva letras sin tilde, cifras y `_`, y no puede empezar por una cifra ni ser una palabra del lenguaje."
+  en: "Name given to a variable, a constant or something else in the program. It has unaccented letters, digits and `_`, and cannot start with a digit or be a word of the language."
+ejemplo:
+  es: "`precio2` y `precio_final` valen; `2precio`, `precio final` y `while`, no."
+  en: "`price2` and `final_price` are valid; `2price`, `final price` and `while` are not."
+alias: { es: ["nombre"], en: ["name"] }
+relacionados: [variable, declaracion]
+errores:
+  - es: "Cambiar las mayúsculas de un sitio a otro: `Total` y `total` son dos nombres distintos."
+    en: "Changing the capitals from one place to another: `Total` and `total` are two different names."

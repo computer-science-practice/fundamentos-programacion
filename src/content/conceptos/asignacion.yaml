@@ -1,0 +1,13 @@
+nombre: { es: "Asignación", en: "Assignment" }
+tipo: regla
+definicion:
+  es: "Calcula el valor de la derecha y lo guarda en la variable de la izquierda. El valor que tenía se pierde. En pseudocódigo se escribe `:=` y en C, `=`."
+  en: "Works out the value on the right and stores it in the variable on the left. The value it had is lost. It is written `:=` in pseudocode and `=` in C."
+ejemplo:
+  es: "Si `a` vale 3 y `b` vale 8, después de `a = b;` las dos valen 8."
+  en: "If `a` is 3 and `b` is 8, after `a = b;` both are 8."
+alias: { es: ["inicializar", "dar un valor"], en: ["initialize", "give a value"] }
+relacionados: [variable, declaracion, tabla-de-seguimiento]
+errores:
+  - es: "Leerla como una igualdad: `a = b` copia `b` en `a`, y no al revés; si después cambia `b`, `a` no se entera."
+    en: "Reading it as an equality: `a = b` copies `b` into `a`, not the other way round; if `b` changes later, `a` does not."

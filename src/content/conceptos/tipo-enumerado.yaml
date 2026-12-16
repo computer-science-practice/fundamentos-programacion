@@ -1,0 +1,13 @@
+nombre: { es: "Tipo enumerado", en: "Enumerated type" }
+tipo: definicion
+definicion:
+  es: "Tipo de datos nuevo que se define con la lista de sus valores, cada uno con su nombre."
+  en: "New data type defined by the list of its values, each with its own name."
+ejemplo:
+  es: "`typedef enum { PRIMERA, SEGUNDA } tClase;` define el tipo `tClase`, que solo tiene dos valores."
+  en: "`typedef enum { FIRST, SECOND } tClass;` defines the type `tClass`, which has only two values."
+alias: { es: ["enum", "typedef"], en: ["enum", "typedef"] }
+relacionados: [tipo-de-dato, constante]
+errores:
+  - es: "Escribir los valores entre comillas: son nombres, no textos."
+    en: "Writing the values in quotes: they are names, not texts."
