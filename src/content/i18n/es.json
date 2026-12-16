@@ -200,5 +200,17 @@
   "programacion.exercise.gap": "Hueco {number} de {total}",
   "programacion.exercise.error": "Con tu respuesta, el programa no funciona. Línea {line}: {message}",
   "programacion.exercise.writes": "Con tu respuesta, el programa escribe esto, y no es lo que se pide:",
-  "programacion.exercise.nothing": "Con tu respuesta, el programa no escribe nada."
+  "programacion.exercise.nothing": "Con tu respuesta, el programa no escribe nada.",
+  "programacion.exercise.in.c": "Se escribe en C.",
+  "programacion.exercise.in.pseudocode": "Se escribe en pseudocódigo.",
+  "programacion.exercise.example.input": "Ejemplo: si lee",
+  "programacion.exercise.example.output": "Ejemplo: escribe",
+  "programacion.exercise.case": "El programa funciona, pero no siempre da el resultado que se pide.",
+  "programacion.exercise.case.input": "Con estos datos:",
+  "programacion.exercise.case.yours": "Tu programa escribe:",
+  "programacion.exercise.case.expected": "Tiene que escribir:",
+  "programacion.exercise.notice.title": "Sobre la corrección",
+  "programacion.exercise.notice": "Esta web funciona entera en tu navegador, sin un servidor detrás (backend). Tu programa se prueba con varios casos, pero no podemos prever todas las formas de resolver un ejercicio. Intentamos ofrecerte la mejor experiencia con los recursos que tenemos. Si crees que tu solución es correcta y aparece como incorrecta, compárala con la solución propuesta.",
+  "programacion.exercise.download": "Descargar en C",
+  "programacion.exercise.download.case": "Caso"
 }

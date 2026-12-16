@@ -1,8 +1,8 @@
 // @ts-check
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { checkGaps, checkOutput, fill, gaps, run } from '../src/exercises/check.js';
-import { gapsProblem, outputProblem } from '../src/exercises/schema.js';
+import { checkGaps, checkOutput, checkProgram, fill, gaps, run } from '../src/exercises/check.js';
+import { gapsProblem, outputProblem, solutionProblem } from '../src/exercises/schema.js';
 
 const c = (/** @type {string} */ body) => `#include <stdio.h>\nint main(void) {\n  ${body}\n  return 0;\n}\n`;
 const both = (/** @type {string} */ text) => ({ es: text, en: text });
@@ -55,4 +55,16 @@ test('un ejercicio mal escrito no se publica', () => {
 	assert.match(fillIn('printf("____");', ['a', 'b']) ?? '', /1 huecos y hay 2/);
 	assert.match(fillIn('printf(____);', ['a']) ?? '', /no funciona/);
 	assert.match(fillIn('printf("a"); ____', ['// b']) ?? '', /no comprueba nada/);
+});
+
+test('un programa se compara con la solución en todos los casos', () => {
+	const solution = c('int n; scanf("%d", &n); printf("%d\\n", 2 * n);');
+	const exercise = { language: /** @type {const} */ ('c'), solution, inputs: ['2', '5'] };
+	assert.deepEqual(checkProgram({ ...exercise, source: c('int n; scanf("%d", &n); printf("%d", n + n);') }), { correct: true });
+	assert.deepEqual(checkProgram({ ...exercise, source: c('int n; scanf("%d", &n); printf("%d\\n", n * n);') }), { correct: false, output: '25', expected: '10', input: '5' });
+	assert.equal(checkProgram({ ...exercise, source: c('int n') }).error?.line, 3);
+	const problem = (/** @type {string} */ source, good = solution) => solutionProblem({ lenguaje: 'c', programa: both(source), solucion: both(good), casos: ['2', '5'] });
+	assert.equal(problem(c('')), null);
+	assert.match(problem(solution) ?? '', /ya está bien/);
+	assert.match(problem(c(''), c('int n')) ?? '', /no funciona/);
 });

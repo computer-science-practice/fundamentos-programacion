@@ -3,11 +3,15 @@
 //
 // - `salida` ("¿Qué muestra?"): un programa; se contesta lo que aparece en la pantalla.
 // - `completar`: un programa con huecos, `____`; se corrige ejecutándolo con cada caso.
+// - `corregir` ("Encontrar el error"): un programa que falla, para arreglarlo.
+// - `escribir`: un programa desde cero, o desde un punto de partida.
+//
+// En los dos últimos se compara lo que escribe con lo que escribe la solución, en todos los casos.
 //
 // Al compilar se ejecuta cada programa en los dos idiomas: uno que no funciona detiene la compilación.
 import { z } from 'astro/zod';
 import { exerciseFields } from '@computer-science-practice/toolkit/exercises';
-import { checkGaps, gaps, run, fill, visible } from './check.js';
+import { checkGaps, checkProgram, gaps, run, fill, visible } from './check.js';
 
 const texts = z.object({ es: z.string().min(1), en: z.string().min(1) }).strict();
 const answers = z.array(z.string().min(1)).min(1);
@@ -74,3 +78,37 @@ export const gapsExercise = z
 		const message = gapsProblem(exercise);
 		if (message) context.addIssue({ code: 'custom', path: ['huecos'], message });
 	});
+
+/** @param {{ lenguaje: Language; programa: { es: string; en: string }; solucion: { es: string; en: string }; casos: string[] }} exercise @returns {string | null} */
+export function solutionProblem({ lenguaje, programa, solucion, casos }) {
+	for (const lang of /** @type {const} */ (['es', 'en'])) {
+		for (const input of casos) {
+			const { error, warnings } = run(solucion[lang], lenguaje, input);
+			if (error ?? warnings[0]) return `La solución no funciona: ${(error ?? warnings[0]).message}`;
+		}
+		if (checkProgram({ source: programa[lang], language: lenguaje, solution: solucion[lang], inputs: casos }).correct) return `El programa de partida en "${lang}" ya está bien en todos los casos.`;
+	}
+	return null;
+}
+
+/** @template {string} T @param {T} tipo */
+const withSolution = (tipo) =>
+	z
+		.object({
+			tipo: z.literal(tipo),
+			...exerciseFields,
+			lenguaje: z.enum(['pseudocodigo', 'c']),
+			/** El programa que falla, o el punto de partida. */
+			programa: texts,
+			solucion: texts,
+			/** Lo que lee el programa en cada prueba; sin casos, se ejecuta una vez sin datos. */
+			casos: z.array(z.string()).min(1).default(['']),
+		})
+		.strict()
+		.superRefine((exercise, context) => {
+			const message = solutionProblem(/** @type {any} */ (exercise));
+			if (message) context.addIssue({ code: 'custom', path: ['solucion'], message });
+		});
+
+export const fixExercise = withSolution('corregir');
+export const writeExercise = withSolution('escribir');

@@ -200,5 +200,17 @@
   "programacion.exercise.gap": "Gap {number} of {total}",
   "programacion.exercise.error": "With your answer, the program does not work. Line {line}: {message}",
   "programacion.exercise.writes": "With your answer, the program writes this, which is not what is asked for:",
-  "programacion.exercise.nothing": "With your answer, the program writes nothing."
+  "programacion.exercise.nothing": "With your answer, the program writes nothing.",
+  "programacion.exercise.in.c": "Write it in C.",
+  "programacion.exercise.in.pseudocode": "Write it in pseudocode.",
+  "programacion.exercise.example.input": "Example: if it reads",
+  "programacion.exercise.example.output": "Example: it writes",
+  "programacion.exercise.case": "The program works, but it does not always give the required result.",
+  "programacion.exercise.case.input": "With this data:",
+  "programacion.exercise.case.yours": "Your program writes:",
+  "programacion.exercise.case.expected": "It must write:",
+  "programacion.exercise.notice.title": "About the checking",
+  "programacion.exercise.notice": "This website runs entirely in your browser, without a server behind it (backend). Your program is tested with several cases, but we cannot foresee every way of solving an exercise. We try to offer you the best experience with the resources we have. If you think your solution is correct and it is marked as incorrect, compare it with the suggested solution.",
+  "programacion.exercise.download": "Download in C",
+  "programacion.exercise.download.case": "Case"
 }

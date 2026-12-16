@@ -23,11 +23,13 @@ interface Props {
 	c?: string;
 	/** Lo que lee el programa. */
 	entrada?: string;
+	/** Por defecto, el de la página. */
+	lang?: 'es' | 'en';
 }
 
 const files: Record<string, string> = import.meta.glob('../programs/**/*.{pseudo,c,in}', { query: '?raw', import: 'default', eager: true });
 const { nombre, solo } = Astro.props;
-const lang = Astro.currentLocale === 'en' ? 'en' : 'es';
+const lang = Astro.props.lang ?? (Astro.currentLocale === 'en' ? 'en' : 'es');
 /** El archivo de este programa, en el idioma de la página si lo hay. */
 const file = (extension: string) => (nombre === undefined ? undefined : (files[`../programs/${nombre}.${lang}.${extension}`] ?? files[`../programs/${nombre}.${extension}`]));
 const pseudocodigo = Astro.props.pseudocodigo ?? file('pseudo');

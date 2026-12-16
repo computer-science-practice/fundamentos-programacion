@@ -6,6 +6,8 @@ export default defineSubject({
 	exerciseTypes: {
 		salida: './src/components/exercises/Output.astro',
 		completar: './src/components/exercises/Gaps.astro',
+		corregir: './src/components/exercises/Program.astro',
+		escribir: './src/components/exercises/Program.astro',
 	},
 	figures: './src/figures/index.js',
 	parts: [

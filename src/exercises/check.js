@@ -62,3 +62,18 @@ export function checkGaps({ source, language, answers, solution, inputs }) {
 	}
 	return { correct: true };
 }
+
+/**
+ * Ejecuta un programa con cada caso y lo compara con la solución. Los espacios del final no cuentan.
+ * @param {{ source: string; language: Language; solution: string; inputs: string[] }} exercise
+ * @returns {{ correct: boolean; error?: ProgramError; output?: string; expected?: string; input?: string }}
+ */
+export function checkProgram({ source, language, solution, inputs }) {
+	for (const input of inputs) {
+		const expected = visible(run(solution, language, input).output);
+		const given = run(source, language, input);
+		if (given.error) return { correct: false, error: given.error, input };
+		if (visible(given.output) !== expected) return { correct: false, output: visible(given.output), expected, input };
+	}
+	return { correct: true };
+}

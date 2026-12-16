@@ -1,7 +1,7 @@
 // @ts-check
 // Respuestas de los ejercicios con programas: los elementos que pide la tarjeta de toolkit, con `check()` y
 // `reveal()`. El mensaje sale un momento después, cuando llegan los textos.
-import { checkGaps, checkOutput, run, visible } from '../exercises/check.js';
+import { checkGaps, checkOutput, checkProgram, run, visible } from '../exercises/check.js';
 import { describe } from '../language/index.js';
 import { loadTexts } from './texts.js';
 
@@ -94,5 +94,72 @@ export class GapsAnswer extends ProgramAnswer {
 		this.written.hidden = true;
 		this.fields.forEach((field, index) => (field.value = this.solution[index]));
 		this.fit();
+	}
+}
+
+/** El archivo que se descarga: el enunciado, los casos y lo escrito. @param {{ statement: string; code: string; cases: { input: string; output: string }[]; t: (key: string) => string }} data */
+export function downloadable({ statement, code, cases, t }) {
+	const clean = (/** @type {string} */ text) => text.replace(/\*\//g, '* /').replace(/`/g, '');
+	const block = (/** @type {string} */ text) => (text.trim() ? text.trimEnd().split('\n') : ['-']).map((line) => `       ${line}`);
+	const lines = [
+		...clean(statement).split('\n'),
+		'',
+		...cases.flatMap(({ input, output }, index) => [`${t('download.case')} ${index + 1}`, `  ${t('case.input')}`, ...block(clean(input)), `  ${t('case.expected')}`, ...block(clean(output)), '']),
+	];
+	return `/*\n${lines.map((line) => ` * ${line}`.trimEnd()).join('\n')}\n */\n\n${code.trimEnd()}\n`;
+}
+
+export class ProgramFix extends ProgramAnswer {
+	solution = this.dataset.solution ?? '';
+	/** @type {string[]} */
+	inputs = JSON.parse(this.dataset.inputs ?? '[""]');
+	comparison = /** @type {HTMLElement} */ (this.querySelector('.ejercicio-comparacion'));
+
+	get editor() {
+		return /** @type {HTMLTextAreaElement} */ (this.querySelector('.programa-editor'));
+	}
+
+	connectedCallback() {
+		super.connectedCallback();
+		this.addEventListener('input', () => (this.comparison.hidden = true));
+		this.querySelector('.ejercicio-descargar')?.addEventListener('click', () => this.download());
+	}
+
+	check() {
+		const source = this.editor.value;
+		// Sin tocar nada no hay respuesta.
+		if (source.trim() === this.source.trim()) return null;
+		const { correct, error, output, expected, input = '' } = checkProgram({ source, language: this.language, solution: this.solution, inputs: this.inputs });
+		this.say(
+			correct
+				? null
+				: (t) => (error ? t('programacion.exercise.error').replace('{line}', String(error.line)).replace('{message}', () => describe(error, t)) : t('programacion.exercise.case')),
+		);
+		this.comparison.hidden = correct || (Boolean(error) && !input.trim());
+		const [given, mine, good] = this.comparison.querySelectorAll('pre');
+		given.textContent = input.trimEnd();
+		mine.textContent = output ?? '';
+		good.textContent = expected ?? '';
+		/** @type {HTMLElement} */ (given.parentElement).hidden = !input.trim();
+		for (const place of [mine, good]) /** @type {HTMLElement} */ (place.parentElement).hidden = Boolean(error);
+		return { correct, score: correct ? 1 : 0 };
+	}
+
+	reveal() {
+		this.editor.value = this.solution;
+		// El editor se vuelve a colorear con su propio aviso de cambio.
+		this.editor.dispatchEvent(new Event('input', { bubbles: true }));
+	}
+
+	async download() {
+		const texts = await loadTexts();
+		const t = (/** @type {string} */ key) => texts[`programacion.exercise.${key}`];
+		const cases = this.inputs.map((input) => ({ input, output: visible(run(this.solution, this.language, input).output) }));
+		const text = downloadable({ statement: this.dataset.statement ?? '', code: this.editor.value, cases, t });
+		const link = document.createElement('a');
+		link.href = URL.createObjectURL(new Blob([text], { type: 'text/x-csrc' }));
+		link.download = `${(this.closest('csp-exercise')?.id ?? 'programa').replace(/^(ejercicio|pregunta)-/, '')}.c`;
+		link.click();
+		URL.revokeObjectURL(link.href);
 	}
 }
