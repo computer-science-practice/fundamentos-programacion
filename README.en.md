@@ -13,6 +13,7 @@ Website: https://computer-science-practice.github.io/fundamentos-programacion/en
 | Lessons | A full explanation of each topic, with original examples. |
 | Concepts | One card per concept: definitions, statements, methods… |
 | Summary | A condensed version of each topic, for revision. |
+| Exercises | Interactive practice with hints and explanations, and one exam per topic. |
 | References | Where the material comes from, with the subject bibliography. |
 
 Everything is in Spanish and English. Spanish is the reference version. Topics are published
@@ -55,6 +56,9 @@ Fifteen topics in four blocks:
 src/content/docs/        ← pages in Spanish
 src/content/docs/en/     ← the same pages in English
 src/content/conceptos/   ← concept cards (one YAML file each, in both languages)
+src/content/ejercicios/  ← exercises (one per YAML file, in a folder per topic)
+src/exercises/           ← exercise types with programs: "What does it show?" and gap filling
+src/figures/             ← flowcharts and side-by-side code
 src/language/            ← pseudocode and C interpreter, with its messages in src/content/i18n/
 src/programs/            ← programs on the pages, which can be edited and run
 test/                    ← tests: the interpreter is compared with a C compiler
