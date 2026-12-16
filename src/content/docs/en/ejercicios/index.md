@@ -15,3 +15,4 @@ you say what a program shows or fill in its gaps, and it is run to check your an
 2. [Variables and data types](tema-2/) · [exam](tema-2/examen/)
 3. [Expressions](tema-3/) · [exam](tema-3/examen/)
 4. [Conditionals](tema-4/) · [exam](tema-4/examen/)
+5. [Loops](tema-5/) · [exam](tema-5/examen/)

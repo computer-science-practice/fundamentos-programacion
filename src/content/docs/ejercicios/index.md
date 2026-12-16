@@ -15,3 +15,4 @@ dices qué muestra un programa o rellenas sus huecos, y se ejecuta para corregir
 2. [Variables y tipos de datos](tema-2/) · [examen](tema-2/examen/)
 3. [Expresiones](tema-3/) · [examen](tema-3/examen/)
 4. [Condicionales](tema-4/) · [examen](tema-4/examen/)
+5. [Bucles](tema-5/) · [examen](tema-5/examen/)
