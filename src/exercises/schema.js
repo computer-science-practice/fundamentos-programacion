@@ -18,11 +18,14 @@ const answers = z.array(z.string().min(1)).min(1);
 
 /** @typedef {import('./check.js').Language} Language */
 
-/** @param {{ lenguaje: Language; programa: { es: string; en: string }; entrada: string }} exercise @returns {string | null} */
-export function outputProblem({ lenguaje, programa, entrada }) {
+/** @param {{ lenguaje: Language; programa: { es: string; en: string }; entrada: string; avisos?: string[] }} exercise @returns {string | null} */
+export function outputProblem({ lenguaje, programa, entrada, avisos = [] }) {
 	for (const source of Object.values(programa)) {
 		const { output, error, warnings } = run(source, lenguaje, entrada);
-		if (error ?? warnings[0]) return `El programa no funciona: ${(error ?? warnings[0]).message}`;
+		const unexpected = error ?? warnings.find(({ code }) => !avisos.includes(code));
+		if (unexpected) return `El programa no funciona: ${unexpected.message}`;
+		const missing = avisos.find((code) => !warnings.some((warning) => warning.code === code));
+		if (missing) return `El programa no da el aviso "${missing}".`;
 		if (!visible(output)) return 'El programa no escribe nada.';
 		if (/\t/.test(output)) return 'La salida tiene tabuladores, que no se pueden escribir en la respuesta.';
 		if (/[ ]+(\n|$)/.test(output)) return 'La salida tiene espacios al final de una línea, que no se ven.';
@@ -54,6 +57,8 @@ export const outputExercise = z
 		programa: texts,
 		/** Lo que lee el programa. */
 		entrada: z.string().default(''),
+		/** Avisos del intérprete que da a propósito: la trampa del ejercicio (p. ej. `missing-braces`). */
+		avisos: z.array(z.string()).min(1).optional(),
 	})
 	.strict()
 	.superRefine((exercise, context) => {

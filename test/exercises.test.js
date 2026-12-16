@@ -50,6 +50,10 @@ test('un ejercicio mal escrito no se publica', () => {
 	assert.match(output('// nada') ?? '', /no escribe nada/);
 	assert.match(output('printf("a\\tb");') ?? '', /tabuladores/);
 	assert.match(output('printf("a \\n");') ?? '', /espacios/);
+	const trap = (/** @type {string[]} */ avisos) => outputProblem({ lenguaje: 'c', programa: both(c('if (1 > 2); printf("a\\n");')), entrada: '', avisos });
+	assert.match(trap([]) ?? '', /no funciona/);
+	assert.equal(trap(['empty-body']), null);
+	assert.match(trap(['empty-body', 'missing-braces']) ?? '', /no da el aviso "missing-braces"/);
 	const fillIn = (/** @type {string} */ body, /** @type {string[]} */ solution) => gapsProblem({ lenguaje: 'c', programa: both(c(body)), huecos: { es: solution, en: solution }, casos: [''] });
 	assert.equal(fillIn('printf("____");', ['a']), null);
 	assert.match(fillIn('printf("____");', ['a', 'b']) ?? '', /1 huecos y hay 2/);
