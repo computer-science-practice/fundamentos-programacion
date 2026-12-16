@@ -1,0 +1,417 @@
+---
+title: 'Tema 1. Del problema al programa'
+description: Qué es un algoritmo, cómo se especifica un problema, cómo se dibuja un diagrama de flujo, y los primeros programas en pseudocódigo y en C.
+sidebar:
+  label: '1. Del problema al programa'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Flujo from '../../../components/Flujo.astro';
+import Paralelo from '../../../components/Paralelo.astro';
+import Programa from '../../../components/Programa.astro';
+
+Cuatro amigos cenan juntos y la cuenta es de 60 euros. Cualquiera sabe repartirla: 15 euros cada uno. Pero
+una máquina no sabe qué es una cena, ni qué es "repartir", ni qué hacer si alguien se ha ido sin avisar.
+Solo sabe seguir instrucciones muy sencillas, y las sigue al pie de la letra.
+
+Programar es salvar esa distancia: partir de un problema contado con palabras y llegar a una lista de
+instrucciones que una máquina pueda seguir sin pensar. Este tema recorre el camino entero, desde el
+problema hasta el primer programa que funciona.
+
+## Qué es un algoritmo
+
+<Explica concepto="algoritmo">
+
+Un **algoritmo** es una lista ordenada de pasos que resuelve un problema. Este dice cuál de dos bolsas pesa
+más:
+
+1. Poner una bolsa en cada plato de una balanza.
+2. Mirar qué plato baja.
+3. Si baja uno, decir que esa bolsa pesa más. Si no baja ninguno, decir que pesan igual.
+
+No todas las listas de pasos son un algoritmo. Tienen que cumplir esto:
+
+- **Es preciso**: cada paso se entiende de una sola manera. "Añadir sal al gusto" no vale, porque cada
+  persona echaría una cantidad distinta.
+- **Se puede hacer**: cada paso está al alcance de quien lo sigue. "Adivinar qué número saldrá" no lo está.
+- **Termina**: acaba después de un número limitado de pasos. "Contar desde 1, sin parar nunca" no acaba.
+- **Da un resultado**: al terminar hay una respuesta.
+
+Suele recibir además unos **datos**. El de la balanza recibe dos bolsas y sirve para cualquier pareja de
+bolsas, no solo para dos concretas. Esa es la gracia de un algoritmo: resuelve de una vez todos los casos
+del mismo problema.
+
+Un problema puede tener muchos algoritmos distintos, y todos pueden ser correctos.
+
+</Explica>
+
+## Antes de nada, entender el problema
+
+<Explica concepto="especificacion">
+
+"Haz un programa que reparta la cuenta" parece claro, pero deja preguntas en el aire. ¿Qué datos se
+conocen? ¿Se quiere lo que paga cada persona o lo que falta por pagar? ¿Puede haber cero personas?
+
+La **especificación** de un problema responde a esas preguntas. Tiene tres partes:
+
+| Parte | Qué dice | En el reparto de la cuenta |
+|---|---|---|
+| **Entrada** | Los datos que recibe el programa | El total de la cuenta y el número de personas |
+| **Salida** | El resultado que da | Lo que paga cada persona |
+| **Condiciones** | Lo que tienen que cumplir los datos | El total no es negativo y hay al menos una persona |
+
+La especificación dice **qué** se quiere, no **cómo** se consigue. "Dividir el total entre las personas" no
+va aquí: eso ya es un paso del algoritmo.
+
+Las condiciones importan. Si nadie ha dicho que tiene que haber al menos una persona, tarde o temprano
+alguien escribirá un cero, y no se puede repartir entre cero.
+
+</Explica>
+
+## El camino completo
+
+<Explica concepto="fases-de-la-programacion">
+
+Entre el problema y el programa hay cuatro **fases**:
+
+1. **Especificar**: entender el problema y escribir la entrada, la salida y las condiciones.
+2. **Diseñar**: pensar el algoritmo. Se hace con un dibujo o en pseudocódigo, sin preocuparse todavía por
+   el lenguaje.
+3. **Escribir**: pasar el algoritmo a un lenguaje de programación, como C.
+4. **Probar**: ejecutar el programa con datos de los que ya se sabe el resultado, y comparar.
+
+No es un camino en línea recta. Si una prueba falla, se busca en qué fase está el fallo y se vuelve a ella.
+Un número mal escrito se arregla en el programa; un paso que falta, en el diseño; y si resulta que nadie
+pensó en el caso de cero personas, hay que volver a la [[especificacion|especificación]].
+
+Empezar por la tercera fase es tentador y suele salir caro: se tarda más en arreglar un programa escrito sin
+pensar que en pensarlo antes.
+
+</Explica>
+
+## Un paso detrás de otro
+
+<Explica concepto="secuencia">
+
+Los pasos de un algoritmo se ejecutan **en el orden en que están escritos**, de uno en uno: cada uno empieza
+cuando ha terminado el anterior. Es la **secuencia**, la forma más sencilla de combinar instrucciones.
+
+El orden es parte de la solución. "Abrir la puerta, entrar, cerrar la puerta" funciona. Con los mismos
+pasos, "entrar, abrir la puerta, cerrar la puerta" acaba en un golpe. Una persona se daría cuenta y lo
+cambiaría sobre la marcha; una máquina, no.
+
+A veces dos pasos se pueden intercambiar. Para repartir la cuenta da igual preguntar antes el total o las
+personas, pero los dos datos tienen que estar antes de dividir. La pregunta que hay que hacerse es siempre
+la misma: ¿este paso necesita algo que hace otro?
+
+</Explica>
+
+## Dibujar el algoritmo
+
+<Explica concepto="diagrama-de-flujo">
+
+Un **diagrama de flujo** es el dibujo de un algoritmo. Cada figura es un paso, su forma dice de qué clase
+es y las flechas dicen cuál va después. Este es el reparto de la cuenta:
+
+<Flujo pasos={[
+	{ entrada: { es: 'Leer el total', en: 'Read the total' } },
+	{ entrada: { es: 'Leer cuántas personas hay', en: 'Read how many people there are' } },
+	{ accion: { es: 'Dividir el total entre las personas', en: 'Divide the total by the number of people' } },
+	{ salida: { es: 'Escribir lo que paga cada una', en: 'Write what each one pays' } },
+]} />
+
+| Figura | Qué es |
+|---|---|
+| Óvalo | El principio o el final |
+| Romboide | Una entrada o una salida de datos |
+| Rectángulo | Una acción, como un cálculo |
+| Rombo | Una pregunta que se responde con sí o no |
+
+Con la pregunta, el algoritmo puede tomar **un camino u otro**. Del rombo salen dos flechas, una por
+respuesta, y solo se sigue una de ellas. Así se evita dividir entre cero:
+
+<Flujo pasos={[
+	{ entrada: { es: 'Leer el total y las personas', en: 'Read the total and the people' } },
+	{
+		si: { es: '¿Hay alguna persona?', en: 'Is there anyone?' },
+		entonces: [
+			{ accion: { es: 'Dividir el total entre ellas', en: 'Divide the total by them' } },
+			{ salida: { es: 'Escribir el resultado', en: 'Write the result' } },
+		],
+		sino: [{ salida: { es: 'Escribir que no se puede repartir', en: 'Write that it cannot be split' } }],
+	},
+]} />
+
+Y si una flecha vuelve hacia arriba, hay pasos que **se repiten**. Este algoritmo friega los platos, sean
+tres o treinta:
+
+<Flujo pasos={[
+	{
+		mientras: { es: '¿Quedan platos sucios?', en: 'Any dirty dishes left?' },
+		hacer: [{ accion: { es: 'Fregar un plato', en: 'Wash one dish' } }],
+	},
+	{ accion: { es: 'Cerrar el grifo', en: 'Turn off the tap' } },
+]} />
+
+Síguelo con el dedo con dos platos: pregunta, fregar, pregunta, fregar, pregunta y cerrar el grifo. La
+pregunta se hace tres veces, una más que platos, porque la última es la que dice que no queda ninguno.
+
+Secuencia, elección y repetición: con esas tres piezas se escribe cualquier algoritmo. De momento basta con
+saber leerlas en un dibujo. Cómo se programa la elección se ve en el tema 4, y la repetición, en el tema 5.
+
+</Explica>
+
+## Lenguajes para hablar con una máquina
+
+<Explica concepto="lenguaje-de-programacion">
+
+Un dibujo sirve para pensar, pero para que una máquina siga el algoritmo hay que escribirlo en un **lenguaje
+de programación**: un lenguaje con reglas exactas, en el que cada instrucción significa una sola cosa. El
+resultado es un **programa**, y su texto es el **código fuente**.
+
+El español no sirve para esto, porque una misma frase puede entenderse de varias maneras. "He visto a Ana con
+los prismáticos" no dice quién llevaba los prismáticos. En un lenguaje de programación no puede pasar algo
+así.
+
+Aquí usamos **C**, uno de los lenguajes más conocidos. Apareció a principios de los años setenta y en él
+están escritos, en gran parte, los sistemas operativos que usas cada día. Está cerca de la máquina, así que
+obliga a entender qué pasa por dentro. Quien aprende C reconoce después muchas de sus ideas en otros
+lenguajes.
+
+</Explica>
+
+## El primer algoritmo en pseudocódigo
+
+<Explica concepto="pseudocodigo">
+
+Escribir directamente en C obliga a pensar a la vez en el algoritmo y en los detalles del lenguaje. Por eso
+antes se usa el **pseudocódigo**: parece un lenguaje de programación, pero está pensado para las personas y
+deja fuera los detalles.
+
+No hay un único pseudocódigo. Cada libro y cada curso tienen el suyo. El de aquí usa palabras en inglés, como
+casi todos los lenguajes, y tiene estas reglas:
+
+- El algoritmo empieza con `algorithm` y un nombre, y acaba con `end algorithm`.
+- Cada instrucción acaba en punto y coma, `;`.
+- Las mayúsculas cuentan: `writeString` no es lo mismo que `writestring`.
+- Las instrucciones de dentro se escriben un poco más a la derecha. Es la **sangría**: a la máquina le da
+  igual, pero a quien lo lee le ayuda a ver qué va dentro de qué.
+
+Este es un algoritmo que saluda. Pulsa **Ejecutar** para ver lo que escribe, y después cambia los textos:
+
+<Programa nombre="tema-1/saludo" solo="pseudocode" />
+
+Con **Paso a paso** se ve qué línea toca en cada momento: de arriba abajo, una detrás de otra.
+
+</Explica>
+
+## El mismo programa en C
+
+<Explica concepto="programa-en-c">
+
+Estos son el algoritmo y el mismo programa en C. Las líneas con el mismo número hacen lo mismo:
+
+<Paralelo nombre="tema-1/saludo" grupos="0:2 1:1 1:1 1:1 1:2" />
+
+Lo que cambia es lo que hay alrededor de las instrucciones:
+
+- `#include <stdio.h>` pide una **biblioteca**, es decir, un conjunto de herramientas ya hechas. C no trae
+  de serie ninguna instrucción para escribir en la pantalla: `printf` está en la biblioteca `stdio.h`, de
+  entrada y salida (*standard input/output*).
+- `int main(void) { … }` es la **función principal**. Un programa en C empieza siempre en `main`, y sus
+  instrucciones van entre las dos llaves. Qué es una función se explica en el tema 6; hasta entonces,
+  esa línea se escribe tal cual.
+- `return 0;` termina el programa y avisa al sistema operativo de que todo ha ido bien.
+
+Las instrucciones acaban en `;`, igual que en pseudocódigo. En cambio, `#include <stdio.h>` e
+`int main(void)` no llevan punto y coma, porque no son instrucciones.
+
+En muchos programas verás `int main(int argc, char **argv)`. Es la otra forma de escribir `main`, para cuando el
+programa recibe datos al abrirse. Las dos son correctas.
+
+</Explica>
+
+## Escribir en la pantalla
+
+<Explica concepto="escribir-texto">
+
+Para escribir un texto se usa `writeString` en pseudocódigo y `printf` en C. El texto va entre paréntesis y
+entre comillas dobles, y las comillas no salen en la pantalla:
+
+| Pseudocódigo | C | En la pantalla |
+|---|---|---|
+| `writeString("Hola.");` | `printf("Hola.");` | `Hola.` |
+
+Cada texto se escribe **justo donde se quedó el anterior**. Estas dos instrucciones de C escriben `soluble`,
+todo junto y en una sola línea:
+
+```c
+printf("sol");
+printf("uble");
+```
+
+Ni el espacio ni el salto de línea se ponen solos. Dentro de las comillas, en cambio, todo cuenta: los
+espacios, las mayúsculas y los puntos salen tal como están escritos.
+
+</Explica>
+
+<Explica concepto="secuencia-de-escape">
+
+¿Y para pasar a la línea siguiente? No vale pulsar Intro dentro de las comillas, porque un texto tiene que
+acabar en la misma línea en la que empieza. Se usa una **secuencia de escape**: una barra invertida, `\`,
+que da un sentido especial al carácter que la sigue.
+
+| Se escribe | Sale |
+|---|---|
+| `\n` | Un salto de línea |
+| `\t` | Un tabulador: un hueco hasta la siguiente columna |
+| `\"` | Unas comillas dobles |
+| `\\` | Una barra invertida |
+
+Las comillas necesitan la barra porque, sin ella, darían el texto por acabado. Las cuatro secuencias valen
+igual en pseudocódigo y en C.
+
+El salto puede ir en cualquier sitio: `printf("uno\ndos\n");` escribe `uno` en una línea y `dos` en la
+siguiente. Y dos seguidos, `\n\n`, dejan una línea en blanco. Lo habitual es acabar con `\n` la última línea
+que escribe el programa.
+
+En C hay un carácter más que tiene cuidado aparte: `%`. En `printf` tiene un uso especial, que se ve en el
+tema 2, así que para escribir un porcentaje se pone dos veces: `printf("100 %%\n");`. En pseudocódigo se
+escribe una sola.
+
+</Explica>
+
+## Notas para quien lee
+
+<Explica concepto="comentario">
+
+Un **comentario** es un texto que la máquina se salta. Sirve para explicar el programa a quien lo lea, que
+muchas veces eres tú unos meses más tarde.
+
+- En pseudocódigo va entre llaves: `{ El cartel de un restaurante }`.
+- En C va entre `/*` y `*/`, y puede ocupar varias líneas. También se puede poner detrás de `//`; entonces
+  llega hasta el final de la línea.
+
+Un buen comentario cuenta lo que no se ve: para qué sirve algo o por qué se hace así. `// Escribe Hola`
+al lado de `printf("Hola");` no aporta nada.
+
+También sirven para desactivar una instrucción sin borrarla. Con `// printf("Hola");`, el programa ya no
+saluda.
+
+</Explica>
+
+Este programa lo junta todo. Antes de ejecutarlo, escribe en un papel lo que crees que va a salir:
+
+<Programa nombre="tema-1/cartel" />
+
+¿Has visto el fallo? Sale `Platosde hoy:`, sin espacio, porque nadie lo ha escrito. Ponlo detrás de
+`Platos`, dentro de las comillas, y vuelve a ejecutar.
+
+## Del código al programa que se ejecuta
+
+<Explica concepto="compilacion">
+
+El procesador de un ordenador no entiende C. Solo entiende instrucciones escritas con números, muy simples y
+distintas en cada tipo de procesador. Hay dos formas de salvar esa distancia:
+
+- Un **compilador** traduce el programa entero antes de ejecutarlo y crea un archivo nuevo, el
+  **ejecutable**.
+- Un **intérprete** lee el programa y lo va ejecutando, sin crear ningún archivo.
+
+Lo normal es compilar C. El camino desde el código fuente tiene estos pasos, que el compilador suele hacer
+de una vez:
+
+1. **Preprocesar**: se preparan las líneas que empiezan por `#`. Con `#include <stdio.h>` se añade lo que
+   hace falta saber para usar `printf`.
+2. **Compilar**: se comprueba que el programa cumple las reglas de C y se traduce a instrucciones del
+   procesador. Muchos libros separan el final de este paso y lo llaman **ensamblar**.
+3. **Enlazar**: se une el resultado con las bibliotecas, donde está lo que hace `printf`.
+
+Con el compilador GCC, por ejemplo, estas dos órdenes crean el ejecutable `saludo` a partir de `saludo.c` y
+lo abren (en Windows, el archivo se llama `saludo.exe`):
+
+```sh
+gcc saludo.c -o saludo
+./saludo
+```
+
+Si cambias el código, hay que volver a compilar: el ejecutable no se entera de los cambios.
+
+Los programas de estas páginas no necesitan nada de eso. Los ejecuta un intérprete propio, dentro del
+navegador, tanto en pseudocódigo como en C. Es más estricto que un compilador: si algo suele ser un fallo,
+lo avisa.
+
+</Explica>
+
+## Cuando algo sale mal
+
+<Explica concepto="tipos-de-error">
+
+Todo el mundo se equivoca al programar, también quien lleva años haciéndolo. Los errores son de tres clases,
+según cuándo aparecen:
+
+| Error | Cuándo aparece | Ejemplo |
+|---|---|---|
+| **De compilación** | Al traducir: el programa no cumple las reglas del lenguaje y no llega a ejecutarse | Falta un `;` o unas comillas |
+| **De ejecución** | Mientras funciona: el programa falla y suele interrumpirse | Divide un entero entre cero |
+| **Lógico** | Nunca se avisa: el programa termina, pero el resultado está mal | `Platosde hoy:`, o un paso antes que otro |
+
+Los de compilación por no seguir la escritura del lenguaje, como un `;` que falta, se llaman también
+errores **de sintaxis**. Son los más fáciles, porque el compilador dice la línea. Eso sí, dice dónde se ha dado
+cuenta, y el fallo puede estar un poco antes: si falta un `;`, algunos compiladores señalan la línea siguiente.
+Y un solo fallo puede provocar varios mensajes, así que conviene empezar por el primero.
+
+El compilador también da **avisos** (*warnings*): el programa se puede ejecutar, pero algo tiene mala pinta.
+Merece la pena leerlos todos.
+
+Con los de ejecución, C no siempre ayuda. Al dividir un entero entre cero, unos ordenadores interrumpen el
+programa y otros siguen adelante con un resultado inventado, sin decir nada. El intérprete de estas páginas sí se
+para y dice la línea.
+
+Los lógicos son los más difíciles. El ordenador hace exactamente lo que dice el programa, que no es lo que
+querías decir. Que un programa compile no significa que esté bien.
+
+Prueba a provocar los dos que se pueden ver aquí. En el programa que sigue, borra un `;` y ejecuta: es un
+error de compilación. Vuelve al original, cambia de sitio dos líneas y ejecuta otra vez: no hay ningún
+mensaje, pero ese orden no tiene sentido.
+
+<Programa nombre="tema-1/puerta" />
+
+</Explica>
+
+## Comprobar que funciona
+
+<Explica concepto="caso-de-prueba">
+
+Los errores lógicos se encuentran probando. Un **caso de prueba** son unos datos de entrada junto con el
+resultado que tiene que salir, calculado **antes** y sin el programa. Después se ejecuta y se compara.
+
+Para el reparto de la cuenta:
+
+| Total | Personas | Tiene que salir | Qué comprueba |
+|---|---|---|---|
+| 60 | 4 | 15 | Un caso normal |
+| 45 | 2 | 22,5 | Un resultado con decimales |
+| 30 | 1 | 30 | El límite: una sola persona |
+| 0 | 3 | 0 | El otro límite: una cuenta de cero |
+
+Los casos se eligen para pillar al programa. Con un solo caso cómodo no basta: los fallos suelen estar en
+los límites, y un programa que escribiera siempre 15 pasaría el primero.
+
+Cuantos más casos distintos pasa un programa, más confianza da. Pero las pruebas demuestran que hay un
+error, no que no lo haya: siempre queda algún caso sin probar.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe un algoritmo para encontrar una palabra en un diccionario de papel. Comprueba que cumple lo que
+   se pide a un algoritmo: ¿termina también si la palabra no está?
+2. Un cine quiere un programa que diga cuánto cuestan las entradas de un grupo. Escribe la entrada, la
+   salida y las condiciones.
+3. Dibuja el diagrama de flujo de un semáforo de peatones con pulsador. ¿Qué pregunta va en el rombo?
+4. Escribe un programa, en pseudocódigo y en C, que muestre tu horario de un día con una actividad en cada
+   línea y la hora separada con un tabulador.
+5. Un programa en C tiene que escribir `C:\notas` con un solo `printf`. Escríbelo y pruébalo en cualquiera
+   de los programas de esta página.

@@ -1,0 +1,413 @@
+---
+title: 'Topic 1. From problem to program'
+description: What an algorithm is, how to specify a problem, how to draw a flowchart, and the first programs in pseudocode and in C.
+sidebar:
+  label: '1. From problem to program'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Flujo from '../../../../components/Flujo.astro';
+import Paralelo from '../../../../components/Paralelo.astro';
+import Programa from '../../../../components/Programa.astro';
+
+Four friends have dinner together and the bill is 60 euros. Anyone can split it: 15 euros each. But a
+machine does not know what a dinner is, or what "split" means, or what to do if someone left without saying
+so. It can only follow very simple instructions, and it follows them to the letter.
+
+Programming means bridging that gap: starting from a problem told in words and reaching a list of
+instructions that a machine can follow without thinking. This topic covers the whole path, from the problem
+to the first working program.
+
+## What an algorithm is
+
+<Explica concepto="algoritmo">
+
+An **algorithm** is an ordered list of steps that solves a problem. This one says which of two bags is
+heavier:
+
+1. Put one bag on each pan of a balance.
+2. See which pan goes down.
+3. If one goes down, say that that bag is heavier. If neither goes down, say that they weigh the same.
+
+Not every list of steps is an algorithm. It must meet these conditions:
+
+- **It is precise**: each step can be understood in only one way. "Add salt to taste" will not do, because
+  each person would add a different amount.
+- **It can be carried out**: each step is within reach of whoever follows it. "Guess which number will come
+  up" is not.
+- **It ends**: it finishes after a limited number of steps. "Count from 1 and never stop" does not end.
+- **It gives a result**: when it finishes there is an answer.
+
+It usually receives some **data** as well. The one with the balance receives two bags and works for any pair
+of bags, not just two particular ones. That is the point of an algorithm: it solves every case of the same
+problem at once.
+
+A problem can have many different algorithms, and all of them can be correct.
+
+</Explica>
+
+## First of all, understand the problem
+
+<Explica concepto="especificacion">
+
+"Write a program that splits the bill" seems clear, but it leaves questions open. What data is known? Do we
+want what each person pays or what is still left to pay? Can there be zero people?
+
+The **specification** of a problem answers those questions. It has three parts:
+
+| Part | What it says | When splitting the bill |
+|---|---|---|
+| **Input** | The data the program receives | The total of the bill and the number of people |
+| **Output** | The result it gives | What each person pays |
+| **Conditions** | What the data must satisfy | The total is not negative and there is at least one person |
+
+The specification says **what** is wanted, not **how** to get it. "Divide the total by the number of people"
+does not belong here: that is already a step of the algorithm.
+
+The conditions matter. If nobody has said that there must be at least one person, sooner or later someone
+will enter a zero, and it is impossible to split among zero.
+
+</Explica>
+
+## The whole path
+
+<Explica concepto="fases-de-la-programacion">
+
+There are four **stages** between the problem and the program:
+
+1. **Specify**: understand the problem and write down the input, the output and the conditions.
+2. **Design**: think out the algorithm. This is done with a drawing or in pseudocode, without worrying about
+   the language yet.
+3. **Write**: turn the algorithm into a programming language, such as C.
+4. **Test**: run the program with data whose result is already known, and compare.
+
+It is not a straight path. If a test fails, you look for the stage where the mistake is and go back to it. A
+mistyped number is fixed in the program; a missing step, in the design; and if it turns out that nobody
+thought about the case of zero people, you have to go back to the [[especificacion|specification]].
+
+Starting with the third stage is tempting and usually costs more: fixing a program written without thinking
+takes longer than thinking it out first.
+
+</Explica>
+
+## One step after another
+
+<Explica concepto="secuencia">
+
+The steps of an algorithm are executed **in the order in which they are written**, one at a time: each one
+starts when the previous one has finished. This is the **sequence**, the simplest way to combine
+instructions.
+
+The order is part of the solution. "Open the door, go in, close the door" works. With the same steps, "go in,
+open the door, close the door" ends in a bump. A person would notice and change it on the spot; a machine
+would not.
+
+Sometimes two steps can be swapped. To split the bill it does not matter whether you ask first for the total
+or for the people, but both pieces of data must be there before dividing. The question to ask is always the
+same: does this step need something that another one does?
+
+</Explica>
+
+## Drawing the algorithm
+
+<Explica concepto="diagrama-de-flujo">
+
+A **flowchart** is the drawing of an algorithm. Each shape is a step, its form says what kind of step it is,
+and the arrows say which one comes next. This is how the bill is split:
+
+<Flujo pasos={[
+	{ entrada: { es: 'Leer el total', en: 'Read the total' } },
+	{ entrada: { es: 'Leer cuántas personas hay', en: 'Read how many people there are' } },
+	{ accion: { es: 'Dividir el total entre las personas', en: 'Divide the total by the number of people' } },
+	{ salida: { es: 'Escribir lo que paga cada una', en: 'Write what each one pays' } },
+]} />
+
+| Shape | What it is |
+|---|---|
+| Oval | The start or the end |
+| Parallelogram | Data input or output |
+| Rectangle | An action, such as a calculation |
+| Diamond | A question answered with yes or no |
+
+With the question, the algorithm can take **one path or another**. Two arrows leave the diamond, one for each
+answer, and only one of them is followed. This is how to avoid dividing by zero:
+
+<Flujo pasos={[
+	{ entrada: { es: 'Leer el total y las personas', en: 'Read the total and the people' } },
+	{
+		si: { es: '¿Hay alguna persona?', en: 'Is there anyone?' },
+		entonces: [
+			{ accion: { es: 'Dividir el total entre ellas', en: 'Divide the total by them' } },
+			{ salida: { es: 'Escribir el resultado', en: 'Write the result' } },
+		],
+		sino: [{ salida: { es: 'Escribir que no se puede repartir', en: 'Write that it cannot be split' } }],
+	},
+]} />
+
+And if an arrow goes back up, some steps are **repeated**. This algorithm washes the dishes, whether there
+are three or thirty:
+
+<Flujo pasos={[
+	{
+		mientras: { es: '¿Quedan platos sucios?', en: 'Any dirty dishes left?' },
+		hacer: [{ accion: { es: 'Fregar un plato', en: 'Wash one dish' } }],
+	},
+	{ accion: { es: 'Cerrar el grifo', en: 'Turn off the tap' } },
+]} />
+
+Follow it with your finger for two dishes: question, wash, question, wash, question and turn off the tap. The
+question is asked three times, one more than the number of dishes, because the last one is what tells you
+that there are none left.
+
+Sequence, choice and repetition: any algorithm can be written with those three pieces. For now it is enough
+to know how to read them in a drawing. How to program a choice is covered in topic 4, and repetition, in
+topic 5.
+
+</Explica>
+
+## Languages for talking to a machine
+
+<Explica concepto="lenguaje-de-programacion">
+
+A drawing is useful for thinking, but for a machine to follow the algorithm it must be written in a
+**programming language**: a language with exact rules, in which each instruction means only one thing. The
+result is a **program**, and its text is the **source code**.
+
+English will not do for this, because the same sentence can be understood in several ways. "I saw Ana with the
+binoculars" does not say who had the binoculars. Nothing like that can happen in a programming language.
+
+Here we use **C**, one of the best-known languages. It appeared in the early 1970s, and the operating systems
+you use every day are written in it to a large extent. It is close to the machine, so it makes you understand
+what happens inside. Whoever learns C later recognizes many of its ideas in other languages.
+
+</Explica>
+
+## The first algorithm in pseudocode
+
+<Explica concepto="pseudocodigo">
+
+Writing directly in C forces you to think about the algorithm and the details of the language at the same
+time. That is why **pseudocode** comes first: it looks like a programming language, but it is meant for people
+and leaves the details out.
+
+There is no single pseudocode. Every book and every course has its own. The one used here has these rules:
+
+- The algorithm starts with `algorithm` and a name, and ends with `end algorithm`.
+- Every instruction ends in a semicolon, `;`.
+- Capital letters matter: `writeString` is not the same as `writestring`.
+- The instructions inside are written a little further to the right. This is **indentation**: the machine does
+  not care, but it helps the reader see what goes inside what.
+
+This is an algorithm that says hello. Press **Run** to see what it writes, and then change the texts:
+
+<Programa nombre="tema-1/saludo" solo="pseudocode" />
+
+With **Step by step** you can see which line comes next at each moment: from top to bottom, one after another.
+
+</Explica>
+
+## The same program in C
+
+<Explica concepto="programa-en-c">
+
+Here are the algorithm and the same program in C. Lines with the same number do the same thing:
+
+<Paralelo nombre="tema-1/saludo" grupos="0:2 1:1 1:1 1:1 1:2" />
+
+What changes is what surrounds the instructions:
+
+- `#include <stdio.h>` asks for a **library**, that is, a set of ready-made tools. C has no built-in
+  instruction for writing on the screen: `printf` is in the `stdio.h` library, for standard input and output.
+- `int main(void) { … }` is the **main function**. A C program always starts in `main`, and its instructions go
+  between the two braces. What a function is will be explained in topic 6; until then, that line is written
+  exactly like this.
+- `return 0;` ends the program and tells the operating system that everything went well.
+
+Instructions end in `;`, just as in pseudocode. On the other hand, `#include <stdio.h>` and `int main(void)`
+have no semicolon, because they are not instructions.
+
+In many programs you will see `int main(int argc, char **argv)`. It is the other way of writing `main`, for when
+the program receives data on starting. Both are correct.
+
+</Explica>
+
+## Writing on the screen
+
+<Explica concepto="escribir-texto">
+
+To write a text, use `writeString` in pseudocode and `printf` in C. The text goes between parentheses and
+double quotes, and the quotes do not appear on the screen:
+
+| Pseudocode | C | On the screen |
+|---|---|---|
+| `writeString("Hello.");` | `printf("Hello.");` | `Hello.` |
+
+Each text is written **right where the previous one ended**. These two C instructions write `sunset`, all
+together and on a single line:
+
+```c
+printf("sun");
+printf("set");
+```
+
+Neither the space nor the line break is added for you. Inside the quotes, however, everything counts: spaces,
+capital letters and full stops come out exactly as they are written.
+
+</Explica>
+
+<Explica concepto="secuencia-de-escape">
+
+How do you move to the next line? Pressing Enter inside the quotes will not work, because a text must end on
+the same line on which it starts. You use an **escape sequence**: a backslash, `\`, which gives a special
+meaning to the character after it.
+
+| You write | You get |
+|---|---|
+| `\n` | A line break |
+| `\t` | A tab: a gap up to the next column |
+| `\"` | A double quotation mark |
+| `\\` | A backslash |
+
+Quotation marks need the backslash because without it they would end the text. The four sequences work the
+same way in pseudocode and in C.
+
+The line break can go anywhere: `printf("one\ntwo\n");` writes `one` on one line and `two` on the next. And two
+in a row, `\n\n`, leave a blank line. The last line a program writes normally ends with `\n`.
+
+In C there is one more character to be careful with: `%`. It has a special use in `printf`, covered in topic 2,
+so to write a percentage sign you type it twice: `printf("100 %%\n");`. In pseudocode you type it only once.
+
+</Explica>
+
+## Notes for the reader
+
+<Explica concepto="comentario">
+
+A **comment** is a text that the machine skips. It explains the program to whoever reads it, who is often you a
+few months later.
+
+- In pseudocode it goes between braces: `{ The sign of a restaurant }`.
+- In C it goes between `/*` and `*/`, and can span several lines. It can also go after `//`; then it reaches the
+  end of the line.
+
+A good comment says what cannot be seen: what something is for or why it is done that way. `// Writes Hello`
+next to `printf("Hello");` adds nothing.
+
+Comments are also used to switch off an instruction without deleting it. With `// printf("Hello");`, the program
+no longer says hello.
+
+</Explica>
+
+This program puts everything together. Before running it, write down on paper what you think will come out:
+
+<Programa nombre="tema-1/cartel" />
+
+Did you spot the mistake? It writes `Dishesof the day:`, with no space, because nobody wrote one. Add it after
+`Dishes`, inside the quotes, and run it again.
+
+## From the code to the running program
+
+<Explica concepto="compilacion">
+
+A computer's processor does not understand C. It only understands instructions written as numbers, very simple
+and different for each type of processor. There are two ways to bridge that gap:
+
+- A **compiler** translates the whole program before running it and creates a new file, the **executable**.
+- An **interpreter** reads the program and executes it as it goes, without creating any file.
+
+C is normally compiled. The path from the source code has these steps, which the compiler usually does in one
+go:
+
+1. **Preprocess**: the lines that start with `#` are prepared. `#include <stdio.h>` adds what must be known in
+   order to use `printf`.
+2. **Compile**: the program is checked against the rules of C and translated into instructions for the
+   processor. Many books separate the end of this step and call it **assembling**.
+3. **Link**: the result is joined with the libraries, which contain what `printf` does.
+
+With the GCC compiler, for example, these two commands create the executable `greeting` from `greeting.c` and
+run it (on Windows the file is called `greeting.exe`):
+
+```sh
+gcc greeting.c -o greeting
+./greeting
+```
+
+If you change the code, you have to compile again: the executable knows nothing about the changes.
+
+The programs on these pages need none of that. They are executed by our own interpreter, inside the browser,
+both in pseudocode and in C. It is stricter than a compiler: if something is usually a mistake, it tells you.
+
+</Explica>
+
+## When something goes wrong
+
+<Explica concepto="tipos-de-error">
+
+Everyone makes mistakes when programming, even people who have been doing it for years. There are three kinds
+of error, depending on when they appear:
+
+| Error | When it appears | Example |
+|---|---|---|
+| **Compilation** | While translating: the program breaks the rules of the language and never runs | A `;` or a quotation mark is missing |
+| **Runtime** | While running: the program fails and is usually interrupted | It divides an integer by zero |
+| **Logic** | There is never a warning: the program finishes, but the result is wrong | `Dishesof the day:`, or one step before another |
+
+Compilation errors caused by not following the way the language is written, such as a missing `;`, are also
+called **syntax** errors. They are the easiest ones, because the compiler tells you the line. However, it tells
+you where it noticed, and the mistake may be slightly earlier: if a `;` is missing, some compilers point to the
+next line. And a single mistake can cause several messages, so it is best to start with the first.
+
+The compiler also gives **warnings**: the program can run, but something looks suspicious. They are all worth
+reading.
+
+With runtime errors, C does not always help. When an integer is divided by zero, some computers interrupt the
+program and others carry on with a made-up result, without saying anything. The interpreter on these pages does
+stop and tells you the line.
+
+Logic errors are the hardest. The computer does exactly what the program says, which is not what you meant to
+say. The fact that a program compiles does not mean that it is correct.
+
+Try causing the two that can be seen here. In the program below, delete a `;` and run it: that is a compilation
+error. Go back to the original, swap two lines and run it again: there is no message, but that order makes no
+sense.
+
+<Programa nombre="tema-1/puerta" />
+
+</Explica>
+
+## Checking that it works
+
+<Explica concepto="caso-de-prueba">
+
+Logic errors are found by testing. A **test case** is some input data together with the result that must come
+out, worked out **beforehand** and without the program. Then the program is run and the results are compared.
+
+For splitting the bill:
+
+| Total | People | Must come out | What it checks |
+|---|---|---|---|
+| 60 | 4 | 15 | A normal case |
+| 45 | 2 | 22,5 | A result with decimals |
+| 30 | 1 | 30 | The limit: a single person |
+| 0 | 3 | 0 | The other limit: a bill of zero |
+
+Cases are chosen to catch the program out. A single convenient case is not enough: mistakes are usually at the
+limits, and a program that always wrote 15 would pass the first one.
+
+The more different cases a program passes, the more confidence it gives. But tests show that there is an error,
+not that there is none: some case is always left untested.
+
+</Explica>
+
+## Practice
+
+1. Write an algorithm to find a word in a paper dictionary. Check that it meets what is required of an
+   algorithm: does it also end if the word is not there?
+2. A cinema wants a program that says how much the tickets for a group cost. Write the input, the output and
+   the conditions.
+3. Draw the flowchart of a pedestrian traffic light with a push button. Which question goes in the diamond?
+4. Write a program, in pseudocode and in C, that shows your timetable for one day with one activity on each
+   line and the time separated by a tab.
+5. A C program has to write `C:\notes` with a single `printf`. Write it and try it in any of the programs on
+   this page.
