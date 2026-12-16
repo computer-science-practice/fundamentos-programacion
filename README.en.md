@@ -1,0 +1,74 @@
+# Programming Fundamentals
+
+The Programming Fundamentals subject of **Computer Science Practice**, a project with study material for
+the Computer Engineering degree. It teaches programming from scratch: each algorithm comes first in
+pseudocode and next to it in C. The content follows the curricula of Spanish universities.
+
+Website: https://computer-science-practice.github.io/fundamentos-programacion/en/
+
+## Content
+
+| Section | What it includes |
+|---|---|
+| Lessons | A full explanation of each topic, with original examples. |
+| Concepts | One card per concept: definitions, statements, methods… |
+| Summary | A condensed version of each topic, for revision. |
+| References | Where the material comes from, with the subject bibliography. |
+
+Everything is in Spanish and English. Spanish is the reference version. Topics are published
+block by block.
+
+## Syllabus
+
+Fifteen topics in four blocks:
+
+**First programs**
+
+1. From problem to program
+2. Variables and data types
+3. Expressions
+4. Conditionals
+5. Loops
+
+**Organizing code and data**
+
+6. Functions
+7. Arrays and matrices
+8. Strings
+9. Structures and tables
+
+**Memory**
+
+10. Pointers
+11. Dynamic memory
+
+**Algorithms and data structures**
+
+12. Searching and sorting
+13. Recursion
+14. Stacks and queues
+15. Lists
+
+## Structure
+
+```
+src/content/docs/        ← pages in Spanish
+src/content/docs/en/     ← the same pages in English
+src/content/conceptos/   ← concept cards (one YAML file each, in both languages)
+astro.config.mjs         ← subject configuration
+```
+
+The shared configuration, header, footer, formulas and deployment come from the shared
+[toolkit](https://github.com/computer-science-practice/toolkit) repository.
+
+## Deployment
+
+Every change that reaches `main` publishes the site to GitHub Pages automatically.
+
+## Licence
+
+- **Content** (everything in `src/content/`: lessons, concepts, summaries, exercises and
+  exams): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en)
+  ([legal code](LICENSE-CONTENT)). You may share and adapt it with credit to Computer Science
+  Practice, for non-commercial purposes and under the same licence.
+- **Code** (everything else): [MIT licence](LICENSE).
