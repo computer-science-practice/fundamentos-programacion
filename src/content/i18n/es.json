@@ -14,7 +14,7 @@
   "programacion.error.assign-target": "A la izquierda tiene que haber una variable: es donde se guarda el valor.",
   "programacion.error.assign-type": "\"{name}\" es de tipo {expected} y el valor es de tipo {found}.",
   "programacion.error.bad-character": "El carácter \"{text}\" no se puede usar aquí.",
-  "programacion.error.bad-escape": "\"{text}\" no es una combinación válida dentro de un texto. Las habituales son \\n (salto de línea), \\t (tabulador) y \\ (barra invertida).",
+  "programacion.error.bad-escape": "\"{text}\" no es una combinación válida dentro de un texto. Las habituales son \\n (salto de línea), \\t (tabulador) y \\\\ (barra invertida).",
   "programacion.error.bad-number": "\"{text}\" no es un número bien escrito. Un nombre tampoco puede empezar por una cifra.",
   "programacion.error.break-alone": "\"break\" solo se puede usar dentro de un bucle o de un switch.",
   "programacion.error.call-parentheses": "\"{name}\" necesita paréntesis, aunque no lleve nada dentro: {name}().",

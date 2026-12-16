@@ -14,7 +14,7 @@
   "programacion.error.assign-target": "There must be a variable on the left: that is where the value is stored.",
   "programacion.error.assign-type": "\"{name}\" is of type {expected} and the value is of type {found}.",
   "programacion.error.bad-character": "The character \"{text}\" cannot be used here.",
-  "programacion.error.bad-escape": "\"{text}\" is not a valid combination inside a text. The usual ones are \\n (new line), \\t (tab) and \\ (backslash).",
+  "programacion.error.bad-escape": "\"{text}\" is not a valid combination inside a text. The usual ones are \\n (new line), \\t (tab) and \\\\ (backslash).",
   "programacion.error.bad-number": "\"{text}\" is not a correctly written number. A name cannot start with a digit either.",
   "programacion.error.break-alone": "\"break\" can only be used inside a loop or a switch.",
   "programacion.error.call-parentheses": "\"{name}\" needs parentheses, even with nothing inside: {name}().",
