@@ -1,0 +1,49 @@
+---
+title: Fundamentos de la Programación
+description: Material de refuerzo para aprender a programar desde cero, en pseudocódigo y en C, para el Grado en Ingeniería Informática.
+tableOfContents: false
+---
+
+Programar es explicar a una máquina, paso a paso y sin dejar nada por supuesto, cómo se resuelve un
+problema. Esta asignatura empieza desde cero: no hace falta haber programado antes. Cada algoritmo se
+ve primero en pseudocódigo, para pensar la solución, y al lado en C, para convertirla en un programa.
+
+## Qué vas a encontrar
+
+- **Temario**: la explicación completa de cada tema, con ejemplos propios.
+- **Conceptos**: una ficha por definición, instrucción o método. Los términos enlazados del texto
+  abren una ventanita con la definición, sin salir de la página.
+- **Resumen**: cada tema en una página, para repasar.
+- **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
+
+Los temas se publican uno a uno, por bloques. Cada uno se apoya en los anteriores, así que, si
+empiezas de cero, lo mejor es seguir el orden.
+
+## Los temas
+
+### Primeros programas
+
+1. Del problema al programa
+2. Variables y tipos de datos
+3. Expresiones
+4. Condicionales
+5. Bucles
+
+### Organizar el código y los datos
+
+6. Funciones
+7. Vectores y matrices
+8. Cadenas de texto
+9. Estructuras y tablas
+
+### La memoria
+
+10. Punteros
+11. Memoria dinámica
+
+### Algoritmos y estructuras de datos
+
+12. Buscar y ordenar
+13. Recursividad
+14. Pilas y colas
+15. Listas

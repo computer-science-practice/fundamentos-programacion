@@ -1,0 +1,36 @@
+---
+title: Resumen
+description: Resúmenes de Fundamentos de la Programación para repasar.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Versión condensada de cada tema, pensada para repasar.
+
+## Primeros programas
+
+1. Del problema al programa
+2. Variables y tipos de datos
+3. Expresiones
+4. Condicionales
+5. Bucles
+
+## Organizar el código y los datos
+
+6. Funciones
+7. Vectores y matrices
+8. Cadenas de texto
+9. Estructuras y tablas
+
+## La memoria
+
+10. Punteros
+11. Memoria dinámica
+
+## Algoritmos y estructuras de datos
+
+12. Buscar y ordenar
+13. Recursividad
+14. Pilas y colas
+15. Listas

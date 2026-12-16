@@ -1,0 +1,49 @@
+---
+title: Programming Fundamentals
+description: Study material for learning to program from scratch, in pseudocode and in C, for Computer Science degree students.
+tableOfContents: false
+---
+
+Programming means explaining to a machine, step by step and leaving nothing unsaid, how to solve a
+problem. This subject starts from scratch: you do not need to have programmed before. Each algorithm
+comes first in pseudocode, to think out the solution, and next to it in C, to turn it into a program.
+
+## What you will find
+
+- **Lessons**: the full explanation of each topic, with original examples.
+- **Concepts**: one card per definition, statement or method. Linked terms in the text open a small
+  window with the definition, without leaving the page.
+- **Summary**: each topic on one page, for revision.
+- **[References](referencias/)**: where the material comes from, with the subject's bibliography.
+
+Topics are published one at a time, block by block. Each one builds on the previous ones, so if you
+are starting from scratch it is best to follow the order.
+
+## The topics
+
+### First programs
+
+1. From problem to program
+2. Variables and data types
+3. Expressions
+4. Conditionals
+5. Loops
+
+### Organizing code and data
+
+6. Functions
+7. Arrays and matrices
+8. Strings
+9. Structures and tables
+
+### Memory
+
+10. Pointers
+11. Dynamic memory
+
+### Algorithms and data structures
+
+12. Searching and sorting
+13. Recursion
+14. Stacks and queues
+15. Lists

@@ -1,0 +1,36 @@
+---
+title: Summary
+description: Programming Fundamentals summaries for revision.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+A condensed version of each topic, meant for revision.
+
+## First programs
+
+1. From problem to program
+2. Variables and data types
+3. Expressions
+4. Conditionals
+5. Loops
+
+## Organizing code and data
+
+6. Functions
+7. Arrays and matrices
+8. Strings
+9. Structures and tables
+
+## Memory
+
+10. Pointers
+11. Dynamic memory
+
+## Algorithms and data structures
+
+12. Searching and sorting
+13. Recursion
+14. Stacks and queues
+15. Lists
