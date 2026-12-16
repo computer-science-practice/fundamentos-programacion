@@ -1,0 +1,15 @@
+/* Estilos propios de Fundamentos de la Programación. */
+
+/* Paleta: el verde lima de su logo (tono 93). Más claro en modo oscuro y más oscuro en modo claro,
+   para que el texto de acento tenga contraste. Los grises son los de Starlight. */
+:root {
+	--sl-color-accent-low: hsl(95, 45%, 13%);
+	--sl-color-accent: hsl(93, 69%, 45%);
+	--sl-color-accent-high: hsl(89, 80%, 75%);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: hsl(90, 65%, 90%);
+	--sl-color-accent: hsl(96, 85%, 23%);
+	--sl-color-accent-high: hsl(98, 80%, 16%);
+}
