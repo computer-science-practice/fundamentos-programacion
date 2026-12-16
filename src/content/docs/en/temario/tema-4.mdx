@@ -1,0 +1,223 @@
+---
+title: 'Topic 4. Conditionals'
+description: How a program chooses between several paths. if, else, else if and switch, blocks, nested conditionals, boundary values and data validation.
+sidebar:
+  label: '4. Conditionals'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Flujo from '../../../../components/Flujo.astro';
+import Paralelo from '../../../../components/Paralelo.astro';
+import Programa from '../../../../components/Programa.astro';
+import Seguimiento from '../../../../components/Seguimiento.astro';
+
+So far, every program does the same thing from start to finish. But a cash machine does not give money to someone who gets the PIN wrong,
+and a shop charges delivery only on small purchases. For that, a program has to choose.
+
+Topic 1 showed how a choice is drawn, a diamond with two ways out, and topic 3, how the question is written. Now we put them together.
+
+## Doing something only sometimes
+
+<Explica concepto="condicional">
+
+A shop charges 4,95 euros for delivery on purchases under 50. First the cost is taken to be 0 and, **if** the purchase is too
+small, it is changed:
+
+<Flujo pasos={[
+	{ entrada: { es: 'Leer la compra', en: 'Read the purchase' } },
+	{ accion: { es: 'Gastos: 0', en: 'Cost: 0' } },
+	{ si: { es: '¿Compra menor que 50?', en: 'Purchase under 50?' }, entonces: [{ accion: { es: 'Gastos: 4,95', en: 'Cost: 4,95' } }] },
+	{ salida: { es: 'Escribir compra + gastos', en: 'Write purchase + cost' } },
+]} />
+
+The statement is the **conditional**, `if` in both languages. It takes a condition, which is a Boolean expression, and the statements that
+depend on it:
+
+<Paralelo nombre="tema-4/envio" grupos="0:2 1:1 1:0 1:1 1:0 1:1 1:1 3:3 2:1 1:2" />
+
+If the condition is true, what is inside is carried out; if it is false, it is skipped. In both cases the program goes on with the
+line after it.
+
+In C, the condition is **always in parentheses**, and there is no `;` after it. With `if (purchase < 50.0);` the conditional ends right there,
+with nothing to do, and what follows is always carried out. The program compiles and charges everyone for delivery.
+
+If the condition is already a Boolean variable, its name is enough: `if (member)`. There is no need for `if (member == true)`.
+
+</Explica>
+
+## What goes into the conditional
+
+<Explica concepto="bloque">
+
+A **block** is a group of statements that go together. In pseudocode it starts at `then` and ends at `end if`. In C it goes between
+braces, `{` and `}`.
+
+C lets you leave the braces out if there is only one statement, and that leads to a trap:
+
+```c
+if (total > 100)
+  total = total - 10;
+  printf("Discount applied\n");
+```
+
+It looks as if both lines depend on the `if`, but **indentation means nothing to the compiler**. Without braces, only the first one is
+in: the message always appears. Write the braces even for a single statement and the problem goes away.
+
+Indentation is for people. What is inside a block is written a little further to the right, so you can see at a glance what depends on what.
+
+</Explica>
+
+## Two paths
+
+<Explica concepto="condicional-doble">
+
+When there is something to do both if the condition holds and if it does not, `else` is added. This program finds the larger of two numbers:
+
+<Flujo pasos={[
+	{ entrada: { es: 'Leer a y b', en: 'Read a and b' } },
+	{ si: { es: '¿a mayor que b?', en: 'Is a greater than b?' }, entonces: [{ accion: { es: 'El mayor es a', en: 'The larger is a' } }], sino: [{ accion: { es: 'El mayor es b', en: 'The larger is b' } }] },
+	{ salida: { es: 'Escribir el mayor', en: 'Write the larger' } },
+]} />
+
+<Paralelo nombre="tema-4/comparar" grupos="0:2 1:1 1:0 1:1 1:0 2:1 5:5 2:1 1:2" />
+
+**One** of the two paths is always taken, never both and never neither. That is why `else` takes no condition: it picks up everything that did
+not satisfy the first one.
+
+What if both numbers are equal? `a > b` is false, it goes through the `else` and the larger one is `b`. As they have the same value, the
+answer is right. It is always worth thinking about, because sometimes it is not.
+
+</Explica>
+
+## A choice inside another
+
+<Explica concepto="condicionales-anidados">
+
+Any statement fits inside a conditional, including another conditional. They are then said to be **nested**. A swimming pool charges depending on
+whether you are a member and, among members, on age:
+
+```c
+if (member) {
+  if (age < 18) {
+    price = 2;
+  } else {
+    price = 4;
+  }
+} else {
+  price = 7;
+}
+```
+
+Age is only checked if you are a member. Anyone who is not pays 7, whatever their age.
+
+If the inner one is alone, it is often unnecessary: `if (a) { if (b) { … } }` is the same as `if (a && b) { … }`.
+
+Without braces, whose is an `else` that comes after two `if`s? In C it belongs **to the nearest `if`**, whatever the indentation says. One more
+reason to write the braces. In pseudocode there is no doubt, because every `if` has its own `end if`.
+
+</Explica>
+
+## More than two paths
+
+<Explica concepto="elegir-entre-varios">
+
+A museum lets children under 6 in for free, charges 5 euros to people under 18 and 9 to everyone else. That makes three paths. It is done by
+putting a conditional inside the `else` of another:
+
+<Paralelo nombre="tema-4/museo" grupos="0:2 1:1 1:0 1:1 1:0 1:1 2:2 2:1 1:1 1:1 1:1 2:1 2:1 1:2" />
+
+In C it is written together, `else if`, so that the chain does not drift to the right. It is not a new word: it is an `else` with an `if`
+inside. In pseudocode it is nested, and that is why there are two `end if`s.
+
+The conditions are checked **in order, until the first one that holds**, and the rest are skipped. Two things follow:
+
+- The second one does not need to say `age >= 6 && age < 18`. If the program has got that far, we already know the age is not under 6.
+- **The order matters.** If `age < 18` came first, a 4-year-old would pay 5 euros: they satisfy both, and the top one wins.
+
+At age 12, this is what happens:
+
+<Seguimiento nombre="tema-4/museo" lenguaje="c" />
+
+It is not the same as several `if`s in a row. With `if … if … if …` all of them are checked, and more than one may hold. With `else if`, at
+most one.
+
+</Explica>
+
+## Choosing by an exact value
+
+<Explica concepto="switch">
+
+Sometimes all the questions are about the same thing: whether the month is 2, whether it is 4, whether it is 6… C has a statement for that,
+`switch`. This program gives the days in a month, ignoring leap years:
+
+<Paralelo nombre="tema-4/meses" grupos="0:2 1:1 1:0 1:1 1:0 1:1 0:1 1:1 1:2 2:4 1:2 1:1 1:1 2:1 2:1 1:2" />
+
+`switch` works out the value in parentheses and **jumps** to the `case` that matches. If none does, it goes to `default`, which may be left out.
+
+`break` leaves the `switch`. If it is missing, the program **does not stop at the next case**: it carries on through it. Sometimes this is
+useful, as with the 30-day months, which share the same statements. Most of the time a missing one is an oversight.
+
+It only compares with fixed values of an integer type: `int`, `char` or an enumeration. It does not work with reals, or with ranges
+such as "under 18". Our pseudocode does not have it: you use `if`.
+
+</Explica>
+
+## Where the mistakes are
+
+<Explica concepto="valor-limite">
+
+At the museum, how much does someone who is exactly 18 pay? The rule says "under 18", so 9 euros. If the program says `age <= 18`, they will pay
+5, and every other price will be right.
+
+**Boundary values** are those exactly where the result changes. To test the museum there is no need to try every age. 5, 6, 17 and 18, which are
+right next to the changes, and one in between are enough.
+
+The words of the problem decide the sign:
+
+| It says | You write |
+|---|---|
+| Less than 18, under 18 | `age < 18` |
+| Up to 18, at most 18 | `age <= 18` |
+| From 18, at least 18 | `age >= 18` |
+| More than 18, over 18 | `age > 18` |
+
+</Explica>
+
+## Not trusting the data
+
+<Explica concepto="validar-datos">
+
+If someone types that there are 0 people, splitting the bill makes no sense. **Validating** is checking the data before using them:
+
+```c
+scanf("%d", &people);
+if (people > 0) {
+  printf("%.2f\n", total / people);
+} else {
+  printf("There is nobody to pay\n");
+}
+```
+
+The specification from topic 1 says which data are valid. The program can trust it or check. If a person types
+them, it is better to check.
+
+What must not happen is using the data and checking them afterwards.
+
+</Explica>
+
+## Putting it all together
+
+This program reads three lengths and says what triangle they make. First it validates, then it checks whether the sides meet (every two must add up to
+more than the third) and finally it compares them. Try it with several cases, and think what would happen if "two equal" were checked before
+"three equal":
+
+<Programa nombre="tema-4/triangulo" />
+
+## Practice
+
+1. Write a conditional that leaves in `n` its value without a sign: if it is negative, it changes the sign.
+2. A car park is free for the first hour, costs 2 euros for the second and 1 euro for each hour from the third onwards. Which boundary values must be tested?
+3. Change the months program so that it writes a warning if the month is not between 1 and 12.
+4. Write a program that reads three numbers and says which is the largest.
+5. Explain the difference between three `if`s in a row and one `if` with two `else if`s.

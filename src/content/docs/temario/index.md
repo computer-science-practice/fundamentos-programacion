@@ -13,7 +13,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican por b
 1. [Del problema al programa](tema-1/)
 2. [Variables y tipos de datos](tema-2/)
 3. [Expresiones](tema-3/)
-4. Condicionales
+4. [Condicionales](tema-4/)
 5. Bucles
 
 ## Organizar el código y los datos

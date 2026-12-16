@@ -1,0 +1,222 @@
+---
+title: 'Tema 4. Condicionales'
+description: Cómo elige un programa entre varios caminos. if, else, else if y switch, bloques, condicionales anidados, valores límite y validación de datos.
+sidebar:
+  label: '4. Condicionales'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Flujo from '../../../components/Flujo.astro';
+import Paralelo from '../../../components/Paralelo.astro';
+import Programa from '../../../components/Programa.astro';
+import Seguimiento from '../../../components/Seguimiento.astro';
+
+Hasta ahora, todos los programas hacen lo mismo de principio a fin. Pero un cajero no da dinero a quien se equivoca de PIN, y una
+tienda cobra el envío solo en las compras pequeñas. Para eso un programa tiene que elegir.
+
+En el tema 1 se vio el dibujo de una elección, un rombo con dos salidas, y en el tema 3, cómo se escribe la pregunta. Falta juntarlos.
+
+## Hacer algo solo a veces
+
+<Explica concepto="condicional">
+
+Una tienda cobra 4,95 euros de envío en las compras de menos de 50. Primero se suponen unos gastos de 0 y, **si** la compra no
+llega, se cambian:
+
+<Flujo pasos={[
+	{ entrada: { es: 'Leer la compra', en: 'Read the purchase' } },
+	{ accion: { es: 'Gastos: 0', en: 'Cost: 0' } },
+	{ si: { es: '¿Compra menor que 50?', en: 'Purchase under 50?' }, entonces: [{ accion: { es: 'Gastos: 4,95', en: 'Cost: 4,95' } }] },
+	{ salida: { es: 'Escribir compra + gastos', en: 'Write purchase + cost' } },
+]} />
+
+La instrucción es el **condicional**, `if` en los dos lenguajes. Lleva una condición, que es una expresión booleana, y las instrucciones que
+dependen de ella:
+
+<Paralelo nombre="tema-4/envio" grupos="0:2 1:1 1:0 1:1 1:0 1:1 1:1 3:3 2:1 1:2" />
+
+Si la condición es verdadera, se ejecuta lo de dentro; si es falsa, se salta. En los dos casos el programa sigue por
+la línea de después.
+
+En C, la condición va **siempre entre paréntesis**, y detrás no se pone `;`. Con `if (compra < 50.0);` el condicional termina ahí mismo, sin
+nada que hacer, y lo de debajo se ejecuta siempre. El programa compila y cobra el envío a todo el mundo.
+
+Si la condición ya es una variable booleana, basta con su nombre: `if (socio)`. No hace falta `if (socio == true)`.
+
+</Explica>
+
+## Qué entra en el condicional
+
+<Explica concepto="bloque">
+
+Un **bloque** es un grupo de instrucciones que van juntas. En pseudocódigo empieza en `then` y termina en `end if`. En C va entre
+llaves, `{` y `}`.
+
+C permite quitar las llaves si hay una sola instrucción, y de ahí sale una trampa:
+
+```c
+if (total > 100)
+  total = total - 10;
+  printf("Descuento aplicado\n");
+```
+
+Parece que las dos líneas dependen del `if`, pero **la sangría no cuenta para el compilador**. Sin llaves, solo entra la primera:
+el mensaje sale siempre. Pon las llaves aunque haya una sola instrucción, y el problema desaparece.
+
+La sangría es para las personas. Lo de dentro de un bloque se escribe un poco más a la derecha, y así se ve de un vistazo qué depende de qué.
+
+</Explica>
+
+## Dos caminos
+
+<Explica concepto="condicional-doble">
+
+Cuando hay algo que hacer tanto si se cumple como si no, se añade `else`, "si no". Este programa busca el mayor de dos números:
+
+<Flujo pasos={[
+	{ entrada: { es: 'Leer a y b', en: 'Read a and b' } },
+	{ si: { es: '¿a mayor que b?', en: 'Is a greater than b?' }, entonces: [{ accion: { es: 'El mayor es a', en: 'The larger is a' } }], sino: [{ accion: { es: 'El mayor es b', en: 'The larger is b' } }] },
+	{ salida: { es: 'Escribir el mayor', en: 'Write the larger' } },
+]} />
+
+<Paralelo nombre="tema-4/comparar" grupos="0:2 1:1 1:0 1:1 1:0 2:1 5:5 2:1 1:2" />
+
+Siempre se hace **uno** de los dos caminos, nunca los dos ni ninguno. Por eso `else` no lleva condición: recoge todo lo que no cumplió la
+primera.
+
+¿Y si los dos números son iguales? `a > b` es falso, va por el `else` y el mayor es `b`. Como valen lo mismo, la respuesta es buena. Conviene
+pensarlo siempre, porque a veces no lo es.
+
+</Explica>
+
+## Una elección dentro de otra
+
+<Explica concepto="condicionales-anidados">
+
+Dentro de un condicional cabe cualquier instrucción, también otro condicional. Se dice que están **anidados**. Una piscina cobra según si
+eres socio y, entre los socios, según la edad:
+
+```c
+if (socio) {
+  if (edad < 18) {
+    precio = 2;
+  } else {
+    precio = 4;
+  }
+} else {
+  precio = 7;
+}
+```
+
+La edad solo se mira si eres socio. Quien no lo es paga 7, tenga la edad que tenga.
+
+Si el de dentro está solo, muchas veces sobra: `if (a) { if (b) { … } }` es lo mismo que `if (a && b) { … }`.
+
+Sin llaves, ¿de quién es un `else` que va detrás de dos `if`? En C es **del `if` más cercano**, diga lo que diga la sangría. Otra razón
+para poner las llaves. En pseudocódigo no hay duda, porque cada `if` tiene su `end if`.
+
+</Explica>
+
+## Más de dos caminos
+
+<Explica concepto="elegir-entre-varios">
+
+Un museo deja entrar gratis a los menores de 6 años, cobra 5 euros a los menores de 18 y 9 a los demás. Son tres caminos. Se hace poniendo
+un condicional dentro del `else` de otro:
+
+<Paralelo nombre="tema-4/museo" grupos="0:2 1:1 1:0 1:1 1:0 1:1 2:2 2:1 1:1 1:1 1:1 2:1 2:1 1:2" />
+
+En C se escribe seguido, `else if`, para que la cadena no se vaya hacia la derecha. No es una palabra nueva: es un `else` que dentro
+lleva un `if`. En pseudocódigo se anida, y por eso hay dos `end if`.
+
+Las condiciones se miran **en orden, hasta la primera que se cumple**, y el resto se salta. De ahí salen dos cosas:
+
+- En la segunda no hace falta escribir `edad >= 6 && edad < 18`. Si se ha llegado hasta ella, ya se sabe que no es menor de 6.
+- **El orden importa.** Si `edad < 18` fuera la primera, un niño de 4 años pagaría 5 euros: cumple las dos, y gana la de arriba.
+
+Con 12 años, pasa esto:
+
+<Seguimiento nombre="tema-4/museo" lenguaje="c" />
+
+No es lo mismo que varios `if` seguidos. Con `if … if … if …` se miran todos, y puede cumplirse más de uno. Con `else if`, como mucho uno.
+
+</Explica>
+
+## Elegir por un valor exacto
+
+<Explica concepto="switch">
+
+A veces todas las preguntas son sobre lo mismo: si el mes es 2, si es 4, si es 6… C tiene para eso una instrucción, `switch`. Este programa da
+los días de un mes, sin años bisiestos:
+
+<Paralelo nombre="tema-4/meses" grupos="0:2 1:1 1:0 1:1 1:0 1:1 0:1 1:1 1:2 2:4 1:2 1:1 1:1 2:1 2:1 1:2" />
+
+`switch` calcula el valor del paréntesis y **salta** al `case` que coincide. Si no coincide ninguno, va a `default`, que se puede no poner.
+
+`break` sale del `switch`. Si falta, el programa **no se para en el caso siguiente**: sigue por él. A veces se
+aprovecha, como con los meses de 30 días, que comparten las mismas instrucciones. Casi siempre que falta es un olvido.
+
+Solo vale para comparar con valores fijos de un tipo entero: `int`, `char` o un enumerado. No sirve para reales, ni para intervalos
+como "menor de 18". Nuestro pseudocódigo no lo tiene: se hace con `if`.
+
+</Explica>
+
+## Dónde están los fallos
+
+<Explica concepto="valor-limite">
+
+En el museo, ¿cuánto paga alguien de 18 años justos? La norma dice "menores de 18", así que 9 euros. Si en el programa pone `edad <= 18`,
+pagará 5, y todos los demás precios estarán bien.
+
+Los **valores límite** son los que están justo donde cambia el resultado. Para probar el museo no hace falta probar todas las edades. Basta con 5, 6,
+17 y 18, que están pegadas a los cambios, y alguna de en medio.
+
+Las palabras del enunciado deciden el signo:
+
+| Se dice | Se escribe |
+|---|---|
+| Menos de 18, menor de 18 | `edad < 18` |
+| Hasta 18, como mucho 18 | `edad <= 18` |
+| A partir de 18, al menos 18 | `edad >= 18` |
+| Más de 18 | `edad > 18` |
+
+</Explica>
+
+## No fiarse de los datos
+
+<Explica concepto="validar-datos">
+
+Si alguien escribe que hay 0 personas, dividir la cuenta no tiene sentido. **Validar** es comprobar los datos antes de usarlos:
+
+```c
+scanf("%d", &personas);
+if (personas > 0) {
+  printf("%.2f\n", total / personas);
+} else {
+  printf("No hay nadie para pagar\n");
+}
+```
+
+La especificación del tema 1 dice qué datos son válidos. El programa puede confiar en ella o comprobarlo. Si los
+escribe una persona, mejor comprobarlo.
+
+Lo que no puede pasar es usar el dato y comprobarlo después.
+
+</Explica>
+
+## Juntarlo todo
+
+Este programa lee tres medidas y dice qué triángulo forman. Primero valida, después mira si los lados se juntan (cada dos tienen que sumar más
+que el tercero) y al final los compara. Pruébalo con varios casos, y piensa qué pasaría si "dos iguales" se mirara antes que "tres
+iguales":
+
+<Programa nombre="tema-4/triangulo" />
+
+## Para practicar
+
+1. Escribe un condicional que guarde en `n` su valor sin signo: si es negativo, le cambia el signo.
+2. Un aparcamiento es gratis la primera hora, cuesta 2 euros la segunda y 1 euro cada hora a partir de la tercera. ¿Qué valores límite hay que probar?
+3. Cambia el programa de los meses para que escriba un aviso si el mes no está entre 1 y 12.
+4. Escribe un programa que lea tres números y diga cuál es el mayor.
+5. Explica qué diferencia hay entre tres `if` seguidos y un `if` con dos `else if`.
