@@ -1,15 +1,8 @@
 /* Programa que se puede cambiar y ejecutar (`Programa.astro`). */
 
 .programa {
-	--codigo-palabra: var(--sl-color-text-accent);
-	--codigo-tipo: #7cc7ff;
-	--codigo-numero: #ffb86b;
-	--codigo-texto: #f2a2d0;
-	--codigo-comentario: #a3a9b5;
 	--marca-error: #ff8f8f;
 	--marca-aviso: #ffc861;
-	--fondo-codigo: var(--sl-color-gray-6);
-	--mono: var(--__sl-font-mono, ui-monospace, Menlo, Consolas, monospace);
 
 	display: block;
 	container-type: inline-size;
@@ -21,13 +14,8 @@
 }
 
 [data-theme='light'] .programa {
-	--codigo-tipo: #0b5ea8;
-	--codigo-numero: #9a4a00;
-	--codigo-texto: #a3246c;
-	--codigo-comentario: #59606c;
 	--marca-error: #b3261e;
 	--marca-aviso: #8a5200;
-	--fondo-codigo: var(--sl-color-gray-7);
 }
 
 .programa [hidden] {
@@ -234,13 +222,6 @@
 .programa-linea[data-mark='warning'] {
 	background: color-mix(in srgb, var(--marca-aviso) 15%, transparent);
 }
-
-.codigo-keyword { color: var(--codigo-palabra); font-weight: 600; }
-.codigo-type { color: var(--codigo-tipo); }
-.codigo-directive { color: var(--codigo-tipo); }
-.codigo-number { color: var(--codigo-numero); }
-.codigo-string { color: var(--codigo-texto); }
-.codigo-comment { color: var(--codigo-comentario); font-style: italic; }
 
 .programa .programa-ayuda {
 	font-size: var(--sl-text-xs);

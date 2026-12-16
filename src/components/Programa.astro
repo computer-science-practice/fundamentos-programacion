@@ -12,10 +12,13 @@
 // también va hacia atrás. Todo pasa en el navegador, con el intérprete de `src/language/`. Sin
 // JavaScript se ve el programa coloreado.
 import { highlightLines } from '../language/highlight.js';
+import '../styles/codigo.css';
 import '../styles/programa.css';
 
 interface Props {
 	nombre?: string;
+	/** Enseña solo uno de los dos lenguajes. */
+	solo?: 'pseudocode' | 'c';
 	pseudocodigo?: string;
 	c?: string;
 	/** Lo que lee el programa. */
@@ -23,7 +26,7 @@ interface Props {
 }
 
 const files: Record<string, string> = import.meta.glob('../programs/**/*.{pseudo,c,in}', { query: '?raw', import: 'default', eager: true });
-const { nombre } = Astro.props;
+const { nombre, solo } = Astro.props;
 const lang = Astro.currentLocale === 'en' ? 'en' : 'es';
 /** El archivo de este programa, en el idioma de la página si lo hay. */
 const file = (extension: string) => (nombre === undefined ? undefined : (files[`../programs/${nombre}.${lang}.${extension}`] ?? files[`../programs/${nombre}.${extension}`]));
@@ -34,7 +37,7 @@ const entrada = Astro.props.entrada ?? file('in')?.split('---\n')[0] ?? '';
 const t = (key: string) => Astro.locals.t(`programacion.editor.${key}` as any) as string;
 
 const sources = Object.fromEntries(
-	Object.entries({ pseudocode: pseudocodigo, c }).flatMap(([language, source]) => (source === undefined ? [] : [[language, source.replace(/^\n+|\s+$/g, '')]])),
+	Object.entries({ pseudocode: pseudocodigo, c }).flatMap(([language, source]) => (source === undefined || (solo && solo !== language) ? [] : [[language, source.replace(/^\n+|\s+$/g, '')]])),
 );
 const languages = Object.keys(sources) as ('pseudocode' | 'c')[];
 if (languages.length === 0) throw new Error(nombre ? `No hay ningún programa "${nombre}" en src/programs/.` : '<Programa> necesita `nombre`, `pseudocodigo` o `c`.');
@@ -43,7 +46,7 @@ const id = `programa-${Math.random().toString(36).slice(2, 9)}`;
 const lines = highlightLines(sources[first], first);
 ---
 
-<csp-programa class="programa not-content" data-sources={JSON.stringify(sources)} data-language={first}>
+<csp-programa class="programa codigo not-content" data-sources={JSON.stringify(sources)} data-language={first}>
 	<div class="programa-barra">
 		{
 			languages.length > 1 ? (
