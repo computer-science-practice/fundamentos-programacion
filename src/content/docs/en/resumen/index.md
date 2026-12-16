@@ -10,7 +10,7 @@ A condensed version of each topic, meant for revision.
 
 ## First programs
 
-1. From problem to program
+1. [From problem to program](tema-1/)
 2. Variables and data types
 3. Expressions
 4. Conditionals

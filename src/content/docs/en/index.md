@@ -23,7 +23,7 @@ are starting from scratch it is best to follow the order.
 
 ### First programs
 
-1. From problem to program
+1. [From problem to program](temario/tema-1/) · [summary](resumen/tema-1/)
 2. Variables and data types
 3. Expressions
 4. Conditionals

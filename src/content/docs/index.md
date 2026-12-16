@@ -23,7 +23,7 @@ empiezas de cero, lo mejor es seguir el orden.
 
 ### Primeros programas
 
-1. Del problema al programa
+1. [Del problema al programa](temario/tema-1/) · [resumen](resumen/tema-1/)
 2. Variables y tipos de datos
 3. Expresiones
 4. Condicionales

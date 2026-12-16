@@ -10,7 +10,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## Primeros programas
 
-1. Del problema al programa
+1. [Del problema al programa](tema-1/)
 2. Variables y tipos de datos
 3. Expresiones
 4. Condicionales
