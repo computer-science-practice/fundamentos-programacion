@@ -12,7 +12,7 @@ A full explanation of each topic of the subject. Topics are published block by b
 
 1. [From problem to program](tema-1/)
 2. [Variables and data types](tema-2/)
-3. Expressions
+3. [Expressions](tema-3/)
 4. Conditionals
 5. Loops
 

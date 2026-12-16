@@ -1,0 +1,305 @@
+---
+title: 'Tema 3. Expresiones'
+description: Cómo se calcula en un programa. Operadores aritméticos, división entera y resto, conversión de tipos, comparaciones, operadores lógicos y prioridades.
+sidebar:
+  label: '3. Expresiones'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Paralelo from '../../../components/Paralelo.astro';
+import Programa from '../../../components/Programa.astro';
+import Seguimiento from '../../../components/Seguimiento.astro';
+
+Ya sabemos guardar datos. Falta hacer algo con ellos: repartir una cuenta, pasar minutos a horas, saber si alguien
+es mayor de edad. Todo eso son expresiones.
+
+Muchas se escriben como en matemáticas, pero no todas significan lo mismo. En C, `7 / 2` es 3, y no es un fallo. Este
+tema explica por qué, y cómo conseguir el 3,5 cuando hace falta.
+
+## Qué es una expresión
+
+<Explica concepto="expresion">
+
+Una **expresión** es una combinación de valores, variables y operadores que, al calcularse, da **un solo valor**. Son
+expresiones `42`, `precio`, `precio * 2 + 1` y `edad > 17`.
+
+Como da un valor, una expresión puede ir en cualquier sitio donde haga falta uno: a la derecha de una asignación, dentro
+de un `printf` o como parte de otra expresión más grande. Y como todo valor, tiene un tipo: `precio * 2` es un número;
+`edad > 17`, un booleano.
+
+Calcular una expresión no cambia nada. `a + 1` usa el valor de `a`, pero `a` sigue igual. Para cambiarla hay que guardar
+el resultado:
+
+```c
+a = a + 1;
+```
+
+Esta línea es imposible en matemáticas y muy corriente en un programa: calcula `a + 1` con el valor que tiene ahora y
+después lo guarda en la misma `a`. Si valía 5, pasa a valer 6.
+
+</Explica>
+
+## Calcular
+
+<Explica concepto="operadores-aritmeticos">
+
+Los **operadores aritméticos** son los de siempre, con dos avisos:
+
+| Operación | Pseudocódigo | C |
+|---|---|---|
+| Suma y resta | `a + b`, `a - b` | `a + b`, `a - b` |
+| Multiplicación | `a * b` | `a * b` |
+| División entre reales | `x / y` | `x / y` |
+| División entre enteros, sin decimales | `a div b` | `a / b` |
+| Resto de la división entre enteros | `a mod b` | `a % b` |
+| Cambio de signo | `-a` | `-a` |
+
+- La multiplicación se escribe siempre. `2x` no es una expresión, es un nombre mal escrito; hay que poner `2 * x`.
+- No hay un operador para las potencias. El cuadrado de `x` es `x * x`.
+
+En C, `^` existe, pero no es una potencia: hace otra cosa que aquí no vemos.
+
+</Explica>
+
+## Dividir sin decimales
+
+<Explica concepto="division-entera-y-resto">
+
+Hay 17 caramelos para 5 niños. A cada uno le tocan 3 y sobran 2. Es la división de toda la vida, antes de aprender los
+decimales, y da dos resultados:
+
+| | Pseudocódigo | C | Con 17 y 5 |
+|---|---|---|---|
+| Cociente | `17 div 5` | `17 / 5` | 3 |
+| Resto | `17 mod 5` | `17 % 5` | 2 |
+
+En C, el mismo signo `/` sirve para las dos divisiones, y **deciden los tipos**: si los dos son enteros, el resultado es
+entero y los decimales se pierden. Por eso `7 / 2` es 3.
+
+El resto parece poca cosa, pero se usa continuamente:
+
+- **Saber si un número es múltiplo de otro**: `n % 3` es 0 solo si `n` es múltiplo de 3. Con el 2, se sabe si es par.
+- **Separar las cifras**: `n % 10` es la última cifra y `n / 10` es el número sin ella. De 374 salen el 4 y el 37.
+- **Dar la vuelta**, como un reloj: si son las 22 y pasan 5 horas, `(22 + 5) % 24` son las 3.
+- **Pasar de una unidad a otra**, como este programa, que convierte minutos en horas y minutos:
+
+<Paralelo nombre="tema-3/reloj" grupos="0:2 1:1 1:0 1:1 1:0 1:1 2:2 4:1 1:2" />
+
+Con 135 minutos, esto es lo que pasa:
+
+<Seguimiento nombre="tema-3/reloj" lenguaje="c" />
+
+Dividir un entero entre 0 no se puede, ni con `/` ni con `%`. Y con negativos, C quita los decimales hacia el cero: `-7 / 2`
+es −3 y `-7 % 2` es −1. Nuestro pseudocódigo hace lo mismo.
+
+</Explica>
+
+## Mezclar enteros y reales
+
+<Explica concepto="conversion-de-tipos">
+
+Para repartir una cuenta de 45 euros entre 2 personas hay que dividir un real entre un entero. Cada lenguaje lo trata a su
+manera.
+
+En **pseudocódigo** no se mezclan tipos. Se convierte a propósito, con una función:
+
+| Función | Qué hace |
+|---|---|
+| `integerToReal(n)` | Da el mismo número, como real |
+| `realToInteger(x)` | Quita los decimales, sin redondear |
+
+En **C**, si un operador tiene un entero y un real, el entero se convierte solo en real antes de calcular. `45.0 / 2` es
+22,5. Es cómodo, pero solo pasa si **uno de los dos** es real. Con dos variables enteras hay que pedirlo con un **molde** (*cast*),
+que es el tipo entre paréntesis:
+
+```c
+int suma = 7, notas = 2;
+double media;
+media = suma / notas;            /* 3.0: se ha dividido entre enteros */
+media = (double) suma / notas;   /* 3.5 */
+```
+
+En la primera división, lo que manda es `suma / notas`, que son dos enteros: da 3 y, ya sin remedio, se guarda como
+3,0. Que `media` sea `double` llega tarde. En la segunda, el molde convierte `suma` antes de dividir.
+
+El sitio del molde importa. `(double) (suma / notas)` convierte el resultado, que ya había perdido los decimales.
+
+Al revés, `(int) 3.9` da 3. Este es el programa completo, en los dos lenguajes:
+
+<Paralelo nombre="tema-3/cuenta" grupos="0:2 1:1 1:0 2:2 1:0 2:2 1:1 1:1 2:1 1:2" />
+
+</Explica>
+
+## Qué se calcula antes
+
+<Explica concepto="prioridad-de-operadores">
+
+`2 + 3 * 4` es 14, no 20, porque la multiplicación va antes que la suma. Cada operador tiene una **prioridad**:
+
+| Orden | Pseudocódigo | C |
+|---|---|---|
+| 1 | `( )` | `( )` |
+| 2 | `not`, `-` de signo | `!`, `-` de signo, moldes |
+| 3 | `*`, `/`, `div`, `mod` | `*`, `/`, `%` |
+| 4 | `+`, `-` | `+`, `-` |
+| 5 | `=`, `≠`, `<`, `≤`, `>`, `≥` | `<`, `<=`, `>`, `>=`, y después `==`, `!=` |
+| 6 | `and` | `&&` |
+| 7 | `or` | `\|\|` |
+| 8 | `:=` | `=` |
+
+Los que tienen la misma prioridad se calculan **de izquierda a derecha**: `20 / 5 * 2` es 8, porque primero se divide.
+
+El fallo clásico es el de la media. `a + b / 2` divide solo `b`. Los paréntesis lo arreglan: `(a + b) / 2`. Y si `a` y `b` son
+enteros, en C hace falta además que el 2 sea real: `(a + b) / 2.0`.
+
+Los paréntesis no cuestan nada. Si tienes que pararte a pensar en qué orden se calcula algo, quien lo lea también: ponlos.
+
+</Explica>
+
+## Preguntar
+
+<Explica concepto="operadores-de-comparacion">
+
+Los **operadores de comparación** dan un booleano:
+
+| Pregunta | Pseudocódigo | C |
+|---|---|---|
+| ¿Es igual? | `a = b` | `a == b` |
+| ¿Es distinto? | `a ≠ b` | `a != b` |
+| ¿Es menor? ¿Es mayor? | `a < b`, `a > b` | `a < b`, `a > b` |
+| ¿Es menor o igual? ¿Mayor o igual? | `a ≤ b`, `a ≥ b` | `a <= b`, `a >= b` |
+
+En C, comparar lleva **dos** signos, `==`, porque uno solo es la asignación. Confundirlos es uno de los fallos más
+frecuentes, y a menudo el programa compila igual.
+
+El resultado se puede guardar en una variable booleana:
+
+```c
+bool mayor = edad >= 18;
+```
+
+Se comparan también caracteres, por su código, y por eso `'a' < 'b'` es verdadero. No se pueden encadenar como en
+matemáticas. En C, `0 < x < 10` no pregunta lo que parece: calcula `0 < x`, que da 0 o 1, y después mira si eso
+es menor que 10. Siempre lo es. Algunos compiladores recientes lo rechazan; otros solo avisan, o ni eso.
+
+</Explica>
+
+## Combinar condiciones
+
+<Explica concepto="operadores-logicos">
+
+Para juntar preguntas están los **operadores lógicos**:
+
+| Operador | Pseudocódigo | C | Es verdadero cuando |
+|---|---|---|---|
+| Y | `p and q` | `p && q` | se cumplen las dos |
+| O | `p or q` | `p \|\| q` | se cumple al menos una |
+| No | `not p` | `!p` | no se cumple |
+
+La "o" incluye el caso de que se cumplan las dos. Con todas las combinaciones se hace una tabla de verdad:
+
+| `p` | `q` | `p && q` | `p \|\| q` | `!p` |
+|---|---|---|---|---|
+| verdadero | verdadero | verdadero | verdadero | falso |
+| verdadero | falso | falso | verdadero | falso |
+| falso | verdadero | falso | verdadero | verdadero |
+| falso | falso | falso | falso | verdadero |
+
+Así se escribe que `x` está entre 0 y 10: `x > 0 && x < 10`. Cada lado es una condición completa. "Es 1 o 2" se escribe
+`x == 1 || x == 2`, y no `x == 1 || 2`.
+
+**Negar una combinación** tiene truco. Lo contrario de "tiene entrada **y** es mayor de edad" es "no tiene entrada **o** no es
+mayor de edad": se niega cada parte y la "y" pasa a ser "o". Son las leyes de De Morgan:
+
+- `!(p && q)` es lo mismo que `!p || !q`.
+- `!(p || q)` es lo mismo que `!p && !q`.
+
+Y negar una comparación cambia también el igual: lo contrario de `x < 5` es `x >= 5`.
+
+Los dos operadores se calculan de izquierda a derecha y **solo hasta que hace falta**. En `p && q`, si `p` es falso ya se sabe el
+resultado y `q` no se mira. Se aprovecha para protegerse: en `personas != 0 && total / personas > 20` nunca se divide
+entre cero, porque con cero personas se para antes.
+
+</Explica>
+
+## Atajos de C
+
+<Explica concepto="asignacion-compuesta">
+
+Cambiar una variable a partir de su propio valor es tan normal que C tiene formas cortas:
+
+| Se escribe | Significa |
+|---|---|
+| `x += 3;` | `x = x + 3;` |
+| `x -= 3;` | `x = x - 3;` |
+| `x *= 2;`, `x /= 2;`, `x %= 2;` | `x = x * 2;`, y lo mismo con `/` y `%` |
+| `x++;` | `x = x + 1;` |
+| `x--;` | `x = x - 1;` |
+
+En las cinco primeras se calcula antes **toda** la derecha: `x *= 2 + 1` multiplica por 3.
+
+También existen `++x` y `--x`. Solas en una instrucción hacen lo mismo que `x++` y `x--`. Dentro de otra expresión, no: `y = x++;`
+guarda en `y` el valor de antes de sumar, y `y = ++x;`, el de después. Es fuente de errores, así que lo mejor es
+usarlas siempre solas.
+
+En nuestro pseudocódigo no hay atajos: se escribe `x := x + 1;`.
+
+</Explica>
+
+## Calcular con letras
+
+<Explica concepto="operaciones-con-caracteres">
+
+Un carácter es por dentro un número, su código, y en la tabla ASCII las mayúsculas van seguidas, las minúsculas también y las
+cifras también. Eso permite calcular con ellos:
+
+- **La letra siguiente**: `'a' + 1` es el código de `'b'`.
+- **El valor de una cifra**: `'7' - '0'` es 7, porque `'7'` está siete puestos después de `'0'`.
+- **De minúscula a mayúscula**: se resta la distancia entre las dos filas, `c - 'a' + 'A'`.
+- **Saber si es una letra minúscula**: `c >= 'a' && c <= 'z'`.
+
+En C se hace sin más, porque `char` es un tipo de entero. En pseudocódigo hay que convertir: `charToCode(c)` da el código de un
+carácter y `codeToChar(n)`, el carácter de un código. La letra siguiente es `codeToChar(charToCode(c) + 1)`.
+
+No hace falta aprenderse los códigos. Se escribe `'a'`, no 97.
+
+</Explica>
+
+## Reales que no son iguales
+
+<Explica concepto="comparar-reales">
+
+En C, `0.1 + 0.2 == 0.3` es **falso**. Como se vio en el tema 2, esos tres números se guardan aproximados, y los pequeños errores no
+coinciden: la suma sale `0.30000000000000004`.
+
+Por eso los reales no se comparan con "igual". Se mira si están **lo bastante cerca**, es decir, si su diferencia es
+menor que un margen:
+
+```c
+double d = a - b;
+bool iguales = d < 0.0001 && d > -0.0001;
+```
+
+El margen depende del problema. Para precios, una centésima de céntimo, como aquí, sobra; para medir átomos, no.
+
+Con `<` y `>` no hay ese problema, salvo que los dos valores estén casi pegados. Y los enteros son siempre exactos: compararlos con
+`==` es correcto. Si solo necesitas céntimos, puedes guardar el dinero como un número entero de céntimos.
+
+</Explica>
+
+## Juntarlo todo
+
+Este programa suma las tres cifras de un número. Con `n % 10` se saca la última y con `n / 10` se quita. Síguelo paso a paso con
+374 y prueba después con otros:
+
+<Programa nombre="tema-3/cifras" />
+
+## Para practicar
+
+1. Calcula a mano, sin ordenador: `17 % 4`, `3 + 10 / 4`, `(3 + 10) / 4` y `(3 + 10) / 4.0`. Compruébalo después.
+2. Escribe una condición que diga si un año es múltiplo de 4 pero no de 100.
+3. Escribe lo contrario de `x >= 10 || y == 0` sin usar `!`.
+4. Escribe un programa en C que lea un importe en euros, sin céntimos, y diga con cuántos billetes de 50, de 20 y de 10 se paga y
+   cuánto falta en monedas.
+5. ¿Qué diferencia hay entre `(int) 2.7 * 2` y `(int) (2.7 * 2)`?
