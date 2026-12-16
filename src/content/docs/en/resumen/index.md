@@ -11,7 +11,7 @@ A condensed version of each topic, meant for revision.
 ## First programs
 
 1. [From problem to program](tema-1/)
-2. Variables and data types
+2. [Variables and data types](tema-2/)
 3. Expressions
 4. Conditionals
 5. Loops
