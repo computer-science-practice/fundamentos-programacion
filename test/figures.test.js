@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { describeFlow, drawFlow } from '../src/figures/flow.js';
 import { pairLines } from '../src/figures/parallel.js';
+import { drawTrace, traceRows } from '../src/figures/trace.js';
 
 const text = (/** @type {string} */ value) => ({ es: value, en: value });
 const steps = [
@@ -57,4 +58,14 @@ test('los grupos del código en paralelo cubren los dos programas', () => {
 	assert.deepEqual(c, [{ number: 1, lines: ['x'] }, { number: 2, lines: ['y', 'z'] }]);
 	assert.throws(() => pairLines(['a'], ['x', 'y'], '1:1', 'prueba'), /suman 1 líneas de C y el programa tiene 2/);
 	assert.throws(() => pairLines(['a'], ['x'], '1-1', 'prueba'));
+});
+
+test('la tabla de seguimiento enseña las variables después de cada línea', () => {
+	const source = '#include <stdio.h>\nint main(void) {\n  int a = 2, b;\n  b = a;\n  a = 5;\n  printf("%d\\n", b);\n  return 0;\n}\n';
+	const { names, rows } = traceRows(source, 'c');
+	assert.deepEqual(names, ['a', 'b']);
+	const seen = rows.map(({ line, values, output }) => [line, ...values.map(({ value, changed }) => `${value}${changed ? '*' : ''}`), output]);
+	assert.deepEqual(seen, [[3, '2*', 'null', ''], [4, '2', '2*', ''], [5, '5*', '2', ''], [6, '5', '2', '2\n'], [7, '5', '2', '']]);
+	assert.match(drawTrace(source, 'c', 'es'), /sin valor/);
+	assert.throws(() => traceRows('#include <stdio.h>\nint main(void) { int a; printf("%d", a); return 0; }', 'c'));
 });
