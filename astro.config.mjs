@@ -9,6 +9,7 @@ export default defineSubject({
 		corregir: './src/components/exercises/Program.astro',
 		escribir: './src/components/exercises/Program.astro',
 	},
+	notInExams: ['escribir'],
 	figures: './src/figures/index.js',
 	parts: [
 		{ label: { es: 'Primeros programas', en: 'First programs' }, topics: [1, 2, 3, 4, 5] },
