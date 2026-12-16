@@ -12,7 +12,7 @@ A condensed version of each topic, meant for revision.
 
 1. [From problem to program](tema-1/)
 2. [Variables and data types](tema-2/)
-3. Expressions
+3. [Expressions](tema-3/)
 4. Conditionals
 5. Loops
 
