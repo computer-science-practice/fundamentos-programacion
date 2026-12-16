@@ -55,6 +55,8 @@ Fifteen topics in four blocks:
 src/content/docs/        ← pages in Spanish
 src/content/docs/en/     ← the same pages in English
 src/content/conceptos/   ← concept cards (one YAML file each, in both languages)
+src/language/            ← pseudocode and C interpreter, with its messages in src/content/i18n/
+test/                    ← tests: the interpreter is compared with a C compiler
 astro.config.mjs         ← subject configuration
 ```
 

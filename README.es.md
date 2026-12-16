@@ -56,6 +56,8 @@ Quince temas en cuatro bloques:
 src/content/docs/        ← páginas en español
 src/content/docs/en/     ← las mismas páginas en inglés
 src/content/conceptos/   ← fichas de concepto (una por archivo YAML, en los dos idiomas)
+src/language/            ← intérprete de pseudocódigo y de C, con sus mensajes en src/content/i18n/
+test/                    ← pruebas: el intérprete se compara con un compilador de C
 astro.config.mjs         ← configuración de la asignatura
 ```
 
