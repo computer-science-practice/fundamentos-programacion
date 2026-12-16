@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- asignacion
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    x, y: integer;\n  end var\n  x := 6;\n  y := x;\n  x := 1;\n  writeInteger(x);\n\
+    \  writeString(\" \");\n  writeInteger(y);\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    x, y: integer;\n  end var\n  x := 6;\n  y := x;\n  x := 1;\n  writeInteger(x);\n\
+    \  writeString(\" \");\n  writeInteger(y);\n  writeString(\"\\n\");\nend algorithm\n"
+pistas:
+- es: Cuando cambia `x` en la tercera línea, ¿le pasa algo a `y`?
+  en: When `x` changes on the third line, does anything happen to `y`?
+explicacion:
+  es: '`y := x` copia el 6. Son dos variables distintas: cambiar `x` después no cambia `y`.'
+  en: '`y := x` copies the 6. They are two different variables: changing `x` afterwards does not change
+    `y`.'

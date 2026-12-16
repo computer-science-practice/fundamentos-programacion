@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- leer-datos
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  char x, y;\n  int n;\n  scanf(\"%c\", &x);\n  scanf(\"\
+    %d\", &n);\n  scanf(\" %c\", &y);\n  printf(\"%c%c%d\\n\", y, x, n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  char x, y;\n  int n;\n  scanf(\"%c\", &x);\n  scanf(\"\
+    %d\", &n);\n  scanf(\" %c\", &y);\n  printf(\"%c%c%d\\n\", y, x, n);\n  return 0;\n}\n"
+entrada: k25m
+pistas:
+- es: 'Reparte la entrada entre las tres lecturas: ¿dónde deja de leer `%d`?'
+  en: 'Share the input among the three readings: where does `%d` stop reading?'
+explicacion:
+  es: '`x` se queda con la `k`; `%d` lee 25 y se para en la `m`, que no es una cifra; y esa `m` va a `y`.'
+  en: '`x` gets the `k`; `%d` reads 25 and stops at the `m`, which is not a digit; and that `m` goes to
+    `y`.'

@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: media
+conceptos:
+- asignacion
+- tabla-de-seguimiento
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int a, b, c;\n  a = 1;\n  b = 2;\n  c = 3;\n  a = b;\n\
+    \  b = c;\n  c = a;\n  printf(\"%d %d %d\\n\", a, b, c);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int a, b, c;\n  a = 1;\n  b = 2;\n  c = 3;\n  a = b;\n\
+    \  b = c;\n  c = a;\n  printf(\"%d %d %d\\n\", a, b, c);\n  return 0;\n}\n"
+pistas:
+- es: Lleva en un papel el valor de cada variable, línea a línea.
+  en: Keep the value of each variable on paper, line by line.
+- es: Cada línea cambia solo la variable de la izquierda.
+  en: Each line changes only the variable on the left.
+explicacion:
+  es: Con la [[tabla-de-seguimiento|tabla de seguimiento]], al final queda `a` = 2, `b` = 3, `c` = 2.
+  en: With the [[tabla-de-seguimiento|trace table]], at the end `a` = 2, `b` = 3, `c` = 2.

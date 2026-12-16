@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipo-de-dato
+enunciado:
+  es: ¿Qué tipo de datos conviene para guardar si alguien es socio del club?
+  en: Which data type is best for storing whether someone is a member of the club?
+opciones:
+- texto:
+    es: Entero
+    en: Integer
+  porque:
+    es: No es una cantidad que se cuente.
+    en: It is not an amount that is counted.
+- texto:
+    es: Real
+    en: Real
+  porque:
+    es: No es una cantidad con decimales.
+    en: It is not an amount with decimals.
+- texto:
+    es: Carácter
+    en: Character
+  porque:
+    es: No es una sola letra o signo.
+    en: It is not a single letter or sign.
+- texto:
+    es: Booleano
+    en: Boolean
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: Piensa en los valores que pueden aparecer.
+  en: Think about the values that can appear.
+explicacion:
+  es: 'Solo hay dos respuestas: verdadero o falso.'
+  en: 'There are only two answers: true or false.'

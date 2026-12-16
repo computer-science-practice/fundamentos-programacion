@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asignacion
+enunciado:
+  es: En C, ¿qué hace `total = precio;`?
+  en: In C, what does `total = price;` do?
+opciones:
+- texto:
+    es: Copia el valor de `precio` en `total`
+    en: Copies the value of `price` into `total`
+  correcta: true
+  porque:
+    es: Se lee de derecha a izquierda.
+    en: It is read from right to left.
+- texto:
+    es: Comprueba si las dos valen lo mismo
+    en: Checks whether both have the same value
+  porque:
+    es: En C, `=` es una orden, no una pregunta.
+    en: In C, `=` is an order, not a question.
+- texto:
+    es: Copia el valor de `total` en `precio`
+    en: Copies the value of `total` into `price`
+  porque:
+    es: 'Es al revés: cambia la variable de la izquierda.'
+    en: 'It is the other way round: the variable on the left changes.'
+- texto:
+    es: Hace que valgan siempre lo mismo
+    en: Makes them always have the same value
+  porque:
+    es: 'Solo copia en ese momento: después cada una va por su lado.'
+    en: 'It only copies at that moment: afterwards each goes its own way.'
+pistas:
+- es: ¿Cuál de las dos variables cambia?
+  en: Which of the two variables changes?
+explicacion:
+  es: La [[asignacion|asignación]] calcula lo de la derecha y lo guarda en la variable de la izquierda.
+  en: An [[asignacion|assignment]] works out what is on the right and stores it in the variable on the
+    left.

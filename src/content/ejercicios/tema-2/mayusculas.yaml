@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- identificador
+- declaracion
+enunciado:
+  es: En un programa en C se declara `int Total;` y después se escribe `total = 5;`. ¿Qué pasa?
+  en: A C program declares `int Total;` and later has `total = 5;`. What happens?
+opciones:
+- texto:
+    es: 'Da un error: los nombres no llevan mayúsculas'
+    en: 'It gives an error: names have no capitals'
+  porque:
+    es: Pueden llevarlas.
+    en: They can have them.
+- texto:
+    es: 'Funciona: son la misma variable'
+    en: 'It works: they are the same variable'
+  porque:
+    es: En C no lo son.
+    en: In C they are not.
+- texto:
+    es: 'Da un error: `total` no está declarada'
+    en: 'It gives an error: `total` is not declared'
+  correcta: true
+  porque:
+    es: 'Las mayúsculas cuentan: son dos nombres distintos.'
+    en: 'Capital letters matter: they are two different names.'
+- texto:
+    es: Se crea otra variable, `total`
+    en: Another variable, `total`, is created
+  porque:
+    es: En C las variables no se crean solas.
+    en: In C variables do not create themselves.
+pistas:
+- es: ¿Qué cambia de un nombre a otro?
+  en: What changes from one name to the other?
+explicacion:
+  es: '`Total` y `total` son dos [[identificador|identificadores]] distintos.'
+  en: '`Total` and `total` are two different [[identificador|identifiers]].'

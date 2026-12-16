@@ -1,0 +1,24 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- constante
+enunciado:
+  es: 'Este programa tiene un error. Encuéntralo y arréglalo para que escriba `Maximo: 120`.'
+  en: 'This program has a mistake. Find it and fix it so that it writes `Maximum: 120`.'
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#define MAXIMO = 120;\n\nint main(void) {\n  printf(\"Maximo: %d\\n\", MAXIMO);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#define MAXIMUM = 120;\n\nint main(void) {\n  printf(\"Maximum: %d\\n\", MAXIMUM);\n\
+    \  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#define MAXIMO 120\n\nint main(void) {\n  printf(\"Maximo: %d\\n\", MAXIMO);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#define MAXIMUM 120\n\nint main(void) {\n  printf(\"Maximum: %d\\n\", MAXIMUM);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: Un `#define` copia todo lo que hay detrás del nombre.
+  en: A `#define` copies everything after the name.
+explicacion:
+  es: 'En un `#define` no hay `=` ni `;`: se copiarían dentro de `printf`.'
+  en: 'A `#define` has no `=` or `;`: they would be copied inside `printf`.'

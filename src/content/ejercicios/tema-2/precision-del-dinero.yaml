@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- limites-de-los-tipos
+- tipo-de-dato
+enunciado:
+  es: Guardas 1234567.89 en un `float` y lo escribes con `%.2f`. Sale `1234567.88`. ¿Por qué?
+  en: You store 1234567.89 in a `float` and write it with `%.2f`. `1234567.88` comes out. Why?
+opciones:
+- texto:
+    es: 'El número no cabe: hay desbordamiento'
+    en: 'The number does not fit: there is an overflow'
+  porque:
+    es: Cabe de sobra; lo que falta es precisión.
+    en: It fits easily; what is missing is precision.
+- texto:
+    es: Un `float` guarda unas 7 cifras y aquí hay 9
+    en: A `float` stores about 7 digits and there are 9 here
+  correcta: true
+  porque:
+    es: Las últimas se aproximan.
+    en: The last ones are approximated.
+- texto:
+    es: Habría que leerlo con `%d`
+    en: It should be read with `%d`
+  porque:
+    es: '`%d` es para enteros.'
+    en: '`%d` is for integers.'
+- texto:
+    es: '`%.2f` corta los decimales en vez de redondear'
+    en: '`%.2f` cuts the decimals off instead of rounding'
+  porque:
+    es: '`%.2f` redondea.'
+    en: '`%.2f` rounds.'
+pistas:
+- es: Cuenta las cifras del número.
+  en: Count the digits of the number.
+explicacion:
+  es: Con un `double`, que guarda unas 15 cifras, sale bien.
+  en: With a `double`, which stores about 15 digits, it comes out right.

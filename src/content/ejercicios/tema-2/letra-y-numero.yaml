@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- escribir-valores
+- tipo-de-dato
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  char fila = 'C';\n  int asiento = 12;\n  printf(\"%c%d\\\
+    n\", fila, asiento);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  char row = 'C';\n  int seat = 12;\n  printf(\"%c%d\\\
+    n\", row, seat);\n  return 0;\n}\n"
+pistas:
+- es: ¿Hay algo entre los dos formatos?
+  en: Is there anything between the two formats?
+explicacion:
+  es: '`%c` escribe la letra, sin sus comillas, y `%d` el número. Entre los dos no hay ningún espacio.'
+  en: '`%c` writes the letter, without its quotes, and `%d` the number. There is no space between them.'

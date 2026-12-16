@@ -1,0 +1,26 @@
+tipo: completar
+dificultad: media
+conceptos:
+- constante
+enunciado:
+  es: Completa el algoritmo para que escriba `24`, usando la constante.
+  en: Complete the algorithm so that it writes `24`, using the constant.
+lenguaje: pseudocodigo
+programa:
+  es: "const\n  HORAS: integer ____ 24;\nend const\n\nalgorithm prueba\n  writeInteger(____);\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+  en: "const\n  HOURS: integer ____ 24;\nend const\n\nalgorithm test\n  writeInteger(____);\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+huecos:
+  es:
+  - '='
+  - HORAS
+  en:
+  - '='
+  - HOURS
+pistas:
+- es: 'Una constante no se asigna: se define.'
+  en: 'A constant is not assigned: it is defined.'
+explicacion:
+  es: En el bloque `const`, el valor se da con `=`. El programa usa el nombre, sin comillas.
+  en: In the `const` block, the value is given with `=`. The program uses the name, without quotes.

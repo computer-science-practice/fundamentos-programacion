@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipo-de-dato
+enunciado:
+  es: ¿Qué tipo de datos conviene para guardar el número de escalones de una escalera?
+  en: Which data type is best for storing the number of steps of a staircase?
+opciones:
+- texto:
+    es: Entero
+    en: Integer
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Real
+    en: Real
+  porque:
+    es: No es una cantidad con decimales.
+    en: It is not an amount with decimals.
+- texto:
+    es: Carácter
+    en: Character
+  porque:
+    es: No es una sola letra o signo.
+    en: It is not a single letter or sign.
+- texto:
+    es: Booleano
+    en: Boolean
+  porque:
+    es: Puede tomar más de dos valores.
+    en: It can take more than two values.
+pistas:
+- es: Piensa en los valores que pueden aparecer.
+  en: Think about the values that can appear.
+explicacion:
+  es: 'Los escalones se cuentan: no hay medio escalón.'
+  en: 'Steps are counted: there are no half steps.'

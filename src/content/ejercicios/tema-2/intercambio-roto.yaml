@@ -1,0 +1,35 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- asignacion
+- tabla-de-seguimiento
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba los dos números en orden
+    contrario.
+  en: This program has a mistake. Find it and fix it so that it writes the two numbers in reverse order.
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    a, b: integer;\n  end var\n  a := readInteger();\n  b := readInteger();\n\
+    \  a := b;\n  b := a;\n  writeInteger(a);\n  writeString(\" \");\n  writeInteger(b);\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    a, b: integer;\n  end var\n  a := readInteger();\n  b := readInteger();\n\
+    \  a := b;\n  b := a;\n  writeInteger(a);\n  writeString(\" \");\n  writeInteger(b);\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+solucion:
+  es: "algorithm prueba\n  var\n    a, b, aux: integer;\n  end var\n  a := readInteger();\n  b := readInteger();\n\
+    \  aux := a;\n  a := b;\n  b := aux;\n  writeInteger(a);\n  writeString(\" \");\n  writeInteger(b);\n\
+    \  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    a, b, temp: integer;\n  end var\n  a := readInteger();\n  b := readInteger();\n\
+    \  temp := a;\n  a := b;\n  b := temp;\n  writeInteger(a);\n  writeString(\" \");\n  writeInteger(b);\n\
+    \  writeString(\"\\n\");\nend algorithm\n"
+casos:
+- 3 5
+- 10 -1
+pistas:
+- es: Ejecuta paso a paso con 3 y 5 y mira qué valor desaparece.
+  en: Run it step by step with 3 and 5 and see which value disappears.
+explicacion:
+  es: '`a := b` borra el valor de `a`. Hay que guardarlo antes en una tercera variable. También vale quitar
+    las dos asignaciones y escribir `b` antes que `a`.'
+  en: '`a := b` erases the value of `a`. It must first be saved in a third variable. Removing the two
+    assignments and writing `b` before `a` also works.'

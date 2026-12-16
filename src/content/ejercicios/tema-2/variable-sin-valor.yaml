@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- variable
+- declaracion
+enunciado:
+  es: En C, declaras `int puntos;` y, sin darle un valor, la escribes con `printf`. ¿Qué sale?
+  en: In C, you declare `int points;` and, without giving it a value, write it with `printf`. What comes
+    out?
+opciones:
+- texto:
+    es: Siempre un error de compilación
+    en: Always a compilation error
+  porque:
+    es: Muchos compiladores solo avisan, o ni eso.
+    en: Many compilers only give a warning, or not even that.
+- texto:
+    es: Siempre un 0
+    en: Always a 0
+  porque:
+    es: A veces sale 0 por casualidad, pero C no lo promete.
+    en: Sometimes 0 comes out by chance, but C does not promise it.
+- texto:
+    es: 'Nada: deja un hueco'
+    en: 'Nothing: it leaves a gap'
+  porque:
+    es: Algo hay siempre en la memoria.
+    en: There is always something in memory.
+- texto:
+    es: No se puede saber
+    en: There is no way to know
+  correcta: true
+  porque:
+    es: Tiene lo que hubiera antes en ese sitio de la memoria.
+    en: It holds whatever was in that place in memory before.
+pistas:
+- es: ¿Qué hay en una caja que nadie ha vaciado?
+  en: What is there in a box that nobody has emptied?
+explicacion:
+  es: Antes de usar una [[variable|variable]] hay que darle un valor. El intérprete de estas páginas se
+    para y lo dice.
+  en: Before using a [[variable|variable]] you have to give it a value. The interpreter on these pages
+    stops and says so.

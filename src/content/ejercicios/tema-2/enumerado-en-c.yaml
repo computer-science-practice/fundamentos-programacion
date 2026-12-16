@@ -1,0 +1,31 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- tipo-enumerado
+- declaracion
+enunciado:
+  es: Completa el programa para que escriba `1`, el número que C da por dentro a `ESTE`.
+  en: Complete the program so that it writes `1`, the number that C gives inside to `EAST`.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef ____ { NORTE, ESTE, SUR } ____;\n\nint main(void) {\n  ____ rumbo =\
+    \ ESTE;\n  printf(\"%d\\n\", rumbo);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef ____ { NORTH, EAST, SOUTH } ____;\n\nint main(void) {\n  ____ heading\
+    \ = EAST;\n  printf(\"%d\\n\", heading);\n  return 0;\n}\n"
+huecos:
+  es:
+  - enum
+  - tRumbo
+  - tRumbo
+  en:
+  - enum
+  - tHeading
+  - tHeading
+pistas:
+- es: El nombre del tipo lo eliges tú, pero tiene que ser el mismo en los dos sitios.
+  en: You choose the name of the type, but it must be the same in both places.
+explicacion:
+  es: '`typedef enum { … } tRumbo;` crea el tipo, y `tRumbo rumbo` declara una variable de ese tipo. `ESTE`
+    es el segundo de la lista: 1.'
+  en: '`typedef enum { … } tHeading;` creates the type, and `tHeading heading` declares a variable of
+    that type. `EAST` is the second in the list: 1.'

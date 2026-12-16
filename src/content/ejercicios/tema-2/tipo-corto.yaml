@@ -1,0 +1,35 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- tipo-de-dato
+- escribir-valores
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que lea una altura en metros y la escriba
+    con dos decimales.
+  en: This program has a mistake. Find it and fix it so that it reads a height in metres and writes it
+    with two decimals.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int altura;\n  scanf(\"%d\", &altura);\n  printf(\"%d\\\
+    n\", altura);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int height;\n  scanf(\"%d\", &height);\n  printf(\"%d\\\
+    n\", height);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  double altura;\n  scanf(\"%lf\", &altura);\n  printf(\"\
+    %.2f\\n\", altura);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  double height;\n  scanf(\"%lf\", &height);\n  printf(\"\
+    %.2f\\n\", height);\n  return 0;\n}\n"
+casos:
+- '1.75'
+- '2'
+- '0.5'
+pistas:
+- es: ¿Qué altura tiene una persona, en metros?
+  en: How tall is a person, in metres?
+- es: Al cambiar el tipo hay que cambiar también los dos formatos.
+  en: When the type changes, both formats have to change too.
+explicacion:
+  es: 'Una altura en metros tiene decimales: la variable es `double`, se lee con `%lf` y se escribe con
+    `%.2f`.'
+  en: 'A height in metres has decimals: the variable is a `double`, it is read with `%lf` and written
+    with `%.2f`.'

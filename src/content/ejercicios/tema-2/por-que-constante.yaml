@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- constante
+enunciado:
+  es: ¿Para qué sirve escribir `#define IVA 21` en vez de poner 21 en cada sitio?
+  en: What is the use of writing `#define VAT 21` instead of putting 21 in every place?
+opciones:
+- texto:
+    es: Para que ocupe más memoria
+    en: To make it take up more memory
+  porque:
+    es: No es un objetivo, y además no lo hace.
+    en: That is not a goal, and it does not do so anyway.
+- texto:
+    es: Para cambiarlo en un solo sitio si cambia
+    en: To change it in a single place if it changes
+  correcta: true
+  porque:
+    es: El resto del programa usa el nombre.
+    en: The rest of the program uses the name.
+- texto:
+    es: Para poder cambiarlo mientras se ejecuta
+    en: To be able to change it while running
+  porque:
+    es: 'Es lo contrario: una constante no cambia.'
+    en: 'It is the opposite: a constant does not change.'
+- texto:
+    es: Porque C no permite escribir números
+    en: Because C does not allow writing numbers
+  porque:
+    es: Sí que lo permite.
+    en: It does allow it.
+pistas:
+- es: Imagina que el 21 aparece en treinta líneas.
+  en: Imagine that the 21 appears on thirty lines.
+explicacion:
+  es: Una [[constante|constante]] da nombre a un valor y lo escribe una sola vez.
+  en: A [[constante|constant]] gives a value a name and writes it only once.

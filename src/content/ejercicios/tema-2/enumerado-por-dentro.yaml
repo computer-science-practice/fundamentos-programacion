@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- tipo-enumerado
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef enum { PEQUENA, MEDIANA, GRANDE } tTalla;\n\nint main(void) {\n  tTalla\
+    \ a = GRANDE;\n  tTalla b = PEQUENA;\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef enum { SMALL, MEDIUM, LARGE } tSize;\n\nint main(void) {\n  tSize a\
+    \ = LARGE;\n  tSize b = SMALL;\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n}\n"
+pistas:
+- es: C guarda los valores de un enumerado como números, en el orden de la lista.
+  en: C stores the values of an enumerated type as numbers, in the order of the list.
+explicacion:
+  es: 'Se cuenta desde 0: `PEQUENA` es 0, `MEDIANA` es 1 y `GRANDE` es 2.'
+  en: 'Counting starts at 0: `SMALL` is 0, `MEDIUM` is 1 and `LARGE` is 2.'

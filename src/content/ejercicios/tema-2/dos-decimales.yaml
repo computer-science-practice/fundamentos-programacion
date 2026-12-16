@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- escribir-valores
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  double precio = 7.5;\n  printf(\"%.2f euros\\n\", precio);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  double price = 7.5;\n  printf(\"%.2f euros\\n\", price);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: El número que va detrás del punto dice cuántos decimales salen.
+  en: The number after the point says how many decimals come out.
+explicacion:
+  es: '`%.2f` escribe siempre dos decimales, aunque el último sea un cero.'
+  en: '`%.2f` always writes two decimals, even if the last one is a zero.'

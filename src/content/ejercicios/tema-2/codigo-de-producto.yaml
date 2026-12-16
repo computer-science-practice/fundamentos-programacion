@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- tipo-de-dato
+enunciado:
+  es: ¿Por qué no conviene guardar como entero un código de barras de 13 cifras que empieza por 0?
+  en: Why is it not a good idea to store as an integer a 13-digit bar code that starts with 0?
+opciones:
+- texto:
+    es: Porque un código tiene que ser un booleano
+    en: Because a code has to be a Boolean
+  porque:
+    es: Un booleano solo tiene dos valores.
+    en: A Boolean only has two values.
+- texto:
+    es: Se perdería el cero y no cabe en un `int`
+    en: The zero would be lost and it does not fit in an `int`
+  correcta: true
+  porque:
+    es: Como número, 0843 y 843 son lo mismo, y un `int` llega a unos 2 100 millones.
+    en: As a number, 0843 and 843 are the same, and an `int` goes up to about 2 100 million.
+- texto:
+    es: Porque tendría que ser un real
+    en: Because it would have to be a real
+  porque:
+    es: Tampoco es una cantidad con decimales, y solo se guardan unas 15 cifras.
+    en: It is not an amount with decimals either, and only about 15 digits are stored.
+- texto:
+    es: Porque en C no hay números de 13 cifras
+    en: Because there are no 13-digit numbers in C
+  porque:
+    es: 'Los hay en otros tipos, pero el problema es otro: no es una cantidad.'
+    en: 'There are, in other types, but the problem is another: it is not an amount.'
+pistas:
+- es: ¿Se hace alguna cuenta con un código de barras?
+  en: Is any calculation done with a bar code?
+explicacion:
+  es: 'Un código no es una cantidad, aunque lleve cifras: se guarda como texto, que se ve en el tema 8.'
+  en: 'A code is not an amount, even if it has digits: it is stored as text, covered in topic 8.'

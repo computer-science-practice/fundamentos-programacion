@@ -1,0 +1,35 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- leer-datos
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba el número y la letra que
+    lee, juntos, como en `7B`.
+  en: This program has a mistake. Find it and fix it so that it writes the number and the letter it reads,
+    together, as in `7B`.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  char letra;\n  scanf(\"%d\", &n);\n  scanf(\"\
+    %c\", &letra);\n  printf(\"%d%c\\n\", n, letra);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  char letter;\n  scanf(\"%d\", &n);\n  scanf(\"\
+    %c\", &letter);\n  printf(\"%d%c\\n\", n, letter);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  char letra;\n  scanf(\"%d\", &n);\n  scanf(\"\
+    \ %c\", &letra);\n  printf(\"%d%c\\n\", n, letra);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  char letter;\n  scanf(\"%d\", &n);\n  scanf(\"\
+    \ %c\", &letter);\n  printf(\"%d%c\\n\", n, letter);\n  return 0;\n}\n"
+casos:
+- '7
+
+  B'
+- 12 x
+pistas:
+- es: ¿Qué hay en la entrada justo detrás del número?
+  en: What is in the input right after the number?
+- es: '`%c` no se salta nada por su cuenta.'
+  en: '`%c` skips nothing by itself.'
+explicacion:
+  es: '`%c` lee el primer carácter que encuentra, que es el salto de línea. Con un espacio delante, `"
+    %c"`, se salta los espacios y los saltos.'
+  en: '`%c` reads the first character it finds, which is the line break. With a space in front, `" %c"`,
+    it skips spaces and line breaks.'

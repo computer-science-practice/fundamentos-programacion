@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- escribir-valores
+enunciado:
+  es: '`x` es un `double` que vale 4.678. Después de `printf("%.1f", x);`, ¿cuánto vale `x`?'
+  en: '`x` is a `double` whose value is 4.678. After `printf("%.1f", x);`, what is the value of `x`?'
+opciones:
+- texto:
+    es: Vale 4.6
+    en: It is 4.6
+  porque:
+    es: Ni cambia ni se cortan los decimales.
+    en: It does not change, nor are the decimals cut off.
+- texto:
+    es: Vale 4
+    en: It is 4
+  porque:
+    es: Eso pasaría al guardarla en un `int`.
+    en: That would happen when storing it in an `int`.
+- texto:
+    es: Vale 4.7
+    en: It is 4.7
+  porque:
+    es: Eso es lo que sale en la pantalla.
+    en: That is what appears on the screen.
+- texto:
+    es: Sigue valiendo 4.678
+    en: It is still 4.678
+  correcta: true
+  porque:
+    es: '`printf` solo escribe: no cambia la variable.'
+    en: '`printf` only writes: it does not change the variable.'
+pistas:
+- es: ¿Hay alguna asignación?
+  en: Is there any assignment?
+explicacion:
+  es: Una variable solo cambia con una [[asignacion|asignación]] o al leer un dato.
+  en: A variable only changes with an [[asignacion|assignment]] or when data is read.

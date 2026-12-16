@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: media
+conceptos:
+- limites-de-los-tipos
+- escribir-valores
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  char letra = 'B';\n  printf(\"%c %d\\n\", letra, letra);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  char letter = 'B';\n  printf(\"%c %d\\n\", letter, letter);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: El código de `'A'` es 65 y las letras van seguidas.
+  en: The code of `'A'` is 65 and the letters follow one another.
+explicacion:
+  es: 'Un `char` guarda un número. Con `%c` se ve la letra y con `%d`, su código: el de la B es 66.'
+  en: 'A `char` stores a number. With `%c` you see the letter and with `%d`, its code: that of B is 66.'

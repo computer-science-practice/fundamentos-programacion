@@ -1,0 +1,27 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- declaracion
+- escribir-valores
+enunciado:
+  es: Completa el programa para que escriba `Planta 3`.
+  en: Complete the program so that it writes `Floor 3`.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  ____ planta;\n  planta = 3;\n  printf(\"Planta ____\\\
+    n\", planta);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  ____ floor;\n  floor = 3;\n  printf(\"Floor ____\\n\"\
+    , floor);\n  return 0;\n}\n"
+huecos:
+  es:
+  - int
+  - '%d'
+  en:
+  - int
+  - '%d'
+pistas:
+- es: ¿Qué clase de número es 3?
+  en: What kind of number is 3?
+explicacion:
+  es: '3 es un entero: se declara con `int` y se escribe con `%d`.'
+  en: '3 is an integer: it is declared with `int` and written with `%d`.'

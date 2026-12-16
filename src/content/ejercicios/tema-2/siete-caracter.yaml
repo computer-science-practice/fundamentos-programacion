@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipo-de-dato
+enunciado:
+  es: ¿Qué diferencia hay entre `7` y `'7'`?
+  en: What is the difference between `7` and `'7'`?
+opciones:
+- texto:
+    es: El segundo es un texto de una letra
+    en: The second is a text with one letter
+  porque:
+    es: Los textos llevan comillas dobles.
+    en: Texts take double quotes.
+- texto:
+    es: El segundo está mal escrito
+    en: The second is written wrongly
+  porque:
+    es: Es un carácter correcto.
+    en: It is a correct character.
+- texto:
+    es: El primero es un número y el segundo, un carácter
+    en: The first is a number and the second, a character
+  correcta: true
+  porque:
+    es: Las comillas simples indican un carácter.
+    en: Single quotes mark a character.
+- texto:
+    es: 'Ninguna: se puede usar uno u otro'
+    en: 'None: either can be used'
+  porque:
+    es: Son de tipos distintos.
+    en: They are of different types.
+pistas:
+- es: Fíjate en las comillas.
+  en: Look at the quotes.
+explicacion:
+  es: Un carácter va entre comillas simples. `'7'` es el dibujo de una cifra, no una cantidad.
+  en: A character goes between single quotes. `'7'` is the symbol of a digit, not an amount.

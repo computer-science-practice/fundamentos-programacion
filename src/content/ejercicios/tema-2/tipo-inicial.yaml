@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipo-de-dato
+enunciado:
+  es: ¿Qué tipo de datos conviene para guardar la inicial de un nombre?
+  en: Which data type is best for storing the initial of a name?
+opciones:
+- texto:
+    es: Entero
+    en: Integer
+  porque:
+    es: No es una cantidad que se cuente.
+    en: It is not an amount that is counted.
+- texto:
+    es: Real
+    en: Real
+  porque:
+    es: No es una cantidad con decimales.
+    en: It is not an amount with decimals.
+- texto:
+    es: Carácter
+    en: Character
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Booleano
+    en: Boolean
+  porque:
+    es: Puede tomar más de dos valores.
+    en: It can take more than two values.
+pistas:
+- es: Piensa en los valores que pueden aparecer.
+  en: Think about the values that can appear.
+explicacion:
+  es: Es una sola letra.
+  en: It is a single letter.

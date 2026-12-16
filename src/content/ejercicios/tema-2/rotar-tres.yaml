@@ -1,0 +1,39 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- asignacion
+- tabla-de-seguimiento
+enunciado:
+  es: Completa el programa para que el valor de `a` pase a `b`, el de `b` a `c` y el de `c` a `a`.
+  en: Complete the program so that the value of `a` goes to `b`, that of `b` to `c` and that of `c` to
+    `a`.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int a, b, c, aux;\n  scanf(\"%d\", &a);\n  scanf(\"%d\"\
+    , &b);\n  scanf(\"%d\", &c);\n  aux = ____;\n  ____ = b;\n  b = ____;\n  a = ____;\n  printf(\"%d\
+    \ %d %d\\n\", a, b, c);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int a, b, c, temp;\n  scanf(\"%d\", &a);\n  scanf(\"\
+    %d\", &b);\n  scanf(\"%d\", &c);\n  temp = ____;\n  ____ = b;\n  b = ____;\n  a = ____;\n  printf(\"\
+    %d %d %d\\n\", a, b, c);\n  return 0;\n}\n"
+huecos:
+  es:
+  - c
+  - c
+  - a
+  - aux
+  en:
+  - c
+  - c
+  - a
+  - temp
+casos:
+- 1 2 3
+- 7 7 5
+pistas:
+- es: La segunda asignación machaca una variable. ¿Cuál hay que guardar antes?
+  en: The second assignment overwrites a variable. Which one must be saved first?
+explicacion:
+  es: 'Se guarda `c`, que es la primera que se pierde. Después se copia en orden: `b` en `c`, `a` en `b`
+    y lo guardado en `a`.'
+  en: '`c` is saved, as it is the first to be lost. Then you copy in order: `b` into `c`, `a` into `b`,
+    and the saved value into `a`.'

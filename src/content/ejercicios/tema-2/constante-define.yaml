@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- constante
+- escribir-valores
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#define ASIENTOS 30\n#define PUERTAS 2\n\nint main(void) {\n  printf(\"%d asientos\\\
+    n\", ASIENTOS);\n  printf(\"%d puertas\\n\", PUERTAS);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#define SEATS 30\n#define DOORS 2\n\nint main(void) {\n  printf(\"%d seats\\\
+    n\", SEATS);\n  printf(\"%d doors\\n\", DOORS);\n  return 0;\n}\n"
+pistas:
+- es: Cambia cada nombre en mayúsculas por su valor.
+  en: Replace each name in capitals by its value.
+explicacion:
+  es: Antes de compilar, cada [[constante|constante]] se cambia por su valor. Lo que está entre comillas
+    no se toca.
+  en: Before compiling, each [[constante|constant]] is replaced by its value. What is inside the quotes
+    is not touched.

@@ -1,0 +1,27 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- leer-datos
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba la edad que lee.
+  en: This program has a mistake. Find it and fix it so that it writes the age it reads.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int edad;\n  scanf(\"%d\", edad);\n  printf(\"%d\\n\"\
+    , edad);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int age;\n  scanf(\"%d\", age);\n  printf(\"%d\\n\",\
+    \ age);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int edad;\n  scanf(\"%d\", &edad);\n  printf(\"%d\\n\"\
+    , edad);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int age;\n  scanf(\"%d\", &age);\n  printf(\"%d\\n\"\
+    , age);\n  return 0;\n}\n"
+casos:
+- '31'
+- '8'
+pistas:
+- es: 'Compara la lectura y la escritura: ¿en cuál falta algo?'
+  en: 'Compare the reading and the writing: which one is missing something?'
+explicacion:
+  es: '`scanf` necesita `&edad` para saber dónde guardar el dato.'
+  en: '`scanf` needs `&age` to know where to store the data.'

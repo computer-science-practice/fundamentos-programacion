@@ -1,0 +1,24 @@
+tipo: salida
+dificultad: media
+conceptos:
+- asignacion
+- tabla-de-seguimiento
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    a, b, c: integer;\n  end var\n  a := 7;\n  b := 3;\n  a := b;\n  c\
+    \ := a;\n  b := c;\n  writeInteger(a);\n  writeString(\" \");\n  writeInteger(b);\n  writeString(\"\
+    \ \");\n  writeInteger(c);\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    a, b, c: integer;\n  end var\n  a := 7;\n  b := 3;\n  a := b;\n  c :=\
+    \ a;\n  b := c;\n  writeInteger(a);\n  writeString(\" \");\n  writeInteger(b);\n  writeString(\" \"\
+    );\n  writeInteger(c);\n  writeString(\"\\n\");\nend algorithm\n"
+pistas:
+- es: Lleva en un papel el valor de cada variable, línea a línea.
+  en: Keep the value of each variable on paper, line by line.
+- es: Cada línea cambia solo la variable de la izquierda.
+  en: Each line changes only the variable on the left.
+explicacion:
+  es: Con la [[tabla-de-seguimiento|tabla de seguimiento]], al final queda `a` = 3, `b` = 3, `c` = 3.
+  en: With the [[tabla-de-seguimiento|trace table]], at the end `a` = 3, `b` = 3, `c` = 3.

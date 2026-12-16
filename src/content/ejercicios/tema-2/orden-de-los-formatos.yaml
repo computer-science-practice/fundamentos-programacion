@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- escribir-valores
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int dia = 14, mes = 2;\n  printf(\"%d/%d\\n\", dia, mes);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int day = 14, month = 2;\n  printf(\"%d/%d\\n\", day,\
+    \ month);\n  return 0;\n}\n"
+pistas:
+- es: Los valores se colocan en el orden en que están detrás del texto.
+  en: The values are placed in the order in which they come after the text.
+explicacion:
+  es: El primer `%d` recibe el primer valor y el segundo, el segundo. La barra `/` sale tal cual.
+  en: The first `%d` gets the first value and the second gets the second. The `/` comes out as it is.

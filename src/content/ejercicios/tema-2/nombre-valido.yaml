@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- identificador
+enunciado:
+  es: ¿Cuál de estos nombres vale para una variable en C?
+  en: Which of these names is valid for a variable in C?
+opciones:
+- texto:
+    es: El nombre `nota_2`
+    en: The name `mark_2`
+  correcta: true
+  porque:
+    es: Letras, un guion bajo y una cifra que no va al principio.
+    en: Letters, an underscore and a digit that is not at the start.
+- texto:
+    es: El nombre `2nota`
+    en: The name `2mark`
+  porque:
+    es: No puede empezar por una cifra.
+    en: It cannot start with a digit.
+- texto:
+    es: El nombre `nota media`
+    en: The name `average mark`
+  porque:
+    es: No puede llevar espacios.
+    en: It cannot have spaces.
+- texto:
+    es: El nombre `return`
+    en: The name `return`
+  porque:
+    es: Es una palabra del lenguaje.
+    en: It is a word of the language.
+pistas:
+- es: Repasa qué caracteres valen y cuál puede ser el primero.
+  en: Go over which characters are allowed and which can come first.
+explicacion:
+  es: Un [[identificador|identificador]] lleva letras sin tilde, cifras y `_`, y no empieza por una cifra.
+  en: An [[identificador|identifier]] has unaccented letters, digits and `_`, and does not start with
+    a digit.

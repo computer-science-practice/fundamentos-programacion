@@ -1,0 +1,27 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- declaracion
+- asignacion
+enunciado:
+  es: Completa el algoritmo para que escriba `2.5`.
+  en: Complete the algorithm so that it writes `2.5`.
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    peso: ____;\n  end var\n  peso ____ 2.5;\n  writeReal(peso);\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    weight: ____;\n  end var\n  weight ____ 2.5;\n  writeReal(weight);\n\
+    \  writeString(\"\\n\");\nend algorithm\n"
+huecos:
+  es:
+  - real
+  - :=
+  en:
+  - real
+  - :=
+pistas:
+- es: Un hueco es un tipo y el otro, el signo de la asignación.
+  en: One gap is a type and the other, the assignment sign.
+explicacion:
+  es: '2.5 tiene decimales: es `real`. En pseudocódigo se asigna con `:=`.'
+  en: '2.5 has decimals: it is `real`. In pseudocode you assign with `:=`.'

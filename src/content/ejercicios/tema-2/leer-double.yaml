@@ -1,0 +1,31 @@
+tipo: completar
+dificultad: media
+conceptos:
+- leer-datos
+- escribir-valores
+enunciado:
+  es: Completa el programa para que lea un precio y lo escriba con dos decimales.
+  en: Complete the program so that it reads a price and writes it with two decimals.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  double precio;\n  scanf(\"____\", &precio);\n  printf(\"\
+    ____\\n\", precio);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  double price;\n  scanf(\"____\", &price);\n  printf(\"\
+    ____\\n\", price);\n  return 0;\n}\n"
+huecos:
+  es:
+  - '%lf'
+  - '%.2f'
+  en:
+  - '%lf'
+  - '%.2f'
+casos:
+- '3.5'
+- '12'
+- '0.126'
+pistas:
+- es: Para un `double`, leer y escribir no llevan el mismo formato.
+  en: For a `double`, reading and writing do not take the same format.
+explicacion:
+  es: Un `double` se lee con `%lf`. Para dos decimales se escribe con `%.2f`.
+  en: A `double` is read with `%lf`. For two decimals you write with `%.2f`.

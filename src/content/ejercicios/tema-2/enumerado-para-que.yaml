@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- tipo-enumerado
+enunciado:
+  es: ¿Para cuál de estos datos va mejor un tipo enumerado?
+  en: For which of these pieces of data is an enumerated type best?
+opciones:
+- texto:
+    es: El número de cartas de la mesa
+    en: The number of cards on the table
+  porque:
+    es: 'Es una cantidad: un entero.'
+    en: 'It is an amount: an integer.'
+- texto:
+    es: 'El palo de una carta: oros, copas, espadas o bastos'
+    en: 'The suit of a card: hearts, spades, diamonds or clubs'
+  correcta: true
+  porque:
+    es: Son pocos valores, fijos y con nombre.
+    en: They are few, fixed values with names.
+- texto:
+    es: El dinero que hay en juego
+    en: The money at stake
+  porque:
+    es: Es una cantidad con decimales.
+    en: It is an amount with decimals.
+- texto:
+    es: Si la partida ha terminado
+    en: Whether the game is over
+  porque:
+    es: Con dos valores basta un booleano.
+    en: With two values a Boolean is enough.
+pistas:
+- es: Busca una lista corta de valores con nombre.
+  en: Look for a short list of values with names.
+explicacion:
+  es: Un [[tipo-enumerado|tipo enumerado]] se define con la lista de sus valores.
+  en: An [[tipo-enumerado|enumerated type]] is defined by the list of its values.

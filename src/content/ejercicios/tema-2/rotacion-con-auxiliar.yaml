@@ -1,0 +1,27 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- asignacion
+- tabla-de-seguimiento
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    a, b, c, d: integer;\n  end var\n  a := 4;\n  b := 6;\n  c := 9;\n\
+    \  d := c;\n  c := b;\n  b := a;\n  a := d;\n  writeInteger(a);\n  writeString(\" \");\n  writeInteger(b);\n\
+    \  writeString(\" \");\n  writeInteger(c);\n  writeString(\" \");\n  writeInteger(d);\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    a, b, c, d: integer;\n  end var\n  a := 4;\n  b := 6;\n  c := 9;\n \
+    \ d := c;\n  c := b;\n  b := a;\n  a := d;\n  writeInteger(a);\n  writeString(\" \");\n  writeInteger(b);\n\
+    \  writeString(\" \");\n  writeInteger(c);\n  writeString(\" \");\n  writeInteger(d);\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+pistas:
+- es: Lleva en un papel el valor de cada variable, línea a línea.
+  en: Keep the value of each variable on paper, line by line.
+- es: Cada línea cambia solo la variable de la izquierda.
+  en: Each line changes only the variable on the left.
+explicacion:
+  es: Con la [[tabla-de-seguimiento|tabla de seguimiento]], al final queda `a` = 9, `b` = 4, `c` = 6,
+    `d` = 9.
+  en: With the [[tabla-de-seguimiento|trace table]], at the end `a` = 9, `b` = 4, `c` = 6, `d` = 9.

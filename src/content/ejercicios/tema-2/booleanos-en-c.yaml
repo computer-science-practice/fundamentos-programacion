@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: media
+conceptos:
+- tipo-de-dato
+- escribir-valores
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nint main(void) {\n  bool abierto = true;\n  bool lleno\
+    \ = false;\n  printf(\"%d%d\\n\", abierto, lleno);\n  lleno = abierto;\n  printf(\"%d%d\\n\", abierto,\
+    \ lleno);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nint main(void) {\n  bool open = true;\n  bool full\
+    \ = false;\n  printf(\"%d%d\\n\", open, full);\n  full = open;\n  printf(\"%d%d\\n\", open, full);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: ¿Cómo escribe C un valor verdadero con `%d`?
+  en: How does C write a true value with `%d`?
+explicacion:
+  es: Con `%d`, `true` sale como 1 y `false` como 0. Después de la copia, los dos son verdaderos.
+  en: With `%d`, `true` comes out as 1 and `false` as 0. After the copy, both are true.

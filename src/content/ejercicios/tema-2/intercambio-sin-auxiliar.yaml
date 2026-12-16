@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asignacion
+- tabla-de-seguimiento
+enunciado:
+  es: '`a` vale 3 y `b` vale 8. ¿Cuánto valen después de `a = b;` y `b = a;`?'
+  en: '`a` is 3 and `b` is 8. What are their values after `a = b;` and `b = a;`?'
+opciones:
+- texto:
+    es: Las dos valen 3
+    en: Both are 3
+  porque:
+    es: La primera que cambia es `a`, que recibe el 8.
+    en: The first to change is `a`, which receives the 8.
+- texto:
+    es: '`a` vale 8 y `b` vale 3'
+    en: '`a` is 8 and `b` is 3'
+  porque:
+    es: Para eso hace falta una tercera variable.
+    en: That takes a third variable.
+- texto:
+    es: '`a` vale 3 y `b` vale 8'
+    en: '`a` is 3 and `b` is 8'
+  porque:
+    es: Las asignaciones sí hacen algo.
+    en: The assignments do something.
+- texto:
+    es: Las dos valen 8
+    en: Both are 8
+  correcta: true
+  porque:
+    es: La primera línea borra el 3 antes de haberlo guardado.
+    en: The first line erases the 3 before it has been saved.
+pistas:
+- es: Escribe los valores después de la primera línea y olvida los de antes.
+  en: Write the values after the first line and forget the earlier ones.
+explicacion:
+  es: Después de `a = b`, el 3 ya no está en ningún sitio.
+  en: After `a = b`, the 3 is no longer anywhere.

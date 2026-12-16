@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- leer-datos
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    a, b: integer;\n  end var\n  a := readInteger();\n  b := readInteger();\n\
+    \  writeInteger(b);\n  writeString(\"-\");\n  writeInteger(a);\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    a, b: integer;\n  end var\n  a := readInteger();\n  b := readInteger();\n\
+    \  writeInteger(b);\n  writeString(\"-\");\n  writeInteger(a);\n  writeString(\"\\n\");\nend algorithm\n"
+entrada: 8 5
+pistas:
+- es: El primer dato va a la variable de la primera lectura.
+  en: The first piece of data goes to the variable of the first reading.
+explicacion:
+  es: '`a` se queda con el 8 y `b` con el 5. Después se escribe primero `b`.'
+  en: '`a` gets the 8 and `b` the 5. Then `b` is written first.'

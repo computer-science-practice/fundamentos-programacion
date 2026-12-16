@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipo-enumerado
+- tipo-de-dato
+enunciado:
+  es: Con `typedef enum { BAJO, MEDIO, ALTO } tNivel;` y `tNivel n;`, ¿qué asignación es correcta?
+  en: With `typedef enum { LOW, MEDIUM, HIGH } tLevel;` and `tLevel n;`, which assignment is correct?
+opciones:
+- texto:
+    es: La asignación `tNivel = MEDIO;`
+    en: The assignment `tLevel = MEDIUM;`
+  porque:
+    es: '`tNivel` es el tipo, no la variable.'
+    en: '`tLevel` is the type, not the variable.'
+- texto:
+    es: La asignación `n = 'MEDIO';`
+    en: The assignment `n = 'MEDIUM';`
+  porque:
+    es: Las comillas simples son para un solo carácter.
+    en: Single quotes are for a single character.
+- texto:
+    es: La asignación `n = MEDIO;`
+    en: The assignment `n = MEDIUM;`
+  correcta: true
+  porque:
+    es: Es uno de los valores del tipo, con su nombre.
+    en: It is one of the values of the type, with its name.
+- texto:
+    es: La asignación `n = "MEDIO";`
+    en: The assignment `n = "MEDIUM";`
+  porque:
+    es: Con comillas es un texto.
+    en: With quotes it is a text.
+pistas:
+- es: Los valores de un enumerado son nombres.
+  en: The values of an enumerated type are names.
+explicacion:
+  es: Se asigna a la variable, y el valor va sin comillas.
+  en: You assign to the variable, and the value has no quotes.

@@ -1,0 +1,29 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- leer-datos
+enunciado:
+  es: Completa el programa para que lea un entero y lo escriba.
+  en: Complete the program so that it reads an integer and writes it.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"____\", ____);\n  printf(\"%d\\n\"\
+    , n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"____\", ____);\n  printf(\"%d\\n\"\
+    , n);\n  return 0;\n}\n"
+huecos:
+  es:
+  - '%d'
+  - '&n'
+  en:
+  - '%d'
+  - '&n'
+casos:
+- '12'
+- '-4'
+pistas:
+- es: '`scanf` necesita saber el tipo y dónde guardar el dato.'
+  en: '`scanf` needs to know the type and where to store the data.'
+explicacion:
+  es: El formato de un entero es `%d`, y delante de la variable va `&`.
+  en: The format for an integer is `%d`, and `&` goes before the variable.

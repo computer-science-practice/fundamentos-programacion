@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- escribir-valores
+enunciado:
+  es: ¿Qué falla en `printf("%d y %d\n", a);`?
+  en: What is wrong with `printf("%d and %d\n", a);`?
+opciones:
+- texto:
+    es: Falta el `&` delante de `a`
+    en: The `&` before `a` is missing
+  porque:
+    es: Eso es en `scanf`.
+    en: That is for `scanf`.
+- texto:
+    es: 'Falta un valor: hay dos formatos y uno solo detrás'
+    en: 'A value is missing: there are two formats and only one after them'
+  correcta: true
+  porque:
+    es: Cada formato necesita su valor.
+    en: Each format needs its value.
+- texto:
+    es: Sobra el `\n`
+    en: The `\n` should not be there
+  porque:
+    es: Solo salta de línea.
+    en: It just moves to a new line.
+- texto:
+    es: 'Nada: escribe `a` dos veces'
+    en: 'Nothing: it writes `a` twice'
+  porque:
+    es: '`printf` no repite valores.'
+    en: '`printf` does not repeat values.'
+pistas:
+- es: Cuenta los `%d` y cuenta los valores.
+  en: Count the `%d` and count the values.
+explicacion:
+  es: Tiene que haber tantos valores como formatos. Si falta uno, C no dice qué sale.
+  en: There must be as many values as formats. If one is missing, C does not say what comes out.

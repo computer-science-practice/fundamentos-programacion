@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- limites-de-los-tipos
+enunciado:
+  es: Un programa guarda en un `int` de 32 bits una cantidad de 3 000 millones. ¿Qué se puede esperar?
+  en: A program stores an amount of 3 000 million in a 32-bit `int`. What can be expected?
+opciones:
+- texto:
+    es: Que se guarde bien, porque es entero
+    en: That it is stored properly, because it is an integer
+  porque:
+    es: Es entero, pero demasiado grande.
+    en: It is an integer, but too large.
+- texto:
+    es: Que el `int` crezca para que quepa
+    en: That the `int` grows to make it fit
+  porque:
+    es: El tamaño de una variable es fijo.
+    en: The size of a variable is fixed.
+- texto:
+    es: Que se redondee a millones
+    en: That it is rounded to millions
+  porque:
+    es: 'Un entero no pierde precisión así: o cabe o no cabe.'
+    en: 'An integer does not lose precision that way: it either fits or it does not.'
+- texto:
+    es: 'Un valor equivocado: no cabe en un `int`'
+    en: 'A wrong value: it does not fit in an `int`'
+  correcta: true
+  porque:
+    es: El mayor es 2 147 483 647.
+    en: The largest is 2 147 483 647.
+pistas:
+- es: Recuerda hasta dónde llega un `int`.
+  en: Remember how far an `int` goes.
+explicacion:
+  es: Pasa los [[limites-de-los-tipos|límites del tipo]].
+  en: It goes past the [[limites-de-los-tipos|limits of the type]].

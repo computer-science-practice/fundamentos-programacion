@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- asignacion
+- variable
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  n = 4;\n  n = 9;\n  printf(\"%d\\n\", n);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  n = 4;\n  n = 9;\n  printf(\"%d\\n\", n);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: ¿Cuántos valores caben a la vez en `n`?
+  en: How many values fit in `n` at the same time?
+explicacion:
+  es: 'La segunda [[asignacion|asignación]] borra el 4: en una variable solo cabe un valor.'
+  en: 'The second [[asignacion|assignment]] erases the 4: only one value fits in a variable.'

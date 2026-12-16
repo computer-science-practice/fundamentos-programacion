@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- asignacion
+- tipo-de-dato
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  double x = 2.75;\n  int n;\n  n = x;\n  x = n;\n  printf(\"\
+    %d %.2f\\n\", n, x);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  double x = 2.75;\n  int n;\n  n = x;\n  x = n;\n  printf(\"\
+    %d %.2f\\n\", n, x);\n  return 0;\n}\n"
+pistas:
+- es: Cuando un valor pasa por un `int`, ¿puede recuperar lo que ha perdido?
+  en: When a value goes through an `int`, can it recover what it has lost?
+explicacion:
+  es: '`n` se queda con 2. Al copiarlo de vuelta, `x` recibe un 2, no el 2.75 de antes: los decimales
+    ya se habían perdido.'
+  en: '`n` keeps 2. When it is copied back, `x` receives a 2, not the earlier 2.75: the decimals had already
+    been lost.'

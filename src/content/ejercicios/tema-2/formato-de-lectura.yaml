@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-datos
+enunciado:
+  es: '`x` es un `double`. ¿Qué instrucción lee su valor?'
+  en: '`x` is a `double`. Which instruction reads its value?'
+opciones:
+- texto:
+    es: La instrucción `scanf("%d", &x);`
+    en: The instruction `scanf("%d", &x);`
+  porque:
+    es: '`%d` es para enteros.'
+    en: '`%d` is for integers.'
+- texto:
+    es: La instrucción `scanf("%f", &x);`
+    en: The instruction `scanf("%f", &x);`
+  porque:
+    es: '`%f` lee un `float`.'
+    en: '`%f` reads a `float`.'
+- texto:
+    es: La instrucción `scanf("%lf", x);`
+    en: The instruction `scanf("%lf", x);`
+  porque:
+    es: Falta el `&`.
+    en: The `&` is missing.
+- texto:
+    es: La instrucción `scanf("%lf", &x);`
+    en: The instruction `scanf("%lf", &x);`
+  correcta: true
+  porque:
+    es: '`%lf` es el formato de lectura de un `double`, y el `&` dice dónde guardarlo.'
+    en: '`%lf` is the reading format for a `double`, and the `&` says where to store it.'
+pistas:
+- es: Al escribir, `%f` vale para los dos tipos de real. ¿Y al leer?
+  en: When writing, `%f` works for both types of real. And when reading?
+explicacion:
+  es: 'Al leer hay que distinguir: `%f` para `float` y `%lf` para `double`.'
+  en: 'When reading you must tell them apart: `%f` for `float` and `%lf` for `double`.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipo-de-dato
+enunciado:
+  es: ¿Qué tipo de datos conviene para guardar la temperatura corporal, como 36,7 grados?
+  en: Which data type is best for storing a body temperature, such as 36,7 degrees?
+opciones:
+- texto:
+    es: Entero
+    en: Integer
+  porque:
+    es: No es una cantidad que se cuente.
+    en: It is not an amount that is counted.
+- texto:
+    es: Real
+    en: Real
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Carácter
+    en: Character
+  porque:
+    es: No es una sola letra o signo.
+    en: It is not a single letter or sign.
+- texto:
+    es: Booleano
+    en: Boolean
+  porque:
+    es: Puede tomar más de dos valores.
+    en: It can take more than two values.
+pistas:
+- es: Piensa en los valores que pueden aparecer.
+  en: Think about the values that can appear.
+explicacion:
+  es: 'Los decimales importan: 36,2 y 36,9 no son lo mismo.'
+  en: 'The decimals matter: 36,2 and 36,9 are not the same.'

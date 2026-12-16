@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leer-datos
+enunciado:
+  es: La entrada es `20 A`. Con `int n; char c;`, ¿qué instrucciones guardan 20 en `n` y la letra en `c`?
+  en: The input is `20 A`. With `int n; char c;`, which instructions store 20 in `n` and the letter in
+    `c`?
+opciones:
+- texto:
+    es: Primero `scanf("%d", &n);` y después `scanf("%c", &c);`
+    en: First `scanf("%d", &n);` and then `scanf("%c", &c);`
+  porque:
+    es: '`c` se quedaría con el espacio que hay entre los dos.'
+    en: '`c` would get the space between them.'
+- texto:
+    es: Primero `scanf("%d", &n);` y después `scanf(" %c", &c);`
+    en: First `scanf("%d", &n);` and then `scanf(" %c", &c);`
+  correcta: true
+  porque:
+    es: El espacio delante de `%c` se salta el de la entrada.
+    en: The space before `%c` skips the one in the input.
+- texto:
+    es: Primero `scanf("%d", n);` y después `scanf(" %c", c);`
+    en: First `scanf("%d", n);` and then `scanf(" %c", c);`
+  porque:
+    es: Falta el `&` en las dos.
+    en: The `&` is missing in both.
+- texto:
+    es: Primero `scanf(" %c", &c);` y después `scanf("%d", &n);`
+    en: First `scanf(" %c", &c);` and then `scanf("%d", &n);`
+  porque:
+    es: '`c` se quedaría con el `2`, y `n`, con el 0.'
+    en: '`c` would get the `2`, and `n`, the 0.'
+pistas:
+- es: Sigue la entrada carácter a carácter.
+  en: Follow the input character by character.
+explicacion:
+  es: Los datos se leen en el orden en que están, y `%c` no se salta los espacios si no se le dice.
+  en: Data is read in the order in which it comes, and `%c` does not skip spaces unless it is told to.
