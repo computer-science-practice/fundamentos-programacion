@@ -13,3 +13,4 @@ dices qué muestra un programa o rellenas sus huecos, y se ejecuta para corregir
 
 1. [Del problema al programa](tema-1/) · [examen](tema-1/examen/)
 2. [Variables y tipos de datos](tema-2/) · [examen](tema-2/examen/)
+3. [Expresiones](tema-3/) · [examen](tema-3/examen/)

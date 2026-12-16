@@ -13,3 +13,4 @@ you say what a program shows or fill in its gaps, and it is run to check your an
 
 1. [From problem to program](tema-1/) · [exam](tema-1/examen/)
 2. [Variables and data types](tema-2/) · [exam](tema-2/examen/)
+3. [Expressions](tema-3/) · [exam](tema-3/examen/)
