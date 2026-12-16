@@ -1,0 +1,36 @@
+tipo: completar
+dificultad: media
+conceptos:
+- switch
+enunciado:
+  es: Completa el programa para que sume o reste según el signo que lee. Con otro signo, que escriba 0.
+  en: Complete the program so that it adds or subtracts depending on the sign it reads. With any other
+    sign, it writes 0.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  char op;\n  int a, b, r;\n  scanf(\"%d %c %d\", &a, &op,\
+    \ &b);\n  switch (____) {\n    case '+':\n      r = a + b;\n      ____;\n    case '-':\n      r =\
+    \ a - b;\n      break;\n    ____:\n      r = 0;\n  }\n  printf(\"%d\\n\", r);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  char op;\n  int a, b, r;\n  scanf(\"%d %c %d\", &a, &op,\
+    \ &b);\n  switch (____) {\n    case '+':\n      r = a + b;\n      ____;\n    case '-':\n      r =\
+    \ a - b;\n      break;\n    ____:\n      r = 0;\n  }\n  printf(\"%d\\n\", r);\n  return 0;\n}\n"
+huecos:
+  es:
+  - op
+  - break
+  - default
+  en:
+  - op
+  - break
+  - default
+casos:
+- 8 + 4
+- 8 - 4
+- 8 x 4
+pistas:
+- es: ¿De qué depende lo que se hace? ¿Cómo se sale de un caso?
+  en: What does the action depend on? How do you leave a case?
+explicacion:
+  es: Se elige por `op`; `break` evita seguir por la resta, y `default` recoge todo lo demás.
+  en: The choice is by `op`; `break` prevents carrying on into the subtraction, and `default` takes everything
+    else.

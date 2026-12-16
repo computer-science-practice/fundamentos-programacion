@@ -1,0 +1,24 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- elegir-entre-varios
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int altura;\n  scanf(\"%d\", &altura);\n  if (altura\
+    \ < 160) {\n    printf(\"S\\n\");\n  } else if (altura < 175) {\n    printf(\"M\\n\");\n  } else if\
+    \ (altura < 190) {\n    printf(\"L\\n\");\n  } else {\n    printf(\"XL\\n\");\n  }\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int height;\n  scanf(\"%d\", &height);\n  if (height\
+    \ < 160) {\n    printf(\"S\\n\");\n  } else if (height < 175) {\n    printf(\"M\\n\");\n  } else if\
+    \ (height < 190) {\n    printf(\"L\\n\");\n  } else {\n    printf(\"XL\\n\");\n  }\n  return 0;\n\
+    }\n"
+entrada: '175'
+pistas:
+- es: Ve de arriba abajo hasta la primera que se cumpla.
+  en: Go from top to bottom until the first one that holds.
+explicacion:
+  es: 175 no es menor que 160 ni que 175, pero sí que 190.
+  en: 175 is not less than 160 or than 175, but it is less than 190.

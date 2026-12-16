@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: media
+conceptos:
+- condicional
+- elegir-entre-varios
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n = 12;\n  if (n > 10) {\n    printf(\"A\");\n  }\n\
+    \  if (n > 5) {\n    printf(\"B\");\n  }\n  if (n > 20) {\n    printf(\"C\");\n  }\n  printf(\"\\\
+    n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n = 12;\n  if (n > 10) {\n    printf(\"A\");\n  }\n\
+    \  if (n > 5) {\n    printf(\"B\");\n  }\n  if (n > 20) {\n    printf(\"C\");\n  }\n  printf(\"\\\
+    n\");\n  return 0;\n}\n"
+pistas:
+- es: No hay ningún `else`.
+  en: There is no `else`.
+explicacion:
+  es: 'Son tres condicionales separados y se miran todos: se cumplen los dos primeros.'
+  en: 'They are three separate conditionals and all are checked: the first two hold.'

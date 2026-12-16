@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- condicional-doble
+enunciado:
+  es: ¿Qué está mal en `if (n > 0) { … } else (n <= 0) { … }`?
+  en: What is wrong with `if (n > 0) { … } else (n <= 0) { … }`?
+opciones:
+- texto:
+    es: Falta un `;` antes de `else`
+    en: A `;` is missing before `else`
+  porque:
+    es: Ahí no va ningún `;`.
+    en: No `;` goes there.
+- texto:
+    es: '`else` no lleva condición'
+    en: '`else` takes no condition'
+  correcta: true
+  porque:
+    es: Ya se sabe que `n > 0` es falso.
+    en: It is already known that `n > 0` is false.
+- texto:
+    es: Nada, está bien
+    en: Nothing, it is fine
+  porque:
+    es: No compila.
+    en: It does not compile.
+- texto:
+    es: Hay que escribir `n < 0`
+    en: It must say `n < 0`
+  porque:
+    es: Sigue sobrando la condición.
+    en: The condition is still unnecessary.
+pistas:
+- es: ¿Qué se sabe ya al llegar a `else`?
+  en: What is already known on reaching `else`?
+explicacion:
+  es: Si hiciera falta otra condición sería `else if (…)`. Aquí sobra, porque es justo la contraria.
+  en: If another condition were needed it would be `else if (…)`. Here it is unnecessary, because it is
+    exactly the opposite.

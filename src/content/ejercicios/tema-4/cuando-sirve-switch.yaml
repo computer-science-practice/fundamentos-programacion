@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- switch
+enunciado:
+  es: ¿Cuál de estas elecciones se puede hacer con un `switch`?
+  en: Which of these choices can be made with a `switch`?
+opciones:
+- texto:
+    es: Poner nota según si el real pasa de 5,0 o de 7,0
+    en: Giving a grade depending on whether a real is over 5,0 or 7,0
+  porque:
+    es: No vale para reales.
+    en: It does not work with reals.
+- texto:
+    es: 'Hacer algo distinto según la tecla: w, a, s o d'
+    en: 'Doing something different for each key: w, a, s or d'
+  correcta: true
+  porque:
+    es: Son valores exactos de tipo `char`.
+    en: They are exact values of type `char`.
+- texto:
+    es: Elegir según si la edad está entre 18 y 65
+    en: Choosing depending on whether age is between 18 and 65
+  porque:
+    es: Para un intervalo se usa `if`.
+    en: For a range you use `if`.
+- texto:
+    es: Comparar si una variable es mayor que otra
+    en: Comparing whether one variable is greater than another
+  porque:
+    es: Los casos son valores fijos.
+    en: Cases are fixed values.
+pistas:
+- es: '`case` lleva un valor exacto y fijo.'
+  en: '`case` takes an exact, fixed value.'
+explicacion:
+  es: '`switch` vale para enteros, caracteres y enumerados, comparados con valores fijos.'
+  en: '`switch` works for integers, characters and enumerations, compared with fixed values.'

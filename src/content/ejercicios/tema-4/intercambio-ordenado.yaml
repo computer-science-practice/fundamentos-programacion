@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- condicional
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int a = 9, b = 4, aux;\n  if (a > b) {\n    aux = a;\n\
+    \    a = b;\n    b = aux;\n  }\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int a = 9, b = 4, aux;\n  if (a > b) {\n    aux = a;\n\
+    \    a = b;\n    b = aux;\n  }\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n}\n"
+pistas:
+- es: ¿Para qué sirve `aux`?
+  en: What is `aux` for?
+explicacion:
+  es: 'Como `a` es mayor, se intercambian: queda el pequeño delante.'
+  en: 'As `a` is larger, they are swapped: the small one ends up first.'

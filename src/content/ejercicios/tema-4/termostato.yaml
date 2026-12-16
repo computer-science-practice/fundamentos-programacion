@@ -1,0 +1,33 @@
+tipo: escribir
+dificultad: media
+conceptos:
+- condicional-doble
+enunciado:
+  es: Escribe un programa en C que lea la temperatura que quieres y la que hay, dos enteros, y escriba
+    `calefaccion` si hace falta subir, `frio` si hace falta bajar y `nada` si son iguales.
+  en: Write a C program that reads the temperature you want and the current one, two integers, and writes
+    `heating` if it has to go up, `cooling` if it has to go down and `nothing` if they are equal.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int quiero, hay;\n  scanf(\"%d %d\", &quiero, &hay);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int wanted, current;\n  scanf(\"%d %d\", &wanted, &current);\n\
+    \  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int quiero, hay;\n  scanf(\"%d %d\", &quiero, &hay);\n\
+    \  if (quiero > hay) {\n    printf(\"calefaccion\\n\");\n  } else if (quiero < hay) {\n    printf(\"\
+    frio\\n\");\n  } else {\n    printf(\"nada\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int wanted, current;\n  scanf(\"%d %d\", &wanted, &current);\n\
+    \  if (wanted > current) {\n    printf(\"heating\\n\");\n  } else if (wanted < current) {\n    printf(\"\
+    cooling\\n\");\n  } else {\n    printf(\"nothing\\n\");\n  }\n  return 0;\n}\n"
+casos:
+- 21 18
+- 20 25
+- 22 22
+- -1 -3
+pistas:
+- es: 'Hay tres caminos: ¿cuántas condiciones hacen falta?'
+  en: 'There are three paths: how many conditions do you need?'
+explicacion:
+  es: 'Con dos condiciones basta: si no es mayor ni menor, es igual.'
+  en: 'Two conditions are enough: if it is neither greater nor less, it is equal.'

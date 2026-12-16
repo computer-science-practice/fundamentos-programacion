@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- condicional-doble
+enunciado:
+  es: Con `if … else …`, ¿cuántos de los dos bloques se ejecutan cada vez?
+  en: With `if … else …`, how many of the two blocks are carried out each time?
+opciones:
+- texto:
+    es: Depende de las llaves
+    en: It depends on the braces
+  porque:
+    es: Las llaves dicen qué hay en cada bloque.
+    en: Braces say what is in each block.
+- texto:
+    es: Siempre uno, y solo uno
+    en: Always exactly one
+  correcta: true
+  porque:
+    es: La condición es verdadera o falsa, no hay más.
+    en: The condition is true or false, and nothing else.
+- texto:
+    es: Los dos, uno detrás de otro
+    en: Both, one after the other
+  porque:
+    es: Son caminos distintos.
+    en: They are different paths.
+- texto:
+    es: Uno o ninguno, según el caso
+    en: One or none, depending on the case
+  porque:
+    es: '`else` recoge todo lo demás.'
+    en: '`else` takes everything else.'
+pistas:
+- es: ¿Puede una condición no ser ni verdadera ni falsa?
+  en: Can a condition be neither true nor false?
+explicacion:
+  es: '`else` significa "en cualquier otro caso".'
+  en: '`else` means "in any other case".'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- condicionales-anidados
+enunciado:
+  es: ¿Qué es lo mismo que `if (a) { if (b) { x = 1; } }`?
+  en: What is the same as `if (a) { if (b) { x = 1; } }`?
+opciones:
+- texto:
+    es: Los condicionales `if (a) { x = 1; } if (b) { x = 1; }`
+    en: The conditionals `if (a) { x = 1; } if (b) { x = 1; }`
+  porque:
+    es: También bastaría con uno.
+    en: One would also be enough.
+- texto:
+    es: El condicional `if (a) { x = 1; } else if (b) { x = 1; }`
+    en: The conditional `if (a) { x = 1; } else if (b) { x = 1; }`
+  porque:
+    es: También bastaría con uno.
+    en: One would also be enough.
+- texto:
+    es: El condicional `if (a && b) { x = 1; }`
+    en: The conditional `if (a && b) { x = 1; }`
+  correcta: true
+  porque:
+    es: Tienen que cumplirse los dos.
+    en: Both must hold.
+- texto:
+    es: El condicional `if (a || b) { x = 1; }`
+    en: The conditional `if (a || b) { x = 1; }`
+  porque:
+    es: Bastaría con uno.
+    en: One would be enough.
+pistas:
+- es: ¿Cuándo se llega a `x = 1`?
+  en: When is `x = 1` reached?
+explicacion:
+  es: Solo se llega dentro si se cumplen los dos.
+  en: You only get inside if both hold.

@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- condicional
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int vidas = 0;\n  if (vidas = 3) {\n    printf(\"sigue\
+    \ %d\\n\", vidas);\n  } else {\n    printf(\"fin %d\\n\", vidas);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int lives = 0;\n  if (lives = 3) {\n    printf(\"go on\
+    \ %d\\n\", lives);\n  } else {\n    printf(\"end %d\\n\", lives);\n  }\n  return 0;\n}\n"
+avisos:
+- assign-in-condition
+pistas:
+- es: Cuenta los signos de la condición.
+  en: Count the signs in the condition.
+explicacion:
+  es: Con un solo `=` se guarda 3 en la variable, y un 3 cuenta como verdadero.
+  en: With a single `=`, 3 is stored in the variable, and a 3 counts as true.

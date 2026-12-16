@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- valor-limite
+enunciado:
+  es: ¿En cuál de estos programas hay un camino al que no se llega nunca?
+  en: Which of these programs has a path that is never reached?
+opciones:
+- texto:
+    es: '`if (n == 1) { … } else if (n == 2) { … } else { … }`'
+    en: '`if (n == 1) { … } else if (n == 2) { … } else { … }`'
+  porque:
+    es: Son valores distintos.
+    en: They are different values.
+- texto:
+    es: '`if (n > 0) { … } else if (n > 10) { … } else { … }`'
+    en: '`if (n > 0) { … } else if (n > 10) { … } else { … }`'
+  correcta: true
+  porque:
+    es: Si no es mayor que 0, tampoco lo es que 10.
+    en: If it is not greater than 0, it is not greater than 10 either.
+- texto:
+    es: '`if (n > 10) { … } else if (n > 0) { … } else { … }`'
+    en: '`if (n > 10) { … } else if (n > 0) { … } else { … }`'
+  porque:
+    es: Con 20, 5 y −1 se pasa por los tres.
+    en: With 20, 5 and −1 you go through all three.
+- texto:
+    es: '`if (n < 0) { … } else if (n > 0) { … } else { … }`'
+    en: '`if (n < 0) { … } else if (n > 0) { … } else { … }`'
+  porque:
+    es: Al último se llega con 0.
+    en: The last one is reached with 0.
+pistas:
+- es: Busca para cada camino un número que llegue a él.
+  en: For each path, look for a number that gets there.
+explicacion:
+  es: Si una condición incluye a la siguiente, la siguiente sobra.
+  en: If a condition includes the next one, the next one is useless.

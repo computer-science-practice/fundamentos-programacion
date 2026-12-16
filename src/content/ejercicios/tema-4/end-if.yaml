@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- bloque
+- condicionales-anidados
+enunciado:
+  es: En pseudocódigo, una elección entre cuatro caminos se escribe con tres `if` anidados. ¿Cuántos `end
+    if` hacen falta?
+  en: In pseudocode, a choice between four paths is written with three nested `if`s. How many `end if`s
+    are needed?
+opciones:
+- texto:
+    es: Cuatro, uno por camino
+    en: Four, one per path
+  porque:
+    es: El último `else` no abre otro `if`.
+    en: The last `else` does not open another `if`.
+- texto:
+    es: Uno, al final de todo
+    en: One, at the very end
+  porque:
+    es: Solo cerraría el último.
+    en: It would only close the last one.
+- texto:
+    es: Ninguno, si hay sangría
+    en: None, if there is indentation
+  porque:
+    es: La sangría no cierra nada.
+    en: Indentation closes nothing.
+- texto:
+    es: Tres, uno por cada `if`
+    en: Three, one for each `if`
+  correcta: true
+  porque:
+    es: Cada bloque tiene su cierre.
+    en: Every block has its own end.
+pistas:
+- es: ¿Qué cierra `end if`?
+  en: What does `end if` close?
+explicacion:
+  es: '`end if` cierra un `if`, no un camino.'
+  en: '`end if` closes an `if`, not a path.'

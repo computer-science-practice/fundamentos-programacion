@@ -1,0 +1,30 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- condicional-doble
+enunciado:
+  es: Completa el algoritmo para que diga si el número es par o impar.
+  en: Complete the algorithm so that it says whether the number is even or odd.
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    n: integer;\n  end var\n  n := readInteger();\n  if n mod 2 = ____\
+    \ then\n    writeString(\"par\\n\");\n  ____\n    writeString(\"impar\\n\");\n  end if\nend algorithm\n"
+  en: "algorithm test\n  var\n    n: integer;\n  end var\n  n := readInteger();\n  if n mod 2 = ____ then\n\
+    \    writeString(\"even\\n\");\n  ____\n    writeString(\"odd\\n\");\n  end if\nend algorithm\n"
+huecos:
+  es:
+  - '0'
+  - else
+  en:
+  - '0'
+  - else
+casos:
+- '5'
+- '8'
+- '0'
+pistas:
+- es: ¿Qué resto deja un número par?
+  en: What remainder does an even number leave?
+explicacion:
+  es: Los pares dejan resto 0, y el otro camino empieza con `else`.
+  en: Even numbers leave remainder 0, and the other path starts with `else`.

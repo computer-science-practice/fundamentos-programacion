@@ -1,0 +1,24 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- switch
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n = 17, r = 0;\n  switch (n % 5) {\n    case 0:\n\
+    \      r = 1;\n      break;\n    case 2:\n      r = r + 10;\n    case 3:\n      r = r + 20;\n    \
+    \  break;\n    case 4:\n      r = 100;\n  }\n  printf(\"%d\\n\", r);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n = 17, r = 0;\n  switch (n % 5) {\n    case 0:\n\
+    \      r = 1;\n      break;\n    case 2:\n      r = r + 10;\n    case 3:\n      r = r + 20;\n    \
+    \  break;\n    case 4:\n      r = 100;\n  }\n  printf(\"%d\\n\", r);\n  return 0;\n}\n"
+avisos:
+- case-without-break
+pistas:
+- es: Calcula primero el valor del paréntesis.
+  en: Work out the value in parentheses first.
+explicacion:
+  es: '17 entre 5 deja de resto 2. Suma 10 y, sin `break`, sigue y suma 20: 30.'
+  en: '17 divided by 5 leaves remainder 2. It adds 10 and, without a `break`, carries on and adds 20:
+    30.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- condicionales-anidados
+enunciado:
+  es: Un programa tiene tres `if … else …` seguidos, sin anidar, con condiciones independientes. ¿Cuántos
+    recorridos distintos puede hacer?
+  en: A program has three `if … else …` in a row, not nested, with independent conditions. How many different
+    paths can it take?
+opciones:
+- texto:
+    es: Tres, uno por cada condición
+    en: Three, one for each condition
+  porque:
+    es: Cada condición tiene dos salidas.
+    en: Each condition has two outcomes.
+- texto:
+    es: Ocho, porque cada uno duplica los anteriores
+    en: Eight, because each one doubles the previous ones
+  correcta: true
+  porque:
+    es: 2 · 2 · 2 = 8.
+    en: 2 · 2 · 2 = 8.
+- texto:
+    es: Cuatro, como en una cadena de `else if`
+    en: Four, as in a chain of `else if`s
+  porque:
+    es: En la cadena solo se hace uno.
+    en: In the chain only one is carried out.
+- texto:
+    es: Seis, dos por cada uno
+    en: Six, two for each
+  porque:
+    es: Se combinan, no se suman.
+    en: They combine, they do not add up.
+pistas:
+- es: Dibuja el diagrama de flujo y cuenta.
+  en: Draw the flow diagram and count.
+explicacion:
+  es: Por eso probar un programa con muchas condiciones necesita muchos casos.
+  en: That is why testing a program with many conditions takes many cases.

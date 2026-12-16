@@ -1,0 +1,37 @@
+tipo: completar
+dificultad: media
+conceptos:
+- elegir-entre-varios
+- valor-limite
+enunciado:
+  es: Completa el programa para que escriba 0 si la edad es de menos de 4 años, 1 de 4 a 25 (los dos incluidos)
+    y 2 a partir de 26.
+  en: Complete the program so that it writes 0 if the age is under 4, 1 from 4 to 25 (both included) and
+    2 from 26 onwards.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int edad;\n  scanf(\"%d\", &edad);\n  if (edad ____ 4)\
+    \ {\n    printf(\"0\\n\");\n  } else if (edad ____ 25) {\n    printf(\"1\\n\");\n  } else {\n    printf(\"\
+    2\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int age;\n  scanf(\"%d\", &age);\n  if (age ____ 4) {\n\
+    \    printf(\"0\\n\");\n  } else if (age ____ 25) {\n    printf(\"1\\n\");\n  } else {\n    printf(\"\
+    2\\n\");\n  }\n  return 0;\n}\n"
+huecos:
+  es:
+  - <
+  - <=
+  en:
+  - <
+  - <=
+casos:
+- '4'
+- '3'
+- '25'
+- '26'
+- '60'
+pistas:
+- es: ¿Qué tiene que salir con 4 y con 25?
+  en: What must come out with 4 and with 25?
+explicacion:
+  es: 4 ya paga 1, así que el primero es `<`. 25 todavía paga 1, así que el segundo es `<=`.
+  en: 4 already pays 1, so the first is `<`. 25 still pays 1, so the second is `<=`.

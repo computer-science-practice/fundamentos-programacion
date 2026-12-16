@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bloque
+enunciado:
+  es: ¿Para qué sirve la sangría en C?
+  en: What is indentation for in C?
+opciones:
+- texto:
+    es: Para que las personas vean qué hay en cada bloque
+    en: For people to see what is in each block
+  correcta: true
+  porque:
+    es: El compilador no la mira.
+    en: The compiler ignores it.
+- texto:
+    es: Para que el compilador sepa qué hay en cada bloque
+    en: For the compiler to know what is in each block
+  porque:
+    es: Eso lo dicen las llaves.
+    en: Braces do that.
+- texto:
+    es: Para separar instrucciones sin usar `;`
+    en: To separate statements without using `;`
+  porque:
+    es: El `;` hace falta siempre.
+    en: The `;` is always needed.
+- texto:
+    es: Para que el programa vaya más rápido
+    en: To make the program faster
+  porque:
+    es: No cambia nada al ejecutar.
+    en: It changes nothing when running.
+pistas:
+- es: ¿Quién lee el código, aparte del ordenador?
+  en: Who reads the code, apart from the computer?
+explicacion:
+  es: Los bloques los forman las llaves; la sangría solo los enseña.
+  en: Braces make the blocks; indentation only shows them.

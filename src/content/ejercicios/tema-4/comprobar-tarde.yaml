@@ -1,0 +1,33 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- validar-datos
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba cuántos cromos tocan a cada
+    uno, o `nadie` si no hay personas.
+  en: This program has a mistake. Find it and fix it so that it writes how many stickers each person gets,
+    or `nobody` if there are no people.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int cromos, n, parte;\n  scanf(\"%d %d\", &cromos, &n);\n\
+    \  parte = cromos / n;\n  if (n == 0) {\n    printf(\"nadie\\n\");\n  } else {\n    printf(\"%d\\\
+    n\", parte);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int stickers, n, share;\n  scanf(\"%d %d\", &stickers,\
+    \ &n);\n  share = stickers / n;\n  if (n == 0) {\n    printf(\"nobody\\n\");\n  } else {\n    printf(\"\
+    %d\\n\", share);\n  }\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int cromos, n, parte;\n  scanf(\"%d %d\", &cromos, &n);\n\
+    \  if (n == 0) {\n    printf(\"nadie\\n\");\n  } else {\n    parte = cromos / n;\n    printf(\"%d\\\
+    n\", parte);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int stickers, n, share;\n  scanf(\"%d %d\", &stickers,\
+    \ &n);\n  if (n == 0) {\n    printf(\"nobody\\n\");\n  } else {\n    share = stickers / n;\n    printf(\"\
+    %d\\n\", share);\n  }\n  return 0;\n}\n"
+casos:
+- 20 4
+- 20 0
+pistas:
+- es: ¿Qué se hace antes, dividir o comprobar?
+  en: What comes first, dividing or checking?
+explicacion:
+  es: Con 0 personas, divide antes de mirar. La división tiene que ir dentro del `else`.
+  en: With 0 people, it divides before looking. The division must go inside the `else`.

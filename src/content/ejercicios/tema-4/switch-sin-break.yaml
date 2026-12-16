@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: media
+conceptos:
+- switch
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n = 2;\n  switch (n) {\n    case 1:\n      printf(\"\
+    A\");\n    case 2:\n      printf(\"B\");\n    case 3:\n      printf(\"C\");\n      break;\n    default:\n\
+    \      printf(\"D\");\n  }\n  printf(\"\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n = 2;\n  switch (n) {\n    case 1:\n      printf(\"\
+    A\");\n    case 2:\n      printf(\"B\");\n    case 3:\n      printf(\"C\");\n      break;\n    default:\n\
+    \      printf(\"D\");\n  }\n  printf(\"\\n\");\n  return 0;\n}\n"
+avisos:
+- case-without-break
+pistas:
+- es: ¿Dónde está el primer `break` después de `case 2`?
+  en: Where is the first `break` after `case 2`?
+explicacion:
+  es: Entra en `case 2` y, como no hay `break`, sigue por `case 3`. Ahí sale.
+  en: It enters at `case 2` and, as there is no `break`, carries on through `case 3`. There it leaves.

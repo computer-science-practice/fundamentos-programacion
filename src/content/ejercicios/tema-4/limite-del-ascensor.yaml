@@ -1,0 +1,35 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- valor-limite
+enunciado:
+  es: Un ascensor admite hasta 6 personas y hasta 450 kilos. El algoritmo lee las personas y los kilos,
+    y tiene un error. Arréglalo.
+  en: A lift takes up to 6 people and up to 450 kilos. The algorithm reads the people and the kilos, and
+    has a mistake. Fix it.
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    n, kilos: integer;\n  end var\n  n := readInteger();\n  kilos := readInteger();\n\
+    \  if n < 6 and kilos ≤ 450 then\n    writeString(\"sube\\n\");\n  else\n    writeString(\"espera\\\
+    n\");\n  end if\nend algorithm\n"
+  en: "algorithm test\n  var\n    n, kilos: integer;\n  end var\n  n := readInteger();\n  kilos := readInteger();\n\
+    \  if n < 6 and kilos ≤ 450 then\n    writeString(\"go up\\n\");\n  else\n    writeString(\"wait\\\
+    n\");\n  end if\nend algorithm\n"
+solucion:
+  es: "algorithm prueba\n  var\n    n, kilos: integer;\n  end var\n  n := readInteger();\n  kilos := readInteger();\n\
+    \  if n ≤ 6 and kilos ≤ 450 then\n    writeString(\"sube\\n\");\n  else\n    writeString(\"espera\\\
+    n\");\n  end if\nend algorithm\n"
+  en: "algorithm test\n  var\n    n, kilos: integer;\n  end var\n  n := readInteger();\n  kilos := readInteger();\n\
+    \  if n ≤ 6 and kilos ≤ 450 then\n    writeString(\"go up\\n\");\n  else\n    writeString(\"wait\\\
+    n\");\n  end if\nend algorithm\n"
+casos:
+- 6 400
+- 3 450
+- 7 300
+- 2 451
+pistas:
+- es: Prueba los valores límite de las dos condiciones.
+  en: Test the boundary values of both conditions.
+explicacion:
+  es: '"Hasta 6" incluye el 6: es `≤`. Con `<`, seis personas esperarían.'
+  en: '"Up to 6" includes 6: it is `≤`. With `<`, six people would have to wait.'

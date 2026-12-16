@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- elegir-entre-varios
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int puntos = 95;\n  if (puntos >= 50) {\n    printf(\"\
+    bronce\\n\");\n  } else if (puntos >= 70) {\n    printf(\"plata\\n\");\n  } else if (puntos >= 90)\
+    \ {\n    printf(\"oro\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int points = 95;\n  if (points >= 50) {\n    printf(\"\
+    bronze\\n\");\n  } else if (points >= 70) {\n    printf(\"silver\\n\");\n  } else if (points >= 90)\
+    \ {\n    printf(\"gold\\n\");\n  }\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuál es la primera que se cumple?
+  en: Which is the first one that holds?
+explicacion:
+  es: 95 ya cumple `>= 50`, y las demás no se miran. Para que salga oro, hay que empezar por 90.
+  en: 95 already satisfies `>= 50`, and the rest are not checked. To get gold you must start with 90.

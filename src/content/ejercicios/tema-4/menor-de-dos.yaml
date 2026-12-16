@@ -1,0 +1,32 @@
+tipo: completar
+dificultad: media
+conceptos:
+- condicional-doble
+enunciado:
+  es: Completa el programa para que escriba el menor de los dos números.
+  en: Complete the program so that it writes the smaller of the two numbers.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int a, b, menor;\n  scanf(\"%d %d\", &a, &b);\n  if (a\
+    \ < b) {\n    menor = ____;\n  } else {\n    menor = ____;\n  }\n  printf(\"%d\\n\", menor);\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int a, b, smaller;\n  scanf(\"%d %d\", &a, &b);\n  if\
+    \ (a < b) {\n    smaller = ____;\n  } else {\n    smaller = ____;\n  }\n  printf(\"%d\\n\", smaller);\n\
+    \  return 0;\n}\n"
+huecos:
+  es:
+  - a
+  - b
+  en:
+  - a
+  - b
+casos:
+- 3 8
+- 9 2
+- 4 4
+pistas:
+- es: Si `a < b`, ¿cuál es el pequeño?
+  en: If `a < b`, which is the small one?
+explicacion:
+  es: Si `a` es menor se guarda `a`; si no, `b`. Si son iguales, da lo mismo.
+  en: If `a` is smaller, `a` is stored; otherwise, `b`. If they are equal, it makes no difference.

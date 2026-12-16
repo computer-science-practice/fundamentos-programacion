@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- validar-datos
+enunciado:
+  es: Se leen `a` y `b` y se quiere saber si `a` es múltiplo de `b`, sin fallar nunca. ¿Qué condición
+    vale?
+  en: '`a` and `b` are read and we want to know whether `a` is a multiple of `b`, without ever failing.
+    Which condition works?'
+opciones:
+- texto:
+    es: La condición `b != 0 && a / b == 0`
+    en: The condition `b != 0 && a / b == 0`
+  porque:
+    es: Mira el cociente, no el resto.
+    en: It looks at the quotient, not the remainder.
+- texto:
+    es: La condición `a % b == 0 && b != 0`
+    en: The condition `a % b == 0 && b != 0`
+  porque:
+    es: Calcula el resto antes de mirar.
+    en: It works out the remainder before looking.
+- texto:
+    es: La condición `b != 0 && a % b == 0`
+    en: The condition `b != 0 && a % b == 0`
+  correcta: true
+  porque:
+    es: Con `b` igual a 0 se para antes de calcular.
+    en: When `b` is 0 it stops before calculating.
+- texto:
+    es: La condición `a % b == 0`
+    en: The condition `a % b == 0`
+  porque:
+    es: Falla cuando `b` es 0.
+    en: It fails when `b` is 0.
+pistas:
+- es: '`&&` mira primero la izquierda.'
+  en: '`&&` looks at the left first.'
+explicacion:
+  es: La comprobación va siempre delante de lo que protege.
+  en: The check always goes before what it protects.

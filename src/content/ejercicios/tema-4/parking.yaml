@@ -1,0 +1,41 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- elegir-entre-varios
+- valor-limite
+enunciado:
+  es: Un aparcamiento es gratis la primera hora. La segunda cuesta 2 euros y cada hora a partir de la
+    tercera, 1 euro más. Escribe un algoritmo en pseudocódigo que lea las horas enteras, 0 o más, y escriba
+    el precio. Con 5 horas son 5 euros.
+  en: A car park is free for the first hour. The second costs 2 euros, and each hour from the third onwards,
+    1 euro more. Write an algorithm in pseudocode that reads the whole hours, 0 or more, and writes the
+    price. For 5 hours it is 5 euros.
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm aparcar\n  var\n    horas, precio: integer;\n  end var\n  horas := readInteger();\nend\
+    \ algorithm\n"
+  en: "algorithm parking\n  var\n    hours, price: integer;\n  end var\n  hours := readInteger();\nend\
+    \ algorithm\n"
+solucion:
+  es: "algorithm aparcar\n  var\n    horas, precio: integer;\n  end var\n  horas := readInteger();\n \
+    \ if horas ≤ 1 then\n    precio := 0;\n  else\n    precio := 2 + (horas - 2);\n  end if\n  writeInteger(precio);\n\
+    \  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm parking\n  var\n    hours, price: integer;\n  end var\n  hours := readInteger();\n  if\
+    \ hours ≤ 1 then\n    price := 0;\n  else\n    price := 2 + (hours - 2);\n  end if\n  writeInteger(price);\n\
+    \  writeString(\"\\n\");\nend algorithm\n"
+casos:
+- '5'
+- '0'
+- '1'
+- '2'
+- '3'
+pistas:
+- es: Haz una tabla con 0, 1, 2, 3 y 4 horas.
+  en: Make a table with 0, 1, 2, 3 and 4 hours.
+- es: A partir de la segunda, ¿cuántas horas cuestan 1 euro?
+  en: From the second one on, how many hours cost 1 euro?
+explicacion:
+  es: 'Hasta 1 hora es gratis. Con 2 o más se pagan 2 euros y otro por cada una que pase de 2: `2 + (horas
+    - 2)`.'
+  en: 'Up to 1 hour is free. With 2 or more you pay 2 euros and one more for each above 2: `2 + (hours
+    - 2)`.'

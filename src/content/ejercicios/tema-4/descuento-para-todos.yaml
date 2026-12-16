@@ -1,0 +1,30 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- condicional
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que reste 10 solo si el total pasa de
+    100.
+  en: This program has a mistake. Find it and fix it so that it subtracts 10 only if the total is over
+    100.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int total;\n  scanf(\"%d\", &total);\n  if (total > 100);\
+    \ {\n    total = total - 10;\n  }\n  printf(\"%d\\n\", total);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int total;\n  scanf(\"%d\", &total);\n  if (total > 100);\
+    \ {\n    total = total - 10;\n  }\n  printf(\"%d\\n\", total);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int total;\n  scanf(\"%d\", &total);\n  if (total > 100)\
+    \ {\n    total = total - 10;\n  }\n  printf(\"%d\\n\", total);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int total;\n  scanf(\"%d\", &total);\n  if (total > 100)\
+    \ {\n    total = total - 10;\n  }\n  printf(\"%d\\n\", total);\n  return 0;\n}\n"
+casos:
+- '150'
+- '50'
+- '100'
+pistas:
+- es: Pruébalo con 50.
+  en: Try it with 50.
+explicacion:
+  es: El `;` de detrás del paréntesis deja vacío el `if`.
+  en: The `;` after the parenthesis leaves the `if` empty.

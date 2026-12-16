@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- valor-limite
+enunciado:
+  es: '"Los menores de 12 años no pagan." ¿Qué condición dice que no se paga?'
+  en: '"Children under 12 do not pay." Which condition says you do not pay?'
+opciones:
+- texto:
+    es: La condición `edad <= 12`
+    en: The condition `age <= 12`
+  porque:
+    es: Con 12 no se es menor de 12.
+    en: At 12 you are not under 12.
+- texto:
+    es: La condición `edad < 12`
+    en: The condition `age < 12`
+  correcta: true
+  porque:
+    es: Con 12 justos ya se paga.
+    en: At exactly 12 you already pay.
+- texto:
+    es: La condición `edad > 12`
+    en: The condition `age > 12`
+  porque:
+    es: Son justo los que pagan.
+    en: Those are the ones who pay.
+- texto:
+    es: La condición `edad == 12`
+    en: The condition `age == 12`
+  porque:
+    es: Solo vale para una edad.
+    en: It only works for one age.
+pistas:
+- es: ¿Qué pasa con quien tiene 12 justos?
+  en: What about someone who is exactly 12?
+explicacion:
+  es: '"Menor de" no incluye el número; "hasta" sí.'
+  en: '"Under" does not include the number; "up to" does.'

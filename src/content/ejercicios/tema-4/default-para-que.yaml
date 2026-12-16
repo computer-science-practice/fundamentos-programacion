@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- switch
+enunciado:
+  es: En un `switch`, ¿cuándo se ejecuta `default`?
+  en: In a `switch`, when is `default` carried out?
+opciones:
+- texto:
+    es: Cuando el valor es 0
+    en: When the value is 0
+  porque:
+    es: Para eso se pone `case 0`.
+    en: For that you write `case 0`.
+- texto:
+    es: Siempre, al terminar
+    en: Always, at the end
+  porque:
+    es: Solo si se llega hasta él.
+    en: Only if it is reached.
+- texto:
+    es: Siempre, antes de los casos
+    en: Always, before the cases
+  porque:
+    es: Se salta directamente al que coincide.
+    en: It jumps straight to the one that matches.
+- texto:
+    es: Cuando ningún `case` coincide
+    en: When no `case` matches
+  correcta: true
+  porque:
+    es: Hace el papel de un último `else`.
+    en: It plays the part of a final `else`.
+pistas:
+- es: Compáralo con `else`.
+  en: Compare it with `else`.
+explicacion:
+  es: Si no hay `default` y nada coincide, el `switch` no hace nada.
+  en: If there is no `default` and nothing matches, the `switch` does nothing.

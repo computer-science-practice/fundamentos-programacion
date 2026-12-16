@@ -1,0 +1,36 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- condicional
+enunciado:
+  es: Completa el programa para que escriba el mayor de los tres números.
+  en: Complete the program so that it writes the largest of the three numbers.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int a, b, c, mayor;\n  scanf(\"%d %d %d\", &a, &b, &c);\n\
+    \  mayor = a;\n  if (b > ____) {\n    mayor = b;\n  }\n  if (____) {\n    mayor = c;\n  }\n  printf(\"\
+    %d\\n\", mayor);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int a, b, c, largest;\n  scanf(\"%d %d %d\", &a, &b,\
+    \ &c);\n  largest = a;\n  if (b > ____) {\n    largest = b;\n  }\n  if (____) {\n    largest = c;\n\
+    \  }\n  printf(\"%d\\n\", largest);\n  return 0;\n}\n"
+huecos:
+  es:
+  - mayor
+  - c > mayor
+  en:
+  - largest
+  - c > largest
+casos:
+- 4 9 7
+- 1 2 3
+- 8 5 2
+- 5 5 5
+- 9 1 4
+pistas:
+- es: ¿Con qué hay que comparar cada número?
+  en: What must each number be compared with?
+explicacion:
+  es: Cada número se compara con el mayor visto hasta el momento. Si se compara `c` solo con `a`, falla
+    cuando el mayor es `b`.
+  en: Each number is compared with the largest seen so far. Comparing `c` only with `a` fails when the
+    largest is `b`.

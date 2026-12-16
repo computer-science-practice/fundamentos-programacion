@@ -1,0 +1,24 @@
+tipo: salida
+dificultad: media
+conceptos:
+- condicionales-anidados
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    edad, precio: integer;\n    socio: boolean;\n  end var\n  edad :=\
+    \ readInteger();\n  socio := false;\n  if socio then\n    if edad < 18 then\n      precio := 2;\n\
+    \    else\n      precio := 4;\n    end if\n  else\n    precio := 7;\n  end if\n  writeInteger(precio);\n\
+    \  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    age, price: integer;\n    member: boolean;\n  end var\n  age := readInteger();\n\
+    \  member := false;\n  if member then\n    if age < 18 then\n      price := 2;\n    else\n      price\
+    \ := 4;\n    end if\n  else\n    price := 7;\n  end if\n  writeInteger(price);\n  writeString(\"\\\
+    n\");\nend algorithm\n"
+entrada: '15'
+pistas:
+- es: ¿Se llega a mirar la edad?
+  en: Is the age ever checked?
+explicacion:
+  es: '`socio` es falso: va por el `else` de fuera y la edad no cuenta.'
+  en: '`member` is false: it goes through the outer `else` and age does not count.'

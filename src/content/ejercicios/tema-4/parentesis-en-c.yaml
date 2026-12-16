@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- condicional
+enunciado:
+  es: ¿Cuál de estas líneas de C está bien escrita?
+  en: Which of these lines of C is written correctly?
+opciones:
+- texto:
+    es: La línea `if x > 3 { y = 1; }`
+    en: The line `if x > 3 { y = 1; }`
+  porque:
+    es: Faltan los paréntesis.
+    en: The parentheses are missing.
+- texto:
+    es: La línea `if (x > 3) { y = 1; }`
+    en: The line `if (x > 3) { y = 1; }`
+  correcta: true
+  porque:
+    es: Paréntesis y llaves, sin `;` detrás.
+    en: Parentheses and braces, with no `;` after.
+- texto:
+    es: La línea `if (x > 3) then { y = 1; }`
+    en: The line `if (x > 3) then { y = 1; }`
+  porque:
+    es: '`then` es del pseudocódigo.'
+    en: '`then` belongs to pseudocode.'
+- texto:
+    es: La línea `if (x > 3) { y = 1 }`
+    en: The line `if (x > 3) { y = 1 }`
+  porque:
+    es: Falta el `;` de la asignación.
+    en: The `;` of the assignment is missing.
+pistas:
+- es: Repasa paréntesis, llaves y `;` uno a uno.
+  en: Go over parentheses, braces and `;` one by one.
+explicacion:
+  es: En C la condición va entre paréntesis y cada instrucción del bloque acaba en `;`.
+  en: In C the condition goes in parentheses and each statement in the block ends in `;`.

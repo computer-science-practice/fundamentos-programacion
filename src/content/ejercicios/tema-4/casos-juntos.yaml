@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: media
+conceptos:
+- switch
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  char letra;\n  scanf(\"%c\", &letra);\n  switch (letra)\
+    \ {\n    case 'a':\n    case 'e':\n    case 'i':\n    case 'o':\n    case 'u':\n      printf(\"vocal\\\
+    n\");\n      break;\n    default:\n      printf(\"otra cosa\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  char letter;\n  scanf(\"%c\", &letter);\n  switch (letter)\
+    \ {\n    case 'a':\n    case 'e':\n    case 'i':\n    case 'o':\n    case 'u':\n      printf(\"vowel\\\
+    n\");\n      break;\n    default:\n      printf(\"something else\\n\");\n  }\n  return 0;\n}\n"
+entrada: e
+pistas:
+- es: ¿Qué instrucciones tiene `case 'e'`?
+  en: What statements does `case 'e'` have?
+explicacion:
+  es: '`case ''e''` está vacío y sigue bajando hasta el mensaje.'
+  en: '`case ''e''` is empty and carries on down to the message.'

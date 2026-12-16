@@ -1,0 +1,30 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- condicional
+enunciado:
+  es: Completa el programa para que quite el signo al número si es negativo.
+  en: Complete the program so that it removes the sign of the number if it is negative.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  if (n ____ 0) {\n   \
+    \ n = ____;\n  }\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  if (n ____ 0) {\n   \
+    \ n = ____;\n  }\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+huecos:
+  es:
+  - <
+  - -n
+  en:
+  - <
+  - -n
+casos:
+- '-6'
+- '4'
+- '0'
+pistas:
+- es: ¿Cuándo hay que cambiarlo?
+  en: When does it have to change?
+explicacion:
+  es: Solo se cambia si es menor que 0, y el contrario de `n` es `-n`.
+  en: It only changes if it is less than 0, and the opposite of `n` is `-n`.

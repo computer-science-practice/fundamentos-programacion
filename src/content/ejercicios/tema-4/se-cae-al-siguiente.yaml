@@ -1,0 +1,39 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- switch
+enunciado:
+  es: 'Este programa tiene un error. Encuéntralo y arréglalo para que escriba el nombre de la estación:
+    1 es primavera, 2 verano, 3 otoño y 4 invierno.'
+  en: 'This program has a mistake. Find it and fix it so that it writes the name of the season: 1 is spring,
+    2 summer, 3 autumn and 4 winter.'
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  switch (n) {\n    case\
+    \ 1:\n      printf(\"primavera\\n\");\n    case 2:\n      printf(\"verano\\n\");\n      break;\n \
+    \   case 3:\n      printf(\"otoño\\n\");\n    case 4:\n      printf(\"invierno\\n\");\n      break;\n\
+    \  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  switch (n) {\n    case\
+    \ 1:\n      printf(\"spring\\n\");\n    case 2:\n      printf(\"summer\\n\");\n      break;\n    case\
+    \ 3:\n      printf(\"autumn\\n\");\n    case 4:\n      printf(\"winter\\n\");\n      break;\n  }\n\
+    \  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  switch (n) {\n    case\
+    \ 1:\n      printf(\"primavera\\n\");\n      break;\n    case 2:\n      printf(\"verano\\n\");\n \
+    \     break;\n    case 3:\n      printf(\"otoño\\n\");\n      break;\n    case 4:\n      printf(\"\
+    invierno\\n\");\n      break;\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  switch (n) {\n    case\
+    \ 1:\n      printf(\"spring\\n\");\n      break;\n    case 2:\n      printf(\"summer\\n\");\n    \
+    \  break;\n    case 3:\n      printf(\"autumn\\n\");\n      break;\n    case 4:\n      printf(\"winter\\\
+    n\");\n      break;\n  }\n  return 0;\n}\n"
+casos:
+- '1'
+- '2'
+- '3'
+- '4'
+pistas:
+- es: Pruébalo con 1 y con 3.
+  en: Try it with 1 and with 3.
+explicacion:
+  es: A los casos 1 y 3 les falta `break`, y siguen por el de abajo.
+  en: Cases 1 and 3 have no `break`, and carry on into the one below.

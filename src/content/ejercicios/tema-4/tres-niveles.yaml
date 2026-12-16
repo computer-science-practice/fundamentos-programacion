@@ -1,0 +1,24 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- condicionales-anidados
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    a, b: integer;\n  end var\n  a := readInteger();\n  b := readInteger();\n\
+    \  if a > b then\n    if a mod 2 = 0 then\n      writeString(\"P\");\n    end if\n    writeString(\"\
+    Q\");\n  else\n    if b mod 2 = 0 then\n      writeString(\"R\");\n    else\n      writeString(\"\
+    S\");\n    end if\n  end if\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    a, b: integer;\n  end var\n  a := readInteger();\n  b := readInteger();\n\
+    \  if a > b then\n    if a mod 2 = 0 then\n      writeString(\"P\");\n    end if\n    writeString(\"\
+    Q\");\n  else\n    if b mod 2 = 0 then\n      writeString(\"R\");\n    else\n      writeString(\"\
+    S\");\n    end if\n  end if\n  writeString(\"\\n\");\nend algorithm\n"
+entrada: 9 6
+pistas:
+- es: ¿Dónde termina cada `if`?
+  en: Where does each `if` end?
+explicacion:
+  es: '9 es mayor que 6, pero es impar: la P se salta. La Q está dentro del `if` de fuera y sale.'
+  en: '9 is greater than 6, but it is odd: the P is skipped. The Q is inside the outer `if` and appears.'

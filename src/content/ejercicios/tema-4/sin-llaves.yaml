@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- bloque
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int saldo = 50;\n  if (saldo > 100)\n    printf(\"regalo\
+    \ \");\n  printf(\"gracias\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int balance = 50;\n  if (balance > 100)\n    printf(\"\
+    gift \");\n  printf(\"thanks\\n\");\n  return 0;\n}\n"
+pistas:
+- es: Sin llaves, ¿cuántas instrucciones dependen del `if`?
+  en: Without braces, how many statements depend on the `if`?
+explicacion:
+  es: Solo depende la primera. La segunda se ejecuta siempre.
+  en: Only the first one depends on it. The second is always carried out.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-entre-varios
+enunciado:
+  es: ¿Cuándo da un resultado distinto cambiar `else if` por otro `if`?
+  en: When does changing `else if` to another `if` give a different result?
+opciones:
+- texto:
+    es: 'Nunca: son dos formas de escribir lo mismo'
+    en: 'Never: they are two ways of writing the same'
+  porque:
+    es: '`else if` solo se mira si la anterior falla.'
+    en: '`else if` is only checked if the previous one fails.'
+- texto:
+    es: 'Siempre: con dos `if` no se hace nada'
+    en: 'Always: with two `if`s nothing is done'
+  porque:
+    es: Cada `if` funciona por su cuenta.
+    en: Each `if` works on its own.
+- texto:
+    es: Cuando solo se puede cumplir una de las dos
+    en: When only one of the two can hold
+  porque:
+    es: Entonces se hace el mismo bloque.
+    en: Then the same block is carried out.
+- texto:
+    es: Cuando las dos condiciones se pueden cumplir a la vez
+    en: When both conditions can hold at once
+  correcta: true
+  porque:
+    es: Con dos `if` se harían los dos bloques.
+    en: With two `if`s both blocks would be carried out.
+pistas:
+- es: Imagina un valor que cumpla las dos.
+  en: Imagine a value that satisfies both.
+explicacion:
+  es: En una cadena gana la primera y las demás no se miran.
+  en: In a chain the first one wins and the rest are not checked.

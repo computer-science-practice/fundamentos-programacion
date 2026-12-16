@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- switch
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int op = 2;\n  switch (op) {\n    case 1:\n      printf(\"\
+    uno\\n\");\n      break;\n    case 2:\n      printf(\"dos\\n\");\n      break;\n    default:\n   \
+    \   printf(\"otro\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int op = 2;\n  switch (op) {\n    case 1:\n      printf(\"\
+    one\\n\");\n      break;\n    case 2:\n      printf(\"two\\n\");\n      break;\n    default:\n   \
+    \   printf(\"other\\n\");\n  }\n  return 0;\n}\n"
+pistas:
+- es: ¿A qué caso salta?
+  en: Which case does it jump to?
+explicacion:
+  es: Salta a `case 2`, escribe y `break` sale del `switch`.
+  en: It jumps to `case 2`, writes, and `break` leaves the `switch`.

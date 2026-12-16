@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- valor-limite
+enunciado:
+  es: Un descuento se aplica a partir de 30 unidades. ¿Qué dos valores descubren mejor un fallo en la
+    condición?
+  en: A discount applies from 30 units. Which two values are best at revealing a mistake in the condition?
+opciones:
+- texto:
+    es: Los valores 29 y 30
+    en: The values 29 and 30
+  correcta: true
+  porque:
+    es: Están a los dos lados del cambio.
+    en: They are on both sides of the change.
+- texto:
+    es: Los valores 0 y 100
+    en: The values 0 and 100
+  porque:
+    es: Están lejos del cambio.
+    en: They are far from the change.
+- texto:
+    es: Los valores 31 y 32
+    en: The values 31 and 32
+  porque:
+    es: Los dos tienen descuento.
+    en: Both get the discount.
+- texto:
+    es: Los valores 10 y 50
+    en: The values 10 and 50
+  porque:
+    es: Saldrían bien aunque pusiera `> 30`.
+    en: They would work even with `> 30`.
+pistas:
+- es: ¿Dónde cambia el resultado?
+  en: Where does the result change?
+explicacion:
+  es: Si se escribe `>` en lugar de `>=`, solo falla el 30.
+  en: If `>` is written instead of `>=`, only 30 fails.

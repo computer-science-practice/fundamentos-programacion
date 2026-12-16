@@ -1,0 +1,31 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- bloque
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que ponga el saldo a 0 y avise solo cuando
+    es negativo.
+  en: This program has a mistake. Find it and fix it so that it sets the balance to 0 and warns only when
+    it is negative.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int saldo;\n  scanf(\"%d\", &saldo);\n  if (saldo < 0)\n\
+    \    saldo = 0;\n    printf(\"aviso\\n\");\n  printf(\"%d\\n\", saldo);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int balance;\n  scanf(\"%d\", &balance);\n  if (balance\
+    \ < 0)\n    balance = 0;\n    printf(\"warning\\n\");\n  printf(\"%d\\n\", balance);\n  return 0;\n\
+    }\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int saldo;\n  scanf(\"%d\", &saldo);\n  if (saldo < 0)\
+    \ {\n    saldo = 0;\n    printf(\"aviso\\n\");\n  }\n  printf(\"%d\\n\", saldo);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int balance;\n  scanf(\"%d\", &balance);\n  if (balance\
+    \ < 0) {\n    balance = 0;\n    printf(\"warning\\n\");\n  }\n  printf(\"%d\\n\", balance);\n  return\
+    \ 0;\n}\n"
+casos:
+- '-5'
+- '20'
+pistas:
+- es: Con 20, ¿sale el aviso?
+  en: With 20, does the warning appear?
+explicacion:
+  es: Sin llaves, el aviso queda fuera del `if` y sale siempre.
+  en: Without braces, the warning is outside the `if` and always appears.

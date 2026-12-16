@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- condicional-doble
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    a: integer;\n  end var\n  a := readInteger();\n  if a mod 2 = 0 then\n\
+    \    a := a div 2;\n  else\n    a := 3 * a + 1;\n  end if\n  writeInteger(a);\n  writeString(\"\\\
+    n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    a: integer;\n  end var\n  a := readInteger();\n  if a mod 2 = 0 then\n\
+    \    a := a div 2;\n  else\n    a := 3 * a + 1;\n  end if\n  writeInteger(a);\n  writeString(\"\\\
+    n\");\nend algorithm\n"
+entrada: '7'
+pistas:
+- es: ¿7 es par?
+  en: Is 7 even?
+explicacion:
+  es: '7 es impar, así que va por `else`: 3 · 7 + 1 = 22.'
+  en: '7 is odd, so it goes through `else`: 3 · 7 + 1 = 22.'

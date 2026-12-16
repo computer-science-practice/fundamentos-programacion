@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- condicional
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    n: integer;\n  end var\n  n := 4;\n  if n > 5 then\n    writeString(\"\
+    A\");\n  end if\n  writeString(\"B\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    n: integer;\n  end var\n  n := 4;\n  if n > 5 then\n    writeString(\"\
+    A\");\n  end if\n  writeString(\"B\\n\");\nend algorithm\n"
+pistas:
+- es: ¿Qué queda fuera del `if`?
+  en: What is outside the `if`?
+explicacion:
+  es: 4 no es mayor que 5, así que la A se salta. La B está detrás de `end if` y sale siempre.
+  en: 4 is not greater than 5, so the A is skipped. The B is after `end if` and always appears.

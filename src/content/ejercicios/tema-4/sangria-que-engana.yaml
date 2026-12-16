@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- bloque
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n = 3;\n  if (n > 5)\n    n = n * 10;\n    n = n\
+    \ + 1;\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n = 3;\n  if (n > 5)\n    n = n * 10;\n    n = n\
+    \ + 1;\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+avisos:
+- missing-braces
+pistas:
+- es: Pon las llaves donde las entiende el compilador.
+  en: Put the braces where the compiler understands them.
+explicacion:
+  es: 'La multiplicación se salta, pero la suma está fuera del `if`, aunque la sangría diga otra cosa:
+    4.'
+  en: 'The multiplication is skipped, but the addition is outside the `if`, even though the indentation
+    suggests otherwise: 4.'

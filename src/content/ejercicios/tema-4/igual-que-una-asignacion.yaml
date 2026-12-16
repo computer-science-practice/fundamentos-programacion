@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- condicional-doble
+enunciado:
+  es: ¿Qué línea hace lo mismo que `if (n > 5) { grande = true; } else { grande = false; }`?
+  en: Which line does the same as `if (n > 5) { big = true; } else { big = false; }`?
+opciones:
+- texto:
+    es: La línea `grande = true;`
+    en: The line `big = true;`
+  porque:
+    es: Con `n` igual a 3 no coincide.
+    en: It differs when `n` is 3.
+- texto:
+    es: La línea `grande = n > 5;`
+    en: The line `big = n > 5;`
+  correcta: true
+  porque:
+    es: La comparación ya es el booleano que se quiere guardar.
+    en: The comparison is already the Boolean you want to store.
+- texto:
+    es: La línea `if (n > 5) { grande = true; }`
+    en: The line `if (n > 5) { big = true; }`
+  porque:
+    es: Si no se cumple, `grande` se queda como estaba.
+    en: If it does not hold, `big` stays as it was.
+- texto:
+    es: La línea `grande == n > 5;`
+    en: The line `big == n > 5;`
+  porque:
+    es: Compara y no guarda nada.
+    en: It compares and stores nothing.
+pistas:
+- es: ¿Qué valor da `n > 5`?
+  en: What value does `n > 5` give?
+explicacion:
+  es: Un condicional que solo guarda verdadero o falso casi siempre se puede escribir como una asignación.
+  en: A conditional that only stores true or false can almost always be written as an assignment.

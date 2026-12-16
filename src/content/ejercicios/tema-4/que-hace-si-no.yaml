@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- condicional
+enunciado:
+  es: Un `if` sin `else` tiene una condición falsa. ¿Qué hace el programa?
+  en: An `if` without an `else` has a false condition. What does the program do?
+opciones:
+- texto:
+    es: Se salta lo de dentro y sigue
+    en: It skips what is inside and goes on
+  correcta: true
+  porque:
+    es: No hacer nada también es un camino.
+    en: Doing nothing is a path too.
+- texto:
+    es: Se detiene ahí
+    en: It stops there
+  porque:
+    es: Solo se salta el bloque.
+    en: Only the block is skipped.
+- texto:
+    es: Da un error
+    en: It gives an error
+  porque:
+    es: Que una condición sea falsa es normal.
+    en: A false condition is normal.
+- texto:
+    es: Espera a que sea verdadera
+    en: It waits for it to be true
+  porque:
+    es: La condición se mira una vez.
+    en: The condition is checked once.
+pistas:
+- es: 'Míralo en el diagrama: ¿adónde lleva el "no"?'
+  en: 'Look at it in the diagram: where does "no" lead?'
+explicacion:
+  es: El "no" va directo a la instrucción de después.
+  en: '"No" goes straight to the statement after it.'

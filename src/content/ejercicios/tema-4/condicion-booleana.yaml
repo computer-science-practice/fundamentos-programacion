@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- condicional
+enunciado:
+  es: '`lleno` es una variable booleana de C. ¿Cuál es la forma más sencilla de preguntar si **no** está
+    lleno?'
+  en: '`full` is a Boolean variable in C. What is the simplest way to ask whether it is **not** full?'
+opciones:
+- texto:
+    es: Con `if (lleno = false)`
+    en: With `if (full = false)`
+  porque:
+    es: Guarda `false` en la variable.
+    en: It stores `false` in the variable.
+- texto:
+    es: Con `if (lleno == !true == true)`
+    en: With `if (full == !true == true)`
+  porque:
+    es: Funciona, pero se lía sin necesidad.
+    en: It works, but it is needlessly tangled.
+- texto:
+    es: Con `if (!lleno)`
+    en: With `if (!full)`
+  correcta: true
+  porque:
+    es: Se lee "si no lleno".
+    en: It reads "if not full".
+- texto:
+    es: Con `if (lleno)`
+    en: With `if (full)`
+  porque:
+    es: Pregunta lo contrario.
+    en: It asks the opposite.
+pistas:
+- es: La negación de C es `!`.
+  en: Negation in C is `!`.
+explicacion:
+  es: 'Una variable booleana ya es una condición: no hay que compararla con nada.'
+  en: 'A Boolean variable is already a condition: there is no need to compare it with anything.'

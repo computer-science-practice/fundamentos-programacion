@@ -1,0 +1,35 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- condicional-doble
+enunciado:
+  es: Un año es bisiesto si es múltiplo de 4, pero no de 100; los múltiplos de 400 también lo son. Completa
+    la condición.
+  en: A year is a leap year if it is a multiple of 4 but not of 100; multiples of 400 are leap years too.
+    Complete the condition.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int a;\n  scanf(\"%d\", &a);\n  if ((a % 4 == 0 ____\
+    \ a % 100 != 0) ____ a % 400 == 0) {\n    printf(\"29\\n\");\n  } else {\n    printf(\"28\\n\");\n\
+    \  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int a;\n  scanf(\"%d\", &a);\n  if ((a % 4 == 0 ____\
+    \ a % 100 != 0) ____ a % 400 == 0) {\n    printf(\"29\\n\");\n  } else {\n    printf(\"28\\n\");\n\
+    \  }\n  return 0;\n}\n"
+huecos:
+  es:
+  - '&&'
+  - '||'
+  en:
+  - '&&'
+  - '||'
+casos:
+- '2024'
+- '2023'
+- '1900'
+- '2000'
+pistas:
+- es: Lee la norma y busca los "pero" y los "también".
+  en: Read the rule and look for the "but" and the "too".
+explicacion:
+  es: '"Pero no" pide las dos cosas: `&&`. "También" añade otro modo de cumplirla: `||`.'
+  en: '"But not" requires both things: `&&`. "Too" adds another way to satisfy it: `||`.'

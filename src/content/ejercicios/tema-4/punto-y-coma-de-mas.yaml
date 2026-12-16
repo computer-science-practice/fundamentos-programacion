@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- condicional
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n = 2;\n  if (n > 10);\n  {\n    n = n + 5;\n  }\n\
+    \  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n = 2;\n  if (n > 10);\n  {\n    n = n + 5;\n  }\n\
+    \  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+avisos:
+- empty-body
+pistas:
+- es: Mira bien el final de la línea del `if`.
+  en: Look closely at the end of the `if` line.
+explicacion:
+  es: 'El `;` termina el `if` sin nada dentro. El bloque de debajo va suelto y se ejecuta: 7.'
+  en: 'The `;` ends the `if` with nothing inside. The block below stands alone and is carried out: 7.'

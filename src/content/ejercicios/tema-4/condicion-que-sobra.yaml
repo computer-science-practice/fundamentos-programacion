@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-entre-varios
+enunciado:
+  es: En `if (n < 10) { … } else if (n >= 10 && n < 20) { … } else { … }`, ¿qué se puede quitar sin cambiar
+    nada?
+  en: In `if (n < 10) { … } else if (n >= 10 && n < 20) { … } else { … }`, what can be removed without
+    changing anything?
+opciones:
+- texto:
+    es: La parte `n >= 10 &&`
+    en: The part `n >= 10 &&`
+  correcta: true
+  porque:
+    es: Al llegar ahí ya se sabe.
+    en: It is already known by then.
+- texto:
+    es: El último `else`
+    en: The last `else`
+  porque:
+    es: Los mayores se quedarían sin nada.
+    en: Larger numbers would be left with nothing.
+- texto:
+    es: La primera condición
+    en: The first condition
+  porque:
+    es: Entonces no se separarían los menores de 10.
+    en: Then those under 10 would not be told apart.
+- texto:
+    es: La parte `&& n < 20`
+    en: The part `&& n < 20`
+  porque:
+    es: Se cumpliría siempre y no se llegaría al `else`.
+    en: It would always hold and the `else` would never be reached.
+pistas:
+- es: ¿Qué se sabe de `n` cuando la primera ha fallado?
+  en: What is known about `n` once the first one has failed?
+explicacion:
+  es: Si `n < 10` es falso, `n` es 10 o más.
+  en: If `n < 10` is false, `n` is 10 or more.

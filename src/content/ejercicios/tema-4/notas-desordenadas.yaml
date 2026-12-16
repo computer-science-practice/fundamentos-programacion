@@ -1,0 +1,36 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- elegir-entre-varios
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba `A` a partir de 9, `B` a
+    partir de 7, `C` a partir de 5 y `D` con menos.
+  en: This program has a mistake. Find it and fix it so that it writes `A` from 9, `B` from 7, `C` from
+    5 and `D` below that.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  if (n >= 5) {\n    printf(\"\
+    C\\n\");\n  } else if (n >= 7) {\n    printf(\"B\\n\");\n  } else if (n >= 9) {\n    printf(\"A\\\
+    n\");\n  } else {\n    printf(\"D\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  if (n >= 5) {\n    printf(\"\
+    C\\n\");\n  } else if (n >= 7) {\n    printf(\"B\\n\");\n  } else if (n >= 9) {\n    printf(\"A\\\
+    n\");\n  } else {\n    printf(\"D\\n\");\n  }\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  if (n >= 9) {\n    printf(\"\
+    A\\n\");\n  } else if (n >= 7) {\n    printf(\"B\\n\");\n  } else if (n >= 5) {\n    printf(\"C\\\
+    n\");\n  } else {\n    printf(\"D\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  if (n >= 9) {\n    printf(\"\
+    A\\n\");\n  } else if (n >= 7) {\n    printf(\"B\\n\");\n  } else if (n >= 5) {\n    printf(\"C\\\
+    n\");\n  } else {\n    printf(\"D\\n\");\n  }\n  return 0;\n}\n"
+casos:
+- '10'
+- '9'
+- '8'
+- '5'
+- '3'
+pistas:
+- es: ¿Qué sale con un 10?
+  en: What comes out with a 10?
+explicacion:
+  es: Un 10 ya cumple `n >= 5`. Hay que empezar por la condición más exigente.
+  en: A 10 already satisfies `n >= 5`. You must start with the strictest condition.

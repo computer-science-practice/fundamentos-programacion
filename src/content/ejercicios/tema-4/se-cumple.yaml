@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- condicional
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n = 8;\n  if (n > 5) {\n    n = n - 5;\n  }\n  printf(\"\
+    %d\\n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n = 8;\n  if (n > 5) {\n    n = n - 5;\n  }\n  printf(\"\
+    %d\\n\", n);\n  return 0;\n}\n"
+pistas:
+- es: ¿Es 8 mayor que 5?
+  en: Is 8 greater than 5?
+explicacion:
+  es: La condición se cumple, se resta 5 y queda 3.
+  en: The condition holds, 5 is subtracted and 3 is left.
