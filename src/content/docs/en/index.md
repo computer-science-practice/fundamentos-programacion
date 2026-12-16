@@ -14,6 +14,8 @@ comes first in pseudocode, to think out the solution, and next to it in C, to tu
 - **Concepts**: one card per definition, statement or method. Linked terms in the text open a small
   window with the definition, without leaving the page.
 - **Summary**: each topic on one page, for revision.
+- **Exercises**: easy, medium and hard, with hints and instant feedback. The programs are really run, in
+  your browser. Each topic has its own exam.
 - **[References](referencias/)**: where the material comes from, with the subject's bibliography.
 
 Topics are published one at a time, block by block. Each one builds on the previous ones, so if you
@@ -23,7 +25,7 @@ are starting from scratch it is best to follow the order.
 
 ### First programs
 
-1. [From problem to program](temario/tema-1/) · [summary](resumen/tema-1/)
+1. [From problem to program](temario/tema-1/) · [summary](resumen/tema-1/) · [exercises](ejercicios/tema-1/) · [exam](ejercicios/tema-1/examen/)
 2. Variables and data types
 3. Expressions
 4. Conditionals

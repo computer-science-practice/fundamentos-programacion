@@ -14,6 +14,8 @@ ve primero en pseudocódigo, para pensar la solución, y al lado en C, para conv
 - **Conceptos**: una ficha por definición, instrucción o método. Los términos enlazados del texto
   abren una ventanita con la definición, sin salir de la página.
 - **Resumen**: cada tema en una página, para repasar.
+- **Ejercicios**: de nivel fácil, medio y difícil, con pistas y corrección al momento. Los programas se
+  ejecutan de verdad, en tu navegador. Cada tema tiene su examen.
 - **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
 
 Los temas se publican uno a uno, por bloques. Cada uno se apoya en los anteriores, así que, si
@@ -23,7 +25,7 @@ empiezas de cero, lo mejor es seguir el orden.
 
 ### Primeros programas
 
-1. [Del problema al programa](temario/tema-1/) · [resumen](resumen/tema-1/)
+1. [Del problema al programa](temario/tema-1/) · [resumen](resumen/tema-1/) · [ejercicios](ejercicios/tema-1/) · [examen](ejercicios/tema-1/examen/)
 2. Variables y tipos de datos
 3. Expresiones
 4. Condicionales

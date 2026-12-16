@@ -1,0 +1,14 @@
+---
+title: Exercises
+description: Interactive exercises for Programming Fundamentals.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Interactive exercises, each linked to the concepts it practises. Some are multiple choice; in others
+you say what a program shows or fill in its gaps, and it is run to check your answer.
+
+## First programs
+
+1. [From problem to program](tema-1/) · [exam](tema-1/examen/)
