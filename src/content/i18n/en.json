@@ -191,5 +191,14 @@
   "programacion.editor.value": "Value",
   "programacion.editor.novalue": "no value",
   "programacion.editor.changed": "just changed",
-  "programacion.editor.novariables": "There are no variables yet."
+  "programacion.editor.novariables": "There are no variables yet.",
+  "programacion.exercise.input": "Input data",
+  "programacion.exercise.output": "What appears on the screen?",
+  "programacion.exercise.output.hint": "Write it just as it would come out, with its spaces and line breaks.",
+  "programacion.exercise.near": "Almost: those are the right letters. Check the spaces, the line breaks and the capital letters.",
+  "programacion.exercise.line": "Line {line} is not as you wrote it.",
+  "programacion.exercise.gap": "Gap {number} of {total}",
+  "programacion.exercise.error": "With your answer, the program does not work. Line {line}: {message}",
+  "programacion.exercise.writes": "With your answer, the program writes this, which is not what is asked for:",
+  "programacion.exercise.nothing": "With your answer, the program writes nothing."
 }

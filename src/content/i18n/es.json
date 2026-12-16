@@ -191,5 +191,14 @@
   "programacion.editor.value": "Valor",
   "programacion.editor.novalue": "sin valor",
   "programacion.editor.changed": "acaba de cambiar",
-  "programacion.editor.novariables": "Todavía no hay variables."
+  "programacion.editor.novariables": "Todavía no hay variables.",
+  "programacion.exercise.input": "Datos de entrada",
+  "programacion.exercise.output": "¿Qué aparece en la pantalla?",
+  "programacion.exercise.output.hint": "Escríbelo igual que saldría, con sus espacios y sus saltos de línea.",
+  "programacion.exercise.near": "Casi: las letras son esas. Revisa los espacios, los saltos de línea y las mayúsculas.",
+  "programacion.exercise.line": "La línea {line} no es como la has escrito.",
+  "programacion.exercise.gap": "Hueco {number} de {total}",
+  "programacion.exercise.error": "Con tu respuesta, el programa no funciona. Línea {line}: {message}",
+  "programacion.exercise.writes": "Con tu respuesta, el programa escribe esto, y no es lo que se pide:",
+  "programacion.exercise.nothing": "Con tu respuesta, el programa no escribe nada."
 }

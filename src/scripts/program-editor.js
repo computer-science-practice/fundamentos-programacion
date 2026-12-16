@@ -2,16 +2,12 @@
 // Lo que hace `Programa.astro` en la página: escribir, ejecutar y el paso a paso.
 import { highlightLines } from '../language/highlight.js';
 import { analyze, describe, execute } from '../language/index.js';
+import { loadTexts } from './texts.js';
 
 /** @typedef {'pseudocode' | 'c'} Language */
 
 /** Cuántos pasos se guardan para verlos. */
 const MAX_STEPS = 1000;
-
-/** Los textos, en el idioma de la página: solo se descarga el que hace falta. @type {Promise<Record<string, string>> | undefined} */
-let loading;
-const loadTexts = () =>
-	(loading ??= (document.documentElement.lang.startsWith('en') ? import('../content/i18n/en.json') : import('../content/i18n/es.json')).then((module) => module.default));
 
 export class ProgramEditor extends HTMLElement {
 	/** @type {Record<Language, string>} */
