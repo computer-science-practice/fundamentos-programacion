@@ -1,0 +1,20 @@
+algorithm divisores
+  var
+    n, d: integer;
+    primo: boolean;
+  end var
+  n := readInteger();
+  primo := n > 1;
+  d := 2;
+  while primo and d * d ≤ n do
+    if n mod d = 0 then
+      primo := false;
+    end if
+    d := d + 1;
+  end while
+  if primo then
+    writeString("Es primo\n");
+  else
+    writeString("No es primo\n");
+  end if
+end algorithm

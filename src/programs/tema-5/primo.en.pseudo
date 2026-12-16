@@ -1,0 +1,20 @@
+algorithm divisors
+  var
+    n, d: integer;
+    prime: boolean;
+  end var
+  n := readInteger();
+  prime := n > 1;
+  d := 2;
+  while prime and d * d ≤ n do
+    if n mod d = 0 then
+      prime := false;
+    end if
+    d := d + 1;
+  end while
+  if prime then
+    writeString("It is prime\n");
+  else
+    writeString("It is not prime\n");
+  end if
+end algorithm

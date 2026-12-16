@@ -1,0 +1,12 @@
+algorithm despegue
+  var
+    n: integer;
+  end var
+  n := readInteger();
+  while n > 0 do
+    writeInteger(n);
+    writeString("\n");
+    n := n - 1;
+  end while
+  writeString("Despegue\n");
+end algorithm

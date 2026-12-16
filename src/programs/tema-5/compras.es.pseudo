@@ -1,0 +1,17 @@
+algorithm compras
+  var
+    n, suma, cuantas: integer;
+  end var
+  suma := 0;
+  cuantas := 0;
+  n := readInteger();
+  while n ≠ 0 do
+    suma := suma + n;
+    cuantas := cuantas + 1;
+    n := readInteger();
+  end while
+  writeInteger(suma);
+  writeString(" euros en ");
+  writeInteger(cuantas);
+  writeString(" compras\n");
+end algorithm

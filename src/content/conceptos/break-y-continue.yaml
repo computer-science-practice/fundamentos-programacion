@@ -1,0 +1,13 @@
+nombre: { es: "break y continue", en: "break and continue" }
+tipo: regla
+definicion:
+  es: "Instrucciones de C para cambiar un bucle desde dentro: `break` sale de él y `continue` pasa a la vuelta siguiente."
+  en: "C statements that change a loop from the inside: `break` leaves it and `continue` moves on to the next iteration."
+ejemplo:
+  es: "`if (n < 0) { break; }`"
+  en: "`if (n < 0) { break; }`"
+alias: { es: ["break", "continue"], en: ["break", "continue"] }
+relacionados: [bucle-while, switch, variable-bandera]
+errores:
+  - es: "Creer que `break` sale de todos los bucles: solo sale del más interior."
+    en: "Believing that `break` leaves every loop: it only leaves the innermost one."

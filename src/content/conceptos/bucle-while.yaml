@@ -1,0 +1,13 @@
+nombre: { es: "Bucle while", en: "while loop" }
+tipo: regla
+definicion:
+  es: "Repite un bloque mientras se cumple una condición. La mira antes de cada vuelta, así que puede no dar ninguna."
+  en: "It repeats a block while a condition holds. It is checked before each iteration, so there may be none."
+ejemplo:
+  es: "`while (n > 0) { printf(\"%d\\n\", n); n--; }`"
+  en: "`while (n > 0) { printf(\"%d\\n\", n); n--; }`"
+alias: { es: ["while", "mientras", "bucle", "iteración", "vuelta"], en: ["while", "loop", "iteration"] }
+relacionados: [bucle-do-while, bucle-for, bucle-infinito, condicional]
+errores:
+  - es: "Pensar que el bucle se corta en cuanto la condición deja de cumplirse. Solo se mira al empezar cada vuelta."
+    en: "Thinking that the loop stops as soon as the condition stops holding. It is only checked at the start of each iteration."

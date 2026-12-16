@@ -1,0 +1,13 @@
+nombre: { es: "Bucle infinito", en: "Infinite loop" }
+tipo: definicion
+definicion:
+  es: "Bucle cuya condición no llega nunca a ser falsa. Casi siempre es porque nada de lo que hay dentro cambia lo que se mira."
+  en: "Loop whose condition never becomes false. It is almost always because nothing inside it changes what is checked."
+ejemplo:
+  es: "`while (n > 0) { printf(\"%d\\n\", n); }` no termina si `n` es positivo."
+  en: "`while (n > 0) { printf(\"%d\\n\", n); }` never ends if `n` is positive."
+alias: { es: ["bucle sin fin"], en: ["endless loop"] }
+relacionados: [bucle-while, tipos-de-error]
+errores:
+  - es: "Olvidar la instrucción que hace avanzar el bucle."
+    en: "Forgetting the statement that moves the loop forward."

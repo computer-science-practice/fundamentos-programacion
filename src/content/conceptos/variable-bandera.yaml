@@ -1,0 +1,13 @@
+nombre: { es: "Variable bandera", en: "Flag variable" }
+tipo: metodo
+definicion:
+  es: "Variable booleana que recuerda si ha pasado algo, para decidir después o para salir antes de un bucle."
+  en: "Boolean variable that remembers whether something has happened, to decide later or to leave a loop early."
+ejemplo:
+  es: "`primo` empieza en verdadero y pasa a falso si aparece un divisor."
+  en: "`prime` starts as true and becomes false if a divisor appears."
+alias: { es: ["bandera", "flag"], en: ["flag"] }
+relacionados: [bucle-while, operadores-logicos]
+errores:
+  - es: "Volver a ponerla en verdadero en un `else`: se pierde lo que ya se sabía."
+    en: "Setting it back to true in an `else`: what was already known is lost."

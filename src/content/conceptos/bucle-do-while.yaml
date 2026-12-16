@@ -1,0 +1,13 @@
+nombre: { es: "Bucle do-while", en: "do-while loop" }
+tipo: regla
+definicion:
+  es: "Bucle de C que mira la condición al final de cada vuelta. El bloque se ejecuta siempre al menos una vez."
+  en: "C loop that checks the condition at the end of each iteration. The block is always carried out at least once."
+ejemplo:
+  es: "`do { scanf(\"%d\", &n); } while (n < 1 || n > 10);`"
+  en: "`do { scanf(\"%d\", &n); } while (n < 1 || n > 10);`"
+alias: { es: ["do", "do while"], en: ["do", "do while"] }
+relacionados: [bucle-while, validar-datos]
+errores:
+  - es: "Olvidar el `;` del final: `} while (n < 1);` lo lleva."
+    en: "Forgetting the final `;`: `} while (n < 1);` needs it."

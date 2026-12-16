@@ -1,0 +1,10 @@
+algorithm tabla
+  var
+    n, i: integer;
+  end var
+  n := readInteger();
+  for i := 1 to 5 do
+    writeInteger(n * i);
+    writeString("\n");
+  end for
+end algorithm

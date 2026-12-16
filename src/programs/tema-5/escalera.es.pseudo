@@ -1,0 +1,12 @@
+algorithm escalera
+  var
+    n, fila, col: integer;
+  end var
+  n := readInteger();
+  for fila := 1 to n do
+    for col := 1 to fila do
+      writeString("*");
+    end for
+    writeString("\n");
+  end for
+end algorithm

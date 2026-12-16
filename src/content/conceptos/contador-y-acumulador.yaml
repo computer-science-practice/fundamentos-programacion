@@ -1,0 +1,15 @@
+nombre: { es: "Contador y acumulador", en: "Counter and accumulator" }
+tipo: metodo
+definicion:
+  es: "Variables que cambian en cada vuelta: el contador suma siempre lo mismo; el acumulador va reuniendo valores. Los dos necesitan un valor inicial antes del bucle."
+  en: "Variables that change in every iteration: the counter always adds the same amount; the accumulator gathers values. Both need an initial value before the loop."
+ejemplo:
+  es: "`cuantas = cuantas + 1;` cuenta y `suma = suma + n;` acumula."
+  en: "`count = count + 1;` counts and `sum = sum + n;` accumulates."
+alias: { es: ["contador", "acumulador", "sumatorio"], en: ["counter", "accumulator", "running total"] }
+relacionados: [bucle-while, bucle-for, asignacion-compuesta]
+errores:
+  - es: "Darles el valor inicial dentro del bucle: se borran en cada vuelta."
+    en: "Giving them their initial value inside the loop: they are wiped in every iteration."
+  - es: "Empezar un producto en 0: el resultado siempre será 0."
+    en: "Starting a product at 0: the result will always be 0."

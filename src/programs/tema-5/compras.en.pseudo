@@ -1,0 +1,17 @@
+algorithm purchases
+  var
+    n, sum, count: integer;
+  end var
+  sum := 0;
+  count := 0;
+  n := readInteger();
+  while n ≠ 0 do
+    sum := sum + n;
+    count := count + 1;
+    n := readInteger();
+  end while
+  writeInteger(sum);
+  writeString(" euros in ");
+  writeInteger(count);
+  writeString(" purchases\n");
+end algorithm

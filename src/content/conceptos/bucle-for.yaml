@@ -1,0 +1,15 @@
+nombre: { es: "Bucle for", en: "for loop" }
+tipo: regla
+definicion:
+  es: "Bucle que reúne en una línea la cuenta: dónde empieza, hasta cuándo sigue y cómo avanza. Se usa cuando se sabe cuántas vueltas hay que dar."
+  en: "Loop that puts the whole count on one line: where it starts, how long it goes on and how it advances. It is used when the number of iterations is known."
+ejemplo:
+  es: "En C, `for (i = 1; i <= 5; i++)`; en pseudocódigo, `for i := 1 to 5 do`."
+  en: "In C, `for (i = 1; i <= 5; i++)`; in pseudocode, `for i := 1 to 5 do`."
+alias: { es: ["for", "para"], en: ["for"] }
+relacionados: [bucle-while, contador-y-acumulador, bucles-anidados]
+errores:
+  - es: "Dar una vuelta de más o de menos: de 0 a `i < 5` son 5; de 0 a `i <= 5`, 6."
+    en: "One iteration too many or too few: from 0 to `i < 5` there are 5; from 0 to `i <= 5`, 6."
+  - es: "Poner `;` detrás del paréntesis: el bucle se queda vacío."
+    en: "Putting `;` after the parenthesis: the loop is left empty."

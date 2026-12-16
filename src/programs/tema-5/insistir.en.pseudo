@@ -1,0 +1,11 @@
+algorithm insist
+  var
+    n: integer;
+  end var
+  n := readInteger();
+  while n < 1 or n > 10 do
+    n := readInteger();
+  end while
+  writeInteger(n);
+  writeString("\n");
+end algorithm

@@ -1,0 +1,13 @@
+nombre: { es: "Valor centinela", en: "Sentinel value" }
+tipo: metodo
+definicion:
+  es: "Valor acordado que no es un dato, sino la señal de que no hay más. Sirve para leer una lista sin saber antes su longitud."
+  en: "Agreed value that is not data but the signal that there are no more. It lets you read a list without knowing its length beforehand."
+ejemplo:
+  es: "Se leen compras hasta que llega un 0."
+  en: "Purchases are read until a 0 arrives."
+alias: { es: ["marca de fin"], en: ["end marker"] }
+relacionados: [bucle-while, contador-y-acumulador]
+errores:
+  - es: "Contar el centinela como un dato más."
+    en: "Counting the sentinel as one more item."

@@ -1,0 +1,13 @@
+nombre: { es: "Bucles anidados", en: "Nested loops" }
+tipo: regla
+definicion:
+  es: "Un bucle dentro de otro. Por cada vuelta del de fuera, el de dentro da todas las suyas."
+  en: "A loop inside another. For each iteration of the outer one, the inner one goes through all of its own."
+ejemplo:
+  es: "Con 3 filas y 4 columnas, lo de dentro se ejecuta 3 · 4 = 12 veces."
+  en: "With 3 rows and 4 columns, what is inside is carried out 3 · 4 = 12 times."
+alias: { es: ["bucle dentro de bucle", "filas y columnas"], en: ["loop within a loop", "rows and columns"] }
+relacionados: [bucle-for, contador-y-acumulador]
+errores:
+  - es: "Usar la misma variable en los dos bucles."
+    en: "Using the same variable in both loops."
