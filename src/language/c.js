@@ -4,7 +4,7 @@
 
 import { closest, ProgramError } from './errors.js';
 import { Reader, readNumber, readQuoted, Tokens } from './lexer.js';
-import { C } from './types.js';
+import { arrayC, C, nullType, pointerC, VOID } from './types.js';
 
 /** @typedef {import('./lexer.js').Token} Token */
 /** @typedef {import('./ast.js').Expression} Expression */
@@ -13,19 +13,19 @@ import { C } from './types.js';
 /** @typedef {import('./types.js').Type} Type */
 /** @typedef {import('./errors.js').Position} Position */
 
-const HEADERS = ['stdio.h', 'stdbool.h'];
-const OTHER_HEADERS = ['stdlib.h', 'string.h', 'math.h', 'ctype.h', 'limits.h', 'float.h', 'time.h', 'assert.h', 'stdint.h', 'stddef.h', 'errno.h', 'locale.h'];
+const HEADERS = ['stdio.h', 'stdbool.h', 'stdlib.h', 'string.h', 'ctype.h'];
+const OTHER_HEADERS = ['math.h', 'limits.h', 'float.h', 'time.h', 'assert.h', 'stdint.h', 'stddef.h', 'errno.h', 'locale.h'];
 
 /** Palabras de C que no entran, con el nombre de qué es. @type {Record<string, string>} */
 const OUTSIDE = {
-	long: 'other-types', short: 'other-types', unsigned: 'other-types', signed: 'other-types', void: 'functions',
-	struct: 'records', union: 'other-c', goto: 'other-c', static: 'other-c', extern: 'other-c', register: 'other-c', auto: 'other-c',
-	volatile: 'other-c', inline: 'other-c', restrict: 'other-c', sizeof: 'dynamic-memory', NULL: 'pointers',
+	long: 'other-types', short: 'other-types', unsigned: 'other-types', signed: 'other-types',
+	union: 'other-c', goto: 'other-c', static: 'other-c', extern: 'other-c', register: 'other-c', auto: 'other-c',
+	volatile: 'other-c', inline: 'other-c', restrict: 'other-c',
 	_Bool: 'other-types', _Complex: 'other-types', _Imaginary: 'other-types',
 };
 const RESERVED = new Set([
 	'int', 'float', 'double', 'char', 'const', 'typedef', 'enum', 'if', 'else', 'while', 'do', 'for', 'switch', 'case', 'default',
-	'break', 'continue', 'return', ...Object.keys(OUTSIDE).filter((word) => word !== 'NULL'),
+	'break', 'continue', 'return', 'struct', 'void', 'sizeof', 'NULL', ...Object.keys(OUTSIDE),
 ]);
 
 /** Lo que es del pseudocódigo y cómo se escribe en C. @type {Record<string, string>} */
@@ -159,6 +159,10 @@ class Parser {
 		if (includes.has('stdbool.h')) this.types.set('bool', C.bool);
 		/** Nombres de `enum día { … }`, que se usan como `enum día`. @type {Map<string, Type>} */
 		this.tags = new Map();
+		/** Lo mismo, de `struct punto { … }`. @type {Map<string, Type>} */
+		this.records = new Map();
+		/** @type {import('./ast.js').Function[]} */
+		this.functions = [];
 		/** @type {import('./ast.js').Declare[]} */
 		this.constants = [];
 		/** @type {Type[]} */
@@ -178,24 +182,63 @@ class Parser {
 			if (tokens.is('void') && tokens.ahead().text === 'main') throw new ProgramError('main-type', current.position);
 			if (tokens.is('typedef')) {
 				this.typedef();
-			} else if (tokens.is('enum') && (tokens.is('{', tokens.ahead()) || tokens.is('{', tokens.ahead(2)))) {
-				this.enumeration();
-				tokens.expect(';');
 			} else if (tokens.is('int') && tokens.ahead().text === 'main') {
 				if (body) throw new ProgramError('duplicate', tokens.ahead().position, { name: 'main' });
 				body = this.main();
-			} else if (tokens.is('const')) {
-				this.constants.push(...this.declaration());
 			} else if (this.startsType()) {
-				this.type();
-				if (tokens.ahead().text === '(' || tokens.is('*')) throw new ProgramError('outside', current.position, { feature: 'functions' });
-				throw new ProgramError('outside', current.position, { feature: 'globals' });
+				this.outer();
 			} else {
 				throw new ProgramError(body ? 'after-main' : 'outside-main', current.position, { found: current.text });
 			}
 		}
 		if (!body) throw new ProgramError('no-main', { line: 1, column: 1 });
-		return { language: 'c', constants: this.constants, enums: this.enums, body, includes: this.includes, warnings: this.warnings, slots: 0 };
+		return { language: 'c', name: 'main', constants: this.constants, enums: this.enums, functions: this.functions, body, includes: this.includes, warnings: this.warnings, slots: 0, compound: false };
+	}
+
+	/** Algo fuera de las funciones: un tipo, una constante o una función. */
+	outer() {
+		const { tokens } = this;
+		const { position } = tokens.current;
+		const { constant, type } = this.base();
+		if (tokens.accept(';')) return;
+		const first = this.declarator(type, constant);
+		if (tokens.is('(')) return this.function(first);
+		if (!first.constant) throw new ProgramError('outside', position, { feature: 'globals' });
+		this.constants.push(...this.variables(type, constant, first));
+	}
+
+	/** Lo que sigue al tipo y al nombre de una función: los parámetros y, si no es un prototipo, el bloque. @param {Declarator} first */
+	function({ name, type: returns, position }) {
+		const { tokens } = this;
+		const params = this.parameters();
+		/** @type {import('./ast.js').Function} */
+		const made = { name, position, params, returns, body: null, slots: 0 };
+		this.functions.push(made);
+		if (tokens.accept(';')) return;
+		if (!tokens.is('{')) throw tokens.missing('{');
+		const unnamed = params.find((param) => param.name === '');
+		if (unnamed) throw new ProgramError('expected-name', unnamed.position);
+		made.body = this.block();
+	}
+
+	/** @returns {import('./ast.js').Parameter[]} */
+	parameters() {
+		const { tokens } = this;
+		tokens.expect('(');
+		if (tokens.accept(')')) return [];
+		if (tokens.is('void') && tokens.is(')', tokens.ahead())) return tokens.next(), tokens.next(), [];
+		/** @type {import('./ast.js').Parameter[]} */
+		const params = [];
+		do {
+			const { current } = tokens;
+			if (!this.startsType()) throw new ProgramError(params.length > 0 && current.kind === 'word' ? 'param-type' : 'expected-type', tokens.missing(''), { name: current.text, found: current.text });
+			const { constant, type: base } = this.base();
+			const { name, type, constant: fixed, position } = this.declarator(base, constant, true);
+			// Un vector se recibe como la dirección de su primera posición.
+			params.push({ name, position, ...(type.kind === 'array' ? { type: { ...pointerC(/** @type {Type} */ (type.of), constant), name: arrayC(/** @type {Type} */ (type.of), null).name }, constant: false } : { type, constant: fixed }) });
+		} while (tokens.accept(','));
+		tokens.expect(')');
+		return params;
 	}
 
 	main() {
@@ -215,12 +258,102 @@ class Parser {
 	/** ¿Empieza aquí un tipo? */
 	startsType(token = this.tokens.current) {
 		if (token.kind !== 'word') return false;
-		return this.types.has(token.text) || token.text === 'const' || token.text === 'enum' || (token.text in OUTSIDE && ['other-types', 'records'].includes(OUTSIDE[token.text]));
+		return this.types.has(token.text) || ['const', 'enum', 'struct', 'void'].includes(token.text) || OUTSIDE[token.text] === 'other-types';
+	}
+
+	/** Un tipo con su `const`, delante o detrás. */
+	base() {
+		const { tokens } = this;
+		const before = tokens.accept('const');
+		const type = this.type();
+		return { constant: tokens.accept('const') || before, type };
+	}
+
+	/**
+	 * Un nombre con lo que lo rodea: `x`, `*p`, `v[5]`, `m[3][4]`.
+	 * @typedef {{ name: string; type: Type; constant: boolean; position: Position }} Declarator
+	 * @param {Type} base @param {boolean} constant @param {boolean} [optional] Puede no llevar nombre. @returns {Declarator}
+	 */
+	declarator(base, constant, optional = false) {
+		const { tokens } = this;
+		let type = base;
+		while (tokens.accept('*')) {
+			// `const char *s`: lo constante es aquello a lo que apunta, no `s`.
+			type = pointerC(type, constant);
+			constant = tokens.accept('const');
+		}
+		const { position } = tokens.current;
+		const name = optional && tokens.current.kind !== 'word' ? '' : this.name().text;
+		/** @type {(number | null)[]} */
+		const sizes = [];
+		while (tokens.is('[')) {
+			const open = tokens.next().position;
+			if (tokens.accept(']')) {
+				if (sizes.length > 0) throw new ProgramError('vector-empty', open, { name });
+				sizes.push(null);
+				continue;
+			}
+			const at = tokens.current.position;
+			const size = constantInt(this.binary(0));
+			if (tokens.is(',')) throw new ProgramError('index-comma', tokens.current.position);
+			if (size === null || size < 1) throw new ProgramError('vector-size', at);
+			tokens.expect(']');
+			sizes.push(size);
+		}
+		if (sizes.length > 0 && type.kind === 'void') throw new ProgramError('void-variable', position, { name });
+		for (const size of sizes.reverse()) type = arrayC(type, size);
+		// Solo se puede apuntar a algo sin tipo, o a una estructura que aún no se ha definido.
+		if (type.kind === 'void' && !tokens.is('(')) throw new ProgramError('void-variable', position, { name });
+		this.complete(type, position);
+		return { name, type, constant, position };
+	}
+
+	/** Para guardar una estructura hay que saber qué campos tiene. @param {Type} type @param {Position} position */
+	complete(type, position) {
+		const inner = type.kind === 'array' ? /** @type {Type} */ (type.of) : type;
+		if (inner.kind === 'record' && inner.fields?.length === 0) throw new ProgramError('record-unknown', position, { name: inner.name });
+	}
+
+	/** `struct punto { int x; int y; }`, o solo `struct punto`. */
+	record() {
+		const { tokens } = this;
+		tokens.expect('struct');
+		const { position } = tokens.current;
+		const tag = tokens.is('{') ? null : this.name().text;
+		let type = tag === null ? undefined : this.records.get(tag);
+		if (!type) {
+			type = { kind: 'record', name: tag === null ? 'struct' : `struct ${tag}`, fields: [] };
+			if (tag !== null) this.records.set(tag, type);
+		}
+		if (!tokens.is('{')) return type;
+		const fields = /** @type {NonNullable<Type['fields']>} */ (type.fields);
+		if (fields.length > 0) throw new ProgramError('duplicate', position, { name: String(tag) });
+		const opened = tokens.next().position;
+		/** @type {typeof fields} */
+		const found = [];
+		while (!tokens.accept('}')) {
+			if (tokens.current.kind === 'end') throw new ProgramError('unclosed-brace', opened);
+			const { constant, type: base } = this.base();
+			do {
+				const field = this.declarator(base, constant);
+				if (field.type.kind === 'array' && field.type.length === null) throw new ProgramError('vector-empty', field.position, { name: field.name });
+				if (found.some(({ name }) => name === field.name)) throw new ProgramError('duplicate', field.position, { name: field.name });
+				if (tokens.is('=')) throw new ProgramError('field-value', tokens.current.position, { name: field.name });
+				found.push({ name: field.name, type: field.type });
+			} while (tokens.accept(','));
+			tokens.expect(';');
+		}
+		if (found.length === 0) throw new ProgramError('record-empty', opened);
+		fields.push(...found);
+		return type;
 	}
 
 	type() {
 		const { tokens } = this;
 		const { current } = tokens;
+		if (tokens.is('struct')) return this.record();
+		if (tokens.accept('void')) return VOID;
+		if (tokens.is('enum') && (tokens.is('{', tokens.ahead()) || tokens.is('{', tokens.ahead(2)))) return this.enumeration();
 		if (tokens.accept('enum')) {
 			const { text: tag, position } = this.name();
 			const type = this.tags.get(tag);
@@ -273,40 +406,58 @@ class Parser {
 	typedef() {
 		const { tokens } = this;
 		tokens.next();
-		const isEnum = tokens.is('enum') && (tokens.is('{', tokens.ahead()) || tokens.is('{', tokens.ahead(2)));
-		const type = isEnum ? this.enumeration() : this.type();
-		if (tokens.is('*')) throw new ProgramError('outside', tokens.current.position, { feature: 'pointers' });
-		const { text: name, position } = this.name();
-		if (tokens.is('[')) throw new ProgramError('outside', tokens.current.position, { feature: 'vectors' });
+		const defines = tokens.is('enum') || tokens.is('struct');
+		const base = this.type();
+		const { name, type, position } = this.declarator(base, false);
 		if (this.types.has(name)) throw new ProgramError('duplicate', position, { name });
-		if (isEnum) type.name = name;
+		// `typedef struct { … } tPoint;`: el tipo pasa a llamarse `tPoint`.
+		if (defines && type === base) type.name = name;
 		this.types.set(name, type);
 		tokens.expect(';');
 	}
 
-	/** `int a, b = 2;` @returns {import('./ast.js').Declare[]} */
+	/** `int a, b = 2;` dentro de una función. @returns {import('./ast.js').Declare[]} */
 	declaration() {
 		const { tokens } = this;
-		let constant = tokens.accept('const');
-		const declared = this.type();
-		constant = tokens.accept('const') || constant;
+		const { constant, type } = this.base();
+		// Un `struct` o un `enum`, sin variables.
+		if (tokens.accept(';')) return [];
+		return this.variables(type, constant, this.declarator(type, constant));
+	}
+
+	/** Las variables de un tipo, desde que se ha leído la primera. @param {Type} type @param {boolean} fixed @param {Declarator} first @returns {import('./ast.js').Declare[]} */
+	variables(type, fixed, first) {
+		const { tokens } = this;
 		/** @type {import('./ast.js').Declare[]} */
 		const variables = [];
 		do {
-			if (tokens.is('*')) throw new ProgramError('outside', tokens.current.position, { feature: 'pointers' });
 			// `int a, int b;`
 			if (variables.length > 0 && this.startsType()) throw new ProgramError('type-repeated', tokens.current.position, { type: tokens.current.text });
-			const { text: name, position } = this.name();
-			if (tokens.is('[')) throw new ProgramError('outside', tokens.current.position, { feature: 'vectors' });
-			if (tokens.is('(')) throw new ProgramError('outside', tokens.current.position, { feature: 'functions' });
+			const { name, type: declared, constant, position } = variables.length === 0 ? first : this.declarator(type, fixed);
+			if (tokens.is('(')) throw new ProgramError('function-inside', position, { name });
 			if (tokens.is('==')) throw new ProgramError('assign-double', tokens.current.position);
-			const value = tokens.accept('=') ? this.assignment() : null;
+			const value = tokens.accept('=') ? this.initial() : null;
 			variables.push({ kind: 'declare', position, name, declared, constant, value });
 			const comma = tokens.decimalComma();
 			if (comma) throw comma;
 		} while (tokens.accept(','));
 		tokens.expect(';');
 		return variables;
+	}
+
+	/** El valor inicial: una expresión, o una lista entre llaves. @returns {Expression} */
+	initial() {
+		const { tokens } = this;
+		if (!tokens.is('{')) return this.assignment();
+		const { position } = tokens.next();
+		/** @type {Expression[]} */
+		const items = [];
+		while (!tokens.is('}')) {
+			items.push(this.initial());
+			if (!tokens.accept(',')) break;
+		}
+		tokens.expect('}');
+		return { kind: 'list', position, items };
 	}
 
 	/** @returns {Block} */
@@ -327,11 +478,6 @@ class Parser {
 	item() {
 		const { tokens } = this;
 		if (tokens.is('typedef')) return this.typedef(), [];
-		if (tokens.is('enum') && (tokens.is('{', tokens.ahead()) || tokens.is('{', tokens.ahead(2)))) {
-			this.enumeration();
-			tokens.expect(';');
-			return [];
-		}
 		if (this.startsType()) return this.declaration();
 		return [this.statement()];
 	}
@@ -546,14 +692,14 @@ class Parser {
 				tokens.next();
 				return { kind: 'address', position, target: this.unary() };
 			case '*':
-				throw new ProgramError('outside', position, { feature: 'pointers' });
+				tokens.next();
+				return { kind: 'deref', position, value: this.unary() };
 			case '~':
 				throw new ProgramError('outside', position, { feature: 'bits' });
 			case '(':
 				if (this.startsType(tokens.ahead())) {
 					tokens.next();
-					const to = this.type();
-					if (tokens.is('*')) throw new ProgramError('outside', tokens.current.position, { feature: 'pointers' });
+					const to = this.abstract();
 					tokens.expect(')');
 					return { kind: 'cast', to, written: true, position, value: this.unary() };
 				}
@@ -561,17 +707,45 @@ class Parser {
 		return this.postfix();
 	}
 
+	/** Un tipo sin nombre, como en un molde o en `sizeof`: `int`, `char *`. */
+	abstract() {
+		const { constant, type } = this.base();
+		let made = type;
+		for (let fixed = constant; this.tokens.accept('*'); fixed = this.tokens.accept('const')) made = pointerC(made, fixed);
+		return made;
+	}
+
+	/** `sizeof(int)`, `sizeof x`. @returns {Expression} */
+	size() {
+		const { tokens } = this;
+		const { position } = tokens.next();
+		if (!tokens.is('(') || !this.startsType(tokens.ahead())) return { kind: 'sizeof', position, of: this.unary() };
+		tokens.next();
+		const of = this.abstract();
+		tokens.expect(')');
+		return { kind: 'sizeof', position, of };
+	}
+
 	/** @returns {Expression} */
 	postfix() {
 		const { tokens } = this;
-		const value = this.primary();
+		let value = this.primary();
+		for (;;) {
+			const { position } = tokens.current;
+			if (tokens.accept('[')) {
+				const index = this.assignment();
+				if (tokens.is(',')) throw new ProgramError('index-comma', tokens.current.position);
+				tokens.expect(']');
+				value = { kind: 'index', position: value.position, object: value, index };
+			} else if (tokens.is('.') || tokens.is('->')) {
+				const arrow = tokens.next().text === '->';
+				value = { kind: 'field', position, object: value, name: this.name().text, arrow };
+			} else break;
+		}
 		if (tokens.is('++') || tokens.is('--')) {
 			const { text, position } = tokens.next();
 			return { kind: 'step', by: text === '++' ? 1 : -1, prefix: false, position, target: value };
 		}
-		if (tokens.is('[')) throw new ProgramError('outside', tokens.current.position, { feature: 'vectors' });
-		if (tokens.is('.')) throw new ProgramError('outside', tokens.current.position, { feature: 'records' });
-		if (tokens.is('->')) throw new ProgramError('outside', tokens.current.position, { feature: 'pointers' });
 		return value;
 	}
 
@@ -599,6 +773,12 @@ class Parser {
 			case 'word': {
 				if (current.text === 'not') throw new ProgramError('from-pseudocode', position, { found: 'not', use: '!' });
 				this.rejectOutside();
+				if (current.text === 'sizeof') return this.size();
+				if (current.text === 'NULL') {
+					if (!['stdio.h', 'stdlib.h', 'string.h'].some((header) => this.includes.has(header))) throw new ProgramError('needs-include', position, { name: 'NULL', header: 'stdlib.h' });
+					tokens.next();
+					return { kind: 'literal', position, type: nullType('NULL'), value: 0 };
+				}
 				if (RESERVED.has(current.text) || this.types.has(current.text)) break;
 				tokens.next();
 				if (tokens.accept('(')) return { kind: 'call', name: current.text, position, args: this.args() };
@@ -628,4 +808,13 @@ class Parser {
 		tokens.expect(')');
 		return args;
 	}
+}
+
+/** El valor de una expresión hecha solo con enteros, como el tamaño de un vector; si no, `null`. @param {Expression} value @returns {number | null} */
+function constantInt(value) {
+	if (value.kind === 'literal' && value.type.kind === 'int') return Number(value.value);
+	if (value.kind !== 'binary') return null;
+	const [a, b] = [constantInt(value.left), constantInt(value.right)];
+	if (a === null || b === null) return null;
+	return { '+': a + b, '-': a - b, '*': a * b, '/': b === 0 ? null : Math.trunc(a / b) }[value.op] ?? null;
 }

@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { analyze, execute } from '../src/language/index.js';
-import { programs } from './helpers.js';
+import { onlyPseudocode, programs } from './helpers.js';
 
 test('un programa roto da un error en una línea del programa, nunca un fallo del intérprete', () => {
 	let seed = 12345;
@@ -15,6 +15,7 @@ test('un programa roto da un error en una línea del programa, nunca un fallo de
 		sources.push([c, 'c', inputs[0]]);
 		if (pseudocode) sources.push([pseudocode, 'pseudocode', inputs[0]]);
 	}
+	for (const { pseudocode, inputs } of onlyPseudocode) sources.push([pseudocode, 'pseudocode', inputs[0]]);
 	let ran = 0;
 	for (let i = 0; i < 12000; i++) {
 		const [source, language, input] = sources[i % sources.length];

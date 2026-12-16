@@ -31,3 +31,9 @@ for (const { name, pseudocode, inputs } of onlyPseudocode) {
 		for (const input of inputs) output(pseudocode, 'pseudocode', input);
 	});
 }
+
+test('aggregates.pseudo: lo que escribe', () => {
+	const program = onlyPseudocode.find(({ name }) => name === 'aggregates');
+	assert.ok(program);
+	assert.equal(output(program.pseudocode, 'pseudocode'), 'Teide 30\nPeide 14\n241\nyzx\n321123\nhola!5');
+});

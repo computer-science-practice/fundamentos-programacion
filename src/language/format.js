@@ -21,8 +21,9 @@ import { ProgramError } from './errors.js';
 export function parseFormat(format, name, position) {
 	/** @type {FormatPart[]} */
 	const parts = [];
+	// Para C, un texto acaba en su primer `\0`.
 	const pattern = /%([-+ 0#]*)(\d*|\*)(?:\.(\d*|\*))?(hh|h|ll|l|L|z|j|t)?(.?)|[^%]+/gsu;
-	for (const [text, flags, width, precision, size = '', letter] of format.matchAll(pattern)) {
+	for (const [text, flags, width, precision, size = '', letter] of format.split('\0')[0].matchAll(pattern)) {
 		if (letter === undefined) {
 			if (name === 'printf') parts.push({ kind: 'text', text });
 			else for (const piece of text.match(/\s+|\S+/g) ?? []) parts.push(/\s/.test(piece) ? { kind: 'space' } : { kind: 'text', text: piece });
@@ -39,7 +40,8 @@ export function parseFormat(format, name, position) {
 			throw new ProgramError(known ? 'format-outside' : 'format-unknown', position, { text });
 		}
 		if (flags.includes(' ')) throw new ProgramError('format-unknown', position, { text });
-		const plain = name === 'scanf' && (flags !== '' || width !== '' || precision !== undefined);
+		// Al leer, la anchura solo sirve en los textos: `%19s` lee 19 letras como mucho.
+		const plain = name === 'scanf' && (flags !== '' || (width !== '' && full !== 's') || precision !== undefined);
 		if (plain || width === '*' || precision === '*' || flags.includes('#') || (precision !== undefined && !['f', 'lf'].includes(full))) {
 			// `%.2f` al leer es un fallo habitual: en `scanf` no se ponen decimales.
 			throw new ProgramError(plain && precision !== undefined ? 'scanf-precision' : 'format-outside', position, { text });
@@ -52,12 +54,20 @@ export function parseFormat(format, name, position) {
 	return parts;
 }
 
+/** Dónde empiezan las marcas de los bytes sueltos, en la zona de uso privado de Unicode. */
+const BYTES = 0xf700;
+const JOINED = /[\uf7c2-\uf7df][\uf780-\uf7bf]|[\uf7e0-\uf7ef][\uf780-\uf7bf]{2}|[\uf7f0-\uf7f4][\uf780-\uf7bf]{3}/g;
+
+/** Une los bytes sueltos que ya forman una letra. @param {string} text */
+export const joinBytes = (text) => text.replace(JOINED, (bytes) => new TextDecoder().decode(Uint8Array.from(bytes, (byte) => byte.charCodeAt(0) - BYTES)));
+
 /** Un valor ya convertido, según su formato. @param {Conversion} part @param {number | string} value */
 export function formatValue(part, value) {
 	const { letter, flags, width, precision } = part;
 	let sign = '';
 	let body;
-	if (letter === 'c') body = String.fromCodePoint(Number(value));
+	// Una letra con tilde son varios `char`: cada uno se marca, y `joinBytes` los une al escribirlos seguidos.
+	if (letter === 'c') body = String.fromCodePoint(Number(value) < 0 ? BYTES + (Number(value) & 255) : Number(value));
 	else if (letter === 's') body = String(value);
 	else {
 		const number = Number(value);
