@@ -72,3 +72,12 @@ test('un programa se compara con la solución en todos los casos', () => {
 	assert.match(problem(solution) ?? '', /ya está bien/);
 	assert.match(problem(c(''), c('int n')) ?? '', /no funciona/);
 });
+
+test('dejar memoria sin liberar es un fallo, si la solución la libera', () => {
+	const program = (/** @type {string} */ end) => `#include <stdio.h>\n#include <stdlib.h>\nint main() {\nint *p = malloc(sizeof(int));\n*p = 5;\nprintf("%d", *p);\n${end}return 0;\n}`;
+	const right = program('free(p);\n');
+	const wrong = checkProgram({ source: program(''), language: 'c', solution: right, inputs: [''] });
+	assert.deepEqual([wrong.correct, wrong.error?.code, wrong.error?.line], [false, 'leak', 4]);
+	assert.equal(checkProgram({ source: right, language: 'c', solution: right, inputs: [''] }).correct, true);
+	assert.equal(checkProgram({ source: program(''), language: 'c', solution: program(''), inputs: [''] }).correct, true);
+});

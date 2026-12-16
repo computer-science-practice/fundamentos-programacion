@@ -19,8 +19,8 @@ const MAX_STEPS = 100_000;
 export function run(source, language, input = '') {
 	const { program, errors, warnings } = analyze(source, LANGUAGES[language]);
 	if (!program) return { output: '', error: errors[0], warnings };
-	const { output, error } = execute(program, { input, maxSteps: MAX_STEPS });
-	return { output, error, warnings };
+	const { output, error, warnings: leaks } = execute(program, { input, maxSteps: MAX_STEPS });
+	return { output, error, warnings: [...warnings, ...leaks] };
 }
 
 /** Lo que se ve: sin los espacios del final de cada línea ni los saltos del final. @param {string} output */
@@ -42,6 +42,9 @@ export function checkOutput(answer, output) {
 	return { correct: false, line: (line < 0 ? a.length : line) + 1 };
 }
 
+/** La memoria que un programa deja sin liberar también cuenta como fallo, si la solución la libera. @param {ProgramError[]} given @param {ProgramError[]} expected */
+const leak = (given, expected) => (expected.some(({ code }) => code === 'leak') ? undefined : given.find(({ code }) => code === 'leak'));
+
 /** Los huecos de un programa. @param {string} source */
 export const gaps = (source) => source.split(GAP).length - 1;
 
@@ -57,7 +60,8 @@ export function checkGaps({ source, language, answers, solution, inputs }) {
 	for (const input of inputs) {
 		const expected = run(fill(source, solution), language, input);
 		const given = run(fill(source, answers), language, input);
-		if (given.error) return { correct: false, error: given.error };
+		const error = given.error ?? leak(given.warnings, expected.warnings);
+		if (error) return { correct: false, error };
 		if (given.output !== expected.output) return { correct: false, output: given.output, input };
 	}
 	return { correct: true };
@@ -70,9 +74,11 @@ export function checkGaps({ source, language, answers, solution, inputs }) {
  */
 export function checkProgram({ source, language, solution, inputs }) {
 	for (const input of inputs) {
-		const expected = visible(run(solution, language, input).output);
+		const right = run(solution, language, input);
+		const expected = visible(right.output);
 		const given = run(source, language, input);
-		if (given.error) return { correct: false, error: given.error, input };
+		const error = given.error ?? leak(given.warnings, right.warnings);
+		if (error) return { correct: false, error, input };
 		if (visible(given.output) !== expected) return { correct: false, output: visible(given.output), expected, input };
 	}
 	return { correct: true };
