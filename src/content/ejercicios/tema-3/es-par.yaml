@@ -1,0 +1,32 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- division-entera-y-resto
+- operadores-de-comparacion
+enunciado:
+  es: Completa el programa para que escriba `1` si el número es par y `0` si no lo es.
+  en: Complete the program so that it writes `1` if the number is even and `0` if it is not.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", n ____\
+    \ 2 ____ 0);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", n ____\
+    \ 2 ____ 0);\n  return 0;\n}\n"
+huecos:
+  es:
+  - '%'
+  - ==
+  en:
+  - '%'
+  - ==
+casos:
+- '8'
+- '7'
+- '0'
+- '-3'
+pistas:
+- es: ¿Qué resto deja un número par al dividirlo entre 2?
+  en: What remainder does an even number leave when divided by 2?
+explicacion:
+  es: 'Un número es par si el resto de dividirlo entre 2 es 0: `n % 2 == 0`.'
+  en: 'A number is even if the remainder of dividing it by 2 is 0: `n % 2 == 0`.'

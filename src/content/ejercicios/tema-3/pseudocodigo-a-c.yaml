@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- operadores-aritmeticos
+- division-entera-y-resto
+enunciado:
+  es: ¿Cómo se escribe en C `x := a div b + a mod b;`, con enteros?
+  en: How do you write `x := a div b + a mod b;` in C, with integers?
+opciones:
+- texto:
+    es: Como `x = a / b + a % b;`
+    en: As `x = a / b + a % b;`
+  correcta: true
+  porque:
+    es: Entre enteros, `/` es la división entera.
+    en: Between integers, `/` is integer division.
+- texto:
+    es: Como `x == a / b + a % b;`
+    en: As `x == a / b + a % b;`
+  porque:
+    es: '`==` compara, no guarda.'
+    en: '`==` compares, it does not store.'
+- texto:
+    es: Como `x = a / b + a / b;`
+    en: As `x = a / b + a / b;`
+  porque:
+    es: '`mod` es el resto, no otra división.'
+    en: '`mod` is the remainder, not another division.'
+- texto:
+    es: Como `x = a div b + a mod b;`
+    en: As `x = a div b + a mod b;`
+  porque:
+    es: '`div` y `mod` no existen en C.'
+    en: '`div` and `mod` do not exist in C.'
+pistas:
+- es: Cambia los operadores de uno en uno.
+  en: Change the operators one at a time.
+explicacion:
+  es: '`div` es `/`, `mod` es `%` y `:=` es `=`.'
+  en: '`div` is `/`, `mod` is `%` and `:=` is `=`.'

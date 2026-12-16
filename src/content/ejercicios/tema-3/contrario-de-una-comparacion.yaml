@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- operadores-logicos
+- operadores-de-comparacion
+enunciado:
+  es: ¿Qué condición es siempre igual a `!(x < 8)`?
+  en: Which condition is always the same as `!(x < 8)`?
+opciones:
+- texto:
+    es: La condición `x > 8`
+    en: The condition `x > 8`
+  porque:
+    es: Con `x` igual a 8 no coinciden.
+    en: They differ when `x` is 8.
+- texto:
+    es: La condición `x <= 8`
+    en: The condition `x <= 8`
+  porque:
+    es: Con 3, una es falsa y la otra verdadera.
+    en: With 3, one is false and the other is true.
+- texto:
+    es: La condición `x != 8`
+    en: The condition `x != 8`
+  porque:
+    es: Con 3 no coinciden.
+    en: They differ with 3.
+- texto:
+    es: La condición `x >= 8`
+    en: The condition `x >= 8`
+  correcta: true
+  porque:
+    es: Si no es menor, es mayor o igual.
+    en: If it is not less, it is greater or equal.
+pistas:
+- es: Prueba con 8.
+  en: Try it with 8.
+explicacion:
+  es: Al negar una comparación cambia también el igual.
+  en: When a comparison is negated, the equals sign changes too.

@@ -1,0 +1,33 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- operadores-logicos
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba `1` si el número **no** está
+    entre 10 y 20, los dos incluidos, y `0` si lo está.
+  en: This program has a mistake. Find it and fix it so that it writes `1` if the number is **not** between
+    10 and 20, both included, and `0` if it is.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", n <\
+    \ 10 && n > 20);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", n <\
+    \ 10 && n > 20);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", n <\
+    \ 10 || n > 20);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", n <\
+    \ 10 || n > 20);\n  return 0;\n}\n"
+casos:
+- '5'
+- '15'
+- '25'
+- '10'
+- '20'
+pistas:
+- es: ¿Hay algún número que sea menor que 10 y mayor que 20?
+  en: Is there any number that is less than 10 and greater than 20?
+explicacion:
+  es: 'Al negar una "y" se convierte en una "o": está fuera si es menor que 10 **o** mayor que 20.'
+  en: 'When "and" is negated it becomes "or": it is outside if it is less than 10 **or** greater than
+    20.'

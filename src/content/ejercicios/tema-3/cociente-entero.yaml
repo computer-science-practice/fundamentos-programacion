@@ -1,0 +1,17 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- division-entera-y-resto
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  printf(\"%d\\n\", 19 / 4);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  printf(\"%d\\n\", 19 / 4);\n  return 0;\n}\n"
+pistas:
+- es: ¿De qué tipo son los dos números?
+  en: What type are both numbers?
+explicacion:
+  es: 'Los dos son enteros, así que se pierden los decimales: 4, y no 4,75.'
+  en: 'Both are integers, so the decimals are lost: 4, not 4,75.'

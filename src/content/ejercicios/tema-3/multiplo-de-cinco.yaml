@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- division-entera-y-resto
+enunciado:
+  es: ¿Qué condición dice si `n` es múltiplo de 5?
+  en: Which condition says whether `n` is a multiple of 5?
+opciones:
+- texto:
+    es: La condición `n == 5`
+    en: The condition `n == 5`
+  porque:
+    es: Solo vale para el 5.
+    en: It only works for 5.
+- texto:
+    es: La condición `n % 5 == 1`
+    en: The condition `n % 5 == 1`
+  porque:
+    es: 'Sobra 1: no es múltiplo.'
+    en: '1 is left over: it is not a multiple.'
+- texto:
+    es: La condición `n / 5 == 0`
+    en: The condition `n / 5 == 0`
+  porque:
+    es: Eso pasa con los números de −4 a 4.
+    en: That happens with the numbers from −4 to 4.
+- texto:
+    es: La condición `n % 5 == 0`
+    en: The condition `n % 5 == 0`
+  correcta: true
+  porque:
+    es: Al dividirlo entre 5 no sobra nada.
+    en: Nothing is left over when it is divided by 5.
+pistas:
+- es: ¿Cuánto sobra al repartir un múltiplo de 5 en grupos de 5?
+  en: How much is left over when a multiple of 5 is split into groups of 5?
+explicacion:
+  es: El resto es 0 solo cuando la división es exacta.
+  en: The remainder is 0 only when the division is exact.

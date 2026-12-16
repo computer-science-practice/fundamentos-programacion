@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- operadores-logicos
+- operadores-de-comparacion
+enunciado:
+  es: ¿Qué condición de C dice que `x` es 1 o 2?
+  en: Which C condition says that `x` is 1 or 2?
+opciones:
+- texto:
+    es: La condición `x == 1 || x == 2`
+    en: The condition `x == 1 || x == 2`
+  correcta: true
+  porque:
+    es: Cada lado es una comparación completa.
+    en: Each side is a complete comparison.
+- texto:
+    es: La condición `x == 1 || 2`
+    en: The condition `x == 1 || 2`
+  porque:
+    es: 'Un 2 suelto cuenta como verdadero: se cumpliría siempre.'
+    en: 'A 2 on its own counts as true: it would always hold.'
+- texto:
+    es: La condición `x == (1 || 2)`
+    en: The condition `x == (1 || 2)`
+  porque:
+    es: El paréntesis vale 1, así que solo pregunta si es 1.
+    en: The parenthesis is 1, so it only asks whether it is 1.
+- texto:
+    es: La condición `x == 1 && x == 2`
+    en: The condition `x == 1 && x == 2`
+  porque:
+    es: Un número no puede ser 1 y 2 a la vez.
+    en: A number cannot be 1 and 2 at the same time.
+pistas:
+- es: Escribe las dos preguntas por separado y júntalas.
+  en: Write the two questions separately and join them.
+explicacion:
+  es: A cada lado de `||` tiene que haber una condición entera.
+  en: There must be a whole condition on each side of `||`.

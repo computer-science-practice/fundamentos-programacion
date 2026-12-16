@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- operadores-logicos
+enunciado:
+  es: ¿Cuál de estas condiciones se cumple con cualquier valor de `x`?
+  en: Which of these conditions holds for any value of `x`?
+opciones:
+- texto:
+    es: La condición `x != 3 && x != 7`
+    en: The condition `x != 3 && x != 7`
+  porque:
+    es: Es falsa con 3 y con 7.
+    en: It is false with 3 and with 7.
+- texto:
+    es: La condición `x != 3 || x != 7`
+    en: The condition `x != 3 || x != 7`
+  correcta: true
+  porque:
+    es: 'Ningún número es 3 y 7 a la vez: siempre se cumple alguna.'
+    en: 'No number is 3 and 7 at once: at least one always holds.'
+- texto:
+    es: La condición `x < 3 || x > 7`
+    en: The condition `x < 3 || x > 7`
+  porque:
+    es: Es falsa con 5.
+    en: It is false with 5.
+- texto:
+    es: La condición `x > 3 && x < 7`
+    en: The condition `x > 3 && x < 7`
+  porque:
+    es: Es falsa con 1.
+    en: It is false with 1.
+pistas:
+- es: Intenta encontrar un número que la haga falsa.
+  en: Try to find a number that makes it false.
+explicacion:
+  es: 'Es un fallo corriente: quien la escribe quiere decir "ni 3 ni 7", y eso es con `&&`.'
+  en: 'It is a common mistake: whoever writes it means "neither 3 nor 7", and that takes `&&`.'

@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- asignacion-compuesta
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int x = 4;\n  x *= 2 + 3;\n  x -= 6;\n  x /= 4;\n  printf(\"\
+    %d\\n\", x);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int x = 4;\n  x *= 2 + 3;\n  x -= 6;\n  x /= 4;\n  printf(\"\
+    %d\\n\", x);\n  return 0;\n}\n"
+pistas:
+- es: En `x *= 2 + 3`, la derecha se calcula entera antes de multiplicar.
+  en: In `x *= 2 + 3`, the whole right-hand side is worked out before multiplying.
+explicacion:
+  es: '`4 * 5` es 20; menos 6, 14; y `14 / 4` entre enteros es 3.'
+  en: '`4 * 5` is 20; minus 6, 14; and `14 / 4` between integers is 3.'

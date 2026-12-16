@@ -1,0 +1,31 @@
+tipo: completar
+dificultad: media
+conceptos:
+- division-entera-y-resto
+enunciado:
+  es: Completa el programa para que escriba la última cifra del número y, debajo, el número sin ella.
+  en: Complete the program so that it writes the last digit of the number and, below it, the number without
+    that digit.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n%d\\n\"\
+    , ____, ____);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n%d\\n\"\
+    , ____, ____);\n  return 0;\n}\n"
+huecos:
+  es:
+  - n % 10
+  - n / 10
+  en:
+  - n % 10
+  - n / 10
+casos:
+- '374'
+- '8'
+- '2000'
+pistas:
+- es: ¿Qué pasa al dividir un número entre 10?
+  en: What happens when a number is divided by 10?
+explicacion:
+  es: El resto entre 10 es la última cifra y el cociente, lo demás.
+  en: The remainder by 10 is the last digit and the quotient, the rest.

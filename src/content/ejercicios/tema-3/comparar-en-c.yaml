@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- operadores-de-comparacion
+enunciado:
+  es: ¿Cómo se pregunta en C si `x` vale 3?
+  en: In C, how do you ask whether `x` is 3?
+opciones:
+- texto:
+    es: Con `x != 3`
+    en: With `x != 3`
+  porque:
+    es: Pregunta si es distinto.
+    en: It asks whether it is different.
+- texto:
+    es: Con `x == 3`
+    en: With `x == 3`
+  correcta: true
+  porque:
+    es: 'Dos signos: es una comparación.'
+    en: 'Two signs: it is a comparison.'
+- texto:
+    es: Con `x = 3`
+    en: With `x = 3`
+  porque:
+    es: Uno solo guarda un 3 en `x`.
+    en: A single one stores a 3 in `x`.
+- texto:
+    es: Con `x := 3`
+    en: With `x := 3`
+  porque:
+    es: Es la asignación del pseudocódigo.
+    en: It is the assignment of pseudocode.
+pistas:
+- es: Un solo signo ya tiene otro uso en C.
+  en: A single sign already has another use in C.
+explicacion:
+  es: En C, `=` asigna y `==` compara. En pseudocódigo son `:=` y `=`.
+  en: In C, `=` assigns and `==` compares. In pseudocode they are `:=` and `=`.

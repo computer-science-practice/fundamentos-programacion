@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asignacion-compuesta
+enunciado:
+  es: En C, ¿qué hace `total += precio;`?
+  en: In C, what does `total += price;` do?
+opciones:
+- texto:
+    es: Pregunta si son iguales
+    en: It asks whether they are equal
+  porque:
+    es: Para eso está `==`.
+    en: That is what `==` is for.
+- texto:
+    es: Suma `total` a lo que ya había en `precio`
+    en: It adds `total` to what was already in `price`
+  porque:
+    es: Solo cambia la variable de la izquierda.
+    en: Only the variable on the left changes.
+- texto:
+    es: Suma `precio` a lo que ya había en `total`
+    en: It adds `price` to what was already in `total`
+  correcta: true
+  porque:
+    es: Es `total = total + precio;`.
+    en: It is `total = total + price;`.
+- texto:
+    es: Guarda en `total` el valor de `precio`
+    en: It stores the value of `price` in `total`
+  porque:
+    es: Eso sería `total = precio;`.
+    en: That would be `total = price;`.
+pistas:
+- es: Escríbelo en su forma larga.
+  en: Write it in its long form.
+explicacion:
+  es: 'Es un atajo: en pseudocódigo se escribe entero, `total := total + precio;`.'
+  en: 'It is a shortcut: in pseudocode you write it in full, `total := total + price;`.'

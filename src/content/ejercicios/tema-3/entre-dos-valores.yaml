@@ -1,0 +1,37 @@
+tipo: completar
+dificultad: media
+conceptos:
+- operadores-logicos
+- operadores-de-comparacion
+enunciado:
+  es: Completa el algoritmo para que escriba `true` si la nota está entre 0 y 10, los dos incluidos, y
+    `false` si no.
+  en: Complete the algorithm so that it writes `true` if the mark is between 0 and 10, both included,
+    and `false` if not.
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    nota: integer;\n  end var\n  nota := readInteger();\n  writeBoolean(nota\
+    \ ____ 0 ____ nota ____ 10);\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    mark: integer;\n  end var\n  mark := readInteger();\n  writeBoolean(mark\
+    \ ____ 0 ____ mark ____ 10);\n  writeString(\"\\n\");\nend algorithm\n"
+huecos:
+  es:
+  - ≥
+  - and
+  - ≤
+  en:
+  - ≥
+  - and
+  - ≤
+casos:
+- '7'
+- '0'
+- '10'
+- '-1'
+- '11'
+pistas:
+- es: Las dos condiciones tienen que cumplirse a la vez.
+  en: Both conditions must hold at the same time.
+explicacion:
+  es: '`nota ≥ 0 and nota ≤ 10`. Con `or` valdría cualquier número.'
+  en: '`mark ≥ 0 and mark ≤ 10`. With `or` any number would do.'

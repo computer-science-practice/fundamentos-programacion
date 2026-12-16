@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- operadores-logicos
+- asignacion-compuesta
+enunciado:
+  es: En C, `n` vale 0. Después de `bool b = n > 0 && ++n > 0;`, ¿cuánto vale `n`?
+  en: In C, `n` is 0. After `bool b = n > 0 && ++n > 0;`, what is the value of `n`?
+opciones:
+- texto:
+    es: Vale 1, porque `++n` se hace primero
+    en: It is 1, because `++n` comes first
+  porque:
+    es: '`&&` empieza por la izquierda.'
+    en: '`&&` starts from the left.'
+- texto:
+    es: No se sabe, depende del compilador
+    en: It is unknown, it depends on the compiler
+  porque:
+    es: C fija el orden de `&&`.
+    en: C fixes the order of `&&`.
+- texto:
+    es: Sigue valiendo 0, porque `++n` no se hace
+    en: It is still 0, because `++n` is not carried out
+  correcta: true
+  porque:
+    es: El primer lado ya es falso.
+    en: The first side is already false.
+- texto:
+    es: Vale 1, porque `++n` siempre se hace
+    en: It is 1, because `++n` is always carried out
+  porque:
+    es: El segundo lado no se llega a calcular.
+    en: The second side is never worked out.
+pistas:
+- es: ¿Hace falta mirar el segundo lado?
+  en: Is there any need to look at the second side?
+explicacion:
+  es: 'Por eso no conviene cambiar variables dentro de una condición: a veces el cambio no se hace.'
+  en: 'That is why it is not a good idea to change variables inside a condition: sometimes the change
+    does not happen.'

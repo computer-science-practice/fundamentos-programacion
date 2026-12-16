@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- prioridad-de-operadores
+enunciado:
+  es: ¿En cuál de estas expresiones se puede quitar el paréntesis sin que cambie el resultado?
+  en: In which of these expressions can the parentheses be removed without changing the result?
+opciones:
+- texto:
+    es: En `a + (b * c)`
+    en: In `a + (b * c)`
+  correcta: true
+  porque:
+    es: La multiplicación ya va antes.
+    en: The multiplication already comes first.
+- texto:
+    es: En `a / (b * c)`
+    en: In `a / (b * c)`
+  porque:
+    es: Sin él se multiplicaría por `c`.
+    en: Without them it would be multiplied by `c`.
+- texto:
+    es: En `a - (b - c)`
+    en: In `a - (b - c)`
+  porque:
+    es: Sin él se restaría también `c`.
+    en: Without them `c` would be subtracted too.
+- texto:
+    es: En `(a + b) * c`
+    en: In `(a + b) * c`
+  porque:
+    es: Sin él se multiplicaría solo `b`.
+    en: Without them only `b` would be multiplied.
+pistas:
+- es: ¿En cuál se calcula en el mismo orden con y sin él?
+  en: In which one is the order the same with and without them?
+explicacion:
+  es: Los paréntesis hacen falta cuando se quiere un orden distinto del normal.
+  en: Parentheses are needed when you want an order other than the usual one.

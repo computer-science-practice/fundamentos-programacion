@@ -1,0 +1,31 @@
+tipo: completar
+dificultad: media
+conceptos:
+- conversion-de-tipos
+- prioridad-de-operadores
+enunciado:
+  es: Completa el programa para que escriba la media de dos enteros con un decimal.
+  en: Complete the program so that it writes the average of two integers with one decimal.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int a, b;\n  scanf(\"%d %d\", &a, &b);\n  printf(\"%.1f\\\
+    n\", (____) / ____);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int a, b;\n  scanf(\"%d %d\", &a, &b);\n  printf(\"%.1f\\\
+    n\", (____) / ____);\n  return 0;\n}\n"
+huecos:
+  es:
+  - a + b
+  - '2.0'
+  en:
+  - a + b
+  - '2.0'
+casos:
+- 3 4
+- 10 10
+- -1 2
+pistas:
+- es: Entre dos enteros no salen decimales.
+  en: There are no decimals between two integers.
+explicacion:
+  es: Los paréntesis hacen que se sume antes, y con `2.0` la división es entre reales.
+  en: The parentheses make the addition come first, and with `2.0` the division is between reals.

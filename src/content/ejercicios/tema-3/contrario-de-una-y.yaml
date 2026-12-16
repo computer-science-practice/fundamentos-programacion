@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- operadores-logicos
+enunciado:
+  es: ¿Qué es lo contrario de "llueve y hace frío"?
+  en: What is the opposite of "it is raining and it is cold"?
+opciones:
+- texto:
+    es: '"No llueve o no hace frío"'
+    en: '"It is not raining or it is not cold"'
+  correcta: true
+  porque:
+    es: Basta con que falle una de las dos cosas.
+    en: It is enough for one of the two things to fail.
+- texto:
+    es: '"Llueve o hace frío"'
+    en: '"It is raining or it is cold"'
+  porque:
+    es: No niega nada.
+    en: It negates nothing.
+- texto:
+    es: '"No llueve y hace frío"'
+    en: '"It is not raining and it is cold"'
+  porque:
+    es: Es solo uno de los casos.
+    en: It is only one of the cases.
+- texto:
+    es: '"No llueve y no hace frío"'
+    en: '"It is not raining and it is not cold"'
+  porque:
+    es: Deja fuera los días de lluvia con calor.
+    en: It leaves out warm rainy days.
+pistas:
+- es: ¿Qué días hacen falsa la frase?
+  en: Which days make the sentence false?
+explicacion:
+  es: 'Es una ley de De Morgan: se niega cada parte y la "y" pasa a ser "o".'
+  en: 'It is one of De Morgan''s laws: each part is negated and "and" becomes "or".'

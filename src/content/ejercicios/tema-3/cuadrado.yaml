@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- operadores-aritmeticos
+enunciado:
+  es: ¿Cómo se escribe en C el cuadrado de `x`?
+  en: How do you write the square of `x` in C?
+opciones:
+- texto:
+    es: Como `x ^ 2`
+    en: As `x ^ 2`
+  porque:
+    es: En C, `^` no es una potencia.
+    en: In C, `^` is not a power.
+- texto:
+    es: Como `x * x`
+    en: As `x * x`
+  correcta: true
+  porque:
+    es: No hay un operador para las potencias.
+    en: There is no operator for powers.
+- texto:
+    es: Como `2 * x`
+    en: As `2 * x`
+  porque:
+    es: Es el doble, no el cuadrado.
+    en: It is double, not the square.
+- texto:
+    es: Como `x2`
+    en: As `x2`
+  porque:
+    es: Es el nombre de otra variable.
+    en: It is the name of another variable.
+pistas:
+- es: Piensa en qué significa elevar al cuadrado.
+  en: Think about what squaring means.
+explicacion:
+  es: El cuadrado es el número multiplicado por sí mismo.
+  en: The square is the number multiplied by itself.

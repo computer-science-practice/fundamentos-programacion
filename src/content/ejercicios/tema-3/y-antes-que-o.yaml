@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- operadores-logicos
+- prioridad-de-operadores
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nint main(void) {\n  bool a = true, b = false, c = false;\n\
+    \  printf(\"%d %d\\n\", a || b && c, (a || b) && c);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nint main(void) {\n  bool a = true, b = false, c = false;\n\
+    \  printf(\"%d %d\\n\", a || b && c, (a || b) && c);\n  return 0;\n}\n"
+pistas:
+- es: '`&&` tiene más prioridad que `||`.'
+  en: '`&&` has higher precedence than `||`.'
+explicacion:
+  es: Sin paréntesis es `a || (b && c)`, que es verdadero por `a`. Con ellos, el último `&& c` lo hace
+    falso.
+  en: Without parentheses it is `a || (b && c)`, which is true because of `a`. With them, the final `&&
+    c` makes it false.

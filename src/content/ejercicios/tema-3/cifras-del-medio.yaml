@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- division-entera-y-resto
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n = 5836;\n  printf(\"%d %d\\n\", n % 100, n / 100\
+    \ % 10);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n = 5836;\n  printf(\"%d %d\\n\", n % 100, n / 100\
+    \ % 10);\n  return 0;\n}\n"
+pistas:
+- es: Dividir entre 100 quita dos cifras; el resto entre 100 se queda con ellas.
+  en: Dividing by 100 removes two digits; the remainder by 100 keeps them.
+explicacion:
+  es: '`n % 100` son las dos últimas cifras, 36. `n / 100` es 58 y su última cifra es 8.'
+  en: '`n % 100` is the last two digits, 36. `n / 100` is 58 and its last digit is 8.'

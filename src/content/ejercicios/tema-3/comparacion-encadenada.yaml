@@ -1,0 +1,33 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- operadores-de-comparacion
+- operadores-logicos
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba `1` si el número está entre
+    1 y 6, los dos incluidos, y `0` si no.
+  en: This program has a mistake. Find it and fix it so that it writes `1` if the number is between 1
+    and 6, both included, and `0` if not.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int dado;\n  scanf(\"%d\", &dado);\n  printf(\"%d\\n\"\
+    , 1 <= dado <= 6);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int die;\n  scanf(\"%d\", &die);\n  printf(\"%d\\n\"\
+    , 1 <= die <= 6);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int dado;\n  scanf(\"%d\", &dado);\n  printf(\"%d\\n\"\
+    , 1 <= dado && dado <= 6);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int die;\n  scanf(\"%d\", &die);\n  printf(\"%d\\n\"\
+    , 1 <= die && die <= 6);\n  return 0;\n}\n"
+casos:
+- '3'
+- '9'
+- '0'
+- '6'
+- '1'
+pistas:
+- es: Prueba con un 9.
+  en: Try it with a 9.
+explicacion:
+  es: '`1 <= dado` da 0 o 1, que siempre es menor que 6. Hacen falta dos comparaciones unidas con `&&`.'
+  en: '`1 <= die` gives 0 or 1, which is always less than 6. You need two comparisons joined with `&&`.'

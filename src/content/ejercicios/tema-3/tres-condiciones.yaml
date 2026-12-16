@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- operadores-logicos
+- prioridad-de-operadores
+enunciado:
+  es: Hay descuento para menores de 12 años y para mayores de 65, pero solo entre semana. ¿Qué condición
+    es correcta?
+  en: There is a discount for people under 12 and over 65, but only on weekdays. Which condition is correct?
+opciones:
+- texto:
+    es: La condición `edad < 12 || edad > 65 && laborable`
+    en: The condition `age < 12 || age > 65 && weekday`
+  porque:
+    es: '`&&` va antes: los menores de 12 tendrían descuento siempre.'
+    en: '`&&` comes first: people under 12 would always have the discount.'
+- texto:
+    es: La condición `(edad < 12 || edad > 65) || laborable`
+    en: The condition `(age < 12 || age > 65) || weekday`
+  porque:
+    es: Entre semana lo tendría todo el mundo.
+    en: Everyone would have it on weekdays.
+- texto:
+    es: La condición `(edad < 12 || edad > 65) && laborable`
+    en: The condition `(age < 12 || age > 65) && weekday`
+  correcta: true
+  porque:
+    es: Los paréntesis hacen que "entre semana" cuente para los dos grupos.
+    en: The parentheses make "weekdays" count for both groups.
+- texto:
+    es: La condición `edad < 12 && edad > 65 && laborable`
+    en: The condition `age < 12 && age > 65 && weekday`
+  porque:
+    es: Nadie tiene menos de 12 y más de 65.
+    en: Nobody is under 12 and over 65.
+pistas:
+- es: Prueba cada una con un niño de 10 años en domingo.
+  en: Try each one with a 10-year-old on a Sunday.
+explicacion:
+  es: Sin paréntesis, `&&` se calcula antes que `||`.
+  en: Without parentheses, `&&` is worked out before `||`.

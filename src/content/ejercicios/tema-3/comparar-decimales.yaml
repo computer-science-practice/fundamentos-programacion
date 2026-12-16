@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- comparar-reales
+enunciado:
+  es: En C, `0.1 + 0.2 == 0.3` es falso. ¿Qué conviene hacer para comparar dos precios `a` y `b` de tipo
+    `double`?
+  en: In C, `0.1 + 0.2 == 0.3` is false. What is the best way to compare two prices `a` and `b` of type
+    `double`?
+opciones:
+- texto:
+    es: Mirar si su diferencia es menor que un margen pequeño
+    en: Check whether their difference is smaller than a small margin
+  correcta: true
+  porque:
+    es: Los errores de precisión son diminutos.
+    en: Precision errors are tiny.
+- texto:
+    es: Convertirlos a `int` y comparar
+    en: Convert them to `int` and compare
+  porque:
+    es: Diría que 3,20 y 3,90 son iguales.
+    en: It would say that 3,20 and 3,90 are equal.
+- texto:
+    es: Escribir `a = b`
+    en: Write `a = b`
+  porque:
+    es: Eso copia `b` en `a`.
+    en: That copies `b` into `a`.
+- texto:
+    es: Usar `float`, que redondea más
+    en: Use `float`, which rounds more
+  porque:
+    es: Tiene menos precisión y el mismo problema.
+    en: It has less precision and the same problem.
+pistas:
+- es: ¿De qué tamaño es el error de un `double`?
+  en: How big is the error of a `double`?
+explicacion:
+  es: 'Los reales son aproximados: se comprueba que estén [[comparar-reales|lo bastante cerca]].'
+  en: 'Reals are approximate: you check that they are [[comparar-reales|close enough]].'

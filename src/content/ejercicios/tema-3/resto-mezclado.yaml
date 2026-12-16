@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- prioridad-de-operadores
+- division-entera-y-resto
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  printf(\"%d\\n\", 17 % 10 * 2 - 45 / 7 % 4);\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  printf(\"%d\\n\", 17 % 10 * 2 - 45 / 7 % 4);\n  return\
+    \ 0;\n}\n"
+pistas:
+- es: '`*`, `/` y `%` tienen la misma prioridad.'
+  en: '`*`, `/` and `%` have the same precedence.'
+explicacion:
+  es: '`17 % 10` es 7 y por 2, 14. `45 / 7` es 6 y `6 % 4` es 2. Al final, `14 - 2` es 12.'
+  en: '`17 % 10` is 7 and times 2, 14. `45 / 7` is 6 and `6 % 4` is 2. Finally, `14 - 2` is 12.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- prioridad-de-operadores
+- conversion-de-tipos
+enunciado:
+  es: '`a`, `b` y `c` son de tipo `double`. ¿Cómo se escribe en C "a dividido entre el producto de b y
+    c"?'
+  en: '`a`, `b` and `c` are of type `double`. How do you write "a divided by the product of b and c" in
+    C?'
+opciones:
+- texto:
+    es: Como `a / (b * c)` o `a / b / c`
+    en: As `a / (b * c)` or `a / b / c`
+  correcta: true
+  porque:
+    es: Dividir entre los dos, uno detrás de otro, es lo mismo.
+    en: Dividing by both, one after the other, is the same.
+- texto:
+    es: Como `(a / b) * c`, con paréntesis
+    en: As `(a / b) * c`, with parentheses
+  porque:
+    es: El paréntesis está donde ya se empezaba.
+    en: The parentheses are where it already started.
+- texto:
+    es: Como `a / b * c`, sin paréntesis
+    en: As `a / b * c`, without parentheses
+  porque:
+    es: Divide entre `b` y multiplica por `c`.
+    en: It divides by `b` and multiplies by `c`.
+- texto:
+    es: Como `b * c / a`, al revés
+    en: As `b * c / a`, the other way round
+  porque:
+    es: Es la fracción al revés.
+    en: It is the fraction upside down.
+pistas:
+- es: 'Prueba con 24, 2 y 3: tiene que salir 4.'
+  en: 'Try it with 24, 2 and 3: the result must be 4.'
+explicacion:
+  es: '`/` y `*` tienen la misma prioridad y van de izquierda a derecha.'
+  en: '`/` and `*` have the same precedence and go from left to right.'

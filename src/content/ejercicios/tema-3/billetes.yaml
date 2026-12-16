@@ -1,0 +1,36 @@
+tipo: escribir
+dificultad: media
+conceptos:
+- division-entera-y-resto
+enunciado:
+  es: Escribe un programa en C que lea un importe entero en euros y escriba cuántos billetes de 50 hacen
+    falta, cuántos de 10 para lo que queda y cuántos euros sobran, separados por un espacio. Por ejemplo,
+    137 euros son 2 billetes de 50, 3 de 10 y 7 euros.
+  en: Write a C program that reads a whole amount in euros and writes how many 50-euro notes are needed,
+    how many 10-euro notes for what is left, and how many euros remain, separated by a space. For example,
+    137 euros are 2 notes of 50, 3 of 10 and 7 euros.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int euros;\n  scanf(\"%d\", &euros);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int euros;\n  scanf(\"%d\", &euros);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int euros;\n  scanf(\"%d\", &euros);\n  printf(\"%d %d\
+    \ %d\\n\", euros / 50, euros % 50 / 10, euros % 10);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int euros;\n  scanf(\"%d\", &euros);\n  printf(\"%d %d\
+    \ %d\\n\", euros / 50, euros % 50 / 10, euros % 10);\n  return 0;\n}\n"
+casos:
+- '137'
+- '50'
+- '49'
+- '8'
+- '1000'
+pistas:
+- es: El cociente dice cuántos billetes; el resto, cuánto queda por pagar.
+  en: The quotient says how many notes; the remainder, how much is left to pay.
+- es: Lo que queda después de los de 50 es `euros % 50`.
+  en: What is left after the 50s is `euros % 50`.
+explicacion:
+  es: '`euros / 50` son los billetes de 50. De lo que queda, `euros % 50`, se sacan los de 10. Las unidades
+    son `euros % 10`.'
+  en: '`euros / 50` is the number of 50s. From what is left, `euros % 50`, come the 10s. The units are
+    `euros % 10`.'

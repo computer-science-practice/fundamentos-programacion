@@ -1,0 +1,33 @@
+tipo: test
+dificultad: baja
+conceptos:
+- expresion
+enunciado:
+  es: '`a` vale 5. Después de `printf("%d", a + 1);`, ¿cuánto vale `a`?'
+  en: '`a` is 5. After `printf("%d", a + 1);`, what is the value of `a`?'
+opciones:
+- texto:
+    es: Vale 6
+    en: It is 6
+  porque:
+    es: Eso es lo que sale en la pantalla.
+    en: That is what appears on the screen.
+- texto:
+    es: Sigue valiendo 5
+    en: It is still 5
+  correcta: true
+  porque:
+    es: Calcular `a + 1` no cambia `a`.
+    en: Working out `a + 1` does not change `a`.
+- texto:
+    es: No se sabe
+    en: There is no way to know
+  porque:
+    es: Tenía un valor y nadie lo ha cambiado.
+    en: It had a value and nobody has changed it.
+pistas:
+- es: ¿Se guarda el resultado en algún sitio?
+  en: Is the result stored anywhere?
+explicacion:
+  es: Una [[expresion|expresión]] usa las variables, pero solo una asignación las cambia.
+  en: An [[expresion|expression]] uses the variables, but only an assignment changes them.

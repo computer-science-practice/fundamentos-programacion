@@ -1,0 +1,17 @@
+tipo: salida
+dificultad: media
+conceptos:
+- prioridad-de-operadores
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  printf(\"%d\\n\", 8 + 6 / 2);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  printf(\"%d\\n\", 8 + 6 / 2);\n  return 0;\n}\n"
+pistas:
+- es: ¿A quién divide el 2?
+  en: What does the 2 divide?
+explicacion:
+  es: 'Solo se divide el 6: `8 + 3` es 11. La media de 8 y 6 se escribe `(8 + 6) / 2`.'
+  en: 'Only the 6 is divided: `8 + 3` is 11. The average of 8 and 6 is written `(8 + 6) / 2`.'

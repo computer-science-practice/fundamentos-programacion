@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- operaciones-con-caracteres
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  char letra = 'm';\n  printf(\"%c%c\\n\", letra + 1, letra\
+    \ - 2);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  char letter = 'm';\n  printf(\"%c%c\\n\", letter + 1,\
+    \ letter - 2);\n  return 0;\n}\n"
+pistas:
+- es: Las letras van seguidas en la tabla de códigos.
+  en: Letters follow one another in the table of codes.
+explicacion:
+  es: 'Detrás de la m va la n. Dos puestos antes está la k: k, l, m.'
+  en: 'After m comes n. Two places before is k: k, l, m.'

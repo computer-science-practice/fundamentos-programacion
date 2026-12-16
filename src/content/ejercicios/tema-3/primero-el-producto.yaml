@@ -1,0 +1,17 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- prioridad-de-operadores
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  printf(\"%d\\n\", 2 + 5 * 3);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  printf(\"%d\\n\", 2 + 5 * 3);\n  return 0;\n}\n"
+pistas:
+- es: ¿Qué operación va antes?
+  en: Which operation comes first?
+explicacion:
+  es: Primero `5 * 3`, que es 15, y después se suma 2.
+  en: First `5 * 3`, which is 15, and then 2 is added.

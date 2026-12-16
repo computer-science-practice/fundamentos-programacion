@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- conversion-de-tipos
+enunciado:
+  es: ¿Cuánto vale `(int) 8.9` en C?
+  en: What is the value of `(int) 8.9` in C?
+opciones:
+- texto:
+    es: Vale 8,9, porque no cambia nada
+    en: It is 8,9, because nothing changes
+  porque:
+    es: Un `int` no tiene decimales.
+    en: An `int` has no decimals.
+- texto:
+    es: Vale 9, porque se redondea
+    en: It is 9, because it is rounded
+  porque:
+    es: El molde corta, no redondea.
+    en: The cast cuts, it does not round.
+- texto:
+    es: Da un error al compilar
+    en: It gives a compilation error
+  porque:
+    es: Es una conversión permitida.
+    en: It is an allowed conversion.
+- texto:
+    es: Vale 8, porque se quitan los decimales
+    en: It is 8, because the decimals are dropped
+  correcta: true
+  porque:
+    es: No se redondea.
+    en: It is not rounded.
+pistas:
+- es: ¿Redondea o corta?
+  en: Does it round or cut?
+explicacion:
+  es: 'Para redondear un número positivo se suma antes 0,5: `(int) (8.9 + 0.5)` es 9.'
+  en: 'To round a positive number, add 0,5 first: `(int) (8.9 + 0.5)` is 9.'

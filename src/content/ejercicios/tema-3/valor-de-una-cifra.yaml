@@ -1,0 +1,30 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- operaciones-con-caracteres
+enunciado:
+  es: El programa lee una cifra como carácter. Complétalo para que escriba el doble de su valor.
+  en: The program reads a digit as a character. Complete it so that it writes twice its value.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  char c;\n  int valor;\n  scanf(\" %c\", &c);\n  valor\
+    \ = c ____ ____;\n  printf(\"%d\\n\", 2 * valor);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  char c;\n  int value;\n  scanf(\" %c\", &c);\n  value\
+    \ = c ____ ____;\n  printf(\"%d\\n\", 2 * value);\n  return 0;\n}\n"
+huecos:
+  es:
+  - '-'
+  - '''0'''
+  en:
+  - '-'
+  - '''0'''
+casos:
+- '7'
+- '0'
+- '9'
+pistas:
+- es: El código de `'0'` no es 0, pero las cifras van seguidas.
+  en: The code of `'0'` is not 0, but the digits follow one another.
+explicacion:
+  es: '`c - ''0''` cuenta cuántos puestos hay desde el cero, y ese es el valor.'
+  en: '`c - ''0''` counts how many places there are from zero, and that is the value.'

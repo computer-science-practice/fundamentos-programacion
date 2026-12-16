@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- operadores-de-comparacion
+- expresion
+enunciado:
+  es: En C, `bool igual = (x = 5);` compila. Si `x` valía 2, ¿qué pasa?
+  en: In C, `bool same = (x = 5);` compiles. If `x` was 2, what happens?
+opciones:
+- texto:
+    es: El programa se interrumpe
+    en: The program is interrupted
+  porque:
+    es: Funciona, y por eso cuesta encontrar el fallo.
+    en: It works, and that is why the mistake is hard to find.
+- texto:
+    es: '`x` sigue en 2 e `igual` es falso'
+    en: '`x` is still 2 and `same` is false'
+  porque:
+    es: Eso haría `==`.
+    en: That is what `==` would do.
+- texto:
+    es: '`x` pasa a valer 5 e `igual` es falso'
+    en: '`x` becomes 5 and `same` is false'
+  porque:
+    es: Un valor distinto de 0 cuenta como verdadero.
+    en: A value other than 0 counts as true.
+- texto:
+    es: '`x` pasa a valer 5 e `igual` es verdadero'
+    en: '`x` becomes 5 and `same` is true'
+  correcta: true
+  porque:
+    es: La asignación da el valor guardado, y un 5 cuenta como verdadero.
+    en: The assignment gives the stored value, and a 5 counts as true.
+pistas:
+- es: Con un solo `=`, ¿se pregunta o se ordena?
+  en: With a single `=`, are you asking or giving an order?
+explicacion:
+  es: Se ha escrito `=` en lugar de `==`. En C, cualquier valor distinto de 0 cuenta como verdadero.
+  en: '`=` was written instead of `==`. In C, any value other than 0 counts as true.'

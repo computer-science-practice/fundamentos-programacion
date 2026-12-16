@@ -1,0 +1,17 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- division-entera-y-resto
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  printf(\"%d\\n\", 23 % 5);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  printf(\"%d\\n\", 23 % 5);\n  return 0;\n}\n"
+pistas:
+- es: Reparte 23 en grupos de 5. ¿Cuántos sobran?
+  en: Split 23 into groups of 5. How many are left over?
+explicacion:
+  es: 4 grupos de 5 son 20 y sobran 3.
+  en: 4 groups of 5 are 20 and 3 are left over.

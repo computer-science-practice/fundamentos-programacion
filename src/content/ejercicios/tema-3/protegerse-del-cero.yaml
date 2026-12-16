@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- operadores-logicos
+enunciado:
+  es: ¿Por qué `n != 0 && 100 / n > 5` no falla cuando `n` es 0?
+  en: Why does `n != 0 && 100 / n > 5` not fail when `n` is 0?
+opciones:
+- texto:
+    es: Porque `>` se calcula antes que `/`
+    en: Because `>` is worked out before `/`
+  porque:
+    es: Es al revés, y no cambiaría nada.
+    en: It is the other way round, and it would change nothing.
+- texto:
+    es: Porque entonces el segundo lado no se calcula
+    en: Because then the second side is not worked out
+  correcta: true
+  porque:
+    es: Ya se sabe que el resultado es falso.
+    en: It is already known that the result is false.
+- texto:
+    es: Porque C ignora las divisiones entre 0
+    en: Because C ignores divisions by 0
+  porque:
+    es: 'No las ignora: son un error.'
+    en: 'It does not ignore them: they are an error.'
+- texto:
+    es: Porque 100 dividido entre 0 es 0
+    en: Because 100 divided by 0 is 0
+  porque:
+    es: Esa división no se puede hacer.
+    en: That division cannot be done.
+pistas:
+- es: ¿Hasta dónde hace falta calcular si lo primero ya es falso?
+  en: How far do you need to calculate if the first part is already false?
+explicacion:
+  es: '`&&` y `||` se calculan de izquierda a derecha y solo hasta que se sabe el resultado. Por eso importa
+    el orden.'
+  en: '`&&` and `||` are worked out from left to right and only until the result is known. That is why
+    the order matters.'

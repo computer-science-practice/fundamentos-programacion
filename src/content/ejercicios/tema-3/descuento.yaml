@@ -1,0 +1,30 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- prioridad-de-operadores
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba el precio después de restar
+    el descuento, en tanto por ciento. Con 80 y 25 tiene que salir 60.00.
+  en: This program has a mistake. Find it and fix it so that it writes the price after subtracting the
+    discount, which is a percentage. With 80 and 25, 60.00 must come out.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  double precio, descuento;\n  scanf(\"%lf %lf\", &precio,\
+    \ &descuento);\n  printf(\"%.2f\\n\", precio - descuento / 100);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  double price, discount;\n  scanf(\"%lf %lf\", &price,\
+    \ &discount);\n  printf(\"%.2f\\n\", price - discount / 100);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  double precio, descuento;\n  scanf(\"%lf %lf\", &precio,\
+    \ &descuento);\n  printf(\"%.2f\\n\", precio - precio * descuento / 100);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  double price, discount;\n  scanf(\"%lf %lf\", &price,\
+    \ &discount);\n  printf(\"%.2f\\n\", price - price * discount / 100);\n  return 0;\n}\n"
+casos:
+- 80 25
+- 50 10
+- 12.5 0
+pistas:
+- es: ¿Cuántos euros son el 25 % de 80?
+  en: How many euros are 25 % of 80?
+explicacion:
+  es: Se restaba el tanto por uno, 0,25, y no los euros. El descuento es `precio * descuento / 100`.
+  en: The rate, 0,25, was being subtracted, not the euros. The discount is `price * discount / 100`.

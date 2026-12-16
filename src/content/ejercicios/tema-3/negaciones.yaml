@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- operadores-logicos
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    x: integer;\n  end var\n  x := 4;\n  writeBoolean(not (x > 3 and x\
+    \ < 10));\n  writeString(\" \");\n  writeBoolean(x ≤ 3 or x ≥ 10);\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    x: integer;\n  end var\n  x := 4;\n  writeBoolean(not (x > 3 and x <\
+    \ 10));\n  writeString(\" \");\n  writeBoolean(x ≤ 3 or x ≥ 10);\n  writeString(\"\\n\");\nend algorithm\n"
+pistas:
+- es: ¿Está 4 entre 3 y 10?
+  en: Is 4 between 3 and 10?
+explicacion:
+  es: Las dos condiciones dicen lo mismo, que `x` está fuera, y 4 está dentro. Es una ley de De Morgan.
+  en: Both conditions say the same, that `x` is outside, and 4 is inside. It is one of De Morgan's laws.

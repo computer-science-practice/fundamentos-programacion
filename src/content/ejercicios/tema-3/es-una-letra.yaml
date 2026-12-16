@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- operaciones-con-caracteres
+enunciado:
+  es: ¿Qué condición dice si el carácter `c` es una letra mayúscula de la A a la Z?
+  en: Which condition says whether the character `c` is a capital letter from A to Z?
+opciones:
+- texto:
+    es: La condición `c == 'A' && c == 'Z'`
+    en: The condition `c == 'A' && c == 'Z'`
+  porque:
+    es: No puede ser las dos a la vez.
+    en: It cannot be both at once.
+- texto:
+    es: La condición `c >= 'A' && c <= 'Z'`
+    en: The condition `c >= 'A' && c <= 'Z'`
+  correcta: true
+  porque:
+    es: Las mayúsculas van seguidas en la tabla.
+    en: Capital letters follow one another in the table.
+- texto:
+    es: La condición `c > 'A' && c < 'Z'`
+    en: The condition `c > 'A' && c < 'Z'`
+  porque:
+    es: Deja fuera la A y la Z.
+    en: It leaves out A and Z.
+- texto:
+    es: La condición `c >= A && c <= Z`
+    en: The condition `c >= A && c <= Z`
+  porque:
+    es: Sin comillas son nombres de variables.
+    en: Without quotes they are variable names.
+pistas:
+- es: Los caracteres se comparan por su código.
+  en: Characters are compared by their code.
+explicacion:
+  es: Los códigos de las mayúsculas van del 65 al 90, sin huecos.
+  en: The codes of capital letters go from 65 to 90, with no gaps.

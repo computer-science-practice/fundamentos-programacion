@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- conversion-de-tipos
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int a = 9, b = 2;\n  double x = (double) (a / b);\n \
+    \ double y = a / (double) b;\n  printf(\"%.1f %.1f\\n\", x, y);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int a = 9, b = 2;\n  double x = (double) (a / b);\n \
+    \ double y = a / (double) b;\n  printf(\"%.1f %.1f\\n\", x, y);\n  return 0;\n}\n"
+pistas:
+- es: ¿Qué se calcula antes, lo de los paréntesis o el molde?
+  en: What is worked out first, the parentheses or the cast?
+explicacion:
+  es: 'En `x` se divide primero entre enteros: 4, que se convierte en 4,0. En `y`, uno de los dos ya es
+    real: 4,5.'
+  en: 'In `x` the division between integers comes first: 4, which turns into 4,0. In `y`, one of the two
+    is already a real: 4,5.'

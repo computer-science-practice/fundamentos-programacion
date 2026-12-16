@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- conversion-de-tipos
+- prioridad-de-operadores
+enunciado:
+  es: '`precio` es un `double` positivo. ¿Qué expresión da su valor redondeado al entero más cercano?'
+  en: '`price` is a positive `double`. Which expression gives its value rounded to the nearest integer?'
+opciones:
+- texto:
+    es: La expresión `(int) precio + 1`
+    en: The expression `(int) price + 1`
+  porque:
+    es: Con 2,3 da 3.
+    en: With 2,3 it gives 3.
+- texto:
+    es: La expresión `(int) (precio + 0.5)`
+    en: The expression `(int) (price + 0.5)`
+  correcta: true
+  porque:
+    es: Con 2,7 da 3 y con 2,3 da 2.
+    en: With 2,7 it gives 3 and with 2,3 it gives 2.
+- texto:
+    es: La expresión `(int) (precio * 0.5)`
+    en: The expression `(int) (price * 0.5)`
+  porque:
+    es: Es la mitad, sin decimales.
+    en: It is half, without decimals.
+- texto:
+    es: La expresión `(int) precio + 0.5`
+    en: The expression `(int) price + 0.5`
+  porque:
+    es: 'El molde va antes: con 2,7 da 2,5.'
+    en: 'The cast comes first: with 2,7 it gives 2,5.'
+pistas:
+- es: Prueba cada una con 2,3 y con 2,7.
+  en: Try each one with 2,3 and with 2,7.
+explicacion:
+  es: Sumar 0,5 hace que a partir de la mitad se pase al entero siguiente, y el molde corta.
+  en: Adding 0,5 takes anything from the half upwards to the next integer, and the cast cuts.

@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- operadores-logicos
+- operadores-de-comparacion
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    edad: integer;\n    joven: boolean;\n  end var\n  edad := readInteger();\n\
+    \  joven := edad ≥ 12 and edad < 18;\n  writeBoolean(joven);\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    age: integer;\n    teenager: boolean;\n  end var\n  age := readInteger();\n\
+    \  teenager := age ≥ 12 and age < 18;\n  writeBoolean(teenager);\n  writeString(\"\\n\");\nend algorithm\n"
+entrada: '18'
+pistas:
+- es: Comprueba los dos lados por separado.
+  en: Check each side separately.
+explicacion:
+  es: 18 ≥ 12 es verdadero, pero 18 < 18 es falso, y la "y" pide los dos.
+  en: 18 ≥ 12 is true, but 18 < 18 is false, and "and" requires both.

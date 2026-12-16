@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- division-entera-y-resto
+enunciado:
+  es: ¿Qué da `20 % 6` en C?
+  en: What does `20 % 6` give in C?
+opciones:
+- texto:
+    es: Da un error, porque no es exacta
+    en: It gives an error, because it is not exact
+  porque:
+    es: Justo para eso sirve el resto.
+    en: That is exactly what the remainder is for.
+- texto:
+    es: Da 3, las veces que cabe el 6
+    en: It gives 3, the times 6 fits
+  porque:
+    es: Eso es `20 / 6`.
+    en: That is `20 / 6`.
+- texto:
+    es: Da 1,2, el 6 por ciento de 20
+    en: It gives 1,2, 6 per cent of 20
+  porque:
+    es: En C, `%` no es un porcentaje.
+    en: In C, `%` is not a percentage.
+- texto:
+    es: Da 2, lo que sobra de la división
+    en: It gives 2, what is left over from the division
+  correcta: true
+  porque:
+    es: 3 veces 6 son 18 y sobran 2.
+    en: 3 times 6 is 18 and 2 are left over.
+pistas:
+- es: Haz la división a mano y mira qué sobra.
+  en: Do the division by hand and see what is left over.
+explicacion:
+  es: '`/` entre enteros da el cociente y `%`, el resto.'
+  en: '`/` between integers gives the quotient and `%`, the remainder.'

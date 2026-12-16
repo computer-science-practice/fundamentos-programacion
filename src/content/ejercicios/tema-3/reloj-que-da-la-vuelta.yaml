@@ -1,0 +1,32 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- division-entera-y-resto
+- prioridad-de-operadores
+enunciado:
+  es: Son las `h` en punto (de 0 a 23) y pasan `t` horas. Completa el programa para que escriba qué hora
+    es entonces.
+  en: It is `h` o'clock (from 0 to 23) and `t` hours go by. Complete the program so that it writes what
+    time it is then.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int h, t;\n  scanf(\"%d %d\", &h, &t);\n  printf(\"%d\\\
+    n\", ____);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int h, t;\n  scanf(\"%d %d\", &h, &t);\n  printf(\"%d\\\
+    n\", ____);\n  return 0;\n}\n"
+huecos:
+  es:
+  - (h + t) % 24
+  en:
+  - (h + t) % 24
+casos:
+- 22 5
+- 10 4
+- 0 24
+- 23 49
+pistas:
+- es: Después de las 23 vienen las 0.
+  en: After 23 comes 0.
+explicacion:
+  es: El resto entre 24 da la vuelta. Los paréntesis hacen falta, porque `%` va antes que `+`.
+  en: The remainder by 24 goes round. The parentheses are needed, because `%` comes before `+`.

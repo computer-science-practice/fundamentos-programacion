@@ -1,0 +1,30 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- operadores-aritmeticos
+enunciado:
+  es: Completa el algoritmo para que escriba el perímetro de un rectángulo.
+  en: Complete the algorithm so that it writes the perimeter of a rectangle.
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    base, altura: integer;\n  end var\n  base := readInteger();\n  altura\
+    \ := readInteger();\n  writeInteger(____ * (base ____ altura));\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    base, height: integer;\n  end var\n  base := readInteger();\n  height\
+    \ := readInteger();\n  writeInteger(____ * (base ____ height));\n  writeString(\"\\n\");\nend algorithm\n"
+huecos:
+  es:
+  - '2'
+  - +
+  en:
+  - '2'
+  - +
+casos:
+- 3 4
+- 5 5
+- 1 9
+pistas:
+- es: El perímetro es la suma de los cuatro lados.
+  en: The perimeter is the sum of the four sides.
+explicacion:
+  es: 'Hay dos bases y dos alturas: `2 * (base + altura)`.'
+  en: 'There are two bases and two heights: `2 * (base + height)`.'

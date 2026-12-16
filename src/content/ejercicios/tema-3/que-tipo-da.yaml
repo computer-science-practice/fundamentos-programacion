@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- expresion
+- operadores-de-comparacion
+enunciado:
+  es: ¿De qué tipo es el resultado de `precio > 10`?
+  en: What type is the result of `price > 10`?
+opciones:
+- texto:
+    es: No tiene tipo, porque no se guarda
+    en: It has no type, because it is not stored
+  porque:
+    es: Toda expresión da un valor con un tipo.
+    en: Every expression gives a value with a type.
+- texto:
+    es: Entero, porque 10 es un entero
+    en: Integer, because 10 is an integer
+  porque:
+    es: Se comparan números, pero el resultado no es una cantidad.
+    en: Numbers are compared, but the result is not an amount.
+- texto:
+    es: Del mismo tipo que `precio`
+    en: The same type as `price`
+  porque:
+    es: El resultado no es un precio.
+    en: The result is not a price.
+- texto:
+    es: Booleano, sea cual sea el tipo de `precio`
+    en: Boolean, whatever the type of `price`
+  correcta: true
+  porque:
+    es: Una comparación da verdadero o falso.
+    en: A comparison gives true or false.
+pistas:
+- es: ¿Qué se puede contestar a "¿es mayor que 10?"?
+  en: What can you answer to "is it greater than 10?"?
+explicacion:
+  es: Los [[operadores-de-comparacion|operadores de comparación]] dan siempre un booleano.
+  en: '[[operadores-de-comparacion|Comparison operators]] always give a Boolean.'

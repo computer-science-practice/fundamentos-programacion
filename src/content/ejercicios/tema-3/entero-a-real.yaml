@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- conversion-de-tipos
+enunciado:
+  es: En pseudocódigo, `n` es entera y `x` es real. ¿Cómo se guarda `n` en `x`?
+  en: In pseudocode, `n` is an integer and `x` is a real. How do you store `n` in `x`?
+opciones:
+- texto:
+    es: Con `x := integerToReal(n);`
+    en: With `x := integerToReal(n);`
+  correcta: true
+  porque:
+    es: La conversión se escribe siempre.
+    en: The conversion is always written.
+- texto:
+    es: Con `x := realToInteger(n);`
+    en: With `x := realToInteger(n);`
+  porque:
+    es: Es la conversión contraria.
+    en: It is the opposite conversion.
+- texto:
+    es: Con `x := n;`
+    en: With `x := n;`
+  porque:
+    es: El pseudocódigo no mezcla tipos.
+    en: Pseudocode does not mix types.
+- texto:
+    es: Con `x := (double) n;`
+    en: With `x := (double) n;`
+  porque:
+    es: Esa es la forma de C.
+    en: That is how C does it.
+pistas:
+- es: ¿De qué tipo a qué tipo hay que pasar?
+  en: From which type to which type do you have to go?
+explicacion:
+  es: 'El nombre lo dice: de `integer` a `real`. En C bastaría con `x = n;`.'
+  en: 'The name says it: from `integer` to `real`. In C `x = n;` would be enough.'

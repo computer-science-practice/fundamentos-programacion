@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- operaciones-con-caracteres
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  char a = '4', b = '3';\n  printf(\"%d %d\\n\", (a - '0')\
+    \ + (b - '0'), a - b);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  char a = '4', b = '3';\n  printf(\"%d %d\\n\", (a - '0')\
+    \ + (b - '0'), a - b);\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuánto vale `'4' - '0'`?
+  en: What is the value of `'4' - '0'`?
+explicacion:
+  es: 'Restar `''0''` da el valor de cada cifra: 4 + 3 = 7. La distancia entre los dos caracteres es 1.'
+  en: 'Subtracting `''0''` gives the value of each digit: 4 + 3 = 7. The distance between the two characters
+    is 1.'

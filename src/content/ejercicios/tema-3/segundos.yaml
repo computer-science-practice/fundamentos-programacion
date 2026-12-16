@@ -1,0 +1,36 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- division-entera-y-resto
+enunciado:
+  es: Escribe un algoritmo en pseudocódigo que lea una duración en segundos y la escriba en horas, minutos
+    y segundos, separados por dos puntos y sin ceros delante. Por ejemplo, 3725 segundos son `1:2:5`.
+  en: Write an algorithm in pseudocode that reads a duration in seconds and writes it in hours, minutes
+    and seconds, separated by colons and without leading zeros. For example, 3725 seconds are `1:2:5`.
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm duracion\n  var\n    total: integer;\n  end var\n  total := readInteger();\nend algorithm\n"
+  en: "algorithm duration\n  var\n    total: integer;\n  end var\n  total := readInteger();\nend algorithm\n"
+solucion:
+  es: "algorithm duracion\n  var\n    total: integer;\n  end var\n  total := readInteger();\n  writeInteger(total\
+    \ div 3600);\n  writeString(\":\");\n  writeInteger(total mod 3600 div 60);\n  writeString(\":\");\n\
+    \  writeInteger(total mod 60);\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm duration\n  var\n    total: integer;\n  end var\n  total := readInteger();\n  writeInteger(total\
+    \ div 3600);\n  writeString(\":\");\n  writeInteger(total mod 3600 div 60);\n  writeString(\":\");\n\
+    \  writeInteger(total mod 60);\n  writeString(\"\\n\");\nend algorithm\n"
+casos:
+- '3725'
+- '59'
+- '3600'
+- '86399'
+- '0'
+pistas:
+- es: ¿Cuántos segundos hay en una hora?
+  en: How many seconds are there in an hour?
+- es: Los minutos salen de lo que sobra después de quitar las horas.
+  en: The minutes come from what is left after removing the hours.
+explicacion:
+  es: Una hora son 3600 segundos. `total mod 3600` es lo que sobra, y de ahí salen los minutos con `div
+    60`. Los segundos son `total mod 60`.
+  en: An hour is 3600 seconds. `total mod 3600` is what is left over, and the minutes come from it with
+    `div 60`. The seconds are `total mod 60`.

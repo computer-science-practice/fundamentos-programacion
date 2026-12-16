@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: media
+conceptos:
+- division-entera-y-resto
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    t: integer;\n  end var\n  t := readInteger();\n  writeInteger(t div\
+    \ 60);\n  writeString(\":\");\n  writeInteger(t mod 60);\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    t: integer;\n  end var\n  t := readInteger();\n  writeInteger(t div\
+    \ 60);\n  writeString(\":\");\n  writeInteger(t mod 60);\n  writeString(\"\\n\");\nend algorithm\n"
+entrada: '200'
+pistas:
+- es: ¿Cuántas veces cabe 60 en 200?
+  en: How many times does 60 fit into 200?
+explicacion:
+  es: 200 minutos son 3 horas, que hacen 180, y sobran 20.
+  en: 200 minutes are 3 hours, which make 180, and 20 are left over.

@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- asignacion-compuesta
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int a = 5, b, c;\n  b = a++;\n  c = ++a;\n  printf(\"\
+    %d %d %d\\n\", a, b, c);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int a = 5, b, c;\n  b = a++;\n  c = ++a;\n  printf(\"\
+    %d %d %d\\n\", a, b, c);\n  return 0;\n}\n"
+pistas:
+- es: '`a++` da el valor de antes de sumar; `++a`, el de después.'
+  en: '`a++` gives the value before adding; `++a`, the one after.'
+explicacion:
+  es: '`b` recibe 5 y `a` pasa a 6. Después `a` pasa a 7 y `c` recibe ese 7.'
+  en: '`b` receives 5 and `a` becomes 6. Then `a` becomes 7 and `c` receives that 7.'

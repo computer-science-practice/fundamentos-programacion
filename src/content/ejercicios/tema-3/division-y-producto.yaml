@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- prioridad-de-operadores
+- division-entera-y-resto
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  printf(\"%d\\n\", 25 / 10 * 10);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  printf(\"%d\\n\", 25 / 10 * 10);\n  return 0;\n}\n"
+pistas:
+- es: Las dos operaciones tienen la misma prioridad.
+  en: Both operations have the same precedence.
+explicacion:
+  es: '`25 / 10` es 2, porque son enteros, y `2 * 10` es 20. Lo que se pierde al dividir no vuelve.'
+  en: '`25 / 10` is 2, because they are integers, and `2 * 10` is 20. What is lost in the division does
+    not come back.'

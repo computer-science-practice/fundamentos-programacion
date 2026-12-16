@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- conversion-de-tipos
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int a = 9, b = 2;\n  printf(\"%d\\n\", a / b);\n  printf(\"\
+    %.1f\\n\", (double) a / b);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int a = 9, b = 2;\n  printf(\"%d\\n\", a / b);\n  printf(\"\
+    %.1f\\n\", (double) a / b);\n  return 0;\n}\n"
+pistas:
+- es: ¿En cuál de las dos divisiones hay un real?
+  en: Which of the two divisions has a real in it?
+explicacion:
+  es: 'La primera es entre enteros: 4. En la segunda, el molde convierte `a` antes de dividir: 4,5.'
+  en: 'The first is between integers: 4. In the second, the cast converts `a` before dividing: 4,5.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- operadores-logicos
+enunciado:
+  es: Para pasar hace falta tener entrada y ser mayor de edad. ¿Qué condición de C lo dice?
+  en: To get in you need a ticket and to be of age. Which C condition says so?
+opciones:
+- texto:
+    es: La condición `entrada || edad >= 18`
+    en: The condition `ticket || age >= 18`
+  porque:
+    es: Dejaría pasar a un mayor de edad sin entrada.
+    en: It would let in an adult without a ticket.
+- texto:
+    es: La condición `entrada && edad > 18`
+    en: The condition `ticket && age > 18`
+  porque:
+    es: Quien tiene justo 18 se quedaría fuera.
+    en: Someone who is exactly 18 would be left out.
+- texto:
+    es: La condición `entrada && edad >= 18`
+    en: The condition `ticket && age >= 18`
+  correcta: true
+  porque:
+    es: Tienen que cumplirse las dos cosas.
+    en: Both things must hold.
+- texto:
+    es: La condición `!entrada && edad >= 18`
+    en: The condition `!ticket && age >= 18`
+  porque:
+    es: Pide no tener entrada.
+    en: It requires not having a ticket.
+pistas:
+- es: ¿Basta con una de las dos cosas?
+  en: Is one of the two things enough?
+explicacion:
+  es: '"Y" es `&&`, y mayor de edad incluye los 18: `>=`.'
+  en: '"And" is `&&`, and being of age includes 18: `>=`.'

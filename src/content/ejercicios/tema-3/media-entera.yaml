@@ -1,0 +1,34 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- conversion-de-tipos
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba la media de las notas con
+    dos decimales.
+  en: This program has a mistake. Find it and fix it so that it writes the average of the marks with two
+    decimals.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int suma, notas;\n  double media;\n  scanf(\"%d %d\"\
+    , &suma, &notas);\n  media = suma / notas;\n  printf(\"%.2f\\n\", media);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int sum, marks;\n  double average;\n  scanf(\"%d %d\"\
+    , &sum, &marks);\n  average = sum / marks;\n  printf(\"%.2f\\n\", average);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int suma, notas;\n  double media;\n  scanf(\"%d %d\"\
+    , &suma, &notas);\n  media = (double) suma / notas;\n  printf(\"%.2f\\n\", media);\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int sum, marks;\n  double average;\n  scanf(\"%d %d\"\
+    , &sum, &marks);\n  average = (double) sum / marks;\n  printf(\"%.2f\\n\", average);\n  return 0;\n\
+    }\n"
+casos:
+- 27 4
+- 10 5
+- 20 3
+pistas:
+- es: El tipo de `media` está bien. ¿Y los de la división?
+  en: The type of `average` is right. What about the ones in the division?
+explicacion:
+  es: '`suma` y `notas` son enteros: los decimales se pierden antes de guardar. Con `(double) suma / notas`
+    se divide entre reales.'
+  en: '`sum` and `marks` are integers: the decimals are lost before storing. With `(double) sum / marks`
+    the division is between reals.'
