@@ -1,0 +1,13 @@
+nombre: { es: "Diagrama de flujo", en: "Flowchart" }
+tipo: definicion
+definicion:
+  es: "Dibujo de un algoritmo: cada figura es un paso y las flechas dicen cuál va después. El principio y el final son óvalos; la entrada y la salida, romboides; las acciones, rectángulos, y las preguntas, rombos."
+  en: "Drawing of an algorithm: each shape is a step and the arrows say which comes next. The start and the end are ovals; input and output, parallelograms; actions, rectangles; and questions, diamonds."
+ejemplo:
+  es: "De un rombo con la pregunta \"¿Llueve?\" salen dos flechas: una con \"sí\" y otra con \"no\"."
+  en: "Two arrows leave a diamond with the question \"Is it raining?\": one with \"yes\" and the other with \"no\"."
+alias: { es: ["organigrama"], en: ["flow diagram"] }
+relacionados: [algoritmo, secuencia, pseudocodigo]
+errores:
+  - es: "Sacar una sola flecha de una pregunta: hay que decir qué se hace con cada respuesta."
+    en: "Drawing only one arrow out of a question: you must say what to do with each answer."

@@ -1,0 +1,5 @@
+algorithm door
+  writeString("Open the door.\n");
+  writeString("Go in.\n");
+  writeString("Close the door.\n");
+end algorithm

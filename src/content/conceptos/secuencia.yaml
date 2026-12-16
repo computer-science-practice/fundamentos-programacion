@@ -1,0 +1,13 @@
+nombre: { es: "Secuencia", en: "Sequence" }
+tipo: regla
+definicion:
+  es: "Las instrucciones se ejecutan de una en una, en el orden en que están escritas: cada una empieza cuando ha terminado la anterior."
+  en: "Instructions are executed one at a time, in the order in which they are written: each one starts when the previous one has finished."
+ejemplo:
+  es: "Si primero se escribe \"uno\" y después \"dos\", en la pantalla sale \"unodos\" y nunca al revés."
+  en: "If \"one\" is written first and then \"two\", the screen shows \"onetwo\" and never the other way round."
+alias: { es: ["orden de ejecución"], en: ["order of execution"] }
+relacionados: [algoritmo, diagrama-de-flujo]
+errores:
+  - es: "Pensar que la máquina reordena las instrucciones para que tengan sentido."
+    en: "Thinking that the machine reorders the instructions so that they make sense."

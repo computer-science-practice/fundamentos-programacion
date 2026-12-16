@@ -1,0 +1,13 @@
+nombre: { es: "Caso de prueba", en: "Test case" }
+tipo: metodo
+definicion:
+  es: "Unos datos de entrada junto con el resultado que tiene que salir, calculado antes sin el programa. Si sale otra cosa, hay un error."
+  en: "Some input data together with the result that must come out, worked out beforehand without the program. If something else comes out, there is a mistake."
+ejemplo:
+  es: "Para repartir una cuenta: con 60 euros y 4 personas tiene que salir 15."
+  en: "To split a bill: with 60 euros and 4 people, 15 must come out."
+alias: { es: ["prueba"], en: ["test"] }
+relacionados: [especificacion, tipos-de-error]
+errores:
+  - es: "Probar solo un caso cómodo: también hay que probar los límites, como una sola persona."
+    en: "Testing only a convenient case: the limits must be tested too, such as a single person."

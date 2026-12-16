@@ -1,0 +1,13 @@
+nombre: { es: "Compilación", en: "Compilation" }
+tipo: definicion
+definicion:
+  es: "Traducir un programa a instrucciones que entiende el procesador. El compilador lee el código fuente y, si no encuentra errores, crea un programa ejecutable."
+  en: "Translating a program into instructions that the processor understands. The compiler reads the source code and, if it finds no errors, creates an executable program."
+ejemplo:
+  es: "El compilador lee `saludo.c` y crea el ejecutable `saludo`, que se puede abrir las veces que haga falta sin volver a compilar."
+  en: "The compiler reads `greeting.c` and creates the executable `greeting`, which can be run as many times as needed without compiling again."
+alias: { es: ["compilador", "intérprete", "ejecutable"], en: ["compiler", "interpreter", "executable"] }
+relacionados: [lenguaje-de-programacion, tipos-de-error]
+errores:
+  - es: "Cambiar el código fuente y ejecutar sin volver a compilar: se ejecuta la versión anterior."
+    en: "Changing the source code and running it without compiling again: the previous version is executed."

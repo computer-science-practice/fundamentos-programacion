@@ -1,0 +1,7 @@
+algorithm sign
+  { The sign of a restaurant }
+  writeString("Dishes");
+  writeString("of the day:");
+  writeString("\n\tSoup\n\tFruit\n");
+  writeString("Ask about the \"surprise\".\n");
+end algorithm

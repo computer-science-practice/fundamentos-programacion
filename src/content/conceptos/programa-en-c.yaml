@@ -1,0 +1,15 @@
+nombre: { es: "Estructura de un programa en C", en: "Structure of a C program" }
+tipo: definicion
+definicion:
+  es: "Las instrucciones van entre las llaves de `main`, que es donde empieza el programa. Antes, `#include` pide las bibliotecas que se usan, y `return 0;` avisa al terminar de que todo ha ido bien."
+  en: "The instructions go between the braces of `main`, which is where the program starts. Before it, `#include` asks for the libraries used, and at the end `return 0;` reports that everything went well."
+ejemplo:
+  es: "Para escribir en la pantalla hace falta `#include <stdio.h>`, porque `printf` está en esa biblioteca."
+  en: "To write on the screen you need `#include <stdio.h>`, because `printf` is in that library."
+alias: { es: ["main", "include", "return 0", "biblioteca"], en: ["main", "include", "return 0", "library"] }
+relacionados: [lenguaje-de-programacion, escribir-texto, compilacion]
+errores:
+  - es: "Poner `;` detrás de `#include <stdio.h>` o de `int main(void)`: no son instrucciones."
+    en: "Writing `;` after `#include <stdio.h>` or after `int main(void)`: they are not instructions."
+  - es: "Olvidar el `;` al final de una instrucción."
+    en: "Forgetting the `;` at the end of an instruction."

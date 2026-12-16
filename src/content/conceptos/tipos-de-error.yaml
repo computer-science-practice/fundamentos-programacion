@@ -1,0 +1,13 @@
+nombre: { es: "Tipos de error", en: "Types of error" }
+tipo: definicion
+definicion:
+  es: "De compilación: el programa no cumple las reglas del lenguaje y no llega a ejecutarse. De ejecución: falla mientras funciona y suele interrumpirse. Lógico: termina, pero el resultado no es el que se pedía."
+  en: "Compilation: the program breaks the rules of the language and never runs. Runtime: it fails while running and is usually interrupted. Logic: it finishes, but the result is not the one required."
+ejemplo:
+  es: "Falta un `;`: de compilación. El programa divide un entero por cero: de ejecución. Escribe \"Entrar\" antes que \"Abrir la puerta\": lógico."
+  en: "A `;` is missing: compilation. The program divides an integer by zero: runtime. It writes \"Go in\" before \"Open the door\": logic."
+alias: { es: ["error de sintaxis", "error de compilación", "error de ejecución", "error lógico"], en: ["syntax error", "compilation error", "runtime error", "logic error"] }
+relacionados: [compilacion, caso-de-prueba]
+errores:
+  - es: "Pensar que un programa que compila está bien: los errores lógicos no los ve el compilador."
+    en: "Thinking that a program that compiles is correct: the compiler does not see logic errors."

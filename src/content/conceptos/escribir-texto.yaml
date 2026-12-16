@@ -1,0 +1,13 @@
+nombre: { es: "Escribir un texto en la pantalla", en: "Writing text on the screen" }
+tipo: regla
+definicion:
+  es: "En pseudocódigo se usa `writeString(\"texto\");` y en C, `printf(\"texto\");`. Escriben lo que hay entre las comillas a partir de donde se quedó lo anterior, sin saltar de línea."
+  en: "Pseudocode uses `writeString(\"text\");` and C, `printf(\"text\");`. They write what is between the quotes starting where the previous text ended, without moving to a new line."
+ejemplo:
+  es: "`printf(\"sol\"); printf(\"uble\");` escribe `soluble` en una sola línea."
+  en: "`printf(\"sun\"); printf(\"set\");` writes `sunset` on a single line."
+alias: { es: ["printf", "writeString", "salida"], en: ["printf", "writeString", "output"] }
+relacionados: [secuencia-de-escape, programa-en-c]
+errores:
+  - es: "Esperar que cada `printf` empiece una línea: el salto hay que pedirlo con `\\n`."
+    en: "Expecting each `printf` to start a new line: the line break must be requested with `\\n`."

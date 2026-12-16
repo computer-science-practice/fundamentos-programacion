@@ -1,0 +1,13 @@
+nombre: { es: "Especificación de un problema", en: "Specification of a problem" }
+tipo: definicion
+definicion:
+  es: "Dice qué datos recibe el programa (entrada), qué resultado da (salida) y qué tienen que cumplir los datos (condiciones). Dice qué se quiere, no cómo se consigue."
+  en: "States what data the program receives (input), what result it gives (output) and what the data must satisfy (conditions). It says what is wanted, not how to get it."
+ejemplo:
+  es: "Entrada: el total de una cuenta y cuántas personas la pagan. Salida: lo que pone cada una. Condición: hay al menos una persona."
+  en: "Input: the total of a bill and how many people pay it. Output: what each one pays. Condition: there is at least one person."
+alias: { es: ["entrada", "salida", "precondición"], en: ["input", "output", "precondition"] }
+relacionados: [algoritmo, caso-de-prueba]
+errores:
+  - es: "Escribir en la especificación los pasos para resolver el problema: eso ya es el algoritmo."
+    en: "Writing in the specification the steps to solve the problem: that is already the algorithm."

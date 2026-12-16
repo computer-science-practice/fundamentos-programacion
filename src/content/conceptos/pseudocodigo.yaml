@@ -1,0 +1,13 @@
+nombre: { es: "Pseudocódigo", en: "Pseudocode" }
+tipo: definicion
+definicion:
+  es: "Forma de escribir algoritmos parecida a un lenguaje de programación, pero pensada para las personas. Un algoritmo va entre `algorithm` y `end algorithm`, y cada instrucción acaba en `;`."
+  en: "Way of writing algorithms similar to a programming language, but meant for people. An algorithm goes between `algorithm` and `end algorithm`, and every instruction ends in `;`."
+ejemplo:
+  es: "`algorithm saludo`, `writeString(\"Hola.\\n\");` y `end algorithm`, cada uno en su línea."
+  en: "`algorithm greeting`, `writeString(\"Hello.\\n\");` and `end algorithm`, each on its own line."
+alias: { es: [], en: [] }
+relacionados: [algoritmo, programa-en-c, escribir-texto]
+errores:
+  - es: "Pensar que hay un único pseudocódigo: cada libro usa el suyo. Lo importante es que sus reglas estén claras."
+    en: "Thinking that there is only one pseudocode: every book uses its own. What matters is that its rules are clear."

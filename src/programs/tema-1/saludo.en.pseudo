@@ -1,0 +1,4 @@
+algorithm greeting
+  writeString("Hello.\n");
+  writeString("My first program.\n");
+end algorithm

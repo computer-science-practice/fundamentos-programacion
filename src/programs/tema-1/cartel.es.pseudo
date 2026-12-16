@@ -1,0 +1,7 @@
+algorithm cartel
+  { El cartel de un restaurante }
+  writeString("Platos");
+  writeString("de hoy:");
+  writeString("\n\tSopa\n\tFruta\n");
+  writeString("Pregunta por la \"sorpresa\".\n");
+end algorithm

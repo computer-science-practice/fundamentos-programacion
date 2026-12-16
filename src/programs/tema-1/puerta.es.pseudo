@@ -1,0 +1,5 @@
+algorithm puerta
+  writeString("Abrir la puerta.\n");
+  writeString("Entrar.\n");
+  writeString("Cerrar la puerta.\n");
+end algorithm

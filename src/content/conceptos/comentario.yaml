@@ -1,0 +1,13 @@
+nombre: { es: "Comentario", en: "Comment" }
+tipo: definicion
+definicion:
+  es: "Texto para las personas que leen el programa; la máquina lo ignora. En pseudocódigo va entre llaves, `{ así }`, y en C, entre `/*` y `*/`, o detrás de `//` hasta el final de la línea."
+  en: "Text for the people who read the program; the machine ignores it. In pseudocode it goes between braces, `{ like this }`, and in C, between `/*` and `*/`, or after `//` up to the end of the line."
+ejemplo:
+  es: "Con `// printf(\"Hola\");`, el programa no escribe nada: esa instrucción es ahora un comentario."
+  en: "With `// printf(\"Hello\");`, the program writes nothing: that instruction is now a comment."
+alias: { es: [], en: [] }
+relacionados: [programa-en-c, pseudocodigo]
+errores:
+  - es: "Contar en el comentario lo que ya se ve en la instrucción, en vez de para qué sirve."
+    en: "Repeating in the comment what the instruction already shows, instead of what it is for."

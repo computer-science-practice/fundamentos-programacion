@@ -1,0 +1,13 @@
+nombre: { es: "Secuencias de escape", en: "Escape sequences" }
+tipo: regla
+definicion:
+  es: "Dentro de un texto, la barra invertida da un sentido especial al carácter que la sigue: `\\n` es un salto de línea; `\\t`, un tabulador; `\\\"`, unas comillas, y `\\\\`, una barra invertida."
+  en: "Inside a text, the backslash gives a special meaning to the character after it: `\\n` is a line break; `\\t`, a tab; `\\\"`, a quotation mark; and `\\\\`, a backslash."
+ejemplo:
+  es: "`\"uno\\ndos\"` sale en dos líneas: `uno` y `dos`."
+  en: "`\"one\\ntwo\"` comes out on two lines: `one` and `two`."
+alias: { es: ["salto de línea", "tabulador", "\\n"], en: ["line break", "new line", "tab", "\\n"] }
+relacionados: [escribir-texto]
+errores:
+  - es: "Escribir `/n`: la barra es la invertida, `\\`."
+    en: "Writing `/n`: it must be the backslash, `\\`."

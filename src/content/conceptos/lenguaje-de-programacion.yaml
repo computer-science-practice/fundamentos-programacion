@@ -1,0 +1,10 @@
+nombre: { es: "Lenguaje de programación", en: "Programming language" }
+tipo: definicion
+definicion:
+  es: "Lenguaje con reglas exactas en el que se escriben los programas, de forma que una máquina los pueda ejecutar."
+  en: "Language with exact rules in which programs are written, so that a machine can execute them."
+ejemplo:
+  es: "C es un lenguaje de programación. También lo son Python y Java."
+  en: "C is a programming language. So are Python and Java."
+alias: { es: ["programa", "código fuente"], en: ["program", "source code"] }
+relacionados: [programa-en-c, compilacion, pseudocodigo]

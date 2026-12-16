@@ -1,0 +1,13 @@
+nombre: { es: "Fases de la programación", en: "Stages of programming" }
+tipo: metodo
+definicion:
+  es: "Especificar el problema, diseñar el algoritmo, escribir el programa y probarlo. Si una prueba falla, se vuelve a la fase donde está el fallo."
+  en: "Specify the problem, design the algorithm, write the program and test it. If a test fails, you go back to the stage where the mistake is."
+ejemplo:
+  es: "Si el programa hace bien lo que dice el algoritmo, pero el resultado está mal, se vuelve al diseño."
+  en: "If the program does what the algorithm says, but the result is wrong, you go back to the design."
+alias: { es: [], en: [] }
+relacionados: [especificacion, algoritmo, caso-de-prueba]
+errores:
+  - es: "Empezar por escribir código sin tener claro qué tiene que hacer el programa."
+    en: "Starting by writing code without being clear about what the program has to do."

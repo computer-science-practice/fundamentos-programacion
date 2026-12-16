@@ -1,0 +1,13 @@
+nombre: { es: "Algoritmo", en: "Algorithm" }
+tipo: definicion
+definicion:
+  es: "Lista ordenada de pasos que resuelve un problema. Cada paso es preciso y se puede hacer, y el algoritmo termina siempre, con un resultado."
+  en: "Ordered list of steps that solves a problem. Every step is precise and can be carried out, and the algorithm always ends, with a result."
+ejemplo:
+  es: "Para saber cuál de dos bolsas pesa más: 1) poner una en cada plato de una balanza; 2) mirar cuál baja; 3) decir cuál es, o que pesan igual si no baja ninguna."
+  en: "To find out which of two bags is heavier: 1) put one on each pan of a balance; 2) see which one goes down; 3) say which it is, or that they weigh the same if neither goes down."
+alias: { es: [], en: [] }
+relacionados: [especificacion, secuencia, pseudocodigo]
+errores:
+  - es: "Dejar un paso a la interpretación de quien lo sigue (\"añadir sal al gusto\"): una máquina no sabe qué hacer con él."
+    en: "Leaving a step to the interpretation of whoever follows it (\"add salt to taste\"): a machine does not know what to do with it."
