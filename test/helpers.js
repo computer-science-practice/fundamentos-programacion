@@ -7,20 +7,34 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { analyze, execute } from '../src/language/index.js';
 
-const PROGRAMS = fileURLToPath(new URL('./programs', import.meta.url));
+/** El texto de un archivo, si está. @param {string} path */
+const read = (path) => (existsSync(path) ? readFileSync(path, 'utf8') : null);
 
-/** Los programas de `test/programs`: `nombre.c`, su versión `nombre.pseudo` si la tiene, y en `nombre.in` los datos de cada caso, separados por `---`. */
-export const programs = readdirSync(PROGRAMS)
-	.filter((file) => file.endsWith('.c'))
-	.map((file) => {
-		const base = join(PROGRAMS, file.slice(0, -2));
+/**
+ * Los programas de las páginas (`src/programs`) y los de las pruebas (`test/programs`): `nombre.c` y
+ * `nombre.pseudo`, o uno de los dos, y en `nombre.in` los datos de cada caso, separados por `---`.
+ * Con un idioma en el nombre (`nombre.es.c`), los datos pueden ser comunes a los dos.
+ */
+const all = ['../src/programs', './programs'].flatMap((folder) => {
+	const path = fileURLToPath(new URL(folder, import.meta.url));
+	if (!existsSync(path)) return [];
+	const files = readdirSync(path, { recursive: true, encoding: 'utf8' }).filter((file) => /\.(c|pseudo)$/.test(file));
+	return [...new Set(files.map((file) => file.replace(/\.(c|pseudo)$/, '')))].sort().map((name) => {
+		const base = join(path, name);
 		return {
-			name: file.slice(0, -2),
-			c: readFileSync(`${base}.c`, 'utf8'),
-			pseudocode: existsSync(`${base}.pseudo`) ? readFileSync(`${base}.pseudo`, 'utf8') : null,
-			inputs: existsSync(`${base}.in`) ? readFileSync(`${base}.in`, 'utf8').split('---\n') : [''],
+			name,
+			c: read(`${base}.c`),
+			pseudocode: read(`${base}.pseudo`),
+			inputs: (read(`${base}.in`) ?? read(`${base.replace(/\.(es|en)$/, '')}.in`) ?? '').split('---\n'),
 		};
 	});
+});
+
+/** Los que tienen versión en C. */
+export const programs = all.flatMap(({ c, ...rest }) => (c === null ? [] : [{ ...rest, c }]));
+
+/** Los que solo están en pseudocódigo. */
+export const onlyPseudocode = all.flatMap(({ c, pseudocode, ...rest }) => (c === null && pseudocode !== null ? [{ ...rest, pseudocode }] : []));
 
 /** El compilador de C del sistema, si hay. */
 export const compiler = ['cc', 'gcc', 'clang'].find((name) => spawnSync(name, ['--version']).status === 0);
