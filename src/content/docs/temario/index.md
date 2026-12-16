@@ -11,7 +11,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican por b
 ## Primeros programas
 
 1. [Del problema al programa](tema-1/)
-2. Variables y tipos de datos
+2. [Variables y tipos de datos](tema-2/)
 3. Expresiones
 4. Condicionales
 5. Bucles

@@ -1,0 +1,306 @@
+---
+title: 'Tema 2. Variables y tipos de datos'
+description: Cómo guarda datos un programa. Variables, tipos, asignación, lectura y escritura de valores, constantes, enumerados y los límites de cada tipo.
+sidebar:
+  label: '2. Variables y tipos de datos'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Paralelo from '../../../components/Paralelo.astro';
+import Programa from '../../../components/Programa.astro';
+import Seguimiento from '../../../components/Seguimiento.astro';
+
+Los programas del tema 1 escriben siempre lo mismo. No hacen nada distinto hoy que mañana, porque no saben
+nada: no recuerdan ningún dato ni preguntan por ninguno.
+
+Para repartir una cuenta hay que guardar el total, guardar cuántas personas hay y guardar el resultado. Este
+tema trata de eso: dónde se guardan los datos, de qué clase pueden ser, cómo entran en el programa y cómo
+salen de él.
+
+## Guardar un dato
+
+<Explica concepto="variable">
+
+Una **variable** es un espacio de la memoria del ordenador en el que el programa guarda un valor. Piensa en
+una caja con una etiqueta. Tiene tres cosas:
+
+- Un **nombre**, que es la etiqueta: `edad`.
+- Un **tipo**, que dice qué clase de valores caben dentro: un número entero.
+- Un **valor**, que es lo que hay dentro en cada momento: 17.
+
+El nombre y el tipo no cambian nunca. El valor sí, y por eso se llama variable. Pero solo cabe uno a la vez:
+al guardar un 18 en `edad`, el 17 desaparece.
+
+</Explica>
+
+## Qué clase de dato es
+
+<Explica concepto="tipo-de-dato">
+
+El **tipo de datos** de una variable dice qué valores puede guardar y qué se puede hacer con ellos. Estos son
+los básicos:
+
+| Tipo | Qué guarda | Pseudocódigo | C | Valores |
+|---|---|---|---|---|
+| Entero | Cantidades sin decimales | `integer` | `int` | `42`, `-3`, `0` |
+| Real | Cantidades con decimales | `real` | `double`, `float` | `3.75`, `-0.5` |
+| Carácter | Una letra, una cifra o un signo | `char` | `char` | `'A'`, `'7'`, `'?'` |
+| Booleano | Verdadero o falso | `boolean` | `bool` | `true`, `false` |
+
+Hay tres detalles que conviene ver desde el principio:
+
+- En los dos lenguajes los decimales se escriben **con punto**: `3.75`. En estas páginas usamos la coma en el
+  texto, pero dentro de un programa siempre va el punto.
+- Un carácter va entre comillas **simples** y es uno solo. Las dobles son para los textos. Los textos que se
+  guardan en variables tienen su propio tema, el 8.
+- `7` y `'7'` son cosas distintas. El primero es una cantidad, con la que se puede calcular. El segundo es el
+  dibujo de una cifra, como el de un botón del ascensor.
+
+En C hay dos tipos para los reales. `double` guarda el doble de cifras que `float`, más o menos, y es el que se usa
+si no hay un motivo para lo contrario. Y `bool` no viene de serie: hay que pedirlo con
+`#include <stdbool.h>`.
+
+Para elegir el tipo, piensa en qué valores pueden aparecer. Los hijos de una persona son un entero, porque
+nadie tiene 2,5. Su altura en metros es un real. ¿Y un código postal? Aunque lleva cifras, no es una cantidad:
+no se suma con nada, y en algunos el cero del principio importa.
+
+</Explica>
+
+## Crear una variable
+
+<Explica concepto="declaracion">
+
+Antes de usar una variable hay que **declararla**: decir cómo se llama y de qué tipo es. Así se reserva su sitio en la
+memoria.
+
+| Pseudocódigo | C |
+|---|---|
+| `edad: integer;` | `int edad;` |
+| `alto, ancho: real;` | `double alto, ancho;` |
+
+En pseudocódigo, todas las declaraciones van juntas en un bloque `var … end var`, al principio del algoritmo.
+En C, el tipo se escribe delante y la declaración es una instrucción más, que tiene que ir antes de usar la
+variable.
+
+Una variable se declara una sola vez.
+
+</Explica>
+
+<Explica concepto="identificador">
+
+El nombre de una variable es un **identificador**, y tiene reglas:
+
+- Solo lleva letras sin tilde, cifras y el guion bajo, `_`. Tampoco vale la ñ, ni los espacios.
+- No puede empezar por una cifra.
+- No puede ser una palabra del lenguaje, como `int`, `return` o `end`.
+- Las mayúsculas cuentan: `total` y `Total` son dos variables distintas.
+
+Dentro de las reglas, elige nombres que digan qué hay dentro. `precio` se entiende; `p`, no tanto, y `dato2`,
+nada. Para juntar dos palabras hay dos costumbres: `precioFinal` y `precio_final`. Vale cualquiera, pero
+siempre la misma en un programa.
+
+</Explica>
+
+## Dar un valor
+
+<Explica concepto="asignacion">
+
+La **asignación** guarda un valor en una variable:
+
+| Pseudocódigo | C |
+|---|---|
+| `edad := 17;` | `edad = 17;` |
+
+Se lee de derecha a izquierda: primero se calcula lo que hay a la derecha y después se guarda en la variable de la
+izquierda. Por eso a la izquierda siempre hay una variable: `17 = edad` no tiene sentido.
+
+A la derecha puede haber otra variable. Entonces se **copia** su valor:
+
+```c
+a = b;
+```
+
+Después de esta línea, `a` vale lo mismo que `b`, y `b` sigue igual. Son dos cajas distintas: si más tarde cambia
+`b`, `a` no se entera.
+
+En C, el signo `=` confunde, porque no es el de las matemáticas. `a = b` no dice que sean iguales: es una orden.
+Por eso el pseudocódigo usa `:=`, que no se puede confundir con una igualdad.
+
+Recién declarada, una variable **no tiene ningún valor útil**. En C tiene lo que hubiera antes en ese sitio de la
+memoria, que puede ser cualquier cosa. Hay que darle un valor antes de usarla. En C se puede hacer al declararla, y
+se llama **inicializar**: `int edad = 17;`.
+
+El valor tiene que ser del tipo de la variable. En pseudocódigo es obligatorio. C es menos estricto: si guardas `3.9` en
+un `int`, no protesta y se queda con `3`, porque tira los decimales sin redondear.
+
+</Explica>
+
+## Seguir un programa a mano
+
+<Explica concepto="tabla-de-seguimiento">
+
+Para entender un programa, o para encontrar un fallo, se ejecuta a mano con una **tabla de seguimiento**. Hay una
+fila por cada instrucción que se ejecuta, en orden, y una columna por variable, con su valor **después** de esa
+instrucción.
+
+Este algoritmo intercambia los valores de dos variables. No basta con `a := b` y `b := a`: la primera línea
+borraría el valor de `a` antes de haberlo guardado. Hace falta una tercera variable, como hace falta un vaso vacío para
+intercambiar lo que hay en otros dos:
+
+<Seguimiento nombre="tema-2/cambio" />
+
+El signo `?` es una variable que aún no tiene valor. Fíjate en que cada fila cambia una sola variable: las demás se
+copian de la fila anterior.
+
+El truco está en hacer caso a lo que **dice** cada línea, no a lo que crees que quiere hacer el programa. Puedes
+probarlo aquí, con el paso a paso, y cambiar el orden de las líneas para ver qué se estropea:
+
+<Programa nombre="tema-2/cambio" />
+
+</Explica>
+
+## Escribir valores
+
+<Explica concepto="escribir-valores">
+
+En pseudocódigo hay una acción para cada tipo: `writeInteger(n)`, `writeReal(x)`, `writeChar(c)` y
+`writeBoolean(b)`. Como `writeString`, escriben donde se quedó lo anterior.
+
+En C todo se hace con `printf`. Dentro del texto se pone un **formato**, que empieza por `%`, en cada sitio donde va un
+valor. Detrás del texto van los valores, separados por comas y en el mismo orden:
+
+```c
+printf("%d camisetas a %.2f euros\n", unidades, precio);
+```
+
+| Formato | Para | Ejemplo | Sale |
+|---|---|---|---|
+| `%d` | Un entero | `printf("%d", 42)` | `42` |
+| `%f` | Un real, con seis decimales | `printf("%f", 2.5)` | `2.500000` |
+| `%.2f` | Un real, con los decimales que digas | `printf("%.2f", 2.5)` | `2.50` |
+| `%c` | Un carácter | `printf("%c", 'A')` | `A` |
+| `%%` | El signo de porcentaje | `printf("%d %%", 80)` | `80 %` |
+
+`%.2f` **redondea** lo que se escribe, pero la variable no cambia: sigue teniendo todos sus decimales.
+
+Tiene que haber tantos valores como formatos, y cada formato tiene que ser el de su tipo. C no siempre lo comprueba: con un
+`%d` para un `double` sale un número sin sentido. No hay formato para `bool`; con `%d` se escribe `1` si es verdadero y
+`0` si es falso.
+
+</Explica>
+
+## Leer datos
+
+<Explica concepto="leer-datos">
+
+Un programa que pregunta sirve para muchos casos. En pseudocódigo, cada tipo tiene su función, que espera un dato y lo
+devuelve para guardarlo: `readInteger()`, `readReal()`, `readChar()` y `readBoolean()`.
+
+En C se usa `scanf`, que también lleva un formato:
+
+| Pseudocódigo | C |
+|---|---|
+| `n := readInteger();` | `scanf("%d", &n);` |
+| `x := readReal();` | `scanf("%lf", &x);` si `x` es `double`; `scanf("%f", &x);` si es `float` |
+| `c := readChar();` | `scanf(" %c", &c);` |
+
+Es fácil equivocarse en tres cosas:
+
+- **El `&`**. Significa "la dirección de": le dice a `scanf` en qué sitio de la memoria tiene que guardar el dato. Se
+  explica en el tema 10. En `printf` no se pone.
+- **`%lf` para leer un `double`**. Al escribir vale `%f` para los dos tipos de real; al leer, no.
+- **El espacio de `" %c"`**. Al leer un número, `scanf` se salta los espacios y los saltos de línea que haya delante.
+  Con `%c` no: se llevaría el salto de línea de cuando pulsaste Intro. El espacio le dice que se los salte.
+
+Estas son las dos versiones de un programa que lee los datos de una compra:
+
+<Paralelo nombre="tema-2/compra" grupos="0:2 1:1 1:0 3:3 1:0 3:3 6:1 1:2" />
+
+En pseudocódigo hay que escribir trozo a trozo lo que C hace en una sola línea. Pruébalo con otros datos:
+
+<Programa nombre="tema-2/compra" />
+
+Los datos se separan con espacios o con saltos de línea; en los dos casos da igual.
+
+</Explica>
+
+## Valores que no cambian
+
+<Explica concepto="constante">
+
+Si un programa usa las 45 plazas de un autobús en doce sitios y un día el autobús tiene 50, hay que cambiar doce
+líneas. Y cuidado con cambiar también un 45 que era otra cosa.
+
+Una **constante** es un nombre para un valor que no cambia mientras el programa se ejecuta. El valor se escribe una sola
+vez, y el resto del programa usa el nombre:
+
+| Pseudocódigo | C |
+|---|---|
+| `const` … `PLAZAS: integer = 45;` … `end const` | `#define PLAZAS 45` |
+
+En pseudocódigo, el bloque `const` va antes de `algorithm`. En C hay dos formas:
+
+- `#define PLAZAS 45`, al principio. Antes de compilar, se cambia cada `PLAZAS` por `45`, como con "buscar y
+  reemplazar". Por eso no lleva `=` ni `;`: formarían parte de lo que se copia.
+- `const int PLAZAS = 45;`, que es una variable que no se deja cambiar.
+
+Por costumbre, las constantes se escriben en mayúsculas, para reconocerlas de un vistazo.
+
+</Explica>
+
+## Tipos con nombres propios
+
+<Explica concepto="tipo-enumerado">
+
+¿Cómo guardas el color de un semáforo? Se podría usar un entero y acordar que 0 es rojo, 1 ámbar y 2 verde, pero nadie
+se acuerda de los acuerdos. Un **tipo enumerado** es un tipo nuevo, del que escribes tú la lista de valores:
+
+<Paralelo nombre="tema-2/semaforo" grupos="0:2 4:2 4:2 1:1 1:0 2:2 1:0 3:3 1:2" />
+
+Desde ese momento, `tLuz` es un tipo como los demás, y una variable de ese tipo solo puede valer `ROJO`, `AMBAR` o
+`VERDE`. Los valores son nombres: van sin comillas. La `t` del principio de `tLuz` es una costumbre para distinguir los tipos
+de las variables.
+
+Por dentro, C los guarda como enteros, empezando por 0 y en el orden de la lista. Si escribes uno con `%d`, sale su
+número, no su nombre.
+
+</Explica>
+
+## Lo que no cabe
+
+<Explica concepto="limites-de-los-tipos">
+
+Cada variable ocupa un sitio de tamaño fijo, así que no cabe cualquier valor.
+
+**Enteros.** En casi todos los ordenadores actuales, un `int` ocupa 32 bits y va de −2 147 483 648 a 2 147 483 647. No es
+tanto: la población mundial no cabe. Si un cálculo se pasa, hay un **desbordamiento**, y C no promete nada sobre el
+resultado. A menudo sale un número negativo. El intérprete de estas páginas se para y lo dice.
+
+**Reales.** Aquí el problema es la **precisión**: solo se guardan las primeras cifras. Unas 7 en un `float` y unas 15 en un
+`double`. Además, el ordenador trabaja en binario, y en binario muchos decimales no acaban nunca, como le pasa a un tercio en
+nuestra forma de escribir: 0,333… Uno de ellos es el inocente 0,1:
+
+```c
+printf("%.20f\n", 0.1);
+```
+
+Esta línea escribe `0.10000000000000000555`. El error es minúsculo y casi nunca molesta, pero explica por qué a veces dos
+reales que "deberían" ser iguales no lo son.
+
+**Caracteres.** Un `char` guarda en realidad un número: el **código** del carácter. Según la tabla ASCII, el de `'A'` es
+65; el de `'B'`, 66, y el de `'0'`, 48. Por eso `printf("%d", 'A')` escribe `65`. Las letras con tilde y la ñ no están en esa
+tabla, y no suelen caber en un `char`.
+
+</Explica>
+
+## Para practicar
+
+1. Elige nombre y tipo para guardar: la temperatura de un horno, el número de alumnos de una clase, la inicial de un
+   nombre, si una luz está encendida y el día de la semana.
+2. Haz la tabla de seguimiento de `a = 1; b = 2; c = a; a = b; b = c; c = a;`. ¿Cuánto vale cada una al final?
+3. Escribe un programa en C que lea tres caracteres y los escriba en orden contrario.
+4. Intercambia los valores de tres variables en círculo: lo de `a` pasa a `b`, lo de `b` a `c` y lo de `c` a `a`. ¿Cuántas
+   variables auxiliares hacen falta?
+5. Con el programa de la compra, escribe `tres` en lugar de `3` en los datos de entrada. ¿Qué dice el intérprete en
+   pseudocódigo? ¿Y en C?

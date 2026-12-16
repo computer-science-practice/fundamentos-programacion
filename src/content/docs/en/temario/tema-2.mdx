@@ -1,0 +1,298 @@
+---
+title: 'Topic 2. Variables and data types'
+description: How a program stores data. Variables, types, assignment, reading and writing values, constants, enumerated types and the limits of each type.
+sidebar:
+  label: '2. Variables and data types'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Paralelo from '../../../../components/Paralelo.astro';
+import Programa from '../../../../components/Programa.astro';
+import Seguimiento from '../../../../components/Seguimiento.astro';
+
+The programs of topic 1 always write the same thing. They do nothing different today from tomorrow, because they know
+nothing: they remember no data and ask for none.
+
+To split a bill you have to store the total, store how many people there are and store the result. That is what this
+topic is about: where data is stored, what kinds of data there are, how data gets into the program and how it gets
+out.
+
+## Storing a piece of data
+
+<Explica concepto="variable">
+
+A **variable** is a space in the computer's memory in which the program stores a value. Think of a box with a label. It
+has three things:
+
+- A **name**, which is the label: `age`.
+- A **type**, which says what kind of values fit inside: a whole number.
+- A **value**, which is what is inside at each moment: 17.
+
+The name and the type never change. The value does, and that is why it is called a variable. But only one fits at a
+time: when an 18 is stored in `age`, the 17 disappears.
+
+</Explica>
+
+## What kind of data it is
+
+<Explica concepto="tipo-de-dato">
+
+The **data type** of a variable says which values it can store and what can be done with them. These are the basic ones:
+
+| Type | What it stores | Pseudocode | C | Values |
+|---|---|---|---|---|
+| Integer | Amounts without decimals | `integer` | `int` | `42`, `-3`, `0` |
+| Real | Amounts with decimals | `real` | `double`, `float` | `3.75`, `-0.5` |
+| Character | A letter, a digit or a sign | `char` | `char` | `'A'`, `'7'`, `'?'` |
+| Boolean | True or false | `boolean` | `bool` | `true`, `false` |
+
+Three details are worth noticing from the start:
+
+- In both languages decimals are written **with a point**: `3.75`. On these pages we use the comma in the text, as is
+  usual in Spain, but inside a program it is always the point.
+- A character goes between **single** quotes and is only one. Double quotes are for texts. Texts stored in variables have
+  their own topic, number 8.
+- `7` and `'7'` are different things. The first is an amount, which can be used to calculate. The second is the symbol of
+  a digit, like the one on a lift button.
+
+C has two types for reals. `double` stores roughly twice as many digits as `float`, and it is the one to use unless there
+is a reason not to. And `bool` is not built in: you have to ask for it with `#include <stdbool.h>`.
+
+To choose the type, think about which values can appear. Someone's number of children is an integer, because nobody has
+2,5. Their height in metres is a real. And a postcode? Even when it is made of digits it is not an amount: it is not added to
+anything, and in some of them the leading zero matters.
+
+</Explica>
+
+## Creating a variable
+
+<Explica concepto="declaracion">
+
+Before using a variable you have to **declare** it: say what it is called and what type it is. This reserves its place in
+memory.
+
+| Pseudocode | C |
+|---|---|
+| `age: integer;` | `int age;` |
+| `height, width: real;` | `double height, width;` |
+
+In pseudocode, all the declarations go together in a `var … end var` block, at the beginning of the algorithm. In C, the
+type comes first and the declaration is just another instruction, which must come before the variable is used.
+
+A variable is declared only once.
+
+</Explica>
+
+<Explica concepto="identificador">
+
+The name of a variable is an **identifier**, and it has rules:
+
+- It only has unaccented letters, digits and the underscore, `_`. Spaces are not allowed.
+- It cannot start with a digit.
+- It cannot be a word of the language, such as `int`, `return` or `end`.
+- Capital letters matter: `total` and `Total` are two different variables.
+
+Within the rules, choose names that say what is inside. `price` is clear; `p`, not so much; and `data2` says nothing. There
+are two customs for joining two words: `finalPrice` and `final_price`. Either is fine, but always the same one within a
+program.
+
+</Explica>
+
+## Giving a value
+
+<Explica concepto="asignacion">
+
+An **assignment** stores a value in a variable:
+
+| Pseudocode | C |
+|---|---|
+| `age := 17;` | `age = 17;` |
+
+It is read from right to left: first what is on the right is worked out, and then it is stored in the variable on the left.
+That is why there is always a variable on the left: `17 = age` makes no sense.
+
+There can be another variable on the right. Then its value is **copied**:
+
+```c
+a = b;
+```
+
+After this line, `a` has the same value as `b`, and `b` is unchanged. They are two different boxes: if `b` changes later, `a`
+does not.
+
+In C the sign `=` is confusing, because it is not the one used in mathematics. `a = b` does not say that they are equal: it
+is an order. That is why pseudocode uses `:=`, which cannot be mistaken for an equality.
+
+A variable that has just been declared has **no useful value**. In C it holds whatever was in that place in memory before,
+which can be anything. You have to give it a value before using it. In C this can be done when declaring it, and it is called
+**initializing**: `int age = 17;`.
+
+The value must be of the type of the variable. In pseudocode this is compulsory. C is less strict: if you store `3.9` in an
+`int`, it does not complain and keeps `3`, because it throws the decimals away without rounding.
+
+</Explica>
+
+## Following a program by hand
+
+<Explica concepto="tabla-de-seguimiento">
+
+To understand a program, or to find a mistake, you run it by hand with a **trace table**. There is one row for each
+instruction executed, in order, and one column per variable, with its value **after** that instruction.
+
+This algorithm swaps the values of two variables. `a := b` and `b := a` are not enough: the first line would erase the value of
+`a` before it had been saved. A third variable is needed, just as you need an empty glass to swap what is in two others:
+
+<Seguimiento nombre="tema-2/cambio" />
+
+The sign `?` is a variable that has no value yet. Notice that each row changes only one variable: the others are copied from the
+row above.
+
+The trick is to follow what each line **says**, not what you think the program is trying to do. You can try it here, step by
+step, and change the order of the lines to see what breaks:
+
+<Programa nombre="tema-2/cambio" />
+
+</Explica>
+
+## Writing values
+
+<Explica concepto="escribir-valores">
+
+Pseudocode has one action for each type: `writeInteger(n)`, `writeReal(x)`, `writeChar(c)` and `writeBoolean(b)`. Like
+`writeString`, they write right where the previous one ended.
+
+In C everything is done with `printf`. Inside the text you put a **format**, which starts with `%`, in each place where a value
+goes. After the text come the values, separated by commas and in the same order:
+
+```c
+printf("%d T-shirts at %.2f euros each\n", units, price);
+```
+
+| Format | For | Example | Result |
+|---|---|---|---|
+| `%d` | An integer | `printf("%d", 42)` | `42` |
+| `%f` | A real, with six decimals | `printf("%f", 2.5)` | `2.500000` |
+| `%.2f` | A real, with as many decimals as you say | `printf("%.2f", 2.5)` | `2.50` |
+| `%c` | A character | `printf("%c", 'A')` | `A` |
+| `%%` | The percentage sign | `printf("%d %%", 80)` | `80 %` |
+
+`%.2f` **rounds** what is written, but the variable does not change: it still has all its decimals.
+
+There must be as many values as formats, and each format must match its type. C does not always check: with a `%d` for a `double`
+you get a meaningless number. There is no format for `bool`; with `%d`, `1` is written if it is true and `0` if it is false.
+
+</Explica>
+
+## Reading data
+
+<Explica concepto="leer-datos">
+
+A program that asks questions works for many cases. In pseudocode each type has its function, which waits for a piece of data and
+gives it back to be stored: `readInteger()`, `readReal()`, `readChar()` and `readBoolean()`.
+
+C uses `scanf`, which also takes a format:
+
+| Pseudocode | C |
+|---|---|
+| `n := readInteger();` | `scanf("%d", &n);` |
+| `x := readReal();` | `scanf("%lf", &x);` if `x` is a `double`; `scanf("%f", &x);` if it is a `float` |
+| `c := readChar();` | `scanf(" %c", &c);` |
+
+Three things are easy to get wrong:
+
+- **The `&`**. It means "the address of": it tells `scanf` in which place in memory to store the data. It is explained in topic
+  10. It is not used in `printf`.
+- **`%lf` to read a `double`**. When writing, `%f` works for both types of real; when reading, it does not.
+- **The space in `" %c"`**. When reading a number, `scanf` skips any spaces and line breaks before it. With `%c` it does not: it
+  would take the line break from when you pressed Enter. The space tells it to skip them.
+
+These are the two versions of a program that reads the data of a purchase:
+
+<Paralelo nombre="tema-2/compra" grupos="0:2 1:1 1:0 3:3 1:0 3:3 6:1 1:2" />
+
+In pseudocode you have to write piece by piece what C does in a single line. Try it with other data:
+
+<Programa nombre="tema-2/compra" />
+
+The data is separated by spaces or by line breaks; it makes no difference.
+
+</Explica>
+
+## Values that do not change
+
+<Explica concepto="constante">
+
+If a program uses the 45 seats of a bus in twelve places and one day the bus has 50, twelve lines have to be changed. And be
+careful not to change a 45 that meant something else too.
+
+A **constant** is a name for a value that does not change while the program runs. The value is written only once, and the rest of
+the program uses the name:
+
+| Pseudocode | C |
+|---|---|
+| `const` … `SEATS: integer = 45;` … `end const` | `#define SEATS 45` |
+
+In pseudocode, the `const` block goes before `algorithm`. In C there are two ways:
+
+- `#define SEATS 45`, at the beginning. Before compiling, every `SEATS` is replaced by `45`, as with "find and replace". That is
+  why it has no `=` or `;`: they would be part of what is copied.
+- `const int SEATS = 45;`, which is a variable that cannot be changed.
+
+By custom, constants are written in capitals, so that they can be recognized at a glance.
+
+</Explica>
+
+## Types with names of their own
+
+<Explica concepto="tipo-enumerado">
+
+How do you store the colour of a traffic light? You could use an integer and agree that 0 is red, 1 amber and 2 green, but nobody
+remembers agreements. An **enumerated type** is a new type whose list of values you write yourself:
+
+<Paralelo nombre="tema-2/semaforo" grupos="0:2 4:2 4:2 1:1 1:0 2:2 1:0 3:3 1:2" />
+
+From then on, `tLight` is a type like any other, and a variable of that type can only be `RED`, `AMBER` or `GREEN`. The values are
+names: they have no quotes. The `t` at the beginning of `tLight` is a custom that tells types from variables.
+
+Inside, C stores them as integers, starting at 0 and in the order of the list. If you write one with `%d`, its number comes out, not
+its name.
+
+</Explica>
+
+## What does not fit
+
+<Explica concepto="limites-de-los-tipos">
+
+Each variable takes up a place of fixed size, so not every value fits.
+
+**Integers.** On almost all current computers, an `int` takes up 32 bits and goes from −2 147 483 648 to 2 147 483 647. That is not
+so much: the world population does not fit. If a calculation goes past it, there is an **overflow**, and C promises nothing about the
+result. A negative number often comes out. The interpreter on these pages stops and tells you.
+
+**Reals.** Here the problem is **precision**: only the first digits are stored. About 7 in a `float` and about 15 in a `double`.
+Besides, the computer works in binary, and in binary many decimals never end, just as one third never ends in our way of writing:
+0,333… One of them is the innocent 0,1:
+
+```c
+printf("%.20f\n", 0.1);
+```
+
+This line writes `0.10000000000000000555`. The error is tiny and hardly ever matters, but it explains why two reals that "should" be
+equal sometimes are not.
+
+**Characters.** A `char` actually stores a number: the **code** of the character. In the ASCII table, that of `'A'` is 65; that of
+`'B'`, 66; and that of `'0'`, 48. That is why `printf("%d", 'A')` writes `65`. Accented letters are not in that table, and they do
+not usually fit in a `char`.
+
+</Explica>
+
+## Practice
+
+1. Choose a name and a type to store: the temperature of an oven, the number of students in a class, the initial of a name, whether a
+   light is on, and the day of the week.
+2. Make the trace table of `a = 1; b = 2; c = a; a = b; b = c; c = a;`. What is the value of each one at the end?
+3. Write a C program that reads three characters and writes them in reverse order.
+4. Swap the values of three variables in a circle: the value of `a` goes to `b`, that of `b` to `c` and that of `c` to `a`. How many
+   auxiliary variables are needed?
+5. In the purchase program, write `three` instead of `3` in the input data. What does the interpreter say in pseudocode? And in C?
