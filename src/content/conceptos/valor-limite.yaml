@@ -1,0 +1,13 @@
+nombre: { es: "Valor límite", en: "Boundary value" }
+tipo: definicion
+definicion:
+  es: "Valor que está justo donde cambia el resultado de una condición. Es donde más fallos hay, y lo primero que conviene probar."
+  en: "Value that is exactly where the result of a condition changes. It is where most mistakes are, and the first thing worth testing."
+ejemplo:
+  es: "Si los menores de 18 pagan 5 euros, hay que probar con 17 y con 18."
+  en: "If people under 18 pay 5 euros, you must test with 17 and with 18."
+alias: { es: ["valores límite", "casos límite"], en: ["boundary values", "edge cases"] }
+relacionados: [caso-de-prueba, elegir-entre-varios, operadores-de-comparacion]
+errores:
+  - es: "Confundir \"hasta 18\" con \"menores de 18\": uno lleva `<=` y el otro `<`."
+    en: "Confusing \"up to 18\" with \"under 18\": one takes `<=` and the other `<`."

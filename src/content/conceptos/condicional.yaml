@@ -1,0 +1,15 @@
+nombre: { es: "Condicional (if)", en: "Conditional (if)" }
+tipo: regla
+definicion:
+  es: "Instrucción que ejecuta otras solo si se cumple una condición. Si no se cumple, se salta y el programa sigue."
+  en: "Statement that carries out others only if a condition holds. If it does not, they are skipped and the program goes on."
+ejemplo:
+  es: "En C, `if (compra < 50) { gastos = 4.95; }`; en pseudocódigo, `if compra < 50.0 then gastos := 4.95; end if`."
+  en: "In C, `if (purchase < 50) { cost = 4.95; }`; in pseudocode, `if purchase < 50.0 then cost := 4.95; end if`."
+alias: { es: ["condicionales", "if"], en: ["conditionals", "if"] }
+relacionados: [condicional-doble, bloque, operadores-de-comparacion, diagrama-de-flujo]
+errores:
+  - es: "Poner `;` detrás del paréntesis en C: el `if` se queda vacío y lo de debajo se hace siempre."
+    en: "Putting `;` after the parenthesis in C: the `if` is left empty and what follows is always carried out."
+  - es: "Escribir `=` en lugar de `==` en la condición."
+    en: "Writing `=` instead of `==` in the condition."

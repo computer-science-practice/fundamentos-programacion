@@ -1,0 +1,25 @@
+algorithm triangulo
+  var
+    a, b, c: integer;
+  end var
+  a := readInteger();
+  b := readInteger();
+  c := readInteger();
+  if a ≤ 0 or b ≤ 0 or c ≤ 0 then
+    writeString("Las medidas no valen\n");
+  else
+    if a + b ≤ c or a + c ≤ b or b + c ≤ a then
+      writeString("No se cierra\n");
+    else
+      if a = b and b = c then
+        writeString("Tres lados iguales\n");
+      else
+        if a = b or b = c or a = c then
+          writeString("Dos lados iguales\n");
+        else
+          writeString("Tres lados distintos\n");
+        end if
+      end if
+    end if
+  end if
+end algorithm

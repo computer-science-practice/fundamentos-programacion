@@ -1,0 +1,13 @@
+nombre: { es: "Bloque de instrucciones", en: "Block of statements" }
+tipo: regla
+definicion:
+  es: "Grupo de instrucciones que van juntas. En C se escribe entre llaves; en pseudocódigo lo cierra `end if`."
+  en: "Group of statements that go together. In C it is written between braces; in pseudocode it is closed by `end if`."
+ejemplo:
+  es: "`{ total = total - 5; printf(\"Descuento\\n\"); }`"
+  en: "`{ total = total - 5; printf(\"Discount\\n\"); }`"
+alias: { es: ["llaves", "bloques"], en: ["braces", "blocks"] }
+relacionados: [condicional, condicional-doble, secuencia]
+errores:
+  - es: "Creer que la sangría forma el bloque en C. Sin llaves, el `if` solo manda sobre la primera instrucción."
+    en: "Believing that indentation makes the block in C. Without braces, the `if` only controls the first statement."

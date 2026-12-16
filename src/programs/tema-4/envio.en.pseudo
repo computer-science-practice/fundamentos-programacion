@@ -1,0 +1,12 @@
+algorithm delivery
+  var
+    purchase, cost: real;
+  end var
+  purchase := readReal();
+  cost := 0.0;
+  if purchase < 50.0 then
+    cost := 4.95;
+  end if
+  writeReal(purchase + cost);
+  writeString("\n");
+end algorithm

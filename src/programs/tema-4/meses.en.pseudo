@@ -1,0 +1,17 @@
+algorithm months
+  var
+    month, days: integer;
+  end var
+  month := readInteger();
+  if month = 2 then
+    days := 28;
+  else
+    if month = 4 or month = 6 or month = 9 or month = 11 then
+      days := 30;
+    else
+      days := 31;
+    end if
+  end if
+  writeInteger(days);
+  writeString("\n");
+end algorithm

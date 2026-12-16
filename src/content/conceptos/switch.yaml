@@ -1,0 +1,15 @@
+nombre: { es: "Selección múltiple (switch)", en: "Multiple selection (switch)" }
+tipo: regla
+definicion:
+  es: "Instrucción de C que compara un valor con una lista de casos fijos y salta al que coincide."
+  en: "C statement that compares a value with a list of fixed cases and jumps to the one that matches."
+ejemplo:
+  es: "`switch (mes) { case 2: dias = 28; break; default: dias = 31; }`"
+  en: "`switch (month) { case 2: days = 28; break; default: days = 31; }`"
+alias: { es: ["case", "break", "default"], en: ["case", "break", "default"] }
+relacionados: [elegir-entre-varios, tipo-enumerado]
+errores:
+  - es: "Olvidar `break`: el programa sigue por el caso de abajo."
+    en: "Forgetting `break`: the program carries on into the case below."
+  - es: "Usarlo con reales o con intervalos: solo vale para valores exactos."
+    en: "Using it with reals or ranges: it only works with exact values."

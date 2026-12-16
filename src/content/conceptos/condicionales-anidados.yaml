@@ -1,0 +1,13 @@
+nombre: { es: "Condicionales anidados", en: "Nested conditionals" }
+tipo: regla
+definicion:
+  es: "Un condicional dentro de otro. El de dentro solo se llega a mirar si el de fuera lleva hasta él."
+  en: "A conditional inside another. The inner one is only looked at if the outer one leads to it."
+ejemplo:
+  es: "`if (socio) { if (edad < 18) { precio = 2; } else { precio = 4; } }`"
+  en: "`if (member) { if (age < 18) { price = 2; } else { price = 4; } }`"
+alias: { es: ["anidados", "anidar"], en: ["nested", "nesting"] }
+relacionados: [condicional, elegir-entre-varios, operadores-logicos]
+errores:
+  - es: "Dejar un `else` sin llaves después de dos `if`: en C pertenece al más cercano."
+    en: "Leaving an `else` without braces after two `if`s: in C it belongs to the nearest one."

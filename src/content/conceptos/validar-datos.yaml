@@ -1,0 +1,13 @@
+nombre: { es: "Validar los datos", en: "Validating data" }
+tipo: metodo
+definicion:
+  es: "Comprobar que los datos que llegan tienen sentido antes de usarlos, y decidir qué se hace si no lo tienen."
+  en: "Checking that incoming data make sense before using them, and deciding what to do if they do not."
+ejemplo:
+  es: "Antes de dividir el total: `if (personas > 0) { … } else { printf(\"No hay nadie\\n\"); }`"
+  en: "Before dividing the total: `if (people > 0) { … } else { printf(\"There is nobody\\n\"); }`"
+alias: { es: ["validar", "validación"], en: ["validate", "validation"] }
+relacionados: [especificacion, condicional-doble, tipos-de-error]
+errores:
+  - es: "Comprobar el dato después de haberlo usado."
+    en: "Checking the data after having used them."

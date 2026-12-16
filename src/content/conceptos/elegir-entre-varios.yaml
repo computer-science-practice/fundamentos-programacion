@@ -1,0 +1,13 @@
+nombre: { es: "Condicionales encadenados (else if)", en: "Chained conditionals (else if)" }
+tipo: regla
+definicion:
+  es: "Serie de condiciones que se miran en orden hasta que una se cumple. Solo se ejecuta su parte; las demás ni se miran."
+  en: "Series of conditions that are checked in order until one holds. Only its part is carried out; the rest are not even checked."
+ejemplo:
+  es: "`if (edad < 6) { … } else if (edad < 18) { … } else { … }`"
+  en: "`if (age < 6) { … } else if (age < 18) { … } else { … }`"
+alias: { es: ["else if", "encadenar condicionales"], en: ["else if", "chaining conditionals"] }
+relacionados: [condicional-doble, condicionales-anidados, switch, valor-limite]
+errores:
+  - es: "Poner antes una condición más amplia: si `edad < 18` va primero, a `edad < 6` no se llega nunca."
+    en: "Putting a broader condition first: if `age < 18` comes first, `age < 6` is never reached."

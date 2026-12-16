@@ -1,0 +1,12 @@
+algorithm envio
+  var
+    compra, gastos: real;
+  end var
+  compra := readReal();
+  gastos := 0.0;
+  if compra < 50.0 then
+    gastos := 4.95;
+  end if
+  writeReal(compra + gastos);
+  writeString("\n");
+end algorithm

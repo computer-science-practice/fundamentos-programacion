@@ -1,0 +1,14 @@
+algorithm comparar
+  var
+    a, b, mayor: integer;
+  end var
+  a := readInteger();
+  b := readInteger();
+  if a > b then
+    mayor := a;
+  else
+    mayor := b;
+  end if
+  writeInteger(mayor);
+  writeString("\n");
+end algorithm

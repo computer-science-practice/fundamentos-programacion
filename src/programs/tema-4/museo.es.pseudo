@@ -1,0 +1,17 @@
+algorithm museo
+  var
+    edad, precio: integer;
+  end var
+  edad := readInteger();
+  if edad < 6 then
+    precio := 0;
+  else
+    if edad < 18 then
+      precio := 5;
+    else
+      precio := 9;
+    end if
+  end if
+  writeInteger(precio);
+  writeString(" euros\n");
+end algorithm

@@ -1,0 +1,14 @@
+algorithm compare
+  var
+    a, b, larger: integer;
+  end var
+  a := readInteger();
+  b := readInteger();
+  if a > b then
+    larger := a;
+  else
+    larger := b;
+  end if
+  writeInteger(larger);
+  writeString("\n");
+end algorithm

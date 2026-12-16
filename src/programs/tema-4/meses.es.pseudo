@@ -1,0 +1,17 @@
+algorithm meses
+  var
+    mes, dias: integer;
+  end var
+  mes := readInteger();
+  if mes = 2 then
+    dias := 28;
+  else
+    if mes = 4 or mes = 6 or mes = 9 or mes = 11 then
+      dias := 30;
+    else
+      dias := 31;
+    end if
+  end if
+  writeInteger(dias);
+  writeString("\n");
+end algorithm

@@ -1,0 +1,13 @@
+nombre: { es: "Condicional doble (if-else)", en: "Two-way conditional (if-else)" }
+tipo: regla
+definicion:
+  es: "Condicional con dos caminos: uno para cuando la condición se cumple y otro para cuando no. Siempre se hace uno de los dos, y solo uno."
+  en: "Conditional with two paths: one for when the condition holds and another for when it does not. Exactly one of the two is always taken."
+ejemplo:
+  es: "`if (a > b) { mayor = a; } else { mayor = b; }`"
+  en: "`if (a > b) { larger = a; } else { larger = b; }`"
+alias: { es: ["else", "if-else"], en: ["else", "if-else"] }
+relacionados: [condicional, elegir-entre-varios, bloque]
+errores:
+  - es: "Poner una condición detrás de `else`. No la lleva: es \"en cualquier otro caso\"."
+    en: "Putting a condition after `else`. It takes none: it means \"in any other case\"."

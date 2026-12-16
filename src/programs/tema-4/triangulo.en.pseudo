@@ -1,0 +1,25 @@
+algorithm triangle
+  var
+    a, b, c: integer;
+  end var
+  a := readInteger();
+  b := readInteger();
+  c := readInteger();
+  if a ≤ 0 or b ≤ 0 or c ≤ 0 then
+    writeString("The lengths are not valid\n");
+  else
+    if a + b ≤ c or a + c ≤ b or b + c ≤ a then
+      writeString("It does not close\n");
+    else
+      if a = b and b = c then
+        writeString("Three equal sides\n");
+      else
+        if a = b or b = c or a = c then
+          writeString("Two equal sides\n");
+        else
+          writeString("Three different sides\n");
+        end if
+      end if
+    end if
+  end if
+end algorithm
