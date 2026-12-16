@@ -1,0 +1,30 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- bucle-for
+enunciado:
+  es: Completa el programa para que cuente desde `n` hasta 1.
+  en: Complete the program so that it counts from `n` down to 1.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n, i;\n  scanf(\"%d\", &n);\n  for (i = ____; i >=\
+    \ 1; ____) {\n    printf(\"%d\\n\", i);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n, i;\n  scanf(\"%d\", &n);\n  for (i = ____; i >=\
+    \ 1; ____) {\n    printf(\"%d\\n\", i);\n  }\n  return 0;\n}\n"
+huecos:
+  es:
+  - n
+  - i--
+  en:
+  - n
+  - i--
+casos:
+- '4'
+- '1'
+- '0'
+pistas:
+- es: ¿Dónde empieza y hacia dónde va?
+  en: Where does it start and which way does it go?
+explicacion:
+  es: Empieza en `n` y en cada vuelta resta 1.
+  en: It starts at `n` and subtracts 1 in each iteration.

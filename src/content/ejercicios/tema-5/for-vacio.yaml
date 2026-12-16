@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- bucle-for
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int i, n = 0;\n  for (i = 0; i < 5; i++);\n  {\n    n\
+    \ = n + i;\n  }\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int i, n = 0;\n  for (i = 0; i < 5; i++);\n  {\n    n\
+    \ = n + i;\n  }\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+avisos:
+- empty-body
+pistas:
+- es: Mira el final de la línea del `for`.
+  en: Look at the end of the `for` line.
+explicacion:
+  es: 'El `;` deja vacío el bucle: da sus 5 vueltas sin hacer nada y deja `i` en 5. El bloque se ejecuta
+    una vez.'
+  en: 'The `;` leaves the loop empty: it does its 5 iterations with nothing to do and leaves `i` at 5.
+    The block is carried out once.'

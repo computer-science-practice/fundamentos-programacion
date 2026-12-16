@@ -1,0 +1,37 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- variable-bandera
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba 1 si `n`, que es 2 o más,
+    es primo, y 0 si no lo es.
+  en: This program has a mistake. Find it and fix it so that it writes 1 if `n`, which is 2 or more, is
+    prime, and 0 if it is not.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n, d, primo = 1;\n  scanf(\"%d\", &n);\n  for (d\
+    \ = 2; d < n; d++) {\n    if (n % d == 0) {\n      primo = 0;\n    } else {\n      primo = 1;\n  \
+    \  }\n  }\n  printf(\"%d\\n\", primo);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n, d, prime = 1;\n  scanf(\"%d\", &n);\n  for (d\
+    \ = 2; d < n; d++) {\n    if (n % d == 0) {\n      prime = 0;\n    } else {\n      prime = 1;\n  \
+    \  }\n  }\n  printf(\"%d\\n\", prime);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n, d, primo = 1;\n  scanf(\"%d\", &n);\n  for (d\
+    \ = 2; d < n; d++) {\n    if (n % d == 0) {\n      primo = 0;\n    }\n  }\n  printf(\"%d\\n\", primo);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n, d, prime = 1;\n  scanf(\"%d\", &n);\n  for (d\
+    \ = 2; d < n; d++) {\n    if (n % d == 0) {\n      prime = 0;\n    }\n  }\n  printf(\"%d\\n\", prime);\n\
+    \  return 0;\n}\n"
+casos:
+- '4'
+- '7'
+- '9'
+- '2'
+- '15'
+pistas:
+- es: 'Síguelo con un 4: ¿qué pasa con el 2 y qué pasa con el 3?'
+  en: 'Trace it with a 4: what happens at 2 and what happens at 3?'
+explicacion:
+  es: 'El `else` borra lo que ya se sabía: con 4, el 2 dice que no es primo y el 3 vuelve a poner 1.'
+  en: 'The `else` wipes what was already known: with 4, the 2 says it is not prime and the 3 sets it back
+    to 1.'

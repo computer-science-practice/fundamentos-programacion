@@ -1,0 +1,31 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- contador-y-acumulador
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que sume los tres números que lee.
+  en: This program has a mistake. Find it and fix it so that it adds the three numbers it reads.
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    i, n, s: integer;\n  end var\n  for i := 1 to 3 do\n    s := 0;\n\
+    \    n := readInteger();\n    s := s + n;\n  end for\n  writeInteger(s);\n  writeString(\"\\n\");\n\
+    end algorithm\n"
+  en: "algorithm test\n  var\n    i, n, s: integer;\n  end var\n  for i := 1 to 3 do\n    s := 0;\n  \
+    \  n := readInteger();\n    s := s + n;\n  end for\n  writeInteger(s);\n  writeString(\"\\n\");\n\
+    end algorithm\n"
+solucion:
+  es: "algorithm prueba\n  var\n    i, n, s: integer;\n  end var\n  s := 0;\n  for i := 1 to 3 do\n  \
+    \  n := readInteger();\n    s := s + n;\n  end for\n  writeInteger(s);\n  writeString(\"\\n\");\n\
+    end algorithm\n"
+  en: "algorithm test\n  var\n    i, n, s: integer;\n  end var\n  s := 0;\n  for i := 1 to 3 do\n    n\
+    \ := readInteger();\n    s := s + n;\n  end for\n  writeInteger(s);\n  writeString(\"\\n\");\nend\
+    \ algorithm\n"
+casos:
+- 3 4 5
+- 1 1 1
+pistas:
+- es: ¿Cuánto vale `s` al empezar la segunda vuelta?
+  en: What is `s` at the start of the second iteration?
+explicacion:
+  es: '`s := 0;` está dentro y borra la suma en cada vuelta. Tiene que ir antes del bucle.'
+  en: '`s := 0;` is inside and wipes the sum in each iteration. It must go before the loop.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bucle-do-while
+enunciado:
+  es: ¿Cuántas vueltas da como mínimo un `do-while`?
+  en: What is the minimum number of iterations of a `do-while`?
+opciones:
+- texto:
+    es: Una, porque la condición va al final
+    en: One, because the condition comes at the end
+  correcta: true
+  porque:
+    es: Primero se hace y después se pregunta.
+    en: It does first and asks later.
+- texto:
+    es: Dos, una para cada parte
+    en: Two, one for each part
+  porque:
+    es: '`do` y `while` son el mismo bucle.'
+    en: '`do` and `while` are the same loop.'
+- texto:
+    es: Ninguna, si la condición es falsa
+    en: None, if the condition is false
+  porque:
+    es: Eso pasa con `while`.
+    en: That happens with `while`.
+- texto:
+    es: Depende de lo que haya en el bloque
+    en: It depends on what is in the block
+  porque:
+    es: El mínimo es siempre el mismo.
+    en: The minimum is always the same.
+pistas:
+- es: ¿Dónde está escrita la condición?
+  en: Where is the condition written?
+explicacion:
+  es: Por eso va bien para pedir un dato e insistir.
+  en: That is why it works well for asking for data and insisting.

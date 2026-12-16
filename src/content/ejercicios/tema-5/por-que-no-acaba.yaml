@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bucle-infinito
+enunciado:
+  es: ¿Por qué no termina `while (x < 10) { y = y + 1; }` si `x` vale 3?
+  en: Why does `while (x < 10) { y = y + 1; }` never end if `x` is 3?
+opciones:
+- texto:
+    es: Porque nada cambia `x`
+    en: Because nothing changes `x`
+  correcta: true
+  porque:
+    es: La condición mira una variable que no se mueve.
+    en: The condition checks a variable that does not move.
+- texto:
+    es: Porque falta un `break`
+    en: Because a `break` is missing
+  porque:
+    es: Un bucle normal no lo necesita.
+    en: A normal loop does not need one.
+- texto:
+    es: Porque `y` crece sin parar
+    en: Because `y` keeps growing
+  porque:
+    es: Eso es la consecuencia, no la causa.
+    en: That is the consequence, not the cause.
+- texto:
+    es: Porque 3 es menor que 10
+    en: Because 3 is less than 10
+  porque:
+    es: Por eso empieza, pero podría terminar.
+    en: That is why it starts, but it could end.
+pistas:
+- es: ¿Qué se mira y qué se cambia?
+  en: What is checked and what is changed?
+explicacion:
+  es: Dentro tiene que cambiar algo de lo que dice la condición.
+  en: Something in the condition must change inside.

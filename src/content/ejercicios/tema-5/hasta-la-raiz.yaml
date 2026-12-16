@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- variable-bandera
+enunciado:
+  es: Para saber si 101 es primo basta con probar divisores hasta el 10. ¿Por qué?
+  en: To know whether 101 is prime it is enough to try divisors up to 10. Why?
+opciones:
+- texto:
+    es: Porque uno mayor iría con otro menor, ya probado
+    en: Because a larger one would come with a smaller one, already tried
+  correcta: true
+  porque:
+    es: Los divisores van por parejas.
+    en: Divisors come in pairs.
+- texto:
+    es: Porque 101 tiene tres cifras
+    en: Because 101 has three digits
+  porque:
+    es: No depende de las cifras.
+    en: It does not depend on the digits.
+- texto:
+    es: Porque ningún número tiene divisores de dos cifras
+    en: Because no number has two-digit divisors
+  porque:
+    es: 22 tiene el 11.
+    en: 22 has 11.
+- texto:
+    es: Porque después del 10 todos son múltiplos
+    en: Because after 10 they are all multiples
+  porque:
+    es: 11 y 13 son primos.
+    en: 11 and 13 are primes.
+pistas:
+- es: Si 101 = a · b, ¿pueden ser los dos mayores que 10?
+  en: If 101 = a · b, can both be greater than 10?
+explicacion:
+  es: '11 · 11 = 121 ya pasa de 101: uno de los dos tendría que ser 10 o menos.'
+  en: '11 · 11 = 121 is already over 101: one of the two would have to be 10 or less.'

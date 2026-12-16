@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- bucle-for
+- contador-y-acumulador
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int i, n = 0;\n  for (i = 0; i < 7; i++) {\n    n++;\n\
+    \  }\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int i, n = 0;\n  for (i = 0; i < 7; i++) {\n    n++;\n\
+    \  }\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+pistas:
+- es: Empieza en 0 y no llega a 7.
+  en: It starts at 0 and does not reach 7.
+explicacion:
+  es: '`i` va de 0 a 6: son 7 vueltas.'
+  en: '`i` goes from 0 to 6: 7 iterations.'

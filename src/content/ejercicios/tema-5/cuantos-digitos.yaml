@@ -1,0 +1,32 @@
+tipo: escribir
+dificultad: media
+conceptos:
+- bucle-while
+- contador-y-acumulador
+enunciado:
+  es: Escribe un programa en C que lea un entero positivo y escriba cuántas cifras tiene. Por ejemplo,
+    2048 tiene 4.
+  en: Write a C program that reads a positive integer and writes how many digits it has. For example,
+    2048 has 4.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n, cifras = 0;\n  scanf(\"%d\", &n);\n  while (n\
+    \ > 0) {\n    cifras++;\n    n = n / 10;\n  }\n  printf(\"%d\\n\", cifras);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n, digits = 0;\n  scanf(\"%d\", &n);\n  while (n\
+    \ > 0) {\n    digits++;\n    n = n / 10;\n  }\n  printf(\"%d\\n\", digits);\n  return 0;\n}\n"
+casos:
+- '2048'
+- '7'
+- '10'
+- '999999'
+pistas:
+- es: Dividir entre 10 quita una cifra.
+  en: Dividing by 10 removes one digit.
+- es: ¿Cuántas veces se puede quitar una hasta llegar a 0?
+  en: How many times can one be removed before reaching 0?
+explicacion:
+  es: En cada vuelta se quita una cifra y se cuenta, hasta que el número es 0.
+  en: Each iteration removes one digit and counts it, until the number is 0.

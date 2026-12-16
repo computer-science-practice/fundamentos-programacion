@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- bucles-anidados
+- contador-y-acumulador
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    i, j, n: integer;\n  end var\n  n := 0;\n  for i := 1 to 4 do\n  \
+    \  for j := 1 to i do\n      n := n + j;\n    end for\n  end for\n  writeInteger(n);\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    i, j, n: integer;\n  end var\n  n := 0;\n  for i := 1 to 4 do\n    for\
+    \ j := 1 to i do\n      n := n + j;\n    end for\n  end for\n  writeInteger(n);\n  writeString(\"\\\
+    n\");\nend algorithm\n"
+pistas:
+- es: Calcula lo que suma cada vuelta del de fuera.
+  en: Work out what each outer iteration adds.
+explicacion:
+  es: 'Las vueltas suman 1, 3, 6 y 10: en total, 20.'
+  en: 'The iterations add 1, 3, 6 and 10: 20 in total.'

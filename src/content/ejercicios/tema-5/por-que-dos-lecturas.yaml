@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- centinela
+enunciado:
+  es: En un bucle con centinela, ¿para qué se lee un dato **antes** del `while`?
+  en: In a loop with a sentinel, why is an item read **before** the `while`?
+opciones:
+- texto:
+    es: Para saltarse el primer dato
+    en: To skip the first item
+  porque:
+    es: El primero también cuenta.
+    en: The first one counts too.
+- texto:
+    es: Para darle un valor al acumulador
+    en: To give the accumulator a value
+  porque:
+    es: El acumulador empieza en 0.
+    en: The accumulator starts at 0.
+- texto:
+    es: Para saber cuántos datos hay
+    en: To know how many items there are
+  porque:
+    es: Con un centinela no hace falta saberlo.
+    en: With a sentinel there is no need to know.
+- texto:
+    es: Para que la condición tenga algo que mirar
+    en: So that the condition has something to check
+  correcta: true
+  porque:
+    es: La condición se mira antes de la primera vuelta.
+    en: The condition is checked before the first iteration.
+pistas:
+- es: ¿Qué valdría la variable si no se leyera?
+  en: What would the variable be if it were not read?
+explicacion:
+  es: Y la de dentro va al final, para que el centinela se mire antes de usarlo.
+  en: And the one inside goes at the end, so that the sentinel is checked before being used.

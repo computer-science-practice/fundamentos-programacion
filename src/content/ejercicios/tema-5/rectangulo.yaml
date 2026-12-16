@@ -1,0 +1,37 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- bucles-anidados
+enunciado:
+  es: Completa el programa para que dibuje un rectángulo con las filas y las columnas que lee, en ese
+    orden.
+  en: Complete the program so that it draws a rectangle with the rows and columns it reads, in that order.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int filas, cols, i, j;\n  scanf(\"%d %d\", &filas, &cols);\n\
+    \  for (i = 0; i < ____; i++) {\n    for (j = 0; j < ____; j++) {\n      printf(\"#\");\n    }\n \
+    \   ____\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int rows, cols, i, j;\n  scanf(\"%d %d\", &rows, &cols);\n\
+    \  for (i = 0; i < ____; i++) {\n    for (j = 0; j < ____; j++) {\n      printf(\"#\");\n    }\n \
+    \   ____\n  }\n  return 0;\n}\n"
+huecos:
+  es:
+  - filas
+  - cols
+  - printf("\n");
+  en:
+  - rows
+  - cols
+  - printf("\n");
+casos:
+- 2 4
+- 3 1
+- 1 5
+pistas:
+- es: El de fuera va por filas. ¿Cuándo se cambia de línea?
+  en: The outer one goes by rows. When does the line change?
+explicacion:
+  es: El de fuera da una vuelta por fila y el de dentro escribe las columnas. El salto va al terminar
+    cada fila.
+  en: The outer one does one iteration per row and the inner one writes the columns. The new line goes
+    at the end of each row.

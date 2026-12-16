@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bucle-for
+enunciado:
+  es: En `for (i = 0; i < 8; i++)`, ¿cuántas veces se ejecuta `i = 0`?
+  en: In `for (i = 0; i < 8; i++)`, how many times is `i = 0` carried out?
+opciones:
+- texto:
+    es: Una, antes de empezar
+    en: Once, before starting
+  correcta: true
+  porque:
+    es: Es el inicio de la cuenta.
+    en: It is the start of the count.
+- texto:
+    es: Nueve, una más que vueltas
+    en: Nine, one more than the iterations
+  porque:
+    es: Eso vale para la condición.
+    en: That is true of the condition.
+- texto:
+    es: Ocho, una por vuelta
+    en: Eight, once per iteration
+  porque:
+    es: Entonces no avanzaría nunca.
+    en: Then it would never advance.
+- texto:
+    es: Ninguna, si `i` ya valía algo
+    en: None, if `i` already had a value
+  porque:
+    es: Se hace siempre.
+    en: It is always done.
+pistas:
+- es: ¿Qué pasaría si se hiciera en cada vuelta?
+  en: What would happen if it were done in each iteration?
+explicacion:
+  es: El inicio se hace una vez; la condición, antes de cada vuelta; el avance, al terminarla.
+  en: The start is done once; the condition, before each iteration; the step, at the end of it.

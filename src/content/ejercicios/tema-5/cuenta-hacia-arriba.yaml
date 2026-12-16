@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- bucle-while
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int i = 1;\n  while (i <= 4) {\n    printf(\"%d\\n\"\
+    , i);\n    i++;\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int i = 1;\n  while (i <= 4) {\n    printf(\"%d\\n\"\
+    , i);\n    i++;\n  }\n  return 0;\n}\n"
+pistas:
+- es: ¿Con qué valor de `i` deja de cumplirse la condición?
+  en: At which value of `i` does the condition stop holding?
+explicacion:
+  es: Escribe 1, 2, 3 y 4. Con `i` igual a 5 se para.
+  en: It writes 1, 2, 3 and 4. It stops when `i` is 5.

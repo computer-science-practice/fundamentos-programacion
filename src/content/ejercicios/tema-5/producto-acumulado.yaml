@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- contador-y-acumulador
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    i, p: integer;\n  end var\n  p := 1;\n  for i := 2 to 5 do\n    p\
+    \ := p * i;\n  end for\n  writeInteger(p);\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    i, p: integer;\n  end var\n  p := 1;\n  for i := 2 to 5 do\n    p :=\
+    \ p * i;\n  end for\n  writeInteger(p);\n  writeString(\"\\n\");\nend algorithm\n"
+pistas:
+- es: Aquí se multiplica, no se suma.
+  en: Here it multiplies, it does not add.
+explicacion:
+  es: 1 · 2 · 3 · 4 · 5 = 120.
+  en: 1 · 2 · 3 · 4 · 5 = 120.

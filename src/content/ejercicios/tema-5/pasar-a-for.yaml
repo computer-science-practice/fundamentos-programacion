@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- bucle-for
+- bucle-while
+enunciado:
+  es: ¿Qué `for` hace lo mismo que `k = 2; while (k < 9) { printf("%d", k); k += 2; }`?
+  en: Which `for` does the same as `k = 2; while (k < 9) { printf("%d", k); k += 2; }`?
+opciones:
+- texto:
+    es: El bucle `for (k = 2; k < 9; k += 2)`
+    en: The loop `for (k = 2; k < 9; k += 2)`
+  correcta: true
+  porque:
+    es: Las tres partes, en su sitio.
+    en: All three parts, in place.
+- texto:
+    es: El bucle `for (k += 2; k < 9; k = 2)`
+    en: The loop `for (k += 2; k < 9; k = 2)`
+  porque:
+    es: El inicio y el avance están cambiados.
+    en: The start and the step are swapped.
+- texto:
+    es: El bucle `for (k = 2; k > 9; k += 2)`
+    en: The loop `for (k = 2; k > 9; k += 2)`
+  porque:
+    es: La condición es falsa desde el principio.
+    en: The condition is false from the start.
+- texto:
+    es: El bucle `for (k = 2; k < 9; k++)`
+    en: The loop `for (k = 2; k < 9; k++)`
+  porque:
+    es: Avanza de uno en uno.
+    en: It advances one at a time.
+pistas:
+- es: Busca el inicio, la condición y el avance.
+  en: Find the start, the condition and the step.
+explicacion:
+  es: Los dos escriben 2, 4, 6 y 8.
+  en: Both write 2, 4, 6 and 8.

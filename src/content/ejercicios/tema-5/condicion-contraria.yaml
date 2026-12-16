@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- bucle-do-while
+- operadores-logicos
+enunciado:
+  es: Un programa tiene que repetir la pregunta **hasta que** la respuesta sea `'s'` o `'n'`. ¿Qué va
+    en `do { … } while (…);`?
+  en: A program must repeat the question **until** the answer is `'s'` or `'n'`. What goes in `do { …
+    } while (…);`?
+opciones:
+- texto:
+    es: La condición `r == 's' && r == 'n'`
+    en: The condition `r == 's' && r == 'n'`
+  porque:
+    es: 'No se cumple nunca: no repetiría.'
+    en: 'It never holds: it would not repeat.'
+- texto:
+    es: La condición `r == 's' || r == 'n'`
+    en: The condition `r == 's' || r == 'n'`
+  porque:
+    es: Es cuándo hay que parar, no cuándo seguir.
+    en: It says when to stop, not when to go on.
+- texto:
+    es: La condición `r != 's' || r != 'n'`
+    en: The condition `r != 's' || r != 'n'`
+  porque:
+    es: 'Siempre se cumple: no acabaría nunca.'
+    en: 'It always holds: it would never end.'
+- texto:
+    es: La condición `r != 's' && r != 'n'`
+    en: The condition `r != 's' && r != 'n'`
+  correcta: true
+  porque:
+    es: Sigue mientras no sea ninguna de las dos.
+    en: It goes on while it is neither of them.
+pistas:
+- es: '"Hasta que" es lo contrario de "mientras".'
+  en: '"Until" is the opposite of "while".'
+explicacion:
+  es: 'Se niega "es s o es n" con De Morgan: "no es s y no es n".'
+  en: '"It is s or it is n" is negated with De Morgan: "it is not s and it is not n".'

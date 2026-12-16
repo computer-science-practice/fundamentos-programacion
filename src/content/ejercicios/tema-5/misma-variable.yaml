@@ -1,0 +1,35 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- bucles-anidados
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que dibuje un cuadrado de `n` por `n`
+    asteriscos.
+  en: This program has a mistake. Find it and fix it so that it draws a square of `n` by `n` asterisks.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n, i, j;\n  scanf(\"%d\", &n);\n  for (i = 1; i <=\
+    \ n; i++) {\n    for (i = 1; i <= n; i++) {\n      printf(\"*\");\n    }\n    printf(\"\\n\");\n \
+    \ }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n, i, j;\n  scanf(\"%d\", &n);\n  for (i = 1; i <=\
+    \ n; i++) {\n    for (i = 1; i <= n; i++) {\n      printf(\"*\");\n    }\n    printf(\"\\n\");\n \
+    \ }\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n, i, j;\n  scanf(\"%d\", &n);\n  for (i = 1; i <=\
+    \ n; i++) {\n    for (j = 1; j <= n; j++) {\n      printf(\"*\");\n    }\n    printf(\"\\n\");\n \
+    \ }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n, i, j;\n  scanf(\"%d\", &n);\n  for (i = 1; i <=\
+    \ n; i++) {\n    for (j = 1; j <= n; j++) {\n      printf(\"*\");\n    }\n    printf(\"\\n\");\n \
+    \ }\n  return 0;\n}\n"
+casos:
+- '3'
+- '1'
+- '2'
+pistas:
+- es: ¿Cuánto vale `i` al terminar el bucle de dentro?
+  en: What is `i` when the inner loop ends?
+explicacion:
+  es: 'Los dos bucles usan `i`: el de dentro la deja en `n + 1` y el de fuera cree que ha terminado. El
+    de dentro tiene que usar `j`.'
+  en: 'Both loops use `i`: the inner one leaves it at `n + 1` and the outer one thinks it has finished.
+    The inner one must use `j`.'

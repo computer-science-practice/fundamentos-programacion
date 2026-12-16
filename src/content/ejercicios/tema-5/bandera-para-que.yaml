@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- variable-bandera
+enunciado:
+  es: En un bucle que busca un error en una lista, ¿qué gana la condición `i < n && !error`?
+  en: In a loop that looks for an error in a list, what does the condition `i < n && !error` achieve?
+opciones:
+- texto:
+    es: Corrige el error encontrado
+    en: It corrects the error found
+  porque:
+    es: Solo lo recuerda.
+    en: It only remembers it.
+- texto:
+    es: Para en cuanto aparece uno
+    en: It stops as soon as one appears
+  correcta: true
+  porque:
+    es: No hace falta seguir mirando.
+    en: There is no need to keep looking.
+- texto:
+    es: Cuenta cuántos errores hay
+    en: It counts how many errors there are
+  porque:
+    es: Un booleano no cuenta.
+    en: A Boolean does not count.
+- texto:
+    es: Asegura que haya una vuelta
+    en: It ensures there is one iteration
+  porque:
+    es: Si `n` es 0, no hay ninguna.
+    en: If `n` is 0, there are none.
+pistas:
+- es: ¿Qué pasa cuando `error` es verdadero?
+  en: What happens when `error` is true?
+explicacion:
+  es: La bandera recuerda lo que ha pasado y, en la condición, acaba el bucle antes.
+  en: The flag remembers what has happened and, in the condition, ends the loop early.

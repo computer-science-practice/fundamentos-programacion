@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- break-y-continue
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int i;\n  for (i = 1; i <= 10; i++) {\n    if (i * i\
+    \ > 20) {\n      break;\n    }\n  }\n  printf(\"%d\\n\", i);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int i;\n  for (i = 1; i <= 10; i++) {\n    if (i * i\
+    \ > 20) {\n      break;\n    }\n  }\n  printf(\"%d\\n\", i);\n  return 0;\n}\n"
+pistas:
+- es: Busca el primer número cuyo cuadrado pasa de 20.
+  en: Look for the first number whose square is over 20.
+explicacion:
+  es: '4 · 4 = 16 no pasa y 5 · 5 = 25 sí. `break` sale sin hacer el avance: queda 5.'
+  en: '4 · 4 = 16 does not and 5 · 5 = 25 does. `break` leaves without doing the step: 5 is left.'

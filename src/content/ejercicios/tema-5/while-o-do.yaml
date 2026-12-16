@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- bucle-do-while
+- bucle-while
+enunciado:
+  es: Un programa escribe los elementos de una lista, que puede estar vacía. ¿Por qué no conviene un `do-while`?
+  en: A program writes the items of a list, which may be empty. Why is a `do-while` not a good choice?
+opciones:
+- texto:
+    es: Porque solo da una vuelta
+    en: Because it only does one iteration
+  porque:
+    es: Da como mínimo una.
+    en: It does at least one.
+- texto:
+    es: Porque intentaría escribir uno aunque no haya
+    en: Because it would try to write one even if there are none
+  correcta: true
+  porque:
+    es: Da una vuelta siempre.
+    en: It always does one iteration.
+- texto:
+    es: Porque no termina nunca
+    en: Because it never ends
+  porque:
+    es: Termina igual que los demás.
+    en: It ends like the others.
+- texto:
+    es: Porque no puede llevar un contador
+    en: Because it cannot have a counter
+  porque:
+    es: Puede llevar cualquier variable.
+    en: It can have any variable.
+pistas:
+- es: ¿Qué hace cada bucle si no hay nada que repetir?
+  en: What does each loop do if there is nothing to repeat?
+explicacion:
+  es: 'Si puede no haber vueltas, hay que preguntar antes: `while` o `for`.'
+  en: 'If there may be no iterations, you must ask first: `while` or `for`.'

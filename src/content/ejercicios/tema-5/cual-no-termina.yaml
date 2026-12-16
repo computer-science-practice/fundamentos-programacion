@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- bucle-infinito
+enunciado:
+  es: ¿Cuál de estos bucles no termina si `n` empieza valiendo 7?
+  en: Which of these loops does not end if `n` starts at 7?
+opciones:
+- texto:
+    es: El bucle `while (n < 5) { n = n - 1; }`
+    en: The loop `while (n < 5) { n = n - 1; }`
+  porque:
+    es: No llega ni a empezar.
+    en: It does not even start.
+- texto:
+    es: El bucle `while (n != 0) { n = n / 2; }`
+    en: The loop `while (n != 0) { n = n / 2; }`
+  porque:
+    es: 7, 3, 1, 0.
+    en: 7, 3, 1, 0.
+- texto:
+    es: El bucle `while (n > 0) { n = n - 2; }`
+    en: The loop `while (n > 0) { n = n - 2; }`
+  porque:
+    es: Para al llegar a −1.
+    en: It stops on reaching −1.
+- texto:
+    es: El bucle `while (n != 0) { n = n - 2; }`
+    en: The loop `while (n != 0) { n = n - 2; }`
+  correcta: true
+  porque:
+    es: '7, 5, 3, 1, −1…: se salta el 0.'
+    en: '7, 5, 3, 1, −1…: it skips 0.'
+pistas:
+- es: Escribe los valores de `n` en cada uno.
+  en: Write the values of `n` in each one.
+explicacion:
+  es: 'En la condición, `>` es más seguro que `!=`: funciona aunque se salte el valor exacto.'
+  en: 'In the condition, `>` is safer than `!=`: it works even if the exact value is skipped.'

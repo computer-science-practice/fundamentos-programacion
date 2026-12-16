@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bucle-for
+enunciado:
+  es: Hay que escribir los 12 meses. ¿Qué bucle encaja mejor?
+  en: You have to write the 12 months. Which loop fits best?
+opciones:
+- texto:
+    es: Un `for`, porque se sabe cuántas vueltas son
+    en: A `for`, because the number of iterations is known
+  correcta: true
+  porque:
+    es: Es una cuenta de 1 a 12.
+    en: It is a count from 1 to 12.
+- texto:
+    es: 'Ninguno: hay que escribir 12 líneas'
+    en: 'None: you have to write 12 lines'
+  porque:
+    es: Justo eso evitan los bucles.
+    en: That is exactly what loops avoid.
+- texto:
+    es: Un `do-while`, porque hay una vuelta seguro
+    en: A `do-while`, because there is at least one iteration
+  porque:
+    es: Se puede, pero la cuenta queda repartida.
+    en: It can be done, but the count is scattered.
+- texto:
+    es: Un `while` que pare con un centinela
+    en: A `while` that stops at a sentinel
+  porque:
+    es: No se lee nada.
+    en: Nothing is being read.
+pistas:
+- es: ¿Se sabe el número de vueltas antes de empezar?
+  en: Is the number of iterations known before starting?
+explicacion:
+  es: '`for` reúne en una línea el inicio, el final y el avance.'
+  en: '`for` puts the start, the end and the step on one line.'

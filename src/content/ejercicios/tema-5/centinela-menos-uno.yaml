@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- centinela
+- contador-y-acumulador
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n, t = 0;\n  scanf(\"%d\", &n);\n  while (n != -1)\
+    \ {\n    t = t + n;\n    scanf(\"%d\", &n);\n  }\n  printf(\"%d\\n\", t);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n, t = 0;\n  scanf(\"%d\", &n);\n  while (n != -1)\
+    \ {\n    t = t + n;\n    scanf(\"%d\", &n);\n  }\n  printf(\"%d\\n\", t);\n  return 0;\n}\n"
+entrada: 4 0 6 -1 8
+pistas:
+- es: ¿Qué número es la señal de parar?
+  en: Which number is the signal to stop?
+explicacion:
+  es: Suma 4, 0 y 6. El −1 para el bucle y el 8 no se lee.
+  en: It adds 4, 0 and 6. The −1 stops the loop and the 8 is not read.

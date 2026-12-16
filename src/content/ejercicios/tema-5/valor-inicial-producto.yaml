@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contador-y-acumulador
+enunciado:
+  es: Se quiere multiplicar todos los números de una lista. ¿Con qué valor empieza el acumulador?
+  en: You want to multiply all the numbers in a list. What value does the accumulator start with?
+opciones:
+- texto:
+    es: Con un 1, que no cambia el producto
+    en: With a 1, which does not change the product
+  correcta: true
+  porque:
+    es: 1 · 5 = 5.
+    en: 1 · 5 = 5.
+- texto:
+    es: Con un 10, para empezar alto
+    en: With a 10, to start high
+  porque:
+    es: El resultado saldría 10 veces mayor.
+    en: The result would be 10 times too large.
+- texto:
+    es: Con un 0, como en las sumas
+    en: With a 0, as in sums
+  porque:
+    es: 0 por cualquier cosa es 0.
+    en: 0 times anything is 0.
+- texto:
+    es: 'Sin valor: se lo da la primera vuelta'
+    en: 'With no value: the first iteration gives it one'
+  porque:
+    es: La primera vuelta ya la usa.
+    en: The first iteration already uses it.
+pistas:
+- es: ¿Qué número deja igual al que multiplicas?
+  en: Which number leaves unchanged whatever you multiply?
+explicacion:
+  es: 'Se empieza con el valor que no cambia la operación: 0 al sumar y 1 al multiplicar.'
+  en: 'You start with the value that does not change the operation: 0 when adding and 1 when multiplying.'

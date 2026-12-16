@@ -1,0 +1,33 @@
+tipo: completar
+dificultad: media
+conceptos:
+- bucle-do-while
+enunciado:
+  es: Completa el programa para que pida la hora hasta que esté entre 0 y 23.
+  en: Complete the program so that it asks for the hour until it is between 0 and 23.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int h;\n  do {\n    scanf(\"%d\", &h);\n  } while (h\
+    \ < ____ ____ h > ____);\n  printf(\"%d\\n\", h);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int h;\n  do {\n    scanf(\"%d\", &h);\n  } while (h\
+    \ < ____ ____ h > ____);\n  printf(\"%d\\n\", h);\n  return 0;\n}\n"
+huecos:
+  es:
+  - '0'
+  - '||'
+  - '23'
+  en:
+  - '0'
+  - '||'
+  - '23'
+casos:
+- 24 -1 8
+- '0'
+- '23'
+- 99 5
+pistas:
+- es: La condición dice cuándo hay que repetir, no cuándo está bien.
+  en: The condition says when to repeat, not when it is right.
+explicacion:
+  es: Se repite si es menor que 0 **o** mayor que 23. Con `&&` no se repetiría nunca.
+  en: It repeats if it is less than 0 **or** greater than 23. With `&&` it would never repeat.

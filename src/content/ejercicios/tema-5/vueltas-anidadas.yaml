@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- bucles-anidados
+enunciado:
+  es: El bucle de fuera da 6 vueltas y el de dentro, 5. ¿Cuántas veces se ejecuta lo que hay dentro de
+    los dos?
+  en: The outer loop does 6 iterations and the inner one, 5. How many times is what is inside both carried
+    out?
+opciones:
+- texto:
+    es: Se ejecuta 6 veces
+    en: It is carried out 6 times
+  porque:
+    es: Esas son las veces que empieza el de dentro.
+    en: Those are the times the inner one starts.
+- texto:
+    es: Se ejecuta 5 veces
+    en: It is carried out 5 times
+  porque:
+    es: Eso es en una sola vuelta del de fuera.
+    en: That is in a single iteration of the outer one.
+- texto:
+    es: Se ejecuta 30 veces
+    en: It is carried out 30 times
+  correcta: true
+  porque:
+    es: 6 · 5 = 30.
+    en: 6 · 5 = 30.
+- texto:
+    es: Se ejecuta 11 veces
+    en: It is carried out 11 times
+  porque:
+    es: Se multiplican, no se suman.
+    en: They multiply, they do not add up.
+pistas:
+- es: ¿Cuántas da el de dentro por cada una del de fuera?
+  en: How many does the inner one do for each one of the outer one?
+explicacion:
+  es: Por cada vuelta del de fuera, el de dentro da todas las suyas.
+  en: For each iteration of the outer one, the inner one does all of its own.

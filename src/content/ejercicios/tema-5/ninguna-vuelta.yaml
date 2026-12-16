@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- bucle-while
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n = 0;\n  while (n > 0) {\n    printf(\"dentro\\\
+    n\");\n    n--;\n  }\n  printf(\"fuera\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n = 0;\n  while (n > 0) {\n    printf(\"inside\\\
+    n\");\n    n--;\n  }\n  printf(\"outside\\n\");\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuándo se mira la condición por primera vez?
+  en: When is the condition checked for the first time?
+explicacion:
+  es: La condición es falsa desde el principio, así que no se entra.
+  en: The condition is false from the start, so the loop is not entered.

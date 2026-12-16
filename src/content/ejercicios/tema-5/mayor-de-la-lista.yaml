@@ -1,0 +1,35 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- contador-y-acumulador
+- centinela
+enunciado:
+  es: El programa lee enteros hasta que llega un 0 y escribe el mayor. Siempre hay uno por lo menos, y
+    pueden ser negativos. Complétalo.
+  en: The program reads integers until a 0 arrives and writes the largest. There is always at least one,
+    and they may be negative. Complete it.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n, mayor;\n  scanf(\"%d\", &n);\n  mayor = ____;\n\
+    \  while (n != 0) {\n    if (____) {\n      mayor = n;\n    }\n    scanf(\"%d\", &n);\n  }\n  printf(\"\
+    %d\\n\", mayor);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n, largest;\n  scanf(\"%d\", &n);\n  largest = ____;\n\
+    \  while (n != 0) {\n    if (____) {\n      largest = n;\n    }\n    scanf(\"%d\", &n);\n  }\n  printf(\"\
+    %d\\n\", largest);\n  return 0;\n}\n"
+huecos:
+  es:
+  - n
+  - n > mayor
+  en:
+  - n
+  - n > largest
+casos:
+- -7 -2 -9 0
+- 4 11 3 0
+- 5 0
+pistas:
+- es: Si todos son negativos, ¿vale empezar en 0?
+  en: If all of them are negative, is it all right to start at 0?
+explicacion:
+  es: 'Se empieza con el primer dato, no con 0: así funciona también con negativos.'
+  en: 'You start with the first item, not with 0: that way it also works with negatives.'

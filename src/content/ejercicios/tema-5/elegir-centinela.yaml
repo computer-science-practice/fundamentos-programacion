@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- centinela
+enunciado:
+  es: Se leen temperaturas de invierno, entre −30 y 25 grados. ¿Qué valor sirve de centinela?
+  en: Winter temperatures are read, between −30 and 25 degrees. Which value works as a sentinel?
+opciones:
+- texto:
+    es: El primero que se repita
+    en: The first one that is repeated
+  porque:
+    es: Dos días pueden tener la misma.
+    en: Two days can have the same one.
+- texto:
+    es: El 999
+    en: The value 999
+  correcta: true
+  porque:
+    es: No puede ser una temperatura.
+    en: It cannot be a temperature.
+- texto:
+    es: El −1
+    en: The value −1
+  porque:
+    es: También puede ser un dato.
+    en: It can be data too.
+- texto:
+    es: El 0
+    en: The value 0
+  porque:
+    es: Es una temperatura normal en invierno.
+    en: It is a normal winter temperature.
+pistas:
+- es: El centinela no se puede confundir con un dato.
+  en: The sentinel must not be confused with data.
+explicacion:
+  es: Se elige un valor fuera de lo que se puede leer.
+  en: You choose a value outside what can be read.

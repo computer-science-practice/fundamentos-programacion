@@ -1,0 +1,24 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- contador-y-acumulador
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int i, n, mayor = 0;\n  for (i = 0; i < 3; i++) {\n \
+    \   scanf(\"%d\", &n);\n    if (n > mayor) {\n      mayor = n;\n    }\n  }\n  printf(\"%d\\n\", mayor);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int i, n, largest = 0;\n  for (i = 0; i < 3; i++) {\n\
+    \    scanf(\"%d\", &n);\n    if (n > largest) {\n      largest = n;\n    }\n  }\n  printf(\"%d\\n\"\
+    , largest);\n  return 0;\n}\n"
+entrada: -8 -3 -5
+pistas:
+- es: ¿Alguno de los tres es mayor que el valor inicial?
+  en: Is any of the three greater than the initial value?
+explicacion:
+  es: Ninguno pasa de 0, así que sale 0, que ni siquiera está en la lista. Conviene empezar con el primer
+    dato.
+  en: None is over 0, so it gives 0, which is not even in the list. It is better to start with the first
+    item.

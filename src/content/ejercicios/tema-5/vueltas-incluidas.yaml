@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- bucle-for
+enunciado:
+  es: ¿Cuántas vueltas da `for (i = 4; i <= 15; i++)`?
+  en: How many iterations does `for (i = 4; i <= 15; i++)` do?
+opciones:
+- texto:
+    es: Da doce
+    en: Twelve
+  correcta: true
+  porque:
+    es: 15 − 4 + 1 = 12.
+    en: 15 − 4 + 1 = 12.
+- texto:
+    es: Da once
+    en: Eleven
+  porque:
+    es: Falta contar uno de los extremos.
+    en: One of the ends has not been counted.
+- texto:
+    es: Da trece
+    en: Thirteen
+  porque:
+    es: Se ha contado uno de más.
+    en: One too many has been counted.
+- texto:
+    es: Da quince
+    en: Fifteen
+  porque:
+    es: No empieza en 1.
+    en: It does not start at 1.
+pistas:
+- es: 'Prueba con un caso pequeño: de 4 a 5.'
+  en: 'Try a small case: from 4 to 5.'
+explicacion:
+  es: De `a` a `b`, los dos incluidos, son `b - a + 1`.
+  en: From `a` to `b`, both included, there are `b - a + 1`.

@@ -1,0 +1,30 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- bucle-infinito
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba los múltiplos de 5 menores
+    que `n`, a partir del 5.
+  en: This program has a mistake. Find it and fix it so that it writes the multiples of 5 that are less
+    than `n`, starting from 5.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n, m = 5;\n  scanf(\"%d\", &n);\n  while (m < n)\
+    \ {\n    printf(\"%d\\n\", m);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n, m = 5;\n  scanf(\"%d\", &n);\n  while (m < n)\
+    \ {\n    printf(\"%d\\n\", m);\n  }\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n, m = 5;\n  scanf(\"%d\", &n);\n  while (m < n)\
+    \ {\n    printf(\"%d\\n\", m);\n    m = m + 5;\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n, m = 5;\n  scanf(\"%d\", &n);\n  while (m < n)\
+    \ {\n    printf(\"%d\\n\", m);\n    m = m + 5;\n  }\n  return 0;\n}\n"
+casos:
+- '18'
+- '5'
+- '10'
+pistas:
+- es: ¿Qué cambia en cada vuelta?
+  en: What changes in each iteration?
+explicacion:
+  es: Nada cambia `m`, así que no termina nunca. Falta `m = m + 5;`.
+  en: Nothing changes `m`, so it never ends. `m = m + 5;` is missing.

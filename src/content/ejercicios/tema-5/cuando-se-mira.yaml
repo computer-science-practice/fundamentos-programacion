@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bucle-while
+enunciado:
+  es: ¿Cuándo mira un `while` su condición?
+  en: When does a `while` check its condition?
+opciones:
+- texto:
+    es: Solo una vez, al principio
+    en: Only once, at the start
+  porque:
+    es: Entonces sería un `if`.
+    en: Then it would be an `if`.
+- texto:
+    es: Antes de cada vuelta
+    en: Before each iteration
+  correcta: true
+  porque:
+    es: También antes de la primera.
+    en: Before the first one too.
+- texto:
+    es: Todo el tiempo, mientras se ejecuta el bloque
+    en: All the time, while the block is running
+  porque:
+    es: El bloque siempre se termina.
+    en: The block is always finished.
+- texto:
+    es: Al final de cada vuelta, nunca al principio
+    en: At the end of each iteration, never at the start
+  porque:
+    es: Así funciona `do-while`.
+    en: That is how `do-while` works.
+pistas:
+- es: Sigue las flechas del diagrama.
+  en: Follow the arrows of the diagram.
+explicacion:
+  es: Por eso la condición se mira una vez más que vueltas se dan.
+  en: That is why the condition is checked once more than the number of iterations.

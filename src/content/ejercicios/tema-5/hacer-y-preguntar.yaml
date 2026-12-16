@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- bucle-do-while
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n = 9;\n  do {\n    printf(\"%d\\n\", n);\n    n\
+    \ = n + 1;\n  } while (n < 5);\n  printf(\"fin %d\\n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n = 9;\n  do {\n    printf(\"%d\\n\", n);\n    n\
+    \ = n + 1;\n  } while (n < 5);\n  printf(\"end %d\\n\", n);\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuándo se mira la condición?
+  en: When is the condition checked?
+explicacion:
+  es: El bloque se hace una vez antes de mirar. Después, 10 no es menor que 5.
+  en: The block is carried out once before checking. Then, 10 is not less than 5.

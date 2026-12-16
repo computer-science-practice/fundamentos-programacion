@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- break-y-continue
+- bucles-anidados
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int i, j;\n  for (i = 1; i <= 3; i++) {\n    for (j =\
+    \ 1; j <= 3; j++) {\n      if (j == i) {\n        break;\n      }\n      printf(\"%d%d \", i, j);\n\
+    \    }\n    printf(\"|\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int i, j;\n  for (i = 1; i <= 3; i++) {\n    for (j =\
+    \ 1; j <= 3; j++) {\n      if (j == i) {\n        break;\n      }\n      printf(\"%d%d \", i, j);\n\
+    \    }\n    printf(\"|\\n\");\n  }\n  return 0;\n}\n"
+pistas:
+- es: '`break` solo sale del bucle más interior.'
+  en: '`break` only leaves the innermost loop.'
+explicacion:
+  es: 'En cada fila se para al llegar a `j == i`: ninguno, uno y dos.'
+  en: 'In each row it stops on reaching `j == i`: none, one and two.'

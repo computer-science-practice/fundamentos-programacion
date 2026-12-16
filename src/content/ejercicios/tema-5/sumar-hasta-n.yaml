@@ -1,0 +1,32 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- bucle-for
+- contador-y-acumulador
+enunciado:
+  es: Completa el programa para que sume los números del 1 al `n`.
+  en: Complete the program so that it adds the numbers from 1 to `n`.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n, i, s;\n  scanf(\"%d\", &n);\n  s = ____;\n  for\
+    \ (i = 1; i ____ n; i++) {\n    s = s + i;\n  }\n  printf(\"%d\\n\", s);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n, i, s;\n  scanf(\"%d\", &n);\n  s = ____;\n  for\
+    \ (i = 1; i ____ n; i++) {\n    s = s + i;\n  }\n  printf(\"%d\\n\", s);\n  return 0;\n}\n"
+huecos:
+  es:
+  - '0'
+  - <=
+  en:
+  - '0'
+  - <=
+casos:
+- '5'
+- '1'
+- '10'
+- '0'
+pistas:
+- es: ¿El número `n` también se suma?
+  en: Is the number `n` added too?
+explicacion:
+  es: Para sumar se empieza en 0, y con `<=` el último entra.
+  en: To add, you start at 0, and with `<=` the last one is included.

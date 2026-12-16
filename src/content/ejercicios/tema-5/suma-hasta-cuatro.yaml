@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- contador-y-acumulador
+- bucle-for
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int i, suma = 0;\n  for (i = 1; i <= 4; i++) {\n    suma\
+    \ = suma + i;\n  }\n  printf(\"%d\\n\", suma);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int i, sum = 0;\n  for (i = 1; i <= 4; i++) {\n    sum\
+    \ = sum + i;\n  }\n  printf(\"%d\\n\", sum);\n  return 0;\n}\n"
+pistas:
+- es: Haz una tabla con `i` y el total en cada vuelta.
+  en: Make a table with `i` and the total in each iteration.
+explicacion:
+  es: 1 + 2 + 3 + 4 = 10. Se escribe una sola vez, al salir del bucle.
+  en: 1 + 2 + 3 + 4 = 10. It is written only once, on leaving the loop.

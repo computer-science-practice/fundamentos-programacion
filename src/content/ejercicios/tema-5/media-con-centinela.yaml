@@ -1,0 +1,36 @@
+tipo: completar
+dificultad: media
+conceptos:
+- centinela
+- contador-y-acumulador
+enunciado:
+  es: El algoritmo lee temperaturas positivas hasta que llega un 0 y escribe cuántas ha leído. Complétalo.
+  en: The algorithm reads positive temperatures until a 0 arrives and writes how many it has read. Complete
+    it.
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    n, cuantas: integer;\n  end var\n  cuantas := 0;\n  n := readInteger();\n\
+    \  while n ____ 0 do\n    cuantas := ____;\n    ____\n  end while\n  writeInteger(cuantas);\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    n, count: integer;\n  end var\n  count := 0;\n  n := readInteger();\n\
+    \  while n ____ 0 do\n    count := ____;\n    ____\n  end while\n  writeInteger(count);\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+huecos:
+  es:
+  - ≠
+  - cuantas + 1
+  - n := readInteger();
+  en:
+  - ≠
+  - count + 1
+  - n := readInteger();
+casos:
+- 20 25 18 0
+- '0'
+- 7 0
+pistas:
+- es: ¿De dónde sale el dato de la vuelta siguiente?
+  en: Where does the item for the next iteration come from?
+explicacion:
+  es: Se sigue mientras no sea 0, se cuenta y se lee el siguiente al final de la vuelta.
+  en: It goes on while it is not 0, counts, and reads the next one at the end of the iteration.

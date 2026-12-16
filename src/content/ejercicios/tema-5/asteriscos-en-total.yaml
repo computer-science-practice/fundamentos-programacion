@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- bucles-anidados
+enunciado:
+  es: ¿Cuántos asteriscos escribe `for (i = 1; i <= 10; i++) { for (j = 1; j <= i; j++) { printf("*");
+    } }`?
+  en: How many asterisks does `for (i = 1; i <= 10; i++) { for (j = 1; j <= i; j++) { printf("*"); } }`
+    write?
+opciones:
+- texto:
+    es: Escribe 20
+    en: It writes 20
+  porque:
+    es: Las vueltas no se suman así.
+    en: Iterations do not add up like that.
+- texto:
+    es: Escribe 55
+    en: It writes 55
+  correcta: true
+  porque:
+    es: 1 + 2 + … + 10 = 55.
+    en: 1 + 2 + … + 10 = 55.
+- texto:
+    es: Escribe 100
+    en: It writes 100
+  porque:
+    es: Sería así si el de dentro llegara siempre a 10.
+    en: It would be so if the inner one always went up to 10.
+- texto:
+    es: Escribe 10
+    en: It writes 10
+  porque:
+    es: Esos son los de la última vuelta.
+    en: Those are the ones in the last iteration.
+pistas:
+- es: ¿Cuántos escribe en cada vuelta del de fuera?
+  en: How many does it write in each iteration of the outer one?
+explicacion:
+  es: 'El límite del de dentro cambia, así que no se multiplica: se suman 1, 2, 3…'
+  en: 'The limit of the inner one changes, so you do not multiply: you add 1, 2, 3…'

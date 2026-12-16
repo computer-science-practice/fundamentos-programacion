@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- bucles-anidados
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int i, j;\n  for (i = 1; i <= 3; i++) {\n    for (j =\
+    \ i; j <= 3; j++) {\n      printf(\"%d\", j);\n    }\n    printf(\"\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int i, j;\n  for (i = 1; i <= 3; i++) {\n    for (j =\
+    \ i; j <= 3; j++) {\n      printf(\"%d\", j);\n    }\n    printf(\"\\n\");\n  }\n  return 0;\n}\n"
+pistas:
+- es: El de dentro empieza cada vez en un sitio distinto.
+  en: The inner one starts at a different place each time.
+explicacion:
+  es: '`j` empieza en `i`: 1 a 3, 2 a 3 y solo 3.'
+  en: '`j` starts at `i`: 1 to 3, 2 to 3, and just 3.'

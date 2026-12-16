@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- bucle-for
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    i: integer;\n  end var\n  for i := 10 to 1 step -3 do\n    writeInteger(i);\n\
+    \    writeString(\"\\n\");\n  end for\nend algorithm\n"
+  en: "algorithm test\n  var\n    i: integer;\n  end var\n  for i := 10 to 1 step -3 do\n    writeInteger(i);\n\
+    \    writeString(\"\\n\");\n  end for\nend algorithm\n"
+pistas:
+- es: Resta 3 cada vez y párate antes de pasar de 1.
+  en: Subtract 3 each time and stop before going past 1.
+explicacion:
+  es: 10, 7, 4 y 1. El siguiente sería −2, que ya se pasa.
+  en: 10, 7, 4 and 1. The next one would be −2, which goes past.

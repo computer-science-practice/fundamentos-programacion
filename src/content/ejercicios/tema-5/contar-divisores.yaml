@@ -1,0 +1,36 @@
+tipo: completar
+dificultad: media
+conceptos:
+- bucle-for
+- contador-y-acumulador
+enunciado:
+  es: Completa el programa para que cuente los divisores de `n`, incluidos el 1 y el propio `n`.
+  en: Complete the program so that it counts the divisors of `n`, including 1 and `n` itself.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n, d, cuantos = 0;\n  scanf(\"%d\", &n);\n  for (d\
+    \ = ____; d <= ____; d++) {\n    if (____) {\n      cuantos++;\n    }\n  }\n  printf(\"%d\\n\", cuantos);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n, d, count = 0;\n  scanf(\"%d\", &n);\n  for (d\
+    \ = ____; d <= ____; d++) {\n    if (____) {\n      count++;\n    }\n  }\n  printf(\"%d\\n\", count);\n\
+    \  return 0;\n}\n"
+huecos:
+  es:
+  - '1'
+  - n
+  - n % d == 0
+  en:
+  - '1'
+  - n
+  - n % d == 0
+casos:
+- '12'
+- '7'
+- '1'
+- '16'
+pistas:
+- es: '`d` es divisor si la división es exacta. No empieces en 0.'
+  en: '`d` is a divisor if the division is exact. Do not start at 0.'
+explicacion:
+  es: Se prueban todos del 1 a `n`. Empezar en 0 daría una división entre 0.
+  en: All from 1 to `n` are tried. Starting at 0 would give a division by 0.

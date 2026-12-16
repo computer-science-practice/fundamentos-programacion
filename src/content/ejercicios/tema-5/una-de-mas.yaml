@@ -1,0 +1,29 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- bucle-for
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba tantos asteriscos como dice
+    `n`.
+  en: This program has a mistake. Find it and fix it so that it writes as many asterisks as `n` says.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n, i;\n  scanf(\"%d\", &n);\n  for (i = 0; i <= n;\
+    \ i++) {\n    printf(\"*\");\n  }\n  printf(\"\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n, i;\n  scanf(\"%d\", &n);\n  for (i = 0; i <= n;\
+    \ i++) {\n    printf(\"*\");\n  }\n  printf(\"\\n\");\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n, i;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n;\
+    \ i++) {\n    printf(\"*\");\n  }\n  printf(\"\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n, i;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n;\
+    \ i++) {\n    printf(\"*\");\n  }\n  printf(\"\\n\");\n  return 0;\n}\n"
+casos:
+- '3'
+- '1'
+- '6'
+pistas:
+- es: Cuenta las vueltas con `n` igual a 1.
+  en: Count the iterations when `n` is 1.
+explicacion:
+  es: De 0 a `n`, los dos incluidos, son `n + 1` vueltas. Empezando en 0 se usa `<`.
+  en: From 0 to `n`, both included, there are `n + 1` iterations. Starting at 0 you use `<`.

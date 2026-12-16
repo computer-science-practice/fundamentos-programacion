@@ -1,0 +1,36 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- variable-bandera
+enunciado:
+  es: Completa el programa para que escriba 1 si alguna cifra del número es un 7 y 0 si no hay ninguno.
+  en: Complete the program so that it writes 1 if any digit of the number is a 7 and 0 if there is none.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nint main(void) {\n  int n;\n  bool hay = ____;\n  scanf(\"\
+    %d\", &n);\n  while (n > 0 && ____) {\n    if (n % 10 == 7) {\n      hay = ____;\n    }\n    n = n\
+    \ / 10;\n  }\n  printf(\"%d\\n\", hay);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nint main(void) {\n  int n;\n  bool found = ____;\n\
+    \  scanf(\"%d\", &n);\n  while (n > 0 && ____) {\n    if (n % 10 == 7) {\n      found = ____;\n  \
+    \  }\n    n = n / 10;\n  }\n  printf(\"%d\\n\", found);\n  return 0;\n}\n"
+huecos:
+  es:
+  - 'false'
+  - '!hay'
+  - 'true'
+  en:
+  - 'false'
+  - '!found'
+  - 'true'
+casos:
+- '1752'
+- '1234'
+- '7'
+- '70'
+- '0'
+pistas:
+- es: Al empezar, ¿ya se ha visto algún 7?
+  en: At the start, has a 7 been seen yet?
+explicacion:
+  es: La bandera empieza en falso, pasa a verdadero al ver un 7 y el bucle sigue mientras no lo haya visto.
+  en: The flag starts as false, becomes true on seeing a 7, and the loop goes on while none has been seen.

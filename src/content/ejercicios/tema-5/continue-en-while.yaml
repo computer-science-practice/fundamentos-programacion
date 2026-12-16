@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- break-y-continue
+- bucle-infinito
+enunciado:
+  es: ¿Qué le pasa a `i = 0; while (i < 5) { if (i == 2) { continue; } printf("%d", i); i++; }`?
+  en: What happens to `i = 0; while (i < 5) { if (i == 2) { continue; } printf("%d", i); i++; }`?
+opciones:
+- texto:
+    es: Escribe 0134 y termina
+    en: It writes 0134 and ends
+  porque:
+    es: Así sería con un `for`, que avanza siempre.
+    en: It would be so with a `for`, which always advances.
+- texto:
+    es: Escribe 01 y termina
+    en: It writes 01 and ends
+  porque:
+    es: Eso haría un `break`.
+    en: That is what `break` would do.
+- texto:
+    es: Escribe 01234 y termina
+    en: It writes 01234 and ends
+  porque:
+    es: '`continue` sí hace algo.'
+    en: '`continue` does do something.'
+- texto:
+    es: Escribe 01 y no termina
+    en: It writes 01 and never ends
+  correcta: true
+  porque:
+    es: Con 2 se salta también el `i++`.
+    en: At 2 it also skips the `i++`.
+pistas:
+- es: ¿Se llega a `i++` cuando `i` vale 2?
+  en: Is `i++` reached when `i` is 2?
+explicacion:
+  es: En un `while`, `continue` salta también el avance. En un `for`, no.
+  en: In a `while`, `continue` also skips the step. In a `for`, it does not.
