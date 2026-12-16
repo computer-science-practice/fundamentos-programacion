@@ -1,0 +1,18 @@
+{
+  "name": "fundamentos-programacion",
+  "version": "0.0.0",
+  "description": "Fundamentos de la Programación — asignatura de Computer Science Practice.",
+  "license": "MIT AND CC-BY-NC-SA-4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "@computer-science-practice/toolkit": "github:computer-science-practice/toolkit",
+    "astro": "^7.4.14"
+  }
+}
