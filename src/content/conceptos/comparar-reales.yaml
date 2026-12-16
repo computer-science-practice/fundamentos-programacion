@@ -1,0 +1,13 @@
+nombre: { es: "Comparar reales", en: "Comparing reals" }
+tipo: metodo
+definicion:
+  es: "Los reales son aproximados, así que no se comparan con \"igual\". Se mira si la distancia entre los dos es menor que un margen pequeño."
+  en: "Reals are approximate, so they are not compared with \"equal\". You check whether the distance between them is smaller than a small margin."
+ejemplo:
+  es: "En C, `0.1 + 0.2 == 0.3` es falso. Con `double d = a - b;`, `d < 0.0001 && d > -0.0001` dice si `a` y `b` son casi iguales."
+  en: "In C, `0.1 + 0.2 == 0.3` is false. With `double d = a - b;`, `d < 0.0001 && d > -0.0001` says whether `a` and `b` are almost equal."
+alias: { es: ["tolerancia", "margen", "igualdad de reales"], en: ["tolerance", "margin", "equality of reals"] }
+relacionados: [operadores-de-comparacion, limites-de-los-tipos]
+errores:
+  - es: "Fiarse de que dos cálculos que deberían dar lo mismo den exactamente el mismo real."
+    en: "Trusting that two calculations that should give the same result give exactly the same real."

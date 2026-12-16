@@ -1,0 +1,13 @@
+nombre: { es: "Asignación compuesta e incremento en C", en: "Compound assignment and increment in C" }
+tipo: regla
+definicion:
+  es: "Formas cortas de C para cambiar una variable a partir de su valor: `x += 3` es `x = x + 3`, y lo mismo con `-=`, `*=`, `/=` y `%=`. `x++` suma 1 y `x--` resta 1."
+  en: "Short forms in C to change a variable from its own value: `x += 3` is `x = x + 3`, and likewise with `-=`, `*=`, `/=` and `%=`. `x++` adds 1 and `x--` subtracts 1."
+ejemplo:
+  es: "Si `vidas` vale 3, después de `vidas--;` vale 2."
+  en: "If `lives` is 3, after `lives--;` it is 2."
+alias: { es: ["++", "--", "+=", "incremento"], en: ["++", "--", "+=", "increment"] }
+relacionados: [asignacion, operadores-aritmeticos]
+errores:
+  - es: "Leer `x *= 2 + 1` como `x * 2 + 1`: primero se calcula toda la derecha, así que multiplica por 3."
+    en: "Reading `x *= 2 + 1` as `x * 2 + 1`: the whole right-hand side is worked out first, so it multiplies by 3."

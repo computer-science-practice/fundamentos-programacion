@@ -1,0 +1,12 @@
+algorithm reloj
+  var
+    minutos, horas, resto: integer;
+  end var
+  minutos := readInteger();
+  horas := minutos div 60;
+  resto := minutos mod 60;
+  writeInteger(horas);
+  writeString(" h ");
+  writeInteger(resto);
+  writeString(" min\n");
+end algorithm

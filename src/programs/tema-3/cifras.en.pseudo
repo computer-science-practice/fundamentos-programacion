@@ -1,0 +1,13 @@
+algorithm digits
+  var
+    n, units, tens, hundreds: integer;
+  end var
+  n := readInteger();
+  units := n mod 10;
+  n := n div 10;
+  tens := n mod 10;
+  n := n div 10;
+  hundreds := n;
+  writeInteger(hundreds + tens + units);
+  writeString("\n");
+end algorithm

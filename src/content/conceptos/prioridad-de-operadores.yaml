@@ -1,0 +1,13 @@
+nombre: { es: "Prioridad de los operadores", en: "Operator precedence" }
+tipo: regla
+definicion:
+  es: "Orden en que se calculan los operadores: primero los paréntesis, después el signo y la negación, `*` `/` `%`, `+` `-`, las comparaciones, la \"y\" y la \"o\". A igual prioridad, de izquierda a derecha."
+  en: "Order in which operators are worked out: first parentheses, then the sign and negation, `*` `/` `%`, `+` `-`, comparisons, \"and\" and \"or\". With equal precedence, from left to right."
+ejemplo:
+  es: "`2 + 3 * 4` es 14, y `(2 + 3) * 4` es 20."
+  en: "`2 + 3 * 4` is 14, and `(2 + 3) * 4` is 20."
+alias: { es: ["precedencia", "orden de las operaciones"], en: ["precedence", "order of operations"] }
+relacionados: [expresion, operadores-aritmeticos, operadores-logicos]
+errores:
+  - es: "Escribir la media como `a + b / 2`: solo se divide `b`. Hacen falta paréntesis: `(a + b) / 2`."
+    en: "Writing the average as `a + b / 2`: only `b` is divided. Parentheses are needed: `(a + b) / 2`."

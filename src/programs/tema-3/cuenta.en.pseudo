@@ -1,0 +1,12 @@
+algorithm bill
+  var
+    total, share: real;
+    people: integer;
+  end var
+  total := readReal();
+  people := readInteger();
+  share := total / integerToReal(people);
+  writeString("Each person pays ");
+  writeReal(share);
+  writeString(" euros\n");
+end algorithm

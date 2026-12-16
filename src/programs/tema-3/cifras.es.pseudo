@@ -1,0 +1,13 @@
+algorithm cifras
+  var
+    n, unidades, decenas, centenas: integer;
+  end var
+  n := readInteger();
+  unidades := n mod 10;
+  n := n div 10;
+  decenas := n mod 10;
+  n := n div 10;
+  centenas := n;
+  writeInteger(centenas + decenas + unidades);
+  writeString("\n");
+end algorithm

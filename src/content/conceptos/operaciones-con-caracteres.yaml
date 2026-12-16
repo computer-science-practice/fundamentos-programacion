@@ -1,0 +1,13 @@
+nombre: { es: "Operar con caracteres", en: "Working with characters" }
+tipo: metodo
+definicion:
+  es: "Un carácter es un número, su código, y las letras y las cifras van seguidas. En C se puede sumar y restar directamente; en pseudocódigo se convierte con `charToCode` y `codeToChar`."
+  en: "A character is a number, its code, and letters and digits follow one another. In C you can add and subtract directly; in pseudocode you convert with `charToCode` and `codeToChar`."
+ejemplo:
+  es: "En C, `'a' + 1` es el código de la `b`, y `'7' - '0'` es el número 7."
+  en: "In C, `'a' + 1` is the code of `b`, and `'7' - '0'` is the number 7."
+alias: { es: ["ASCII", "código"], en: ["ASCII", "code"] }
+relacionados: [limites-de-los-tipos, conversion-de-tipos]
+errores:
+  - es: "Sumar `'2' + '3'` y esperar 5: se suman los códigos, 50 y 51."
+    en: "Adding `'2' + '3'` and expecting 5: the codes, 50 and 51, are added."

@@ -1,0 +1,15 @@
+nombre: { es: "Operadores de comparación", en: "Comparison operators" }
+tipo: regla
+definicion:
+  es: "Comparan dos valores y dan verdadero o falso. En pseudocódigo: `=`, `≠`, `<`, `≤`, `>` y `≥`. En C: `==`, `!=`, `<`, `<=`, `>` y `>=`."
+  en: "They compare two values and give true or false. In pseudocode: `=`, `≠`, `<`, `≤`, `>` and `≥`. In C: `==`, `!=`, `<`, `<=`, `>` and `>=`."
+ejemplo:
+  es: "Con `edad` igual a 18, `edad >= 18` es verdadero y `edad > 18` es falso."
+  en: "With `age` equal to 18, `age >= 18` is true and `age > 18` is false."
+alias: { es: ["relacionales", "igual", "distinto", "menor", "mayor"], en: ["relational", "equal", "not equal", "less", "greater"] }
+relacionados: [expresion, operadores-logicos, tipo-de-dato]
+errores:
+  - es: "En C, escribir `=` para comparar: `=` guarda un valor; para comparar es `==`."
+    en: "In C, writing `=` to compare: `=` stores a value; to compare, use `==`."
+  - es: "Encadenar comparaciones, como en `0 < x < 10`: hay que escribir dos unidas con \"y\"."
+    en: "Chaining comparisons, as in `0 < x < 10`: you must write two joined with \"and\"."

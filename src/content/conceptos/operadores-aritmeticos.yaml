@@ -1,0 +1,13 @@
+nombre: { es: "Operadores aritméticos", en: "Arithmetic operators" }
+tipo: regla
+definicion:
+  es: "Suma `+`, resta `-`, multiplicación `*` y división. En pseudocódigo, `/` divide reales y `div` divide enteros; en C, `/` hace una cosa u otra según los tipos."
+  en: "Addition `+`, subtraction `-`, multiplication `*` and division. In pseudocode, `/` divides reals and `div` divides integers; in C, `/` does one or the other depending on the types."
+ejemplo:
+  es: "El área de un rectángulo: `base * altura`. El signo `*` no se puede omitir."
+  en: "The area of a rectangle: `base * height`. The `*` cannot be left out."
+alias: { es: ["suma", "resta", "multiplicación", "división"], en: ["addition", "subtraction", "multiplication", "division"] }
+relacionados: [expresion, division-entera-y-resto, prioridad-de-operadores]
+errores:
+  - es: "Escribir `2x` en lugar de `2 * x`."
+    en: "Writing `2x` instead of `2 * x`."

@@ -1,0 +1,13 @@
+nombre: { es: "División entera y resto", en: "Integer division and remainder" }
+tipo: regla
+definicion:
+  es: "Al dividir dos enteros se obtiene un cociente sin decimales y un resto. En pseudocódigo son `div` y `mod`; en C, `/` (con dos enteros) y `%`."
+  en: "Dividing two integers gives a quotient without decimals and a remainder. In pseudocode they are `div` and `mod`; in C, `/` (with two integers) and `%`."
+ejemplo:
+  es: "17 caramelos entre 5 niños: `17 / 5` es 3 para cada uno y `17 % 5` es 2 que sobran."
+  en: "17 sweets among 5 children: `17 / 5` is 3 each and `17 % 5` is the 2 left over."
+alias: { es: ["div", "mod", "módulo", "cociente", "%"], en: ["div", "mod", "modulo", "quotient", "%"] }
+relacionados: [operadores-aritmeticos, conversion-de-tipos]
+errores:
+  - es: "Esperar decimales de `7 / 2` en C: con dos enteros da 3."
+    en: "Expecting decimals from `7 / 2` in C: with two integers it gives 3."

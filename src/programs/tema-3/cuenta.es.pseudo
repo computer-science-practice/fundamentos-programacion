@@ -1,0 +1,12 @@
+algorithm cuenta
+  var
+    total, parte: real;
+    personas: integer;
+  end var
+  total := readReal();
+  personas := readInteger();
+  parte := total / integerToReal(personas);
+  writeString("Cada persona paga ");
+  writeReal(parte);
+  writeString(" euros\n");
+end algorithm

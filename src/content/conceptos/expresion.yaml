@@ -1,0 +1,13 @@
+nombre: { es: "Expresión", en: "Expression" }
+tipo: definicion
+definicion:
+  es: "Combinación de valores, variables y operadores que al calcularse da un solo valor, de un tipo."
+  en: "Combination of values, variables and operators that gives a single value, of one type, when it is worked out."
+ejemplo:
+  es: "`precio * 2 + 1` es una expresión. Si `precio` vale 5, su valor es 11."
+  en: "`price * 2 + 1` is an expression. If `price` is 5, its value is 11."
+alias: { es: ["operando", "operador"], en: ["operand", "operator"] }
+relacionados: [operadores-aritmeticos, operadores-de-comparacion, operadores-logicos, asignacion]
+errores:
+  - es: "Pensar que calcular una expresión cambia sus variables: `a + 1` no cambia `a`."
+    en: "Thinking that working out an expression changes its variables: `a + 1` does not change `a`."

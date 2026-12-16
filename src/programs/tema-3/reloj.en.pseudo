@@ -1,0 +1,12 @@
+algorithm clock
+  var
+    minutes, hours, rest: integer;
+  end var
+  minutes := readInteger();
+  hours := minutes div 60;
+  rest := minutes mod 60;
+  writeInteger(hours);
+  writeString(" h ");
+  writeInteger(rest);
+  writeString(" min\n");
+end algorithm

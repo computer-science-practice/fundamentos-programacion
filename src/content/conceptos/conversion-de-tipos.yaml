@@ -1,0 +1,13 @@
+nombre: { es: "Conversión de tipos", en: "Type conversion" }
+tipo: regla
+definicion:
+  es: "Pasar un valor de un tipo a otro. En pseudocódigo se hace siempre a propósito, con `integerToReal` o `realToInteger`. En C, un entero pasa solo a real al mezclarse con uno, y se puede pedir con un molde: `(double) n`."
+  en: "Turning a value of one type into another. In pseudocode it is always done on purpose, with `integerToReal` or `realToInteger`. In C, an integer turns into a real by itself when mixed with one, and it can be requested with a cast: `(double) n`."
+ejemplo:
+  es: "Con `int a = 7, b = 2;`, `a / b` es 3 y `(double) a / b` es 3.5."
+  en: "With `int a = 7, b = 2;`, `a / b` is 3 and `(double) a / b` is 3.5."
+alias: { es: ["molde", "cast", "casting"], en: ["cast", "casting"] }
+relacionados: [division-entera-y-resto, tipo-de-dato]
+errores:
+  - es: "Convertir tarde: `(double) (a / b)` convierte un resultado que ya ha perdido los decimales."
+    en: "Converting too late: `(double) (a / b)` converts a result that has already lost its decimals."

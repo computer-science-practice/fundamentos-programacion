@@ -1,0 +1,15 @@
+nombre: { es: "Operadores lógicos", en: "Logical operators" }
+tipo: regla
+definicion:
+  es: 'Combinan condiciones. La "y" (`and`, en C `&&`) pide que se cumplan las dos; la "o" (`or`, en C `||`) se conforma con una, y la negación (`not`, en C `!`) cambia verdadero por falso.'
+  en: 'They combine conditions. "And" (`and`, in C `&&`) requires both; "or" (`or`, in C `||`) is satisfied with one; and negation (`not`, in C `!`) turns true into false.'
+ejemplo:
+  es: '`edad >= 12 && edad < 18` es verdadero para quien tiene de 12 a 17 años.'
+  en: '`age >= 12 && age < 18` is true for anyone from 12 to 17 years old.'
+alias: { es: ["and", "or", "not", "conjunción", "disyunción", "negación", "De Morgan", "cortocircuito"], en: ["and", "or", "not", "conjunction", "disjunction", "negation", "De Morgan", "short circuit"] }
+relacionados: [operadores-de-comparacion, prioridad-de-operadores]
+errores:
+  - es: 'Escribir `x == 1 || 2`: cada lado tiene que ser una condición completa, `x == 1 || x == 2`.'
+    en: 'Writing `x == 1 || 2`: each side must be a complete condition, `x == 1 || x == 2`.'
+  - es: 'Negar "x < 5 y x > 2" como "x ≥ 5 y x ≤ 2": la "y" pasa a ser "o".'
+    en: 'Negating "x < 5 and x > 2" as "x ≥ 5 and x ≤ 2": the "and" becomes "or".'
