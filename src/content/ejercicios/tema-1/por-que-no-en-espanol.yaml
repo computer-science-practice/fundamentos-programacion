@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lenguaje-de-programacion
+enunciado:
+  es: ¿Por qué no se escriben los programas en español corriente?
+  en: Why are programs not written in everyday English?
+opciones:
+- texto:
+    es: Porque así los programas son más cortos
+    en: Because that makes programs shorter
+  porque:
+    es: 'No es la razón: muchos programas son muy largos.'
+    en: 'That is not the reason: many programs are very long.'
+- texto:
+    es: Porque las máquinas entienden C directamente
+    en: Because machines understand C directly
+  porque:
+    es: 'Tampoco: un programa en C hay que traducirlo.'
+    en: 'They do not either: a C program has to be translated.'
+- texto:
+    es: Porque el español tiene demasiadas palabras
+    en: Because English has too many words
+  porque:
+    es: El problema no es la cantidad, sino que no es exacto.
+    en: The problem is not how many there are, but that it is not exact.
+- texto:
+    es: Porque una misma frase puede entenderse de varias maneras
+    en: Because the same sentence can be understood in several ways
+  correcta: true
+  porque:
+    es: En un lenguaje de programación, cada instrucción significa una sola cosa.
+    en: In a programming language, each instruction means only one thing.
+pistas:
+- es: ¿Qué le pasa a una máquina con una frase de doble sentido?
+  en: What happens to a machine with a sentence that has two meanings?
+explicacion:
+  es: Un [[lenguaje-de-programacion|lenguaje de programación]] tiene reglas exactas, sin dobles sentidos.
+  en: A [[lenguaje-de-programacion|programming language]] has exact rules, with no double meanings.

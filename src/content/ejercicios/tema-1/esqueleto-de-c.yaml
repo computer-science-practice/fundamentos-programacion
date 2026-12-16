@@ -1,0 +1,31 @@
+tipo: completar
+dificultad: media
+conceptos:
+- programa-en-c
+- escribir-texto
+enunciado:
+  es: Completa este programa en C para que escriba `Hasta luego.`
+  en: Complete this C program so that it writes `See you later.`
+lenguaje: c
+programa:
+  es: "____ <stdio.h>\n\nint ____(void) {\n  ____(\"Hasta luego.\\n\");\n  return 0;\n____\n"
+  en: "____ <stdio.h>\n\nint ____(void) {\n  ____(\"See you later.\\n\");\n  return 0;\n____\n"
+huecos:
+  es:
+  - '#include'
+  - main
+  - printf
+  - '}'
+  en:
+  - '#include'
+  - main
+  - printf
+  - '}'
+pistas:
+- es: Repasa qué hay siempre alrededor de las instrucciones de un programa en C.
+  en: Go over what always surrounds the instructions of a C program.
+explicacion:
+  es: Se pide la biblioteca con `#include`, el programa empieza en `main`, `printf` escribe el texto y
+    la llave `}` cierra `main`.
+  en: '`#include` asks for the library, the program starts in `main`, `printf` writes the text and the
+    brace `}` closes `main`.'

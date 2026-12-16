@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- algoritmo
+enunciado:
+  es: '"1) Escribir un cero. 2) Escribir un uno. 3) Volver al paso 1." ¿Por qué no es un algoritmo?'
+  en: '"1) Write a zero. 2) Write a one. 3) Go back to step 1." Why is it not an algorithm?'
+opciones:
+- texto:
+    es: Porque no termina nunca
+    en: Because it never ends
+  correcta: true
+  porque:
+    es: El paso 3 vuelve siempre al principio.
+    en: Step 3 always goes back to the beginning.
+- texto:
+    es: Porque el paso 1 no es preciso
+    en: Because step 1 is not precise
+  porque:
+    es: '"Escribir un cero" se entiende de una sola manera.'
+    en: '"Write a zero" can be understood in only one way.'
+- texto:
+    es: Porque no recibe datos
+    en: Because it receives no data
+  porque:
+    es: Un algoritmo puede no necesitar ningún dato.
+    en: An algorithm may need no data at all.
+- texto:
+    es: Porque tiene pocos pasos
+    en: Because it has few steps
+  porque:
+    es: No hay un número mínimo de pasos.
+    en: There is no minimum number of steps.
+pistas:
+- es: Síguelo tú durante un minuto.
+  en: Follow it yourself for a minute.
+explicacion:
+  es: Un [[algoritmo|algoritmo]] acaba después de un número limitado de pasos, y este vuelve a empezar
+    siempre.
+  en: An [[algoritmo|algorithm]] finishes after a limited number of steps, and this one always starts
+    again.

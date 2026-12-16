@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- caso-de-prueba
+enunciado:
+  es: La entrada es gratis para menores de 12 años. Por error, el programa la da gratis también a quien
+    tiene justo 12. ¿Qué caso de prueba lo descubre?
+  en: Admission is free for children under 12. By mistake, the program also makes it free for those who
+    are exactly 12. Which test case reveals it?
+opciones:
+- texto:
+    es: Una persona de 12 años
+    en: A 12-year-old
+  correcta: true
+  porque:
+    es: Tiene que pagar y el programa dice que es gratis.
+    en: They have to pay and the program says it is free.
+- texto:
+    es: Una persona de 13 años
+    en: A 13-year-old
+  porque:
+    es: Paga, que es lo correcto.
+    en: They pay, which is correct.
+- texto:
+    es: Una persona de 11 años
+    en: An 11-year-old
+  porque:
+    es: Sale gratis, que es lo correcto.
+    en: It comes out free, which is correct.
+- texto:
+    es: Una persona de 5 años y otra de 40
+    en: A 5-year-old and a 40-year-old
+  porque:
+    es: 'Los dos casos salen bien: están lejos del límite.'
+    en: 'Both cases come out right: they are far from the limit.'
+pistas:
+- es: ¿Con qué edad dan resultados distintos el programa bien hecho y este?
+  en: For which age do the correct program and this one give different results?
+explicacion:
+  es: Los fallos suelen estar en los límites, así que conviene probar justo en ellos y a los dos lados.
+  en: Mistakes are usually at the limits, so it is best to test exactly at them and on both sides.

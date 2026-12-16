@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- especificacion
+enunciado:
+  es: Un programa calcula la media de las notas de una clase. ¿Qué frase es de su especificación?
+  en: A program calculates the average of the marks of a class. Which sentence belongs to its specification?
+opciones:
+- texto:
+    es: Si sale un decimal, redondearlo al final
+    en: If a decimal comes out, round it at the end
+  porque:
+    es: Es un paso del algoritmo, y nadie lo ha pedido.
+    en: It is a step of the algorithm, and nobody has asked for it.
+- texto:
+    es: Sumar las notas de una en una
+    en: Add up the marks one by one
+  porque:
+    es: 'Es un paso del algoritmo: dice cómo.'
+    en: 'It is a step of the algorithm: it says how.'
+- texto:
+    es: Dividir la suma entre el número de notas
+    en: Divide the sum by the number of marks
+  porque:
+    es: 'Es un paso del algoritmo: dice cómo.'
+    en: 'It is a step of the algorithm: it says how.'
+- texto:
+    es: La salida es la media de las notas
+    en: The output is the average of the marks
+  correcta: true
+  porque:
+    es: Dice qué resultado se quiere.
+    en: It says what result is wanted.
+pistas:
+- es: Una frase dice qué y las otras dicen cómo.
+  en: One sentence says what and the others say how.
+explicacion:
+  es: La [[especificacion|especificación]] dice qué se quiere; el [[algoritmo|algoritmo]], cómo se consigue.
+  en: The [[especificacion|specification]] says what is wanted; the [[algoritmo|algorithm]], how to get
+    it.

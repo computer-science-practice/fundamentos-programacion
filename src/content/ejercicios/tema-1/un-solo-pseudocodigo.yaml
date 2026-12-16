@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pseudocodigo
+enunciado:
+  es: ¿Verdadero o falso? Hay un único pseudocódigo oficial, y todos los libros lo usan igual.
+  en: True or false? There is a single official pseudocode, and every book uses it in the same way.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+pistas:
+- es: Piensa para quién se escribe el pseudocódigo.
+  en: Think about who pseudocode is written for.
+explicacion:
+  es: Cada libro y cada curso tienen el suyo. Lo que importa es que sus reglas estén claras.
+  en: Every book and every course has its own. What matters is that its rules are clear.

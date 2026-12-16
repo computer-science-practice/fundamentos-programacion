@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- algoritmo
+enunciado:
+  es: ¿Cuál de estos pasos puede formar parte de un algoritmo para una máquina?
+  en: Which of these steps can be part of an algorithm for a machine?
+opciones:
+- texto:
+    es: Hornear hasta que tenga buena pinta
+    en: Bake until it looks good
+  porque:
+    es: Cada persona decidiría un momento distinto.
+    en: Each person would choose a different moment.
+- texto:
+    es: Calentar bien el horno
+    en: Heat the oven well
+  porque:
+    es: '"Bien" no dice cuánto: cada persona lo haría distinto.'
+    en: '"Well" does not say how much: each person would do it differently.'
+- texto:
+    es: Esperar un rato junto al horno
+    en: Wait a while by the oven
+  porque:
+    es: '"Un rato" no es una cantidad.'
+    en: '"A while" is not an amount.'
+- texto:
+    es: Calentar el horno a 180 grados
+    en: Heat the oven to 180 degrees
+  correcta: true
+  porque:
+    es: Se entiende de una sola manera y se sabe cuándo está hecho.
+    en: It can be understood in only one way and you know when it is done.
+pistas:
+- es: ¿En cuál harían lo mismo dos personas distintas?
+  en: In which one would two different people do the same thing?
+explicacion:
+  es: 'Los pasos de un [[algoritmo|algoritmo]] son precisos: se entienden de una sola manera.'
+  en: 'The steps of an [[algoritmo|algorithm]] are precise: they can be understood in only one way.'

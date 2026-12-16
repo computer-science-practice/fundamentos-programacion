@@ -1,0 +1,28 @@
+tipo: completar
+dificultad: media
+conceptos:
+- secuencia-de-escape
+enunciado:
+  es: Completa este algoritmo para que escriba `Norte`, `Sur` y `Este`, cada palabra en una línea y sin
+    líneas en blanco. La última también tiene que acabar en un salto de línea.
+  en: Complete this algorithm so that it writes `North`, `South` and `East`, each word on its own line
+    and with no blank lines. The last one must also end with a line break.
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  writeString(\"Norte____\");\n  writeString(\"Sur____Este____\");\nend algorithm\n"
+  en: "algorithm test\n  writeString(\"North____\");\n  writeString(\"South____East____\");\nend algorithm\n"
+huecos:
+  es:
+  - \n
+  - \n
+  - \n
+  en:
+  - \n
+  - \n
+  - \n
+pistas:
+- es: Ninguna instrucción cambia de línea por su cuenta.
+  en: No instruction moves to a new line by itself.
+explicacion:
+  es: En cada hueco va `\n`, el [[secuencia-de-escape|salto de línea]], con la barra invertida.
+  en: Each gap takes `\n`, the [[secuencia-de-escape|line break]], with a backslash.

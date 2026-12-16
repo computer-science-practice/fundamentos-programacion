@@ -1,0 +1,59 @@
+tipo: test
+dificultad: media
+conceptos:
+- pseudocodigo
+enunciado:
+  es: ¿Qué algoritmo está bien escrito en nuestro pseudocódigo?
+  en: Which algorithm is correctly written in our pseudocode?
+opciones:
+- texto:
+    es: El que usa `writestring`
+    en: The one with `writestring`
+  figura:
+    codigo:
+      lenguaje: pseudocodigo
+      es: "algorithm aviso\n  writestring(\"Cerrado.\\n\");\nend algorithm\n"
+      en: "algorithm notice\n  writestring(\"Closed.\\n\");\nend algorithm\n"
+  porque:
+    es: 'Las mayúsculas cuentan: es `writeString`.'
+    en: 'Capital letters matter: it is `writeString`.'
+- texto:
+    es: El que usa `writeString` y acaba en `;`
+    en: The one with `writeString` and a final `;`
+  figura:
+    codigo:
+      lenguaje: pseudocodigo
+      es: "algorithm aviso\n  writeString(\"Cerrado.\\n\");\nend algorithm\n"
+      en: "algorithm notice\n  writeString(\"Closed.\\n\");\nend algorithm\n"
+  correcta: true
+  porque:
+    es: Cumple todas las reglas.
+    en: It follows all the rules.
+- texto:
+    es: El que usa `printf`
+    en: The one with `printf`
+  figura:
+    codigo:
+      lenguaje: pseudocodigo
+      es: "algorithm aviso\n  printf(\"Cerrado.\\n\");\nend algorithm\n"
+      en: "algorithm notice\n  printf(\"Closed.\\n\");\nend algorithm\n"
+  porque:
+    es: '`printf` es de C.'
+    en: '`printf` belongs to C.'
+- texto:
+    es: El que no lleva ningún `;`
+    en: The one without any `;`
+  figura:
+    codigo:
+      lenguaje: pseudocodigo
+      es: "algorithm aviso\n  writeString(\"Cerrado.\\n\")\nend algorithm\n"
+      en: "algorithm notice\n  writeString(\"Closed.\\n\")\nend algorithm\n"
+  porque:
+    es: Cada instrucción tiene que acabar en `;`.
+    en: Every instruction must end in `;`.
+pistas:
+- es: Compara la instrucción de cada uno, letra a letra.
+  en: Compare the instruction in each one, letter by letter.
+explicacion:
+  es: Se usa `writeString`, con la S mayúscula, y la instrucción acaba en `;`.
+  en: You use `writeString`, with a capital S, and the instruction ends in `;`.

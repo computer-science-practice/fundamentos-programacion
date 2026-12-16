@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipos-de-error
+- compilacion
+enunciado:
+  es: Un compilador da varios mensajes para este programa. ¿Cuántos fallos hay que arreglar?
+  en: A compiler gives several messages for this program. How many mistakes need fixing?
+figura:
+  codigo:
+    lenguaje: c
+    es: "#include <stdio.h>\n\nint main(void) {\n  printf(\"Ana);\n  printf(\"Luis\\n\");\n  return 0;\n\
+      }\n"
+    en: "#include <stdio.h>\n\nint main(void) {\n  printf(\"Ana);\n  printf(\"Luis\\n\");\n  return 0;\n\
+      }\n"
+opciones:
+- texto:
+    es: 'Uno: falta un `;`'
+    en: 'One: a `;` is missing'
+  porque:
+    es: El `;` está, pero ha quedado dentro del texto sin cerrar.
+    en: The `;` is there, but it has ended up inside the unclosed text.
+- texto:
+    es: 'Uno: faltan unas comillas'
+    en: 'One: a quotation mark is missing'
+  correcta: true
+  porque:
+    es: El primer texto no se cierra. Al arreglarlo, los demás mensajes desaparecen.
+    en: The first text is not closed. Once that is fixed, the other messages disappear.
+- texto:
+    es: Tantos como mensajes
+    en: As many as there are messages
+  porque:
+    es: Un solo fallo puede provocar varios mensajes.
+    en: A single mistake can cause several messages.
+- texto:
+    es: 'Dos: el primer texto no acaba en `\n`'
+    en: 'Two: the first text does not end in `\n`'
+  porque:
+    es: 'El `\n` no es obligatorio: no es un error de compilación.'
+    en: 'The `\n` is not mandatory: that is not a compilation error.'
+pistas:
+- es: Mira dónde se abre y dónde se cierra cada texto.
+  en: Look at where each text opens and where it closes.
+explicacion:
+  es: 'Se empieza siempre por el primer mensaje: los siguientes pueden ser consecuencia de él.'
+  en: 'Always start with the first message: the following ones may be caused by it.'

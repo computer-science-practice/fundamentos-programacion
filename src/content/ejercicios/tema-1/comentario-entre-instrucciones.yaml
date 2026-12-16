@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: media
+conceptos:
+- comentario
+- secuencia
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  writeString(\"Salida\\n\");\n  { writeString(\"Parada\\n\");\n    writeString(\"\
+    Giro\\n\"); }\n  writeString(\"Llegada\\n\");\nend algorithm\n"
+  en: "algorithm test\n  writeString(\"Start\\n\");\n  { writeString(\"Stop\\n\");\n    writeString(\"\
+    Turn\\n\"); }\n  writeString(\"Finish\\n\");\nend algorithm\n"
+pistas:
+- es: Busca dónde se abre y dónde se cierra la llave.
+  en: Find where the brace opens and where it closes.
+explicacion:
+  es: En pseudocódigo, todo lo que hay entre `{` y `}` es un [[comentario|comentario]], aunque ocupe varias
+    líneas. Solo se ejecutan la primera instrucción y la última.
+  en: In pseudocode, everything between `{` and `}` is a [[comentario|comment]], even if it spans several
+    lines. Only the first and the last instruction are executed.

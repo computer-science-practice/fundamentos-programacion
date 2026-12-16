@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- secuencia-de-escape
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  writeString(\"Titulo\\n\\n\");\n  writeString(\"Texto\\n\");\nend algorithm\n"
+  en: "algorithm test\n  writeString(\"Title\\n\\n\");\n  writeString(\"Text\\n\");\nend algorithm\n"
+pistas:
+- es: Cuenta los saltos de línea que hay entre las dos palabras.
+  en: Count the line breaks between the two words.
+explicacion:
+  es: El primer `\n` acaba la línea del título. El segundo acaba una línea que no tiene nada, y por eso
+    queda una línea en blanco.
+  en: The first `\n` ends the line with the title. The second ends a line with nothing on it, which is
+    why there is a blank line.

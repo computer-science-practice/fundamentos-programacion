@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- programa-en-c
+enunciado:
+  es: ¿Dónde empieza a ejecutarse un programa en C?
+  en: Where does a C program start executing?
+opciones:
+- texto:
+    es: En `return 0;`
+    en: At `return 0;`
+  porque:
+    es: Ahí termina.
+    en: That is where it ends.
+- texto:
+    es: En la primera línea del archivo
+    en: On the first line of the file
+  porque:
+    es: Ahí suele estar `#include`, que prepara la compilación.
+    en: That is usually where `#include` is, which prepares the compilation.
+- texto:
+    es: En la función `main`
+    en: In the `main` function
+  correcta: true
+  porque:
+    es: Siempre empieza ahí.
+    en: It always starts there.
+- texto:
+    es: En el primer `printf` que haya
+    en: At the first `printf` there is
+  porque:
+    es: Puede haber otras instrucciones antes.
+    en: There may be other instructions before it.
+pistas:
+- es: Una de las líneas que rodean las instrucciones tiene un nombre que significa "principal".
+  en: One of the lines around the instructions has a name that means "most important".
+explicacion:
+  es: Un programa en C empieza en `main` y ejecuta, en orden, las instrucciones que hay entre sus llaves.
+  en: A C program starts in `main` and executes, in order, the instructions between its braces.

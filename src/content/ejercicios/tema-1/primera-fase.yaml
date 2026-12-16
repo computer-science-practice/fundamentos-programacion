@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fases-de-la-programacion
+enunciado:
+  es: Te piden un programa para gestionar las reservas de un restaurante. ¿Qué se hace primero?
+  en: You are asked for a program to manage the bookings of a restaurant. What comes first?
+opciones:
+- texto:
+    es: Escribir la función `main`
+    en: Writing the `main` function
+  porque:
+    es: 'Es la tercera fase: aún no se sabe qué hay que escribir.'
+    en: 'It is the third stage: what to write is not known yet.'
+- texto:
+    es: Aclarar qué datos recibe y qué resultado da
+    en: Making clear what data it receives and what result it gives
+  correcta: true
+  porque:
+    es: Es la especificación, la primera fase.
+    en: It is the specification, the first stage.
+- texto:
+    es: Dibujar el diagrama de flujo
+    en: Drawing the flowchart
+  porque:
+    es: Es el diseño, que viene después de entender el problema.
+    en: That is the design, which comes after understanding the problem.
+- texto:
+    es: Elegir los casos límite y ejecutarlos
+    en: Choosing the limit cases and running them
+  porque:
+    es: Para ejecutar algo hace falta tener el programa.
+    en: To run something you need the program.
+pistas:
+- es: No se puede resolver algo que no se entiende.
+  en: You cannot solve something you do not understand.
+explicacion:
+  es: El orden es especificar, diseñar, escribir y probar.
+  en: The order is specify, design, write and test.

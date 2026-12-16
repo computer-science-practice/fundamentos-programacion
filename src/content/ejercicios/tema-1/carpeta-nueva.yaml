@@ -1,0 +1,26 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- secuencia-de-escape
+enunciado:
+  es: Completa este algoritmo para que escriba `C:\nuevo` en una línea y `fin` en la siguiente, con una
+    sola instrucción. La última línea también acaba en un salto.
+  en: Complete this algorithm so that it writes `C:\new` on one line and `end` on the next, with a single
+    instruction. The last line must also end with a line break.
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  writeString(\"____\");\nend algorithm\n"
+  en: "algorithm test\n  writeString(\"____\");\nend algorithm\n"
+huecos:
+  es:
+  - C:\\nuevo\nfin\n
+  en:
+  - C:\\new\nend\n
+pistas:
+- es: Si copias la carpeta tal cual, ¿qué entiende la máquina al llegar a la barra?
+  en: If you copy the folder exactly as it is, what does the machine understand when it reaches the backslash?
+explicacion:
+  es: Con una sola barra, la `\n` de la carpeta sería un salto de línea. Para que salga la barra se escribe
+    `\\`.
+  en: With a single backslash, the `\n` in the folder would be a line break. To get the backslash you
+    write `\\`.

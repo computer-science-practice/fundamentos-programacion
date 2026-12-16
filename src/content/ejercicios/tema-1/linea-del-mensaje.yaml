@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- tipos-de-error
+- compilacion
+enunciado:
+  es: El compilador da un error en la línea 12, pero la miras y está bien. ¿Qué es lo mejor?
+  en: The compiler gives an error on line 12, but you look at it and it is fine. What is the best thing
+    to do?
+opciones:
+- texto:
+    es: Mirar también la línea anterior
+    en: Look at the line before it too
+  correcta: true
+  porque:
+    es: El compilador dice dónde se ha dado cuenta, y el fallo puede estar antes.
+    en: The compiler says where it noticed, and the mistake may be earlier.
+- texto:
+    es: Volver a diseñar el algoritmo
+    en: Design the algorithm again
+  porque:
+    es: El fallo es de escritura, no del diseño.
+    en: The mistake is in the writing, not in the design.
+- texto:
+    es: Borrar la línea 12
+    en: Delete line 12
+  porque:
+    es: 'La línea está bien: borrarla no arregla nada.'
+    en: 'The line is fine: deleting it fixes nothing.'
+- texto:
+    es: Ejecutar el programa de todas formas
+    en: Run the program anyway
+  porque:
+    es: Con un error de compilación no hay ejecutable nuevo.
+    en: With a compilation error there is no new executable.
+pistas:
+- es: Piensa en qué pasa cuando falta un `;`.
+  en: Think about what happens when a `;` is missing.
+explicacion:
+  es: Si falta un `;`, algunos compiladores señalan la línea siguiente.
+  en: If a `;` is missing, some compilers point to the next line.

@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- secuencia-de-escape
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  printf(\"C:\\\\fotos\\\\verano\\n\");\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  printf(\"C:\\\\photos\\\\summer\\n\");\n  return 0;\n\
+    }\n"
+pistas:
+- es: 'Las barras van de dos en dos: ¿qué escribe cada pareja?'
+  en: 'The backslashes come in pairs: what does each pair write?'
+explicacion:
+  es: Cada `\\` escribe una sola barra. El último `\n`, con una única barra, es el salto de línea.
+  en: Each `\\` writes a single backslash. The final `\n`, with only one backslash, is the line break.

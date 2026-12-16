@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- comentario
+enunciado:
+  es: ¿Verdadero o falso? Los comentarios de un programa salen en la pantalla cuando se ejecuta.
+  en: True or false? The comments of a program appear on the screen when it is run.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+pistas:
+- es: ¿Para quién se escriben los comentarios?
+  en: Who are comments written for?
+explicacion:
+  es: La máquina se salta los [[comentario|comentarios]]. Son para quien lee el código fuente.
+  en: The machine skips [[comentario|comments]]. They are for whoever reads the source code.

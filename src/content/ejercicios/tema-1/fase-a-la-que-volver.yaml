@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fases-de-la-programacion
+- especificacion
+enunciado:
+  es: 'Un programa reparte caramelos entre niños y hace exactamente lo que dice su algoritmo. Al usarlo,
+    alguien escribe 0 niños y falla: nadie había pensado en ese caso. ¿A qué fase hay que volver primero?'
+  en: 'A program shares sweets among children and does exactly what its algorithm says. When it is used,
+    someone enters 0 children and it fails: nobody had thought about that case. Which stage do you have
+    to go back to first?'
+opciones:
+- texto:
+    es: A escribir
+    en: Writing
+  porque:
+    es: 'El programa hace lo que dice el algoritmo: no es un fallo de escritura.'
+    en: 'The program does what the algorithm says: it is not a writing mistake.'
+- texto:
+    es: A especificar
+    en: Specifying
+  correcta: true
+  porque:
+    es: 'Hay que decidir qué se quiere con cero niños: prohibirlo o dar una respuesta.'
+    en: 'You have to decide what is wanted with zero children: forbid it or give an answer.'
+- texto:
+    es: A probar
+    en: Testing
+  porque:
+    es: Probar más no dice qué hay que hacer con cero niños.
+    en: More testing does not say what to do with zero children.
+- texto:
+    es: A diseñar
+    en: Designing
+  porque:
+    es: Antes de cambiar el algoritmo hay que saber qué tiene que hacer en ese caso.
+    en: Before changing the algorithm you must know what it has to do in that case.
+pistas:
+- es: ¿Se sabe ya qué tiene que pasar con cero niños?
+  en: Is it already known what should happen with zero children?
+explicacion:
+  es: Falta una condición en la [[especificacion|especificación]]. Una vez decidida, se cambian el algoritmo
+    y el programa.
+  en: A condition is missing in the [[especificacion|specification]]. Once it has been decided, the algorithm
+    and the program are changed.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- tipos-de-error
+- caso-de-prueba
+enunciado:
+  es: Un programa tiene que sumar dos precios. Compila, termina sin problemas y con 8 y 3 escribe 5. ¿Qué
+    clase de error tiene?
+  en: A program has to add two prices. It compiles, finishes without trouble and with 8 and 3 it writes
+    5. What kind of error does it have?
+opciones:
+- texto:
+    es: Ninguno, porque ha terminado bien
+    en: None, because it finished fine
+  porque:
+    es: Tenía que salir 11.
+    en: 11 should have come out.
+- texto:
+    es: Un error de compilación
+    en: A compilation error
+  porque:
+    es: El enunciado dice que compila.
+    en: The question says that it compiles.
+- texto:
+    es: Un error de ejecución
+    en: A runtime error
+  porque:
+    es: Termina sin interrumpirse.
+    en: It finishes without being interrupted.
+- texto:
+    es: Un error lógico
+    en: A logic error
+  correcta: true
+  porque:
+    es: Termina, pero el resultado no es el que se pedía.
+    en: It finishes, but the result is not the one required.
+pistas:
+- es: ¿Qué tenía que salir?
+  en: What should have come out?
+explicacion:
+  es: El programa resta en vez de sumar. El ordenador hace lo que está escrito, no lo que se quería.
+  en: The program subtracts instead of adding. The computer does what is written, not what was intended.

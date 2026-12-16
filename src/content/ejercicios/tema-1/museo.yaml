@@ -1,0 +1,59 @@
+tipo: test
+dificultad: media
+conceptos:
+- diagrama-de-flujo
+enunciado:
+  es: ¿Qué escribe este algoritmo si la edad es 18?
+  en: What does this algorithm write if the age is 18?
+figura:
+  flujo:
+  - entrada:
+      es: Leer la edad
+      en: Read the age
+  - si:
+      es: ¿Tiene menos de 18 años?
+      en: Under 18?
+    entonces:
+    - salida:
+        es: Escribir "gratis"
+        en: Write "free"
+    sino:
+    - salida:
+        es: Escribir "5 euros"
+        en: Write "5 euros"
+  - salida:
+      es: Escribir "pase"
+      en: Write "go in"
+opciones:
+- texto:
+    es: '"gratis" y después "pase"'
+    en: '"free" and then "go in"'
+  porque:
+    es: Para eso tendría que tener 17 o menos.
+    en: For that the age would have to be 17 or less.
+- texto:
+    es: '"5 euros" y después "pase"'
+    en: '"5 euros" and then "go in"'
+  correcta: true
+  porque:
+    es: '18 no es menos de 18: se sigue la flecha del no, y los dos caminos se juntan antes del último
+      paso.'
+    en: '18 is not under 18: you follow the "no" arrow, and both paths join before the last step.'
+- texto:
+    es: Solo "5 euros"
+    en: Only "5 euros"
+  porque:
+    es: Después de escribir el precio, la flecha sigue hasta el último paso.
+    en: After writing the price, the arrow goes on to the last step.
+- texto:
+    es: '"gratis", "5 euros" y "pase"'
+    en: '"free", "5 euros" and "go in"'
+  porque:
+    es: De una pregunta solo se sigue una de las dos flechas.
+    en: Only one of the two arrows of a question is followed.
+pistas:
+- es: ¿18 es menos que 18?
+  en: Is 18 less than 18?
+explicacion:
+  es: La pregunta se responde con no. Después, los dos caminos llegan al mismo sitio y se escribe "pase".
+  en: The answer to the question is no. Then both paths reach the same place and "go in" is written.

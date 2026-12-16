@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- comentario
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  printf(\"Uno\\n\");\n  // printf(\"Dos\\n\");\n  printf(\"\
+    Tres\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  printf(\"One\\n\");\n  // printf(\"Two\\n\");\n  printf(\"\
+    Three\\n\");\n  return 0;\n}\n"
+pistas:
+- es: Fíjate en cómo empieza la segunda línea de `main`.
+  en: Look at how the second line of `main` starts.
+explicacion:
+  es: 'Lo que va detrás de `//` es un [[comentario|comentario]] hasta el final de la línea: la máquina
+    se lo salta.'
+  en: 'Whatever follows `//` is a [[comentario|comment]] up to the end of the line: the machine skips
+    it.'

@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- escribir-texto
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  printf(\"gira\");\n  printf(\"sol\\n\");\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  printf(\"sun\");\n  printf(\"flower\\n\");\n  return\
+    \ 0;\n}\n"
+pistas:
+- es: ¿Dónde empieza a escribir la segunda instrucción?
+  en: Where does the second instruction start writing?
+explicacion:
+  es: Cada `printf` sigue justo donde se quedó el anterior. El primero no acaba en `\n`, así que todo
+    sale en la misma línea y sin espacio.
+  en: Each `printf` carries on right where the previous one ended. The first one does not end in `\n`,
+    so everything comes out on the same line with no space.

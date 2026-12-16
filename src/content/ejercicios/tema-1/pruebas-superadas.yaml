@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- caso-de-prueba
+enunciado:
+  es: Un programa pasa los 20 casos de prueba que has preparado. ¿Qué se puede asegurar?
+  en: A program passes the 20 test cases you prepared. What can be guaranteed?
+opciones:
+- texto:
+    es: Que funciona en esos 20 casos
+    en: That it works in those 20 cases
+  correcta: true
+  porque:
+    es: Es lo único que se ha comprobado.
+    en: It is the only thing that has been checked.
+- texto:
+    es: Que no tiene ningún error
+    en: That it has no errors
+  porque:
+    es: Puede fallar en un caso que no has probado.
+    en: It may fail in a case you have not tested.
+- texto:
+    es: Que no tiene errores lógicos
+    en: That it has no logic errors
+  porque:
+    es: 'Puede haberlos: solo se verían con otros datos.'
+    en: 'It may have some: they would only be seen with other data.'
+- texto:
+    es: Que su especificación está bien
+    en: That its specification is right
+  porque:
+    es: Si la especificación está mal, los resultados esperados también lo están.
+    en: If the specification is wrong, so are the expected results.
+pistas:
+- es: Piensa en un dato que no esté entre esos 20.
+  en: Think of some data that is not among those 20.
+explicacion:
+  es: Las pruebas demuestran que hay un error, no que no lo haya.
+  en: Tests show that there is an error, not that there is none.

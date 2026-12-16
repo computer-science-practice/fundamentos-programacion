@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- compilacion
+enunciado:
+  es: Compilas `menu.c`, después cambias un texto en el código y abres el ejecutable sin compilar otra
+    vez. ¿Qué texto sale?
+  en: You compile `menu.c`, then change a text in the code and run the executable without compiling again.
+    Which text comes out?
+opciones:
+- texto:
+    es: Los dos, uno detrás de otro
+    en: Both, one after the other
+  porque:
+    es: El ejecutable no sabe nada del texto nuevo.
+    en: The executable knows nothing about the new text.
+- texto:
+    es: El antiguo
+    en: The old one
+  correcta: true
+  porque:
+    es: El ejecutable es de antes del cambio.
+    en: The executable dates from before the change.
+- texto:
+    es: 'Ninguno: da un error de compilación'
+    en: 'None: it gives a compilation error'
+  porque:
+    es: No se ha compilado nada.
+    en: Nothing has been compiled.
+- texto:
+    es: El nuevo
+    en: The new one
+  porque:
+    es: Para eso hay que volver a compilar.
+    en: For that you have to compile again.
+pistas:
+- es: El código fuente y el ejecutable son dos archivos distintos.
+  en: The source code and the executable are two different files.
+explicacion:
+  es: El compilador crea el ejecutable a partir del código que había en ese momento.
+  en: The compiler creates the executable from the code that existed at that moment.

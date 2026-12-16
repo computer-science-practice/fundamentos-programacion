@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- secuencia-de-escape
+- escribir-texto
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  writeString(\"\\\"uno\");\n  writeString(\"\\n\\\"\");\n  writeString(\"dos\\\
+    \"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  writeString(\"\\\"one\");\n  writeString(\"\\n\\\"\");\n  writeString(\"two\\\
+    \"\\n\");\nend algorithm\n"
+pistas:
+- es: Escribe en una línea lo que hay entre las comillas que abren y cierran cada texto.
+  en: Write on one line what is between the quotation marks that open and close each text.
+explicacion:
+  es: Los tres textos seguidos son `\"uno\n\"dos\"\n`. Salen unas comillas delante de la primera palabra,
+    un salto y la segunda palabra entre comillas.
+  en: The three texts in a row are `\"one\n\"two\"\n`. A quotation mark comes out before the first word,
+    then a line break, then the second word in quotation marks.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- especificacion
+enunciado:
+  es: 'Un programa dice cuánto cuesta un viaje en taxi: hay un precio fijo por kilómetro. ¿Cuál es la
+    entrada?'
+  en: 'A program says how much a taxi ride costs: there is a fixed price per kilometre. What is the input?'
+opciones:
+- texto:
+    es: Lo que cuesta el viaje
+    en: What the ride costs
+  porque:
+    es: 'Es el resultado: la salida.'
+    en: 'It is the result: the output.'
+- texto:
+    es: Multiplicar por el precio
+    en: Multiplying by the price
+  porque:
+    es: Es un paso del algoritmo.
+    en: It is a step of the algorithm.
+- texto:
+    es: Los kilómetros del viaje
+    en: The kilometres of the ride
+  correcta: true
+  porque:
+    es: Es el dato que cambia de un viaje a otro y que el programa necesita.
+    en: It is the data that changes from one ride to another and that the program needs.
+- texto:
+    es: Que el viaje no sea negativo
+    en: That the ride is not negative
+  porque:
+    es: Es una condición sobre el dato, no el dato.
+    en: It is a condition on the data, not the data.
+pistas:
+- es: ¿Qué hay que contarle al programa antes de que empiece?
+  en: What must the program be told before it starts?
+explicacion:
+  es: La entrada son los datos que recibe el programa. El precio por kilómetro es fijo, así que solo faltan
+    los kilómetros.
+  en: The input is the data the program receives. The price per kilometre is fixed, so only the kilometres
+    are missing.

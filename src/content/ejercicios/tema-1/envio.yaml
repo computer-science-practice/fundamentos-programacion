@@ -1,0 +1,64 @@
+tipo: test
+dificultad: alta
+conceptos:
+- diagrama-de-flujo
+enunciado:
+  es: Un pedido urgente cuesta 60 euros sin el envío. ¿Qué total se escribe?
+  en: An urgent order costs 60 euros without delivery. What total is written?
+figura:
+  flujo:
+  - si:
+      es: ¿El pedido es urgente?
+      en: Is the order urgent?
+    entonces:
+    - accion:
+        es: Sumar 6 euros
+        en: Add 6 euros
+    sino:
+    - si:
+        es: ¿Pasa de 50 euros?
+        en: Over 50 euros?
+      entonces:
+      - accion:
+          es: Sumar 0 euros
+          en: Add 0 euros
+      sino:
+      - accion:
+          es: Sumar 4 euros
+          en: Add 4 euros
+  - salida:
+      es: Escribir el total
+      en: Write the total
+opciones:
+- texto:
+    es: 70 euros en total
+    en: 70 euros in total
+  porque:
+    es: 'Solo se sigue un camino: no se suman los 6 y los 4.'
+    en: 'Only one path is followed: the 6 and the 4 are not both added.'
+- texto:
+    es: 60 euros en total
+    en: 60 euros in total
+  porque:
+    es: El envío gratis solo se mira si el pedido no es urgente.
+    en: Free delivery is only considered if the order is not urgent.
+- texto:
+    es: 66 euros en total
+    en: 66 euros in total
+  correcta: true
+  porque:
+    es: 'Es urgente: se suman 6 euros y no se llega a la otra pregunta.'
+    en: 'It is urgent: 6 euros are added and the other question is never reached.'
+- texto:
+    es: 64 euros en total
+    en: 64 euros in total
+  porque:
+    es: Los 4 euros son de los pedidos no urgentes que no pasan de 50.
+    en: The 4 euros are for non-urgent orders that are not over 50.
+pistas:
+- es: Empieza por la primera pregunta y sigue solo una flecha cada vez.
+  en: Start with the first question and follow only one arrow each time.
+explicacion:
+  es: 'El orden de las preguntas importa: con un pedido urgente nunca se pregunta si pasa de 50 euros.'
+  en: 'The order of the questions matters: with an urgent order, whether it is over 50 euros is never
+    asked.'

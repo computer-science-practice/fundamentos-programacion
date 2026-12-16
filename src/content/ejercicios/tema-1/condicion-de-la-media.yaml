@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- especificacion
+enunciado:
+  es: 'Un programa calcula la media de una lista de notas: suma las notas y divide entre cuántas hay.
+    ¿Qué condición hace falta?'
+  en: 'A program calculates the average of a list of marks: it adds up the marks and divides by how many
+    there are. Which condition is needed?'
+opciones:
+- texto:
+    es: Que haya al menos una nota
+    en: That there is at least one mark
+  correcta: true
+  porque:
+    es: Con cero notas habría que dividir entre cero.
+    en: With zero marks it would have to divide by zero.
+- texto:
+    es: Que todas las notas sean distintas
+    en: That all the marks are different
+  porque:
+    es: Las notas repetidas no estorban.
+    en: Repeated marks do no harm.
+- texto:
+    es: Que haya más de diez notas
+    en: That there are more than ten marks
+  porque:
+    es: Con dos o tres también hay media.
+    en: Two or three marks also have an average.
+- texto:
+    es: Que las notas estén ordenadas
+    en: That the marks are in order
+  porque:
+    es: La suma no depende del orden.
+    en: The sum does not depend on the order.
+pistas:
+- es: ¿Con qué lista fallaría el cálculo?
+  en: With which list would the calculation fail?
+explicacion:
+  es: Sin ninguna nota no se puede dividir. La condición se escribe en la [[especificacion|especificación]].
+  en: With no marks it is impossible to divide. The condition is written in the [[especificacion|specification]].

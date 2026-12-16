@@ -1,0 +1,54 @@
+tipo: test
+dificultad: alta
+conceptos:
+- diagrama-de-flujo
+- caso-de-prueba
+enunciado:
+  es: Este algoritmo tiene que imprimir un documento. ¿Con qué documento falla?
+  en: This algorithm has to print a document. With which document does it fail?
+figura:
+  flujo:
+  - repetir:
+    - accion:
+        es: Imprimir una hoja
+        en: Print one sheet
+    mientras:
+      es: ¿Quedan hojas por imprimir?
+      en: Any sheets left to print?
+  - accion:
+      es: Apagar la impresora
+      en: Switch off the printer
+opciones:
+- texto:
+    es: 'Con ninguno: siempre funciona'
+    en: 'With none: it always works'
+  porque:
+    es: Prueba con un documento de cero hojas.
+    en: Try a document with zero sheets.
+- texto:
+    es: Con un documento vacío
+    en: With an empty document
+  correcta: true
+  porque:
+    es: Imprime una hoja antes de preguntar si hay alguna.
+    en: It prints a sheet before asking whether there is one.
+- texto:
+    es: Con un documento de muchas hojas
+    en: With a document of many sheets
+  porque:
+    es: La flecha vuelve mientras queden hojas.
+    en: The arrow goes back as long as there are sheets left.
+- texto:
+    es: Con un documento de una hoja
+    en: With a one-sheet document
+  porque:
+    es: Imprime esa hoja, pregunta y termina.
+    en: It prints that sheet, asks and finishes.
+pistas:
+- es: Sigue el diagrama con 3 hojas, con 1 y con 0.
+  en: Follow the diagram with 3 sheets, with 1 and with 0.
+explicacion:
+  es: La acción va antes que la pregunta, así que se hace siempre al menos una vez. Con la pregunta delante
+    funcionaría también con cero hojas.
+  en: The action comes before the question, so it is always done at least once. With the question first
+    it would also work with zero sheets.

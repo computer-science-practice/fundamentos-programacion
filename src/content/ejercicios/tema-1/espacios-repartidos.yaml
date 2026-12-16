@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- escribir-texto
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  printf(\"uno \");\n  printf(\"dos\");\n  printf(\" tres\"\
+    );\n  printf(\"cuatro\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  printf(\"one \");\n  printf(\"two\");\n  printf(\" three\"\
+    );\n  printf(\"four\\n\");\n  return 0;\n}\n"
+pistas:
+- es: 'Busca los espacios que están dentro de las comillas: no hay otros.'
+  en: 'Look for the spaces inside the quotes: there are no others.'
+explicacion:
+  es: Salen el espacio del final de la primera y el del principio de la tercera. Entre la tercera y la
+    cuarta no hay ninguno.
+  en: The space at the end of the first one and the one at the start of the third come out. There is none
+    between the third and the fourth.

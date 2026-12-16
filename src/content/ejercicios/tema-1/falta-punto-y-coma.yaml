@@ -1,0 +1,48 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipos-de-error
+enunciado:
+  es: En este programa falta un `;`. ¿Qué clase de error es?
+  en: A `;` is missing in this program. What kind of error is it?
+figura:
+  codigo:
+    lenguaje: c
+    es: "#include <stdio.h>\n\nint main(void) {\n  printf(\"Hola.\\n\")\n  printf(\"Adios.\\n\");\n  return\
+      \ 0;\n}\n"
+    en: "#include <stdio.h>\n\nint main(void) {\n  printf(\"Hello.\\n\")\n  printf(\"Goodbye.\\n\");\n\
+      \  return 0;\n}\n"
+opciones:
+- texto:
+    es: De compilación
+    en: A compilation error
+  correcta: true
+  porque:
+    es: El programa no cumple las reglas del lenguaje y no llega a ejecutarse.
+    en: The program breaks the rules of the language and never runs.
+- texto:
+    es: 'Ninguno: el `;` es opcional'
+    en: 'None: the `;` is optional'
+  porque:
+    es: Cada instrucción tiene que acabar en `;`.
+    en: Every instruction must end in `;`.
+- texto:
+    es: Lógico
+    en: A logic error
+  porque:
+    es: El programa no llega a dar ningún resultado.
+    en: The program never gets to give a result.
+- texto:
+    es: De ejecución
+    en: A runtime error
+  porque:
+    es: Para eso tendría que haber empezado a ejecutarse.
+    en: For that it would have to have started running.
+pistas:
+- es: ¿Llega a escribir algo el programa?
+  en: Does the program get to write anything?
+explicacion:
+  es: 'Es un error de sintaxis, que es un [[tipos-de-error|error de compilación]]: la primera instrucción
+    no acaba en `;`.'
+  en: 'It is a syntax error, which is a [[tipos-de-error|compilation error]]: the first instruction does
+    not end in `;`.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- compilacion
+enunciado:
+  es: ¿Qué diferencia hay entre un compilador y un intérprete?
+  en: What is the difference between a compiler and an interpreter?
+opciones:
+- texto:
+    es: El compilador escribe el programa; el intérprete lo prueba
+    en: The compiler writes the program; the interpreter tests it
+  porque:
+    es: El programa lo escribe una persona.
+    en: A person writes the program.
+- texto:
+    es: El compilador es para C; el intérprete es solo para pseudocódigo
+    en: The compiler is for C; the interpreter is only for pseudocode
+  porque:
+    es: En estas páginas, un intérprete ejecuta también C.
+    en: On these pages, an interpreter also executes C.
+- texto:
+    es: El compilador corrige los errores; el intérprete solo los señala
+    en: The compiler fixes the errors; the interpreter only points them out
+  porque:
+    es: 'Ninguno de los dos los corrige: los corriges tú.'
+    en: 'Neither of them fixes them: you do.'
+- texto:
+    es: El compilador traduce todo antes de ejecutar; el intérprete ejecuta según lee
+    en: The compiler translates everything before running; the interpreter executes as it reads
+  correcta: true
+  porque:
+    es: El compilador crea un ejecutable y el intérprete no.
+    en: The compiler creates an executable and the interpreter does not.
+pistas:
+- es: ¿Cuál de los dos deja un archivo nuevo?
+  en: Which of the two leaves a new file?
+explicacion:
+  es: La [[compilacion|compilación]] traduce el programa entero a un ejecutable. Un intérprete lo lee
+    y lo va ejecutando.
+  en: '[[compilacion|Compilation]] translates the whole program into an executable. An interpreter reads
+    it and executes it as it goes.'

@@ -1,0 +1,26 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- comentario
+- secuencia
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  /* Primera parte\n  printf(\"Ana\\n\"); */\n  printf(\"\
+    Luis\\n\"); /* Segunda */ printf(\"Eva\\n\");\n  // Fin /*\n  printf(\"Leo\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  /* First part\n  printf(\"Ana\\n\"); */\n  printf(\"\
+    Luis\\n\"); /* Second */ printf(\"Eva\\n\");\n  // End /*\n  printf(\"Leo\\n\");\n  return 0;\n}\n"
+pistas:
+- es: Tacha lo que hay entre cada `/*` y el primer `*/` que viene después. Y mira qué comentario empieza
+    antes en la penúltima instrucción.
+  en: Cross out what is between each `/*` and the first `*/` after it. And see which comment starts first
+    on the line that begins with `//`.
+explicacion:
+  es: 'El primer comentario incluye a Ana. `/* Segunda */` solo ocupa el medio de la línea: las instrucciones
+    de los lados se ejecutan. El último `/*` está detrás de `//`, así que ya es parte de un comentario
+    de una línea y no abre nada.'
+  en: 'The first comment includes Ana. `/* Second */` only takes up the middle of the line: the instructions
+    on both sides are executed. The last `/*` comes after `//`, so it is already part of a one-line comment
+    and opens nothing.'

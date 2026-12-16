@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- secuencia-de-escape
+enunciado:
+  es: ¿Qué instrucción de C deja un hueco entre el día y la hora, sin cambiar de línea?
+  en: Which C instruction leaves a gap between the day and the time, without moving to a new line?
+opciones:
+- texto:
+    es: '`printf("Lunes\t9:00\n");`'
+    en: '`printf("Monday\t9:00\n");`'
+  correcta: true
+  porque:
+    es: '`\t` es el tabulador: deja un hueco hasta la siguiente columna.'
+    en: '`\t` is the tab: it leaves a gap up to the next column.'
+- texto:
+    es: '`printf("Lunes/t9:00\n");`'
+    en: '`printf("Monday/t9:00\n");`'
+  porque:
+    es: 'Con esa barra no es una secuencia de escape: sale `/t` tal cual.'
+    en: 'With that slash it is not an escape sequence: `/t` comes out as it is.'
+- texto:
+    es: '`printf("Lunes\n9:00\n");`'
+    en: '`printf("Monday\n9:00\n");`'
+  porque:
+    es: '`\n` pasa a la línea siguiente.'
+    en: '`\n` moves to the next line.'
+- texto:
+    es: '`printf("Lunes\\t9:00\n");`'
+    en: '`printf("Monday\\t9:00\n");`'
+  porque:
+    es: '`\\` escribe una barra y la `t` sale como una letra.'
+    en: '`\\` writes a backslash and the `t` comes out as a letter.'
+pistas:
+- es: Fíjate en qué carácter sigue a cada barra.
+  en: Look at which character follows each backslash.
+explicacion:
+  es: Con `\t` se alinean textos en columnas.
+  en: '`\t` is used to line up texts in columns.'

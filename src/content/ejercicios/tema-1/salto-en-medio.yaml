@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- secuencia-de-escape
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  writeString(\"lunes\\nmartes\\n\");\nend algorithm\n"
+  en: "algorithm test\n  writeString(\"Monday\\nTuesday\\n\");\nend algorithm\n"
+pistas:
+- es: Busca la barra invertida dentro del texto.
+  en: Look for the backslash inside the text.
+explicacion:
+  es: 'El `\n` del medio es un [[secuencia-de-escape|salto de línea]]: una sola instrucción puede escribir
+    dos líneas.'
+  en: 'The `\n` in the middle is a [[secuencia-de-escape|line break]]: a single instruction can write
+    two lines.'

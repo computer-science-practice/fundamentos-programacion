@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- secuencia-de-escape
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  printf(\"a\\\\nb\\n\");\n  printf(\"c\\n\");\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  printf(\"a\\\\nb\\n\");\n  printf(\"c\\n\");\n  return\
+    \ 0;\n}\n"
+pistas:
+- es: Lee el texto de izquierda a derecha, y cada vez que llegues a una barra mira solo el carácter que
+    la sigue.
+  en: Read the text from left to right, and each time you reach a backslash look only at the character
+    after it.
+explicacion:
+  es: 'Las dos primeras barras forman `\\`, que escribe una. La `n` que viene después ya no tiene barra
+    delante: es una letra normal. El salto de línea es el del final.'
+  en: 'The first two backslashes make `\\`, which writes one. The `n` after them no longer has a backslash
+    in front of it: it is an ordinary letter. The line break is the one at the end.'

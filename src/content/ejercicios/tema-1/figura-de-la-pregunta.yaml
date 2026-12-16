@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- diagrama-de-flujo
+enunciado:
+  es: En un diagrama de flujo, ¿en qué figura va "¿Hay leche?"?
+  en: In a flowchart, which shape holds "Is there any milk?"?
+opciones:
+- texto:
+    es: En un óvalo
+    en: An oval
+  porque:
+    es: Es para el principio y el final.
+    en: It is for the start and the end.
+- texto:
+    es: En un rombo
+    en: A diamond
+  correcta: true
+  porque:
+    es: Es la figura de las preguntas que se responden con sí o no.
+    en: It is the shape for questions answered with yes or no.
+- texto:
+    es: En un rectángulo
+    en: A rectangle
+  porque:
+    es: Es para las acciones.
+    en: It is for actions.
+- texto:
+    es: En un romboide
+    en: A parallelogram
+  porque:
+    es: Es para la entrada y la salida de datos.
+    en: It is for data input and output.
+pistas:
+- es: ¿De qué figura salen dos flechas?
+  en: Which shape has two arrows leaving it?
+explicacion:
+  es: Del rombo salen dos caminos, uno para cada respuesta.
+  en: Two paths leave the diamond, one for each answer.

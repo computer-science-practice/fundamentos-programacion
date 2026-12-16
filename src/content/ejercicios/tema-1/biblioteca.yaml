@@ -1,0 +1,24 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- programa-en-c
+enunciado:
+  es: Completa este programa en C para que escriba `Listo.`
+  en: Complete this C program so that it writes `Done.`
+lenguaje: c
+programa:
+  es: "#include <____>\n\nint main(void) {\n  printf(\"Listo.\\n\");\n  return 0;\n}\n"
+  en: "#include <____>\n\nint main(void) {\n  printf(\"Done.\\n\");\n  return 0;\n}\n"
+huecos:
+  es:
+  - stdio.h
+  en:
+  - stdio.h
+pistas:
+- es: ¿De dónde sale `printf`?
+  en: Where does `printf` come from?
+- es: Es la biblioteca de entrada y salida estándar.
+  en: It is the standard input and output library.
+explicacion:
+  es: '`printf` está en la biblioteca `stdio.h`. Sin ella, el compilador no sabe qué es `printf`.'
+  en: '`printf` is in the `stdio.h` library. Without it, the compiler does not know what `printf` is.'

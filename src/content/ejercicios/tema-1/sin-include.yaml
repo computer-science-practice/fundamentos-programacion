@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- programa-en-c
+- tipos-de-error
+enunciado:
+  es: ¿Qué pasa al compilar este programa?
+  en: What happens when this program is compiled?
+figura:
+  codigo:
+    lenguaje: c
+    es: "int main(void) {\n  printf(\"Hola.\\n\");\n  return 0;\n}\n"
+    en: "int main(void) {\n  printf(\"Hello.\\n\");\n  return 0;\n}\n"
+opciones:
+- texto:
+    es: Compila, pero no escribe nada
+    en: It compiles, but writes nothing
+  porque:
+    es: No llega a compilar.
+    en: It does not even compile.
+- texto:
+    es: 'Da un error: `main` tiene que llevar `;`'
+    en: 'It gives an error: `main` must have a `;`'
+  porque:
+    es: '`int main(void)` no es una instrucción y no lleva `;`.'
+    en: '`int main(void)` is not an instruction and has no `;`.'
+- texto:
+    es: Compila y escribe `Hola.`
+    en: It compiles and writes `Hello.`
+  porque:
+    es: Sin la biblioteca, `printf` no se conoce.
+    en: Without the library, `printf` is unknown.
+- texto:
+    es: 'Da un error: falta pedir la biblioteca de `printf`'
+    en: 'It gives an error: the library of `printf` has not been asked for'
+  correcta: true
+  porque:
+    es: Falta `#include <stdio.h>`.
+    en: '`#include <stdio.h>` is missing.'
+pistas:
+- es: Compáralo con el primer programa en C del tema. ¿Qué línea no está?
+  en: Compare it with the first C program of the topic. Which line is not there?
+explicacion:
+  es: '`printf` está en la biblioteca `stdio.h`, que hay que pedir con `#include <stdio.h>`. Algunos compiladores
+    muy antiguos solo daban un aviso.'
+  en: '`printf` is in the `stdio.h` library, which must be asked for with `#include <stdio.h>`. Some very
+    old compilers only gave a warning.'

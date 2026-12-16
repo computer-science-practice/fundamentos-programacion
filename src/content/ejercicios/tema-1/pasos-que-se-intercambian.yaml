@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- secuencia
+enunciado:
+  es: 'Para hacer la colada: 1) meter la ropa, 2) echar el jabón, 3) poner en marcha la lavadora, 4) tender
+    la ropa. ¿Qué dos pasos se pueden intercambiar sin estropear nada?'
+  en: 'To do the laundry: 1) put the clothes in, 2) add the soap, 3) start the washing machine, 4) hang
+    the clothes out. Which two steps can be swapped without spoiling anything?'
+opciones:
+- texto:
+    es: El 2 y el 3
+    en: Steps 2 and 3
+  porque:
+    es: Lavaría sin jabón.
+    en: It would wash without soap.
+- texto:
+    es: El 1 y el 2
+    en: Steps 1 and 2
+  correcta: true
+  porque:
+    es: 'Ninguno necesita al otro: basta con que los dos estén antes del 3.'
+    en: 'Neither needs the other: it is enough for both to come before step 3.'
+- texto:
+    es: El 1 y el 4
+    en: Steps 1 and 4
+  porque:
+    es: Se tendería la ropa antes de lavarla.
+    en: The clothes would be hung out before being washed.
+- texto:
+    es: El 3 y el 4
+    en: Steps 3 and 4
+  porque:
+    es: Se tendería la ropa sucia.
+    en: The dirty clothes would be hung out.
+pistas:
+- es: ¿Qué paso no necesita nada de lo que hace otro?
+  en: Which step needs nothing that another one does?
+explicacion:
+  es: Dos pasos se pueden intercambiar si ninguno necesita lo que hace el otro.
+  en: Two steps can be swapped if neither needs what the other does.

@@ -1,0 +1,17 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- secuencia-de-escape
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  writeString(\"Dijo \\\"vale\\\".\\n\");\nend algorithm\n"
+  en: "algorithm test\n  writeString(\"She said \\\"fine\\\".\\n\");\nend algorithm\n"
+pistas:
+- es: Unas comillas cierran el texto y otras no. ¿Cómo las distingue la máquina?
+  en: Some quotation marks close the text and others do not. How does the machine tell them apart?
+explicacion:
+  es: '`\"` escribe unas comillas sin cerrar el texto. La barra no sale en la pantalla.'
+  en: '`\"` writes a quotation mark without closing the text. The backslash does not appear on the screen.'

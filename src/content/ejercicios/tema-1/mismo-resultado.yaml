@@ -1,0 +1,94 @@
+tipo: test
+dificultad: alta
+conceptos:
+- escribir-texto
+- comentario
+enunciado:
+  es: ¿Qué fragmentos de `main` escriben `uno dos` en una sola línea?
+  en: Which fragments of `main` write `one two` on a single line?
+opciones:
+- texto:
+    es: Un solo `printf` con las dos palabras
+    en: A single `printf` with both words
+  figura:
+    codigo:
+      es: printf("uno dos\n");
+      en: printf("one two\n");
+      lenguaje: c
+  correcta: true
+  porque:
+    es: El espacio está dentro del texto.
+    en: The space is inside the text.
+- texto:
+    es: Dos `printf` seguidos, sin nada más
+    en: Two `printf` in a row, nothing else
+  figura:
+    codigo:
+      es: 'printf("uno");
+
+        printf("dos\n");'
+      en: 'printf("one");
+
+        printf("two\n");'
+      lenguaje: c
+  porque:
+    es: 'Sale todo junto: el espacio no se pone solo.'
+    en: 'Everything comes out together: the space is not added for you.'
+- texto:
+    es: Dos `printf`, cada uno con su salto
+    en: Two `printf`, each with its line break
+  figura:
+    codigo:
+      es: 'printf("uno\n");
+
+        printf("dos\n");'
+      en: 'printf("one\n");
+
+        printf("two\n");'
+      lenguaje: c
+  porque:
+    es: Sale cada palabra en una línea.
+    en: Each word comes out on its own line.
+- texto:
+    es: Dos `printf` y un comentario
+    en: Two `printf` and a comment
+  figura:
+    codigo:
+      es: 'printf("uno "); // printf("y ");
+
+        printf("dos\n");'
+      en: 'printf("one "); // printf("and ");
+
+        printf("two\n");'
+      lenguaje: c
+  correcta: true
+  porque:
+    es: El espacio está detrás de la primera palabra y el comentario no se ejecuta.
+    en: The space is after the first word and the comment is not executed.
+- texto:
+    es: Tres `printf`, uno con un espacio
+    en: Three `printf`, one with a space
+  figura:
+    codigo:
+      es: 'printf("uno");
+
+        printf(" ");
+
+        printf("dos\n");'
+      en: 'printf("one");
+
+        printf(" ");
+
+        printf("two\n");'
+      lenguaje: c
+  correcta: true
+  porque:
+    es: El segundo escribe solo un espacio.
+    en: The second writes just a space.
+pistas:
+- es: Junta los textos de cada fragmento y busca los espacios y los saltos.
+  en: Join the texts of each fragment and look for the spaces and the line breaks.
+explicacion:
+  es: 'Da igual en cuántas instrucciones se reparta un texto: cuenta lo que hay dentro de las comillas.'
+  en: 'It does not matter how many instructions a text is split into: what counts is what is inside the
+    quotes.'

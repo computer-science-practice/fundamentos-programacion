@@ -1,0 +1,27 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- secuencia-de-escape
+- escribir-texto
+enunciado:
+  es: 'Completa este programa en C para que escriba exactamente `Nota: "100 %"`, con sus comillas, y un
+    salto de línea al final.'
+  en: 'Complete this C program so that it writes exactly `Mark: "100 %"`, with its quotation marks, and
+    a line break at the end.'
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  printf(\"____\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  printf(\"____\");\n  return 0;\n}\n"
+huecos:
+  es:
+  - 'Nota: \"100 %%\"\n'
+  en:
+  - 'Mark: \"100 %%\"\n'
+pistas:
+- es: En ese texto hay dos clases de caracteres que no se pueden escribir tal cual.
+  en: That text has two kinds of character that cannot be typed as they are.
+explicacion:
+  es: Las comillas llevan barra, `\"`, para no cerrar el texto, y el porcentaje se escribe dos veces,
+    `%%`, porque es un texto de `printf`.
+  en: Quotation marks take a backslash, `\"`, so as not to close the text, and the percentage sign is
+    typed twice, `%%`, because it is a `printf` text.

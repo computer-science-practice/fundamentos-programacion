@@ -1,0 +1,52 @@
+tipo: test
+dificultad: media
+conceptos:
+- diagrama-de-flujo
+enunciado:
+  es: En el camión hay 4 cajas. ¿Cuántas veces se hace la pregunta?
+  en: There are 4 boxes in the lorry. How many times is the question asked?
+figura:
+  flujo:
+  - mientras:
+      es: ¿Quedan cajas en el camión?
+      en: Any boxes left in the lorry?
+    hacer:
+    - accion:
+        es: Bajar una caja
+        en: Unload one box
+  - accion:
+      es: Cerrar el camión
+      en: Close the lorry
+opciones:
+- texto:
+    es: Tres veces
+    en: Three times
+  porque:
+    es: Después de la última caja también se pregunta.
+    en: The question is also asked after the last box.
+- texto:
+    es: Cuatro veces
+    en: Four times
+  porque:
+    es: Esas son las veces que se baja una caja.
+    en: That is how many times a box is unloaded.
+- texto:
+    es: Una vez
+    en: Once
+  porque:
+    es: La flecha vuelve a la pregunta después de cada caja.
+    en: The arrow goes back to the question after each box.
+- texto:
+    es: Cinco veces
+    en: Five times
+  correcta: true
+  porque:
+    es: Una antes de cada caja y otra más, la que se responde con no.
+    en: Once before each box and once more, the one answered with no.
+pistas:
+- es: Síguelo con el dedo y ve contando. ¿Cómo se sale de la repetición?
+  en: Follow it with your finger and keep count. How do you get out of the repetition?
+explicacion:
+  es: 'Se responde que sí cuatro veces y que no una vez: hace falta preguntar para saber que ya no quedan.'
+  en: 'The answer is yes four times and no once: you have to ask in order to know that there are none
+    left.'

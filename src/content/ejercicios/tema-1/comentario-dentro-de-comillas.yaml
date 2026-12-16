@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- comentario
+- escribir-texto
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  printf(\"uno // dos\\n\"); // printf(\"tres\\n\");\n\
+    \  printf(\"/* cuatro */\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  printf(\"one // two\\n\"); // printf(\"three\\n\");\n\
+    \  printf(\"/* four */\\n\");\n  return 0;\n}\n"
+pistas:
+- es: Dentro de las comillas, ¿hay algo que la máquina se salte?
+  en: Is there anything inside the quotes that the machine skips?
+explicacion:
+  es: Dentro de las comillas todo es texto, también `//` y `/*`. Solo es un [[comentario|comentario]]
+    lo que hay detrás del segundo `//`, que está fuera.
+  en: Inside the quotes everything is text, including `//` and `/*`. The only [[comentario|comment]] is
+    what follows the second `//`, which is outside.
