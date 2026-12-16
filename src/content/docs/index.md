@@ -26,7 +26,7 @@ empiezas de cero, lo mejor es seguir el orden.
 ### Primeros programas
 
 1. [Del problema al programa](temario/tema-1/) · [resumen](resumen/tema-1/) · [ejercicios](ejercicios/tema-1/) · [examen](ejercicios/tema-1/examen/)
-2. Variables y tipos de datos
+2. [Variables y tipos de datos](temario/tema-2/) · [resumen](resumen/tema-2/) · [ejercicios](ejercicios/tema-2/) · [examen](ejercicios/tema-2/examen/)
 3. Expresiones
 4. Condicionales
 5. Bucles

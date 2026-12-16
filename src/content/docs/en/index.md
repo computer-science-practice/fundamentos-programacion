@@ -26,7 +26,7 @@ are starting from scratch it is best to follow the order.
 ### First programs
 
 1. [From problem to program](temario/tema-1/) · [summary](resumen/tema-1/) · [exercises](ejercicios/tema-1/) · [exam](ejercicios/tema-1/examen/)
-2. Variables and data types
+2. [Variables and data types](temario/tema-2/) · [summary](resumen/tema-2/) · [exercises](ejercicios/tema-2/) · [exam](ejercicios/tema-2/examen/)
 3. Expressions
 4. Conditionals
 5. Loops
