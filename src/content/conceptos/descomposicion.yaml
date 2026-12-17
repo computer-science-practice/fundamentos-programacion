@@ -1,0 +1,13 @@
+nombre: { es: "Dividir en subproblemas", en: "Breaking into subproblems" }
+tipo: metodo
+definicion:
+  es: "Partir un problema en otros más pequeños, resolver cada uno con una función y juntarlas. Cada función hace una sola cosa."
+  en: "Splitting a problem into smaller ones, solving each with a function and putting them together. Each function does one thing."
+ejemplo:
+  es: "Para saber qué día del año es una fecha hacen falta los días de cada mes, y para febrero, si el año es bisiesto: tres funciones."
+  en: "To know which day of the year a date is you need the days of each month, and for February, whether it is a leap year: three functions."
+alias: { es: ["diseño descendente", "refinamiento"], en: ["top-down design", "refinement"] }
+relacionados: [funcion, especificacion, caso-de-prueba]
+errores:
+  - es: "Funciones que calculan y además escriben: no se pueden aprovechar en otro sitio."
+    en: "Functions that calculate and also write: they cannot be reused elsewhere."

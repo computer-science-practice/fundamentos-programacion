@@ -1,0 +1,15 @@
+nombre: { es: "Parámetros y argumentos", en: "Parameters and arguments" }
+tipo: definicion
+definicion:
+  es: "Los parámetros son las variables de la cabecera que reciben los datos. Los argumentos son los valores que se dan en cada llamada. Se emparejan por orden, no por nombre."
+  en: "Parameters are the variables in the header that receive the data. Arguments are the values given in each call. They are matched by order, not by name."
+ejemplo:
+  es: "En `int suma(int a, int b)`, los parámetros son `a` y `b`. En `suma(x, 7)`, los argumentos son `x` y 7."
+  en: "In `int sum(int a, int b)`, the parameters are `a` and `b`. In `sum(x, 7)`, the arguments are `x` and 7."
+alias: { es: ["parámetro", "argumento"], en: ["parameter", "argument"] }
+relacionados: [funcion, llamada, paso-por-valor]
+errores:
+  - es: "En C, escribir `int a, b` en la cabecera: cada parámetro lleva su tipo."
+    en: "In C, writing `int a, b` in the header: each parameter needs its own type."
+  - es: "Cambiar el orden de los argumentos. Si los tipos encajan, nadie avisa."
+    en: "Swapping the order of the arguments. If the types fit, nobody warns you."

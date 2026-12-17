@@ -1,0 +1,41 @@
+{ Pre: anio > 0. Post: dice si ese anio tiene 366 dias. }
+function esBisiesto(anio: integer): boolean
+  return anio mod 4 = 0 and anio mod 100 ≠ 0 or anio mod 400 = 0;
+end function
+
+{ Pre: mes de 1 a 12. Post: cuantos dias tiene ese mes. }
+function diasDelMes(mes: integer, anio: integer): integer
+  if mes = 2 then
+    if esBisiesto(anio) then
+      return 29;
+    end if
+    return 28;
+  end if
+  if mes = 4 or mes = 6 or mes = 9 or mes = 11 then
+    return 30;
+  end if
+  return 31;
+end function
+
+{ Pre: la fecha existe. Post: su posicion dentro del anio, desde 1. }
+function posicion(dia: integer, mes: integer, anio: integer): integer
+  var
+    i, total: integer;
+  end var
+  total := dia;
+  for i := 1 to mes - 1 do
+    total := total + diasDelMes(i, anio);
+  end for
+  return total;
+end function
+
+algorithm fecha
+  var
+    dia, mes, anio: integer;
+  end var
+  dia := readInteger();
+  mes := readInteger();
+  anio := readInteger();
+  writeInteger(posicion(dia, mes, anio));
+  writeString("\n");
+end algorithm

@@ -1,0 +1,13 @@
+nombre: { es: "Ámbito y variables locales", en: "Scope and local variables" }
+tipo: definicion
+definicion:
+  es: "Parte del programa en la que existe un nombre. Los parámetros y las variables declaradas en una función son locales: nacen en cada llamada y desaparecen al terminar."
+  en: "The part of the program where a name exists. Parameters and variables declared in a function are local: they are created in each call and disappear when it ends."
+ejemplo:
+  es: "La `i` de `linea` y la `i` de `main` son dos variables distintas, aunque se llamen igual."
+  en: "The `i` of `line` and the `i` of `main` are two different variables, even though they share a name."
+alias: { es: ["variable local", "variable global", "alcance"], en: ["local variable", "global variable", "scope"] }
+relacionados: [paso-por-valor, llamada]
+errores:
+  - es: "Usar en una función una variable de `main`. Si la necesita, tiene que llegar como parámetro."
+    en: "Using a variable of `main` in a function. If it needs it, it must arrive as a parameter."

@@ -1,0 +1,13 @@
+nombre: { es: "Prototipo", en: "Prototype" }
+tipo: regla
+definicion:
+  es: "En C, la cabecera de una función terminada en `;`. Dice que existe y cómo se llama antes de dar su cuerpo, que puede ir más abajo."
+  en: "In C, the header of a function ending in `;`. It says that it exists and how to call it before giving its body, which may come further down."
+ejemplo:
+  es: "`int mayor(int a, int b);`"
+  en: "`int larger(int a, int b);`"
+alias: { es: ["declaración de función"], en: ["function declaration"] }
+relacionados: [funcion, llamada, funciones-de-biblioteca]
+errores:
+  - es: "Que no coincida con la definición: el tipo que devuelve y los de los parámetros tienen que ser los mismos."
+    en: "Not matching the definition: the return type and the parameter types must be the same."

@@ -1,0 +1,15 @@
+nombre: { es: "Función", en: "Function" }
+tipo: definicion
+definicion:
+  es: "Trozo de programa con nombre propio que recibe unos datos, hace un cálculo y devuelve un resultado. Se escribe una vez y se usa tantas como haga falta."
+  en: "A piece of a program with its own name that receives some data, does a calculation and returns a result. It is written once and used as many times as needed."
+ejemplo:
+  es: "En C, `int suma(int a, int b) { return a + b; }`; en pseudocódigo, `function suma(a: integer, b: integer): integer`."
+  en: "In C, `int sum(int a, int b) { return a + b; }`; in pseudocode, `function sum(a: integer, b: integer): integer`."
+alias: { es: ["subprograma", "cabecera", "cuerpo"], en: ["subprogram", "header", "body"] }
+relacionados: [parametros-y-argumentos, valor-de-retorno, accion, llamada]
+errores:
+  - es: "En C, poner `;` detrás de los paréntesis de la cabecera cuando va a continuación el cuerpo."
+    en: "In C, putting `;` after the parentheses of the header when the body comes next."
+  - es: "En C, definir una función dentro de otra."
+    en: "In C, defining a function inside another one."

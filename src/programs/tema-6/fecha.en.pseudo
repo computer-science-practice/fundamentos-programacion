@@ -1,0 +1,41 @@
+{ Pre: year > 0. Post: says whether that year has 366 days. }
+function isLeap(year: integer): boolean
+  return year mod 4 = 0 and year mod 100 ≠ 0 or year mod 400 = 0;
+end function
+
+{ Pre: month from 1 to 12. Post: how many days that month has. }
+function daysInMonth(month: integer, year: integer): integer
+  if month = 2 then
+    if isLeap(year) then
+      return 29;
+    end if
+    return 28;
+  end if
+  if month = 4 or month = 6 or month = 9 or month = 11 then
+    return 30;
+  end if
+  return 31;
+end function
+
+{ Pre: the date exists. Post: its position within the year, from 1. }
+function position(day: integer, month: integer, year: integer): integer
+  var
+    i, total: integer;
+  end var
+  total := day;
+  for i := 1 to month - 1 do
+    total := total + daysInMonth(i, year);
+  end for
+  return total;
+end function
+
+algorithm date
+  var
+    day, month, year: integer;
+  end var
+  day := readInteger();
+  month := readInteger();
+  year := readInteger();
+  writeInteger(position(day, month, year));
+  writeString("\n");
+end algorithm

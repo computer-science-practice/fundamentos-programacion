@@ -1,0 +1,13 @@
+nombre: { es: "Acción (función void)", en: "Action (void function)" }
+tipo: definicion
+definicion:
+  es: "Subprograma que hace algo, como escribir en la pantalla, pero no devuelve ningún valor. En C es una función de tipo `void`."
+  en: "A subprogram that does something, such as writing on the screen, but returns no value. In C it is a function of type `void`."
+ejemplo:
+  es: "`void linea(int n)` dibuja una línea. Se usa sola: `linea(12);`."
+  en: "`void line(int n)` draws a line. It is used on its own: `line(12);`."
+alias: { es: ["void", "procedimiento"], en: ["void", "procedure"] }
+relacionados: [funcion, valor-de-retorno, llamada]
+errores:
+  - es: "Querer guardar su resultado: `x = linea(12);` no tiene sentido."
+    en: "Trying to store its result: `x = line(12);` makes no sense."

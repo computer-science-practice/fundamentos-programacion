@@ -1,0 +1,13 @@
+nombre: { es: "Paso por valor", en: "Pass by value" }
+tipo: regla
+definicion:
+  es: "La función recibe una copia de cada argumento. Cambiar el parámetro no cambia la variable de quien llama."
+  en: "The function receives a copy of each argument. Changing the parameter does not change the caller's variable."
+ejemplo:
+  es: "Con `void sube(int n) { n = n + 1; }`, después de `sube(x);` la variable `x` vale lo mismo que antes."
+  en: "With `void raise(int n) { n = n + 1; }`, after `raise(x);` the variable `x` is the same as before."
+alias: { es: ["copia"], en: ["copy"] }
+relacionados: [parametros-y-argumentos, ambito]
+errores:
+  - es: "Esperar que la función cambie la variable que se le da. Hay que devolver el valor nuevo: `x = sube(x);`."
+    en: "Expecting the function to change the variable it is given. The new value has to be returned: `x = raise(x);`."

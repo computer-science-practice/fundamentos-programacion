@@ -1,0 +1,13 @@
+nombre: { es: "Función booleana", en: "Boolean function" }
+tipo: metodo
+definicion:
+  es: "Función que responde sí o no. Devuelve un booleano y se usa directamente como condición."
+  en: "A function that answers yes or no. It returns a Boolean and is used directly as a condition."
+ejemplo:
+  es: "`if (esPar(n)) { … }`, con `bool esPar(int n) { return n % 2 == 0; }`."
+  en: "`if (isEven(n)) { … }`, with `bool isEven(int n) { return n % 2 == 0; }`."
+alias: { es: ["predicado"], en: ["predicate"] }
+relacionados: [valor-de-retorno, variable-bandera]
+errores:
+  - es: "En un bucle de búsqueda, devolver `true` en el `else` del primer dato. Hay que mirar todos antes de decir que sí."
+    en: "In a search loop, returning `true` in the `else` of the first item. All of them must be checked before saying yes."

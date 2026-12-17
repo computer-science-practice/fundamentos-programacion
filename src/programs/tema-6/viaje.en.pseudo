@@ -1,0 +1,17 @@
+function inMinutes(hours: integer, minutes: integer): integer
+  return hours * 60 + minutes;
+end function
+
+algorithm trip
+  var
+    h, m, departure, arrival: integer;
+  end var
+  h := readInteger();
+  m := readInteger();
+  departure := inMinutes(h, m);
+  h := readInteger();
+  m := readInteger();
+  arrival := inMinutes(h, m);
+  writeInteger(arrival - departure);
+  writeString(" minutes\n");
+end algorithm

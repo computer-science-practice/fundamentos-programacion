@@ -1,0 +1,26 @@
+function esPrimo(n: integer): boolean
+  var
+    d: integer;
+  end var
+  d := 2;
+  while d * d ≤ n do
+    if n mod d = 0 then
+      return false;
+    end if
+    d := d + 1;
+  end while
+  return n > 1;
+end function
+
+algorithm primos
+  var
+    n: integer;
+  end var
+  for n := 1 to 30 do
+    if esPrimo(n) then
+      writeInteger(n);
+      writeString(" ");
+    end if
+  end for
+  writeString("\n");
+end algorithm

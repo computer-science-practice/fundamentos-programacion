@@ -1,0 +1,13 @@
+nombre: { es: "Funciones de biblioteca", en: "Library functions" }
+tipo: definicion
+definicion:
+  es: "Funciones ya escritas que vienen con el lenguaje. En C hay que incluir el archivo de cabecera en el que están declaradas."
+  en: "Ready-made functions that come with the language. In C you must include the header file in which they are declared."
+ejemplo:
+  es: "`abs(-7)` da 7, con `#include <stdlib.h>`; `toupper('a')` da `'A'`, con `#include <ctype.h>`."
+  en: "`abs(-7)` gives 7, with `#include <stdlib.h>`; `toupper('a')` gives `'A'`, with `#include <ctype.h>`."
+alias: { es: ["biblioteca", "stdlib", "ctype"], en: ["library", "stdlib", "ctype"] }
+relacionados: [prototipo, funcion, operaciones-con-caracteres]
+errores:
+  - es: "Comparar `isdigit(c)` con 1. Da un número distinto de 0 si es una cifra, no siempre el 1."
+    en: "Comparing `isdigit(c)` with 1. It gives a number other than 0 if it is a digit, not always 1."

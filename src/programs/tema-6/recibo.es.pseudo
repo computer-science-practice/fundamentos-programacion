@@ -1,0 +1,17 @@
+action linea(n: integer)
+  var
+    i: integer;
+  end var
+  for i := 1 to n do
+    writeString("-");
+  end for
+  writeString("\n");
+end action
+
+algorithm recibo
+  linea(12);
+  writeString("Bar La Plaza\n");
+  linea(12);
+  writeString("Gracias\n");
+  linea(7);
+end algorithm

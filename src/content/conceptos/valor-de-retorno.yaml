@@ -1,0 +1,15 @@
+nombre: { es: "Valor de retorno y return", en: "Return value and return" }
+tipo: regla
+definicion:
+  es: "Resultado que da una función. `return` lo entrega y termina la función en ese momento, aunque queden líneas."
+  en: "The result a function gives. `return` hands it over and ends the function right then, even if there are lines left."
+ejemplo:
+  es: "`if (a > b) { return a; } return b;`: si `a` es mayor, el segundo `return` ya no se ejecuta."
+  en: "`if (a > b) { return a; } return b;`: if `a` is larger, the second `return` is not reached."
+alias: { es: ["return", "devolver"], en: ["return", "returned value"] }
+relacionados: [funcion, accion, funcion-booleana]
+errores:
+  - es: "Escribir el resultado con `printf` en lugar de devolverlo."
+    en: "Writing the result with `printf` instead of returning it."
+  - es: "Dejar un camino sin `return`."
+    en: "Leaving a path without a `return`."

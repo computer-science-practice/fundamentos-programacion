@@ -1,0 +1,15 @@
+nombre: { es: "Llamada", en: "Call" }
+tipo: regla
+definicion:
+  es: "Usar una función escribiendo su nombre y, entre paréntesis, los datos. El programa salta a la función, la ejecuta y vuelve al punto en el que estaba."
+  en: "Using a function by writing its name and, in parentheses, the data. The program jumps to the function, runs it and comes back to where it was."
+ejemplo:
+  es: "En `t = suma(2, 3) * 10;` primero se ejecuta `suma`, que da 5, y después se multiplica."
+  en: "In `t = sum(2, 3) * 10;` first `sum` is run, which gives 5, and then it is multiplied."
+alias: { es: ["llamar", "invocar"], en: ["call", "invoke"] }
+relacionados: [funcion, parametros-y-argumentos, valor-de-retorno]
+errores:
+  - es: "Escribir los tipos en la llamada: es `suma(2, 3)`, no `suma(int 2, int 3)`."
+    en: "Writing the types in the call: it is `sum(2, 3)`, not `sum(int 2, int 3)`."
+  - es: "En C, olvidar los paréntesis cuando no hay datos: `saludo;` no llama a nada."
+    en: "In C, forgetting the parentheses when there is no data: `greet;` calls nothing."

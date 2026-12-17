@@ -1,0 +1,17 @@
+function enMinutos(horas: integer, minutos: integer): integer
+  return horas * 60 + minutos;
+end function
+
+algorithm viaje
+  var
+    h, m, salida, llegada: integer;
+  end var
+  h := readInteger();
+  m := readInteger();
+  salida := enMinutos(h, m);
+  h := readInteger();
+  m := readInteger();
+  llegada := enMinutos(h, m);
+  writeInteger(llegada - salida);
+  writeString(" minutos\n");
+end algorithm
