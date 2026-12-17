@@ -1,0 +1,211 @@
+---
+title: 'Tema 15. Listas'
+description: Datos unidos por punteros. Nodos, listas enlazadas, cómo recorrerlas, añadir, quitar y buscar, pilas y colas sin tamaño máximo, y cuándo usar una lista o un vector.
+sidebar:
+  label: '15. Listas'
+  order: 15
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '../../../components/Memoria.astro';
+import Programa from '../../../components/Programa.astro';
+
+En un vector, los datos están seguidos. Es cómodo hasta que hay que meter uno en medio de 10 000: los de detrás tienen que moverse todos.
+
+Piensa en una búsqueda del tesoro. Las pistas no están juntas. Cada una dice dónde está la siguiente. Para añadir una nueva no hay que mover las demás: basta con cambiar lo que dice la de antes.
+
+## Un dato y una flecha
+
+<Explica concepto="nodo">
+
+La pieza es el **nodo**: una estructura con un dato y un puntero **a otro nodo igual**.
+
+| Pseudocódigo | C |
+|---|---|
+| `tNodo = record` | `typedef struct nodo {` |
+| `dato: integer;` | `int dato;` |
+| `sig: pointer to tNodo;` | `struct nodo *sig;` |
+| `end record` | `} tNodo;` |
+
+En C hay un detalle. Al escribir el campo `sig`, el nombre `tNodo` todavía no existe, porque aparece en la última línea. Por eso la estructura lleva también un nombre al principio, `struct nodo`, que sí se puede usar dentro.
+
+Una estructura no puede tener dentro otra igual a ella: no acabaría nunca. Un puntero sí, porque solo ocupa una dirección.
+
+</Explica>
+
+## Una cadena de nodos
+
+<Explica concepto="lista-enlazada">
+
+Una **lista enlazada** son nodos unidos por sus punteros. Se guarda dónde está **el primero**, y el último apunta a `NULL`:
+
+<Memoria nombre="tema-15/lista" lenguaje="c" linea={49} pie="Se han leído 7, 2 y 9. Cada nodo está en su propio sitio de la memoria." />
+
+La lista vacía es un primero que vale `NULL`. Así empieza siempre: `l.primero = NULL;`.
+
+Los nodos se reservan uno a uno, como en el tema 11, cuando hacen falta. No hay tamaño máximo ni casillas de sobra.
+
+A cambio, solo se entra **por el principio**. Para llegar al tercero hay que pasar por los dos primeros.
+
+</Explica>
+
+## El programa entero
+
+Este programa lee números hasta un 0, los guarda en una lista, la escribe y la libera. Las tres operaciones se explican debajo:
+
+<Programa nombre="tema-15/lista" />
+
+<Explica concepto="insertar-al-principio">
+
+**Añadir al principio** es lo más fácil. Son tres pasos, y el orden importa:
+
+1. Crear el nodo y poner el dato.
+2. Hacer que apunte al que era el primero: `n->sig = l->primero;`.
+3. Guardarlo como primero: `l->primero = n;`.
+
+Si se hace el 3 antes que el 2, nadie sabe ya dónde estaba el resto, y la lista se pierde. Con punteros, primero se engancha lo nuevo y después se suelta lo viejo.
+
+Como cada uno se pone delante, quedan **al revés**: entran 7, 2 y 9 y la lista es 9, 2, 7.
+
+Con la lista vacía funciona igual: el nuevo apunta a `NULL` y pasa a ser el único.
+
+</Explica>
+
+<Explica concepto="recorrer-una-lista">
+
+Para **recorrer** hace falta un puntero que vaya saltando:
+
+```c
+for (p = l->primero; p != NULL; p = p->sig) {
+  printf("%d ", p->dato);
+}
+```
+
+Compáralo con un vector: `i = 0` es `p = l->primero`, `i < n` es `p != NULL`, `i++` es `p = p->sig` y `v[i]` es `p->dato`.
+
+No sirve `p++`, que iría a la posición de memoria de al lado, donde no hay por qué encontrar un nodo. Y no uses `l->primero` para recorrer: al moverlo pierdes el principio.
+
+</Explica>
+
+<Explica concepto="vaciar-una-lista">
+
+**Vaciar** es liberar todos los nodos, porque cada uno tuvo su `malloc`. Aquí también hay un orden: antes de liberar un nodo hay que **guardar a dónde apunta**. Después de `free(p)` ya no se puede mirar `p->sig`.
+
+```c
+p = l->primero;
+l->primero = p->sig;
+free(p);
+```
+
+Se repite mientras quede alguno. Al acabar, `l->primero` es `NULL`, y la lista se puede volver a usar.
+
+</Explica>
+
+## Buscar
+
+<Explica concepto="buscar-en-una-lista">
+
+Es la búsqueda lineal del tema 12. En lugar de una posición, se devuelve **un puntero al nodo**, y `NULL` quiere decir que no está:
+
+```c
+tNodo *buscar(const tLista *l, int x) {
+  tNodo *p = l->primero;
+  while (p != NULL && p->dato != x) {
+    p = p->sig;
+  }
+  return p;
+}
+```
+
+El orden de la condición importa otra vez: primero se comprueba que hay nodo y después se mira dentro.
+
+</Explica>
+
+## En medio
+
+<Explica concepto="insertar-en-una-lista">
+
+Para añadir **en medio** hay que cambiar el puntero del nodo **anterior**. Y en una lista no se puede ir hacia atrás. La solución es avanzar con dos punteros: `p` y, un paso por detrás, `ant`.
+
+Este programa mete cada número en su sitio para que la lista esté siempre ordenada:
+
+<Programa nombre="tema-15/en-orden" />
+
+<Memoria nombre="tema-15/en-orden" lenguaje="c" linea={27} vez={3} pie="Se añade el 5 entre el 2 y el 9. El nuevo ya apunta al 9; falta que el 2 apunte al nuevo." />
+
+Solo cambian dos punteros, haya 3 nodos o 10 000. Ningún dato se mueve.
+
+Hay un caso aparte: si el nuevo va **el primero**, no hay anterior. `ant` es `NULL` y lo que cambia es `l->primero`.
+
+</Explica>
+
+<Explica concepto="borrar-un-nodo">
+
+Para **quitar** uno se hace que el anterior se lo salte, y después se libera:
+
+<Programa nombre="tema-15/borrar" />
+
+Son los mismos casos que al añadir: que haya anterior o que sea el primero. Y uno más, que no esté: entonces `p` es `NULL` y no hay nada que hacer.
+
+Fíjate en que `free(p)` va al final. Antes hace falta su `sig`.
+
+</Explica>
+
+Cuando escribas una operación con listas, dibuja las flechas y pruébala con estas cuatro: lista vacía, lista de un nodo, al principio y al final. Ahí están casi todos los fallos.
+
+## Pilas y colas con nodos
+
+<Explica concepto="cola-enlazada">
+
+Una **pila** es una lista en la que se añade y se quita por el principio. Ya está hecha.
+
+Una **cola** añade por el final. Recorrer toda la lista para llegar al último sería lento, así que se guarda **otro puntero**:
+
+<Programa nombre="tema-15/cola" />
+
+<Memoria nombre="tema-15/cola" lenguaje="c" linea={48} vez={1} pie="Se sale por el primero y se entra por el último." />
+
+Con la cola vacía, los dos son `NULL`. Al sacar el único que queda, hay que acordarse de que el último también cambia.
+
+Compara este `main` con el del tema 14: usa las mismas operaciones. Por dentro todo es distinto, y al programa que la usa no le importa. Para eso servían los tipos abstractos.
+
+</Explica>
+
+## Qué elegir
+
+<Explica concepto="lista-o-vector">
+
+| | Vector | Lista |
+|---|---|---|
+| Llegar al dato `i` | Directo: `v[i]` | Saltando desde el principio |
+| Añadir o quitar en medio | Hay que mover los de detrás | Solo cambian los punteros |
+| Tamaño | Fijo, o hay que ampliarlo | Crece de uno en uno |
+| Memoria | Solo los datos | Un puntero más por dato |
+| Búsqueda binaria | Sí, si está ordenado | No |
+
+Elige el vector si sobre todo lees y saltas de un sitio a otro. Elige la lista si sobre todo añades y quitas. En caso de duda, el vector: es más sencillo y suele ser rápido.
+
+</Explica>
+
+## Las listas y la recursión
+
+Una lista es un nodo seguido de **otra lista** más corta. Visto así, la recursión del tema 13 encaja sola:
+
+```c
+int suma(const tNodo *p) {
+  if (p == NULL) {
+    return 0;
+  }
+  return p->dato + suma(p->sig);
+}
+```
+
+El caso base es la lista vacía.
+
+## Para practicar
+
+1. Escribe una función que cuente los nodos de una lista.
+2. Escribe una función que añada un dato al final, recorriendo la lista. No olvides la lista vacía.
+3. En el dibujo del 5 entre el 2 y el 9, ¿qué pasaría si se cambiara primero `ant->sig`?
+4. Escribe una función que dé la vuelta a una lista. Pista: ve sacando del principio de una y añadiendo al principio de otra, sin reservar nada.
+5. Haz una pila con nodos, con las mismas operaciones que la del tema 14, y úsala con el mismo `main`.

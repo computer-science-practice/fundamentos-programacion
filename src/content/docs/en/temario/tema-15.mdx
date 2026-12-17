@@ -1,0 +1,211 @@
+---
+title: 'Topic 15. Lists'
+description: Data joined by pointers. Nodes, linked lists, how to traverse them, insert, remove and search, stacks and queues without a maximum size, and when to use a list or an array.
+sidebar:
+  label: '15. Lists'
+  order: 15
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '../../../../components/Memoria.astro';
+import Programa from '../../../../components/Programa.astro';
+
+In an array, the data are next to each other. That is handy until you have to put one in the middle of 10,000: all those behind it have to move.
+
+Think of a treasure hunt. The clues are not together. Each one says where the next is. To add a new one you do not have to move the others: you just change what the previous one says.
+
+## An item and an arrow
+
+<Explica concepto="nodo">
+
+The piece is the **node**: a structure with an item and a pointer **to another node of the same kind**.
+
+| Pseudocode | C |
+|---|---|
+| `tNode = record` | `typedef struct node {` |
+| `item: integer;` | `int item;` |
+| `next: pointer to tNode;` | `struct node *next;` |
+| `end record` | `} tNode;` |
+
+There is a detail in C. When the field `next` is written, the name `tNode` does not exist yet, because it appears on the last line. That is why the structure also has a name at the beginning, `struct node`, which can be used inside.
+
+A structure cannot have another one just like it inside: it would never end. A pointer can, because it only takes up an address.
+
+</Explica>
+
+## A chain of nodes
+
+<Explica concepto="lista-enlazada">
+
+A **linked list** is nodes joined by their pointers. You keep where **the first** one is, and the last points to `NULL`:
+
+<Memoria nombre="tema-15/lista" lenguaje="c" linea={49} pie="7, 2 and 9 have been read. Each node is in its own place in memory." />
+
+The empty list is a first pointer that is `NULL`. It always starts like this: `l.first = NULL;`.
+
+Nodes are reserved one by one, as in topic 11, when they are needed. There is no maximum size and there are no spare boxes.
+
+In exchange, you can only get in **at the beginning**. To reach the third one you have to go through the first two.
+
+</Explica>
+
+## The whole program
+
+This program reads numbers up to a 0, stores them in a list, writes it and frees it. The three operations are explained below:
+
+<Programa nombre="tema-15/lista" />
+
+<Explica concepto="insertar-al-principio">
+
+**Inserting at the front** is the easiest. There are three steps, and the order matters:
+
+1. Create the node and put the item in it.
+2. Make it point to what was the first: `n->next = l->first;`.
+3. Store it as first: `l->first = n;`.
+
+If 3 is done before 2, nobody knows any more where the rest was, and the list is lost. With pointers, you hook up the new first and then let go of the old.
+
+As each one goes in front, they end up **backwards**: 7, 2 and 9 go in and the list is 9, 2, 7.
+
+It works the same with an empty list: the new one points to `NULL` and becomes the only one.
+
+</Explica>
+
+<Explica concepto="recorrer-una-lista">
+
+To **traverse** it you need a pointer that jumps along:
+
+```c
+for (p = l->first; p != NULL; p = p->next) {
+  printf("%d ", p->item);
+}
+```
+
+Compare it with an array: `i = 0` is `p = l->first`, `i < n` is `p != NULL`, `i++` is `p = p->next` and `v[i]` is `p->item`.
+
+`p++` is no use: it would go to the memory position next door, where there is no reason to find a node. And do not use `l->first` to traverse: moving it loses the beginning.
+
+</Explica>
+
+<Explica concepto="vaciar-una-lista">
+
+**Clearing** it means freeing all the nodes, because each had its own `malloc`. Here too there is an order: before freeing a node you have to **keep where it points**. After `free(p)` you can no longer look at `p->next`.
+
+```c
+p = l->first;
+l->first = p->next;
+free(p);
+```
+
+It is repeated while there are any left. At the end, `l->first` is `NULL`, and the list can be used again.
+
+</Explica>
+
+## Searching
+
+<Explica concepto="buscar-en-una-lista">
+
+It is the linear search of topic 12. Instead of a position, **a pointer to the node** is returned, and `NULL` means it is not there:
+
+```c
+tNode *find(const tList *l, int x) {
+  tNode *p = l->first;
+  while (p != NULL && p->item != x) {
+    p = p->next;
+  }
+  return p;
+}
+```
+
+The order of the condition matters again: first you check that there is a node and then you look inside.
+
+</Explica>
+
+## In the middle
+
+<Explica concepto="insertar-en-una-lista">
+
+To insert **in the middle** you have to change the pointer of the **previous** node. And in a list you cannot go backwards. The solution is to move along with two pointers: `p` and, one step behind, `prev`.
+
+This program puts each number in its place so that the list is always sorted:
+
+<Programa nombre="tema-15/en-orden" />
+
+<Memoria nombre="tema-15/en-orden" lenguaje="c" linea={27} vez={3} pie="The 5 is being added between 2 and 9. The new one already points to 9; the 2 still has to point to the new one." />
+
+Only two pointers change, whether there are 3 nodes or 10,000. No data move.
+
+There is a special case: if the new one goes **first**, there is no previous one. `prev` is `NULL` and what changes is `l->first`.
+
+</Explica>
+
+<Explica concepto="borrar-un-nodo">
+
+To **remove** one you make the previous one skip it, and then free it:
+
+<Programa nombre="tema-15/borrar" />
+
+The cases are the same as when inserting: there is a previous one or it is the first. And one more, that it is not there: then `p` is `NULL` and there is nothing to do.
+
+Notice that `free(p)` goes last. Its `next` is needed before.
+
+</Explica>
+
+When you write an operation on lists, draw the arrows and test it with these four: an empty list, a list of one node, at the beginning and at the end. Almost all mistakes are there.
+
+## Stacks and queues with nodes
+
+<Explica concepto="cola-enlazada">
+
+A **stack** is a list in which you add and remove at the front. It is already done.
+
+A **queue** adds at the back. Going through the whole list to reach the last one would be slow, so **another pointer** is kept:
+
+<Programa nombre="tema-15/cola" />
+
+<Memoria nombre="tema-15/cola" lenguaje="c" linea={48} vez={1} pie="You leave from the first and go in at the last." />
+
+With an empty queue, both are `NULL`. On taking out the only one left, you have to remember that the last one changes too.
+
+Compare this `main` with the one in topic 14: it uses the same operations. Inside everything is different, and the program that uses it does not care. That is what abstract types were for.
+
+</Explica>
+
+## Which one to choose
+
+<Explica concepto="lista-o-vector">
+
+| | Array | List |
+|---|---|---|
+| Reaching item `i` | Direct: `v[i]` | Jumping from the beginning |
+| Inserting or removing in the middle | Those behind have to move | Only the pointers change |
+| Size | Fixed, or it has to be enlarged | It grows one by one |
+| Memory | Only the data | One extra pointer per item |
+| Binary search | Yes, if it is sorted | No |
+
+Choose the array if you mostly read and jump from place to place. Choose the list if you mostly add and remove. If in doubt, the array: it is simpler and usually fast.
+
+</Explica>
+
+## Lists and recursion
+
+A list is a node followed by **another list**, a shorter one. Seen this way, the recursion of topic 13 fits by itself:
+
+```c
+int sum(const tNode *p) {
+  if (p == NULL) {
+    return 0;
+  }
+  return p->item + sum(p->next);
+}
+```
+
+The base case is the empty list.
+
+## Practice
+
+1. Write a function that counts the nodes of a list.
+2. Write a function that adds an item at the end, going through the list. Do not forget the empty list.
+3. In the drawing of the 5 between 2 and 9, what would happen if `prev->next` were changed first?
+4. Write a function that reverses a list. Hint: keep taking from the front of one and adding at the front of another, without reserving anything.
+5. Make a stack with nodes, with the same operations as the one in topic 14, and use it with the same `main`.
