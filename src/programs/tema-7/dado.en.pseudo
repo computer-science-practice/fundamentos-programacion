@@ -1,0 +1,24 @@
+const
+  FACES: integer = 6;
+end const
+
+algorithm dice
+  var
+    count: vector [FACES] of integer;
+    i, face: integer;
+  end var
+  for i := 1 to FACES do
+    count[i] := 0;
+  end for
+  face := readInteger();
+  while face ≠ 0 do
+    count[face] := count[face] + 1;
+    face := readInteger();
+  end while
+  for i := 1 to FACES do
+    writeInteger(i);
+    writeString(": ");
+    writeInteger(count[i]);
+    writeString("\n");
+  end for
+end algorithm

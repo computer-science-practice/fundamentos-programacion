@@ -1,0 +1,13 @@
+nombre: { es: "Vector como parámetro", en: "Array as a parameter" }
+tipo: regla
+definicion:
+  es: "En C, una función que recibe un vector trabaja con el original, no con una copia. No sabe cuántas posiciones tiene: hay que pasarle el tamaño."
+  en: "In C, a function that receives an array works with the original, not with a copy. It does not know how many positions it has: the size has to be passed."
+ejemplo:
+  es: "`void subir(int v[], int n)` se llama con `subir(precios, 4);`, sin corchetes."
+  en: "`void raise(int v[], int n)` is called with `raise(prices, 4);`, without brackets."
+alias: { es: ["const", "inout"], en: ["const", "inout"] }
+relacionados: [vector, paso-por-valor, parametros-y-argumentos]
+errores:
+  - es: "Escribir `subir(precios[4], 4)`: eso es una posición, y además no existe."
+    en: "Writing `raise(prices[4], 4)`: that is one position, and it does not even exist."

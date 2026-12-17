@@ -1,0 +1,13 @@
+nombre: { es: "Capacidad y ocupación", en: "Capacity and occupancy" }
+tipo: metodo
+definicion:
+  es: "Para guardar una cantidad variable de datos se reserva un vector con el máximo y se lleva en otra variable cuántas posiciones se usan."
+  en: "To store a variable amount of data, an array with the maximum size is reserved and another variable keeps how many positions are in use."
+ejemplo:
+  es: "Con `int v[MAX]; int n = 0;`, añadir es `v[n] = dato; n++;`, si `n < MAX`."
+  en: "With `int v[MAX]; int n = 0;`, adding is `v[n] = item; n++;`, if `n < MAX`."
+alias: { es: ["tamaño máximo"], en: ["maximum size"] }
+relacionados: [declarar-un-vector, desplazar-elementos]
+errores:
+  - es: "Recorrer hasta `MAX` en lugar de hasta `n`: las posiciones del final no tienen datos."
+    en: "Going up to `MAX` instead of up to `n`: the positions at the end have no data."

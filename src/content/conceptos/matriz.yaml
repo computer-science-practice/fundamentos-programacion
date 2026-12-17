@@ -1,0 +1,13 @@
+nombre: { es: "Matriz", en: "Matrix" }
+tipo: definicion
+definicion:
+  es: "Vector de dos dimensiones: valores del mismo tipo en filas y columnas. Cada uno se indica con dos índices, primero la fila."
+  en: "Two-dimensional array: values of the same type in rows and columns. Each one is given by two indices, the row first."
+ejemplo:
+  es: "En C, `int m[2][3];` y `m[1][0]`; en pseudocódigo, `m: vector [2, 3] of integer;` y `m[2, 1]`."
+  en: "In C, `int m[2][3];` and `m[1][0]`; in pseudocode, `m: vector [2, 3] of integer;` and `m[2, 1]`."
+alias: { es: ["dos dimensiones", "fila", "columna"], en: ["two-dimensional array", "row", "column"] }
+relacionados: [vector, recorrer-una-matriz]
+errores:
+  - es: "Escribir en C `m[1, 0]` en lugar de `m[1][0]`."
+    en: "Writing `m[1, 0]` in C instead of `m[1][0]`."

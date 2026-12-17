@@ -1,0 +1,13 @@
+nombre: { es: "Copiar y comparar vectores", en: "Copying and comparing arrays" }
+tipo: regla
+definicion:
+  es: "Un vector no se copia con una asignación ni se compara con un `==`. Se hace posición a posición, con un bucle."
+  en: "An array is not copied with an assignment or compared with `==`. It is done position by position, with a loop."
+ejemplo:
+  es: "`for (i = 0; i < n; i++) { w[i] = v[i]; }` copia `v` en `w`."
+  en: "`for (i = 0; i < n; i++) { w[i] = v[i]; }` copies `v` into `w`."
+alias: { es: ["copia de un vector"], en: ["array copy"] }
+relacionados: [vector, recorrer-un-vector, funcion-booleana]
+errores:
+  - es: "Escribir `w = v;`. En C no compila."
+    en: "Writing `w = v;`. In C it does not compile."

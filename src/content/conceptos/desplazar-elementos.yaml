@@ -1,0 +1,13 @@
+nombre: { es: "Desplazar elementos", en: "Shifting elements" }
+tipo: metodo
+definicion:
+  es: "Mover una posición los valores de un vector para quitar uno de en medio o hacer hueco a otro."
+  en: "Moving the values of an array by one position to remove one from the middle or make room for another."
+ejemplo:
+  es: "Para quitar el de `pos`: `for (i = pos; i < n - 1; i++) { v[i] = v[i + 1]; }`."
+  en: "To remove the one at `pos`: `for (i = pos; i < n - 1; i++) { v[i] = v[i + 1]; }`."
+alias: { es: ["insertar", "borrar"], en: ["insert", "delete"] }
+relacionados: [capacidad-y-ocupacion, recorrer-un-vector]
+errores:
+  - es: "Al hacer hueco, empezar por el principio: cada valor pisa al siguiente antes de moverlo. Se empieza por el final."
+    en: "When making room, starting at the beginning: each value overwrites the next before it is moved. You start at the end."

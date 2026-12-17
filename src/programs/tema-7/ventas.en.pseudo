@@ -1,0 +1,24 @@
+const
+  ROWS: integer = 2;
+  COLS: integer = 3;
+end const
+
+algorithm sales
+  var
+    m: vector [ROWS, COLS] of integer;
+    i, j, sum: integer;
+  end var
+  for i := 1 to ROWS do
+    for j := 1 to COLS do
+      m[i, j] := readInteger();
+    end for
+  end for
+  for i := 1 to ROWS do
+    sum := 0;
+    for j := 1 to COLS do
+      sum := sum + m[i, j];
+    end for
+    writeInteger(sum);
+    writeString("\n");
+  end for
+end algorithm

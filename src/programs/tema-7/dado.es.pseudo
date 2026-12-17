@@ -1,0 +1,24 @@
+const
+  CARAS: integer = 6;
+end const
+
+algorithm dado
+  var
+    cuenta: vector [CARAS] of integer;
+    i, cara: integer;
+  end var
+  for i := 1 to CARAS do
+    cuenta[i] := 0;
+  end for
+  cara := readInteger();
+  while cara ≠ 0 do
+    cuenta[cara] := cuenta[cara] + 1;
+    cara := readInteger();
+  end while
+  for i := 1 to CARAS do
+    writeInteger(i);
+    writeString(": ");
+    writeInteger(cuenta[i]);
+    writeString("\n");
+  end for
+end algorithm

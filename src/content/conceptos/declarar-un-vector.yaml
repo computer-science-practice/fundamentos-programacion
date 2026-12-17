@@ -1,0 +1,13 @@
+nombre: { es: "Declarar un vector", en: "Declaring an array" }
+tipo: regla
+definicion:
+  es: "Se dice el tipo, el nombre y cuántas posiciones tiene. El tamaño se fija al escribir el programa y no cambia."
+  en: "You give the type, the name and how many positions it has. The size is set when the program is written and does not change."
+ejemplo:
+  es: "En C, `int v[5];`, `int v[5] = {3, 8};` (el resto, a 0) o `int v[] = {3, 8, 1};`. En pseudocódigo, `v: vector [5] of integer;`."
+  en: "In C, `int v[5];`, `int v[5] = {3, 8};` (the rest, at 0) or `int v[] = {3, 8, 1};`. In pseudocode, `v: vector [5] of integer;`."
+alias: { es: ["inicializar un vector"], en: ["initialise an array"] }
+relacionados: [vector, constante, capacidad-y-ocupacion]
+errores:
+  - es: "Pensar que un vector sin valores iniciales empieza con ceros. Solo pasa si se pone al menos un valor entre llaves."
+    en: "Thinking that an array without initial values starts with zeros. It only does if at least one value is given in braces."

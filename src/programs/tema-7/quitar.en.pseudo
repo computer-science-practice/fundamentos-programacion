@@ -1,0 +1,35 @@
+const
+  MAX: integer = 8;
+end const
+
+{ Pre: pos goes from 1 to n. Post: v has the same values without the one at pos, in n - 1 positions. }
+action removeAt(inout v: vector of integer, n: integer, pos: integer)
+  var
+    i: integer;
+  end var
+  for i := pos to n - 1 do
+    v[i] := v[i + 1];
+  end for
+end action
+
+algorithm list
+  var
+    v: vector [MAX] of integer;
+    n, i, item, pos: integer;
+  end var
+  n := 0;
+  item := readInteger();
+  while item ≠ 0 and n < MAX do
+    n := n + 1;
+    v[n] := item;
+    item := readInteger();
+  end while
+  pos := readInteger();
+  removeAt(v, n, pos);
+  n := n - 1;
+  for i := 1 to n do
+    writeInteger(v[i]);
+    writeString(" ");
+  end for
+  writeString("\n");
+end algorithm

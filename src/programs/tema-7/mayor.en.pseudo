@@ -1,0 +1,24 @@
+function positionOfMax(v: vector of integer, n: integer): integer
+  var
+    i, pos: integer;
+  end var
+  pos := 1;
+  for i := 2 to n do
+    if v[i] > v[pos] then
+      pos := i;
+    end if
+  end for
+  return pos;
+end function
+
+algorithm bestJump
+  var
+    jumps: vector [4] of integer;
+    i: integer;
+  end var
+  for i := 1 to 4 do
+    jumps[i] := readInteger();
+  end for
+  writeInteger(jumps[positionOfMax(jumps, 4)]);
+  writeString("\n");
+end algorithm

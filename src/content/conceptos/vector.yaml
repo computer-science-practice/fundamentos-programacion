@@ -1,0 +1,13 @@
+nombre: { es: "Vector", en: "Array" }
+tipo: definicion
+definicion:
+  es: "Varios valores del mismo tipo guardados seguidos, con un solo nombre. Cada uno se distingue por su posición."
+  en: "Several values of the same type stored in a row, under a single name. Each one is told apart by its position."
+ejemplo:
+  es: "`int litros[5];` son cinco enteros, de `litros[0]` a `litros[4]`."
+  en: "`int litres[5];` is five integers, from `litres[0]` to `litres[4]`."
+alias: { es: ["array", "arreglo", "tabla"], en: ["vector", "array"] }
+relacionados: [indice, declarar-un-vector, recorrer-un-vector, matriz]
+errores:
+  - es: "Querer mezclar tipos: en un vector de enteros no cabe un texto."
+    en: "Trying to mix types: a text does not fit in an array of integers."

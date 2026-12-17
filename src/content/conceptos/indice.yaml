@@ -1,0 +1,13 @@
+nombre: { es: "Índice", en: "Index" }
+tipo: definicion
+definicion:
+  es: "Número que dice qué posición de un vector se quiere. Puede ser cualquier expresión entera. En C se empieza en 0; en nuestro pseudocódigo, en 1."
+  en: "Number that says which position of an array is wanted. It can be any integer expression. In C it starts at 0; in our pseudocode, at 1."
+ejemplo:
+  es: "En C, con `int v[4] = {7, 2, 9, 5};`, `v[0]` es 7, `v[3]` es 5 y, si `i` vale 1, `v[i + 1]` es 9."
+  en: "In C, with `int v[4] = {7, 2, 9, 5};`, `v[0]` is 7, `v[3]` is 5 and, if `i` is 1, `v[i + 1]` is 9."
+alias: { es: ["posición"], en: ["position"] }
+relacionados: [vector, fuera-de-rango]
+errores:
+  - es: "Confundir la posición con el valor: `v[i] + 1` suma 1 al valor; `v[i + 1]` es la posición siguiente."
+    en: "Confusing the position with the value: `v[i] + 1` adds 1 to the value; `v[i + 1]` is the next position."

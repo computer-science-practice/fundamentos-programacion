@@ -1,0 +1,13 @@
+nombre: { es: "Buscar el mayor", en: "Finding the maximum" }
+tipo: metodo
+definicion:
+  es: "Se supone que el mayor es el primero y se compara con los demás. Guardar la posición, y no el valor, sirve para más cosas."
+  en: "You assume that the largest is the first one and compare it with the rest. Keeping the position, not the value, is useful for more things."
+ejemplo:
+  es: "`pos = 0; for (i = 1; i < n; i++) { if (v[i] > v[pos]) { pos = i; } }`."
+  en: "`pos = 0; for (i = 1; i < n; i++) { if (v[i] > v[pos]) { pos = i; } }`."
+alias: { es: ["máximo", "mínimo"], en: ["maximum", "minimum"] }
+relacionados: [recorrer-un-vector, contador-y-acumulador]
+errores:
+  - es: "Empezar con un 0 como mayor: falla si todos son negativos."
+    en: "Starting with 0 as the largest: it fails if all of them are negative."

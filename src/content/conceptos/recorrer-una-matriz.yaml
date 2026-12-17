@@ -1,0 +1,13 @@
+nombre: { es: "Recorrer una matriz", en: "Traversing a matrix" }
+tipo: metodo
+definicion:
+  es: "Dos bucles anidados: el de fuera fija una fila y el de dentro pasa por sus columnas. Al revés, se recorre por columnas."
+  en: "Two nested loops: the outer one fixes a row and the inner one goes through its columns. The other way round, it goes by columns."
+ejemplo:
+  es: "Para sumar cada fila, el acumulador se pone a 0 entre los dos `for`."
+  en: "To add up each row, the accumulator is set to 0 between the two `for` loops."
+alias: { es: ["diagonal", "fila", "columna"], en: ["diagonal", "row", "column"] }
+relacionados: [matriz, bucles-anidados]
+errores:
+  - es: "Poner el acumulador a 0 antes de los dos bucles: cada fila arrastra la suma de las anteriores."
+    en: "Setting the accumulator to 0 before both loops: each row carries the sum of the previous ones."

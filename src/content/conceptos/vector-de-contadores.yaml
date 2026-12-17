@@ -1,0 +1,13 @@
+nombre: { es: "Vector de contadores", en: "Array of counters" }
+tipo: metodo
+definicion:
+  es: "Un vector en el que cada posición cuenta las veces que sale un dato. El propio dato, o una cuenta con él, es el índice."
+  en: "An array in which each position counts how many times some data appears. The data itself, or a calculation with it, is the index."
+ejemplo:
+  es: "`cuenta[cara - 1]++;` suma 1 al contador de esa cara del dado."
+  en: "`count[face - 1]++;` adds 1 to the counter of that face of the dice."
+alias: { es: ["frecuencias", "histograma"], en: ["frequencies", "histogram"] }
+relacionados: [indice, contador-y-acumulador]
+errores:
+  - es: "No poner los contadores a 0 antes de empezar."
+    en: "Not setting the counters to 0 before starting."

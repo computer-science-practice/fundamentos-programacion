@@ -1,0 +1,24 @@
+const
+  FILAS: integer = 2;
+  COLS: integer = 3;
+end const
+
+algorithm ventas
+  var
+    m: vector [FILAS, COLS] of integer;
+    i, j, suma: integer;
+  end var
+  for i := 1 to FILAS do
+    for j := 1 to COLS do
+      m[i, j] := readInteger();
+    end for
+  end for
+  for i := 1 to FILAS do
+    suma := 0;
+    for j := 1 to COLS do
+      suma := suma + m[i, j];
+    end for
+    writeInteger(suma);
+    writeString("\n");
+  end for
+end algorithm

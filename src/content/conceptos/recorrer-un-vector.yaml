@@ -1,0 +1,13 @@
+nombre: { es: "Recorrer un vector", en: "Traversing an array" }
+tipo: metodo
+definicion:
+  es: "Pasar por todas sus posiciones con un bucle, usando el contador como índice."
+  en: "Going through all its positions with a loop, using the counter as the index."
+ejemplo:
+  es: "En C, `for (i = 0; i < n; i++)`; en pseudocódigo, `for i := 1 to n do`."
+  en: "In C, `for (i = 0; i < n; i++)`; in pseudocode, `for i := 1 to n do`."
+alias: { es: ["recorrido"], en: ["traversal", "iterate"] }
+relacionados: [vector, bucle-for, fuera-de-rango]
+errores:
+  - es: "Escribir `i <= n` en C: la última posición es `n - 1`."
+    en: "Writing `i <= n` in C: the last position is `n - 1`."

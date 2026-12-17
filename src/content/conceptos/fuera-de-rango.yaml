@@ -1,0 +1,13 @@
+nombre: { es: "Índice fuera de rango", en: "Index out of range" }
+tipo: regla
+definicion:
+  es: "Usar una posición que el vector no tiene. C no lo comprueba: puede leer un valor cualquiera, estropear otra variable o interrumpir el programa."
+  en: "Using a position the array does not have. C does not check it: it may read any value, spoil another variable or stop the program."
+ejemplo:
+  es: "Con `int v[5];`, `v[5]` ya está fuera: las posiciones van de 0 a 4."
+  en: "With `int v[5];`, `v[5]` is already outside: the positions go from 0 to 4."
+alias: { es: ["desbordamiento", "límites"], en: ["out of bounds", "buffer overflow"] }
+relacionados: [indice, recorrer-un-vector, tipos-de-error]
+errores:
+  - es: "Creer que está bien porque una vez funcionó. Puede fallar en otro ordenador o con otros datos."
+    en: "Believing it is right because it once worked. It may fail on another computer or with other data."
