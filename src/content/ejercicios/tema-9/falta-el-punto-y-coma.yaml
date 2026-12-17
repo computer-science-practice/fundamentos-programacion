@@ -1,0 +1,24 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- definir-una-estructura
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba 12.
+  en: This program has a mistake. Find it and fix it so that it writes 12.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int a;\n  int b;\n} tCaja\n\nint main(void) {\n  tCaja\
+    \ c = {3, 4};\n  printf(\"%d\\n\", c.a * c.b);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int a;\n  int b;\n} tBox\n\nint main(void) {\n  tBox c\
+    \ = {3, 4};\n  printf(\"%d\\n\", c.a * c.b);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\ntypedef struct {\n  int a;\n  int b;\n} tCaja;\n\nint main(void) {\n  tCaja\
+    \ c = {3, 4};\n  printf(\"%d\\n\", c.a * c.b);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int a;\n  int b;\n} tBox;\n\nint main(void) {\n  tBox c\
+    \ = {3, 4};\n  printf(\"%d\\n\", c.a * c.b);\n  return 0;\n}\n"
+pistas:
+- es: Mira dónde acaba la descripción del tipo.
+  en: Look at where the description of the type ends.
+explicacion:
+  es: La descripción de un tipo termina en `;`, detrás del nombre.
+  en: The description of a type ends in `;`, after the name.

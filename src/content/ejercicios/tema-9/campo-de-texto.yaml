@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- campo
+enunciado:
+  es: '`c` es un coche y `marca`, un campo de texto. ¿Cómo se le da en C el valor "Ravo" después de declararlo?'
+  en: '`c` is a car and `make`, a string field. How do you give it the value "Ravo" in C after declaring
+    it?'
+opciones:
+- texto:
+    es: Con `c.marca = "Ravo";`
+    en: With `c.make = "Ravo";`
+  porque:
+    es: Un vector no se asigna.
+    en: An array is not assigned.
+- texto:
+    es: Con `marca.c = "Ravo";`
+    en: With `make.c = "Ravo";`
+  porque:
+    es: Primero va la variable.
+    en: The variable goes first.
+- texto:
+    es: Con `strcpy(c, "Ravo");`
+    en: With `strcpy(c, "Ravo");`
+  porque:
+    es: '`c` es el coche entero, no un texto.'
+    en: '`c` is the whole car, not a string.'
+- texto:
+    es: Con `strcpy(c.marca, "Ravo");`
+    en: With `strcpy(c.make, "Ravo");`
+  correcta: true
+  porque:
+    es: Es un vector de `char`, como cualquier texto.
+    en: It is an array of `char`, like any string.
+pistas:
+- es: Un campo se usa como una variable de su tipo.
+  en: A field is used like a variable of its type.
+explicacion:
+  es: El campo es un texto de C y sigue las reglas del tema 8.
+  en: The field is a C string and follows the rules of topic 8.

@@ -1,0 +1,25 @@
+tipo: salida
+dificultad: media
+conceptos:
+- filtrar-una-tabla
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <string.h>\n\ntypedef struct {\n  char marca[10];\n  int puertas;\n\
+    \  int km;\n} tCoche;\n\ntypedef struct {\n  tCoche v[10];\n  int n;\n} tTabla;\n\nint main(void)\
+    \ {\n  tTabla t = {{{\"Ravo\", 5, 10}, {\"Lince\", 3, 20}, {\"Ravo\", 3, 30}}, 3};\n  int i, n = 0;\n\
+    \  for (i = 0; i < t.n; i++) {\n    if (strcmp(t.v[i].marca, \"Ravo\") == 0) {\n      n = n + t.v[i].km;\n\
+    \    }\n  }\n  printf(\"%d %d\\n\", t.n, n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n\ntypedef struct {\n  char make[10];\n  int doors;\n \
+    \ int km;\n} tCar;\n\ntypedef struct {\n  tCar v[10];\n  int n;\n} tTable;\n\nint main(void) {\n \
+    \ tTable t = {{{\"Ravo\", 5, 10}, {\"Lynx\", 3, 20}, {\"Ravo\", 3, 30}}, 3};\n  int i, n = 0;\n  for\
+    \ (i = 0; i < t.n; i++) {\n    if (strcmp(t.v[i].make, \"Ravo\") == 0) {\n      n = n + t.v[i].km;\n\
+    \    }\n  }\n  printf(\"%d %d\\n\", t.n, n);\n  return 0;\n}\n"
+pistas:
+- es: '`strcmp` da 0 cuando son iguales.'
+  en: '`strcmp` gives 0 when they are equal.'
+explicacion:
+  es: Hay 3 coches. Los de marca Ravo suman 10 + 30.
+  en: There are 3 cars. The Ravo ones add up to 10 + 30.

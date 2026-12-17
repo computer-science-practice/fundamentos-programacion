@@ -1,0 +1,30 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- campo
+enunciado:
+  es: Completa el programa para que lea un punto y escriba la suma de sus coordenadas.
+  en: Complete the program so that it reads a point and writes the sum of its coordinates.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPunto;\n\nint main(void) {\n  tPunto\
+    \ p;\n  scanf(\"%d %d\", ____, &p.y);\n  printf(\"%d\\n\", ____ + p.y);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPoint;\n\nint main(void) {\n  tPoint\
+    \ p;\n  scanf(\"%d %d\", ____, &p.y);\n  printf(\"%d\\n\", ____ + p.y);\n  return 0;\n}\n"
+huecos:
+  es:
+  - '&p.x'
+  - p.x
+  en:
+  - '&p.x'
+  - p.x
+casos:
+- 3 4
+- -1 1
+- 10 0
+pistas:
+- es: Un campo entero se lee como cualquier entero.
+  en: An integer field is read like any integer.
+explicacion:
+  es: '`scanf` necesita el `&` delante de todo: `&p.x`. Para escribirlo, no.'
+  en: '`scanf` needs the `&` before it all: `&p.x`. To write it, it does not.'

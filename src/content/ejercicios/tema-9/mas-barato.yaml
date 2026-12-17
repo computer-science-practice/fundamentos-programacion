@@ -1,0 +1,41 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- vector-de-estructuras
+- buscar-el-mayor
+enunciado:
+  es: Escribe un programa en C que lea `n`, de 1 a 10, y después `n` productos, cada uno con su nombre,
+    de una palabra de hasta 14 letras, y su precio entero. Tiene que escribir el nombre del más barato;
+    si hay empate, el primero.
+  en: Write a C program that reads `n`, from 1 to 10, and then `n` products, each with its name, a single
+    word of up to 14 letters, and its whole price. It must write the name of the cheapest; if there is
+    a tie, the first one.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  char nombre[15];\n  int precio;\n} tProducto;\n\nint main(void)\
+    \ {\n  tProducto v[10];\n  int n;\n  scanf(\"%d\", &n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  char name[15];\n  int price;\n} tProduct;\n\nint main(void)\
+    \ {\n  tProduct v[10];\n  int n;\n  scanf(\"%d\", &n);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\ntypedef struct {\n  char nombre[15];\n  int precio;\n} tProducto;\n\nint main(void)\
+    \ {\n  tProducto v[10];\n  int n, i, p = 0;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++) {\n \
+    \   scanf(\"%14s %d\", v[i].nombre, &v[i].precio);\n  }\n  for (i = 1; i < n; i++) {\n    if (v[i].precio\
+    \ < v[p].precio) {\n      p = i;\n    }\n  }\n  printf(\"%s\\n\", v[p].nombre);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  char name[15];\n  int price;\n} tProduct;\n\nint main(void)\
+    \ {\n  tProduct v[10];\n  int n, i, p = 0;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++) {\n  \
+    \  scanf(\"%14s %d\", v[i].name, &v[i].price);\n  }\n  for (i = 1; i < n; i++) {\n    if (v[i].price\
+    \ < v[p].price) {\n      p = i;\n    }\n  }\n  printf(\"%s\\n\", v[p].name);\n  return 0;\n}\n"
+casos:
+- 3 queso 7 pan 1 vino 4
+- 1 sal 5
+- 4 a 3 b 2 c 2 d 9
+pistas:
+- es: El nombre se lee sin `&` y el precio, con `&`.
+  en: The name is read without `&` and the price, with `&`.
+- es: Guarda la posición del más barato, no su precio.
+  en: Keep the position of the cheapest, not its price.
+explicacion:
+  es: Se busca la posición con el menor precio y se escribe otro campo de esa casilla. Con `<`, en un
+    empate se queda el primero.
+  en: You look for the position with the lowest price and write another field of that box. With `<`, in
+    a tie the first one stays.

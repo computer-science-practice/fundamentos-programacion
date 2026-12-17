@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- estructuras-y-funciones
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPunto;\n\ntPunto mover(tPunto p, int\
+    \ d) {\n  p.x = p.x + d;\n  return p;\n}\n\nint main(void) {\n  tPunto a = {1, 1}, b;\n  b = mover(a,\
+    \ 5);\n  printf(\"%d %d\\n\", a.x, b.x);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPoint;\n\ntPoint move(tPoint p, int\
+    \ d) {\n  p.x = p.x + d;\n  return p;\n}\n\nint main(void) {\n  tPoint a = {1, 1}, b;\n  b = move(a,\
+    \ 5);\n  printf(\"%d %d\\n\", a.x, b.x);\n  return 0;\n}\n"
+pistas:
+- es: ¿Qué recibe la función?
+  en: What does the function receive?
+explicacion:
+  es: La función cambia su copia y la devuelve. `a` no cambia; el resultado va a `b`.
+  en: The function changes its copy and returns it. `a` does not change; the result goes into `b`.

@@ -1,0 +1,32 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- copiar-y-comparar-estructuras
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que diga si los dos puntos son iguales.
+  en: This program has a mistake. Find it and fix it so that it says whether the two points are equal.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPunto;\n\nint main(void) {\n  tPunto\
+    \ a, b;\n  scanf(\"%d %d %d %d\", &a.x, &a.y, &b.x, &b.y);\n  if (a == b) {\n    printf(\"si\\n\"\
+    );\n  } else {\n    printf(\"no\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPoint;\n\nint main(void) {\n  tPoint\
+    \ a, b;\n  scanf(\"%d %d %d %d\", &a.x, &a.y, &b.x, &b.y);\n  if (a == b) {\n    printf(\"yes\\n\"\
+    );\n  } else {\n    printf(\"no\\n\");\n  }\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPunto;\n\nint main(void) {\n  tPunto\
+    \ a, b;\n  scanf(\"%d %d %d %d\", &a.x, &a.y, &b.x, &b.y);\n  if (a.x == b.x && a.y == b.y) {\n  \
+    \  printf(\"si\\n\");\n  } else {\n    printf(\"no\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPoint;\n\nint main(void) {\n  tPoint\
+    \ a, b;\n  scanf(\"%d %d %d %d\", &a.x, &a.y, &b.x, &b.y);\n  if (a.x == b.x && a.y == b.y) {\n  \
+    \  printf(\"yes\\n\");\n  } else {\n    printf(\"no\\n\");\n  }\n  return 0;\n}\n"
+casos:
+- 1 2 1 2
+- 1 2 1 3
+- 5 5 4 5
+pistas:
+- es: C copia estructuras enteras, pero no las compara.
+  en: C copies whole structures, but does not compare them.
+explicacion:
+  es: 'Se comparan los campos: los dos tienen que coincidir.'
+  en: 'The fields are compared: both must match.'

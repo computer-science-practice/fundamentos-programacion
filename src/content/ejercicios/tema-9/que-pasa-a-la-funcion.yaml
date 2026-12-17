@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- estructuras-y-funciones
+enunciado:
+  es: En C, `tTabla` tiene dentro un vector. Se llama a `f(t)` y la función cambia `t.v[0]`. ¿Qué ve quien
+    la llama?
+  en: In C, `tTable` has an array inside. `f(t)` is called and the function changes `t.v[0]`. What does
+    the caller see?
+opciones:
+- texto:
+    es: El cambio, pero solo en esa casilla
+    en: The change, but only in that box
+  porque:
+    es: Ninguna casilla de fuera cambia.
+    en: No box outside changes.
+- texto:
+    es: 'Nada: la función tiene una copia'
+    en: 'Nothing: the function has a copy'
+  correcta: true
+  porque:
+    es: Se copia la estructura entera, con su vector.
+    en: The whole structure is copied, with its array.
+- texto:
+    es: El cambio, porque los vectores no se copian
+    en: The change, because arrays are not copied
+  porque:
+    es: Eso pasa con un vector suelto, no dentro de una estructura.
+    en: That happens with an array on its own, not inside a structure.
+- texto:
+    es: Un error al compilar
+    en: A compile error
+  porque:
+    es: Es correcto, aunque no sirva de mucho.
+    en: It is valid, even if not very useful.
+pistas:
+- es: '¿Qué se pasa: el vector o la estructura?'
+  en: 'What is passed: the array or the structure?'
+explicacion:
+  es: Para que el cambio salga, la función devuelve la tabla y se guarda.
+  en: For the change to come out, the function returns the table and it is stored.

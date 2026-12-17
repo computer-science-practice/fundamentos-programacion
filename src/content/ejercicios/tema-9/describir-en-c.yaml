@@ -1,0 +1,30 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- definir-una-estructura
+enunciado:
+  es: Completa el programa para que escriba el área del rectángulo.
+  en: Complete the program so that it writes the area of the rectangle.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n____ struct {\n  int ancho;\n  ____ alto;\n} ____\n\nint main(void) {\n  tCaja\
+    \ c = {6, 4};\n  printf(\"%d\\n\", c.ancho * c.alto);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n____ struct {\n  int width;\n  ____ height;\n} ____\n\nint main(void) {\n \
+    \ tBox c = {6, 4};\n  printf(\"%d\\n\", c.width * c.height);\n  return 0;\n}\n"
+huecos:
+  es:
+  - typedef
+  - int
+  - tCaja;
+  en:
+  - typedef
+  - int
+  - tBox;
+pistas:
+- es: El nombre del tipo va al final, y no va solo.
+  en: The name of the type goes at the end, and not on its own.
+explicacion:
+  es: La descripción empieza por `typedef struct`, cada campo lleva su tipo y acaba con el nombre y un
+    `;`.
+  en: The description starts with `typedef struct`, each field has its type and it ends with the name
+    and a `;`.

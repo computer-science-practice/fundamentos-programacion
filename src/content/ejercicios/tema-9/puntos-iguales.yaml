@@ -1,0 +1,37 @@
+tipo: completar
+dificultad: media
+conceptos:
+- copiar-y-comparar-estructuras
+enunciado:
+  es: Completa el programa para que escriba 1 si los dos puntos son el mismo y 0 si no.
+  en: Complete the program so that it writes 1 if both points are the same and 0 if not.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\ntypedef struct {\n  int x;\n  int y;\n} tPunto;\n\n\
+    bool iguales(____ a, ____ b) {\n  return ____;\n}\n\nint main(void) {\n  tPunto p, q;\n  scanf(\"\
+    %d %d\", &p.x, &p.y);\n  scanf(\"%d %d\", &q.x, &q.y);\n  printf(\"%d\\n\", iguales(p, q));\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\ntypedef struct {\n  int x;\n  int y;\n} tPoint;\n\n\
+    bool equal(____ a, ____ b) {\n  return ____;\n}\n\nint main(void) {\n  tPoint p, q;\n  scanf(\"%d\
+    \ %d\", &p.x, &p.y);\n  scanf(\"%d %d\", &q.x, &q.y);\n  printf(\"%d\\n\", equal(p, q));\n  return\
+    \ 0;\n}\n"
+huecos:
+  es:
+  - tPunto
+  - tPunto
+  - a.x == b.x && a.y == b.y
+  en:
+  - tPoint
+  - tPoint
+  - a.x == b.x && a.y == b.y
+casos:
+- 1 2 1 2
+- 1 2 2 1
+- 3 3 3 4
+- 4 3 3 3
+pistas:
+- es: Tienen que coincidir los dos campos.
+  en: Both fields must match.
+explicacion:
+  es: 'No se puede escribir `a == b`: se compara campo a campo y se une con "y".'
+  en: 'You cannot write `a == b`: you compare field by field and join with "and".'

@@ -1,0 +1,36 @@
+tipo: completar
+dificultad: media
+conceptos:
+- vector-de-estructuras
+enunciado:
+  es: Completa el programa para que escriba la media de los kilómetros, sin decimales.
+  en: Complete the program so that it writes the average of the kilometres, without decimals.
+lenguaje: pseudocodigo
+programa:
+  es: "type\n  tCoche = record\n    km: integer;\n    puertas: integer;\n  end record\nend type\n\nalgorithm\
+    \ prueba\n  var\n    v: ____ [3] of tCoche;\n    i, s: integer;\n  end var\n  v[1].km := readInteger();\n\
+    \  v[2].km := readInteger();\n  v[3].km := readInteger();\n  s := 0;\n  for i := 1 to 3 do\n    s\
+    \ := s + ____;\n  end for\n  writeInteger(____);\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "type\n  tCar = record\n    km: integer;\n    doors: integer;\n  end record\nend type\n\nalgorithm\
+    \ test\n  var\n    v: ____ [3] of tCar;\n    i, s: integer;\n  end var\n  v[1].km := readInteger();\n\
+    \  v[2].km := readInteger();\n  v[3].km := readInteger();\n  s := 0;\n  for i := 1 to 3 do\n    s\
+    \ := s + ____;\n  end for\n  writeInteger(____);\n  writeString(\"\\n\");\nend algorithm\n"
+huecos:
+  es:
+  - vector
+  - v[i].km
+  - s div 3
+  en:
+  - vector
+  - v[i].km
+  - s div 3
+casos:
+- 10 20 30
+- 7 7 7
+- 0 0 4
+pistas:
+- es: Primero la casilla y después el campo.
+  en: First the box and then the field.
+explicacion:
+  es: '`v[i].km` son los kilómetros del coche `i`. Para que el resultado sea entero se usa `div`.'
+  en: '`v[i].km` is the kilometres of car `i`. To get an integer result you use `div`.'

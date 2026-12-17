@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- estructuras-anidadas
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPunto;\n\ntypedef struct {\n  tPunto\
+    \ a;\n  tPunto b;\n} tLinea;\n\nint main(void) {\n  tLinea r = {{0, 1}, {4, 7}};\n  r.a.y = 3;\n \
+    \ printf(\"%d %d\\n\", r.b.x - r.a.x, r.b.y - r.a.y);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPoint;\n\ntypedef struct {\n  tPoint\
+    \ a;\n  tPoint b;\n} tLine;\n\nint main(void) {\n  tLine r = {{0, 1}, {4, 7}};\n  r.a.y = 3;\n  printf(\"\
+    %d %d\\n\", r.b.x - r.a.x, r.b.y - r.a.y);\n  return 0;\n}\n"
+pistas:
+- es: Lee los puntos de fuera hacia dentro.
+  en: Read the dots from the outside in.
+explicacion:
+  es: '`r.a` es {0, 3} y `r.b`, {4, 7}: 4 − 0 y 7 − 3.'
+  en: '`r.a` is {0, 3} and `r.b`, {4, 7}: 4 − 0 and 7 − 3.'

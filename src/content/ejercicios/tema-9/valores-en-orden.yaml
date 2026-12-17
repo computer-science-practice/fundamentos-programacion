@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- definir-una-estructura
+- campo
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  char marca[10];\n  int puertas;\n  int km;\n} tCoche;\n\
+    \nint main(void) {\n  tCoche c = {\"Ravo\", 5, 12000};\n  printf(\"%d %s\\n\", c.puertas, c.marca);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  char make[10];\n  int doors;\n  int km;\n} tCar;\n\nint\
+    \ main(void) {\n  tCar c = {\"Ravo\", 5, 12000};\n  printf(\"%d %s\\n\", c.doors, c.make);\n  return\
+    \ 0;\n}\n"
+pistas:
+- es: Los valores van en el orden de los campos.
+  en: The values follow the order of the fields.
+explicacion:
+  es: El primer valor es la marca, el segundo las puertas y el tercero los kilómetros.
+  en: The first value is the make, the second the doors and the third the kilometres.

@@ -1,0 +1,27 @@
+tipo: salida
+dificultad: media
+conceptos:
+- buscar-en-una-tabla
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "type\n  tPunto = record\n    x: integer;\n    y: integer;\n  end record\nend type\n\nfunction buscar(v:\
+    \ vector [3] of tPunto, x: integer): integer\n  var\n    i: integer;\n  end var\n  for i := 1 to 3\
+    \ do\n    if v[i].x = x then\n      return i;\n    end if\n  end for\n  return 0;\nend function\n\n\
+    algorithm prueba\n  var\n    v: vector [3] of tPunto;\n  end var\n  v[1].x := 4;\n  v[1].y := 1;\n\
+    \  v[2].x := 7;\n  v[2].y := 2;\n  v[3].x := 7;\n  v[3].y := 3;\n  writeInteger(buscar(v, 7));\n \
+    \ writeInteger(buscar(v, 1));\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "type\n  tPoint = record\n    x: integer;\n    y: integer;\n  end record\nend type\n\nfunction find(v:\
+    \ vector [3] of tPoint, x: integer): integer\n  var\n    i: integer;\n  end var\n  for i := 1 to 3\
+    \ do\n    if v[i].x = x then\n      return i;\n    end if\n  end for\n  return 0;\nend function\n\n\
+    algorithm test\n  var\n    v: vector [3] of tPoint;\n  end var\n  v[1].x := 4;\n  v[1].y := 1;\n \
+    \ v[2].x := 7;\n  v[2].y := 2;\n  v[3].x := 7;\n  v[3].y := 3;\n  writeInteger(find(v, 7));\n  writeInteger(find(v,\
+    \ 1));\n  writeString(\"\\n\");\nend algorithm\n"
+pistas:
+- es: ¿Por qué campo busca?
+  en: Which field does it search by?
+explicacion:
+  es: Busca por `x`. El primer 7 está en la posición 2. El 1 no está en ninguna `x`, y devuelve 0.
+  en: It searches by `x`. The first 7 is at position 2. The 1 is not in any `x`, so it returns 0.

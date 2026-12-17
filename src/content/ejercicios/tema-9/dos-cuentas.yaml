@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- filtrar-una-tabla
+enunciado:
+  es: Al copiar en `r` los datos de `t` que cumplen algo, ¿por qué hacen falta dos índices?
+  en: When copying into `r` the items of `t` that meet a condition, why are two indices needed?
+opciones:
+- texto:
+    es: Porque una tabla no se recorre con un `for`
+    en: Because a table is not traversed with a `for`
+  porque:
+    es: Sí se recorre así.
+    en: It is.
+- texto:
+    es: Porque `r` se llena desde el final
+    en: Because `r` is filled from the end
+  porque:
+    es: Se llena desde el principio.
+    en: It is filled from the beginning.
+- texto:
+    es: Porque no avanzan a la vez
+    en: Because they do not advance together
+  correcta: true
+  porque:
+    es: El de `r` solo avanza al guardar.
+    en: The one for `r` only advances on storing.
+- texto:
+    es: Porque son de tipos distintos
+    en: Because they are of different types
+  porque:
+    es: Los dos son enteros.
+    en: Both are integers.
+pistas:
+- es: Si el primer dato no pasa el filtro, ¿dónde va el segundo?
+  en: If the first item does not pass the filter, where does the second one go?
+explicacion:
+  es: Con un solo índice quedarían huecos sin valor en `r`.
+  en: With a single index, boxes without a value would be left in `r`.

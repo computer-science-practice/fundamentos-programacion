@@ -1,0 +1,24 @@
+tipo: salida
+dificultad: media
+conceptos:
+- vector-de-estructuras
+- buscar-el-mayor
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  char marca[10];\n  int puertas;\n  int km;\n} tCoche;\n\
+    \nint main(void) {\n  tCoche v[3] = {{\"Ravo\", 5, 900}, {\"Lince\", 3, 400}, {\"Nimbo\", 4, 700}};\n\
+    \  int i, p = 0;\n  for (i = 1; i < 3; i++) {\n    if (v[i].km < v[p].km) {\n      p = i;\n    }\n\
+    \  }\n  printf(\"%s\\n\", v[p].marca);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  char make[10];\n  int doors;\n  int km;\n} tCar;\n\nint\
+    \ main(void) {\n  tCar v[3] = {{\"Ravo\", 5, 900}, {\"Lynx\", 3, 400}, {\"Cloud\", 4, 700}};\n  int\
+    \ i, p = 0;\n  for (i = 1; i < 3; i++) {\n    if (v[i].km < v[p].km) {\n      p = i;\n    }\n  }\n\
+    \  printf(\"%s\\n\", v[p].make);\n  return 0;\n}\n"
+pistas:
+- es: Mira el sentido de la comparación.
+  en: Look at the direction of the comparison.
+explicacion:
+  es: 'Se queda con el que tiene **menos** kilómetros, y escribe otro campo: la marca.'
+  en: 'It keeps the one with the **fewest** kilometres, and writes another field: the make.'

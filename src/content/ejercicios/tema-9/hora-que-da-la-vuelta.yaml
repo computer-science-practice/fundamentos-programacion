@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- estructuras-y-funciones
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int h;\n  int m;\n} tHora;\n\ntHora sumar(tHora t, int\
+    \ min) {\n  int total = t.h * 60 + t.m + min;\n  t.h = total / 60 % 24;\n  t.m = total % 60;\n  return\
+    \ t;\n}\n\nint main(void) {\n  tHora a = {23, 50};\n  a = sumar(a, 20);\n  printf(\"%d:%d\\n\", a.h,\
+    \ a.m);\n  a = sumar(a, 60);\n  printf(\"%d:%d\\n\", a.h, a.m);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int h;\n  int m;\n} tTime;\n\ntTime add(tTime t, int min)\
+    \ {\n  int total = t.h * 60 + t.m + min;\n  t.h = total / 60 % 24;\n  t.m = total % 60;\n  return\
+    \ t;\n}\n\nint main(void) {\n  tTime a = {23, 50};\n  a = add(a, 20);\n  printf(\"%d:%d\\n\", a.h,\
+    \ a.m);\n  a = add(a, 60);\n  printf(\"%d:%d\\n\", a.h, a.m);\n  return 0;\n}\n"
+pistas:
+- es: 'Pasa la hora a minutos: 23 · 60 + 50.'
+  en: 'Turn the time into minutes: 23 · 60 + 50.'
+explicacion:
+  es: '1430 + 20 = 1450 minutos, que son 24 h y 10 min: las 0:10. Una hora más, la 1:10.'
+  en: '1430 + 20 = 1450 minutes, which is 24 h and 10 min: 0:10. One more hour, 1:10.'

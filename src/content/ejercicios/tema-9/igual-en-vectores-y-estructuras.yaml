@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- copiar-y-comparar-estructuras
+enunciado:
+  es: ¿Para cuál de estas cosas sirve `b = a;` en C?
+  en: Which of these does `b = a;` work for in C?
+opciones:
+- texto:
+    es: Para dos matrices
+    en: For two matrices
+  porque:
+    es: También son vectores.
+    en: They are arrays too.
+- texto:
+    es: Para dos estructuras del mismo tipo
+    en: For two structures of the same type
+  correcta: true
+  porque:
+    es: Se copian todos los campos.
+    en: All the fields are copied.
+- texto:
+    es: Para dos vectores del mismo tamaño
+    en: For two arrays of the same size
+  porque:
+    es: Hay que copiarlos con un bucle.
+    en: They have to be copied with a loop.
+- texto:
+    es: Para dos textos
+    en: For two strings
+  porque:
+    es: Se copian con `strcpy`.
+    en: They are copied with `strcpy`.
+pistas:
+- es: ¿Cuál no es un vector?
+  en: Which one is not an array?
+explicacion:
+  es: 'Un truco: un vector dentro de una estructura sí se copia, con ella.'
+  en: 'A trick: an array inside a structure does get copied, along with it.'

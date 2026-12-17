@@ -1,0 +1,28 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- estructuras-y-funciones
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que añada los puntos y escriba 150.
+  en: This program has a mistake. Find it and fix it so that it adds the points and writes 150.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int puntos;\n} tJugada;\n\ntJugada ganar(tJugada j, int\
+    \ n) {\n  j.puntos = j.puntos + n;\n  return j;\n}\n\nint main(void) {\n  tJugada j = {100};\n  ganar(j,\
+    \ 50);\n  printf(\"%d\\n\", j.puntos);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int points;\n} tMove;\n\ntMove win(tMove j, int n) {\n\
+    \  j.points = j.points + n;\n  return j;\n}\n\nint main(void) {\n  tMove j = {100};\n  win(j, 50);\n\
+    \  printf(\"%d\\n\", j.points);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\ntypedef struct {\n  int puntos;\n} tJugada;\n\ntJugada ganar(tJugada j, int\
+    \ n) {\n  j.puntos = j.puntos + n;\n  return j;\n}\n\nint main(void) {\n  tJugada j = {100};\n  j\
+    \ = ganar(j, 50);\n  printf(\"%d\\n\", j.puntos);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int points;\n} tMove;\n\ntMove win(tMove j, int n) {\n\
+    \  j.points = j.points + n;\n  return j;\n}\n\nint main(void) {\n  tMove j = {100};\n  j = win(j,\
+    \ 50);\n  printf(\"%d\\n\", j.points);\n  return 0;\n}\n"
+pistas:
+- es: ¿Quién guarda lo que devuelve la función?
+  en: Who stores what the function returns?
+explicacion:
+  es: 'La función cambia una copia. Hay que guardar el resultado: `j = ganar(j, 50);`.'
+  en: 'The function changes a copy. The result must be stored: `j = win(j, 50);`.'

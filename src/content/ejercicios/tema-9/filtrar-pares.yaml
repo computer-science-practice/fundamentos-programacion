@@ -1,0 +1,34 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- filtrar-una-tabla
+enunciado:
+  es: Completa el programa para que copie en `r` los pares de `t`, sin huecos, y los escriba.
+  en: Complete the program so that it copies into `r` the even numbers of `t`, with no gaps, and writes
+    them.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int v[10];\n  int n;\n} tLista;\n\nint main(void) {\n \
+    \ tLista t = {{3, 4, 10, 7, 6}, 5}, r;\n  int i;\n  r.n = 0;\n  for (i = 0; i < t.n; i++) {\n    if\
+    \ (t.v[i] % 2 == 0) {\n      r.v[____] = t.v[i];\n      ____;\n    }\n  }\n  for (i = 0; i < ____;\
+    \ i++) {\n    printf(\"%d\\n\", r.v[i]);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int v[10];\n  int n;\n} tList;\n\nint main(void) {\n  tList\
+    \ t = {{3, 4, 10, 7, 6}, 5}, r;\n  int i;\n  r.n = 0;\n  for (i = 0; i < t.n; i++) {\n    if (t.v[i]\
+    \ % 2 == 0) {\n      r.v[____] = t.v[i];\n      ____;\n    }\n  }\n  for (i = 0; i < ____; i++) {\n\
+    \    printf(\"%d\\n\", r.v[i]);\n  }\n  return 0;\n}\n"
+huecos:
+  es:
+  - r.n
+  - r.n++
+  - r.n
+  en:
+  - r.n
+  - r.n++
+  - r.n
+pistas:
+- es: La segunda tabla tiene su propia cuenta.
+  en: The second table has its own count.
+explicacion:
+  es: '`i` avanza siempre y `r.n` solo al guardar. Con `r.v[i]` quedarían casillas sin valor.'
+  en: '`i` always advances and `r.n` only on storing. With `r.v[i]` some boxes would be left without a
+    value.'

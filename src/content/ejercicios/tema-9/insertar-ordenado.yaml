@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- insertar-en-una-tabla
+- desplazar-elementos
+enunciado:
+  es: Una tabla está ordenada por precio y hay que añadir un producto sin desordenarla. ¿Qué pasos son
+    correctos?
+  en: A table is sorted by price and a product has to be added without breaking the order. Which steps
+    are right?
+opciones:
+- texto:
+    es: Ver si cabe, buscar su sitio, hacer hueco, guardarlo y sumar 1
+    en: Check it fits, find its place, make room, store it and add 1
+  correcta: true
+  porque:
+    es: El hueco se hace desde el final.
+    en: Room is made from the end.
+- texto:
+    es: Sumar 1, buscar su sitio y guardarlo
+    en: Add 1, find its place and store it
+  porque:
+    es: 'Falta hacer hueco: se pierde uno.'
+    en: 'Making room is missing: one is lost.'
+- texto:
+    es: Guardarlo al final, sumar 1 y buscar su sitio
+    en: Store it at the end, add 1 and find its place
+  porque:
+    es: Saber el sitio no lo mueve hasta él.
+    en: Knowing the place does not move it there.
+- texto:
+    es: Buscar su sitio, guardarlo, hacer hueco y sumar 1
+    en: Find its place, store it, make room and add 1
+  porque:
+    es: Al guardarlo antes se pisa otro producto.
+    en: Storing it first overwrites another product.
+pistas:
+- es: ¿Qué hay en la casilla donde tiene que ir?
+  en: What is in the box where it has to go?
+explicacion:
+  es: Primero se apartan los que van detrás y solo entonces se escribe.
+  en: First those behind are moved aside, and only then is it written.

@@ -1,0 +1,43 @@
+tipo: escribir
+dificultad: media
+conceptos:
+- estructuras-y-funciones
+enunciado:
+  es: Escribe en C la función `antes`, que dice si la hora `a` va antes que la hora `b`, en el mismo día.
+    Si son iguales, la respuesta es no. `main` ya está hecho.
+  en: Write in C the function `before`, which says whether time `a` goes before time `b`, on the same
+    day. If they are equal, the answer is no. `main` is already done.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\ntypedef struct {\n  int h;\n  int m;\n} tHora;\n\n\
+    bool antes(tHora a, tHora b) {\n  /* escribe aqui */\n}\n\nint main(void) {\n  tHora x, y;\n  scanf(\"\
+    %d %d\", &x.h, &x.m);\n  scanf(\"%d %d\", &y.h, &y.m);\n  printf(\"%d\\n\", antes(x, y));\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\ntypedef struct {\n  int h;\n  int m;\n} tTime;\n\n\
+    bool before(tTime a, tTime b) {\n  /* write here */\n}\n\nint main(void) {\n  tTime x, y;\n  scanf(\"\
+    %d %d\", &x.h, &x.m);\n  scanf(\"%d %d\", &y.h, &y.m);\n  printf(\"%d\\n\", before(x, y));\n  return\
+    \ 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\ntypedef struct {\n  int h;\n  int m;\n} tHora;\n\n\
+    bool antes(tHora a, tHora b) {\n  return a.h * 60 + a.m < b.h * 60 + b.m;\n}\n\nint main(void) {\n\
+    \  tHora x, y;\n  scanf(\"%d %d\", &x.h, &x.m);\n  scanf(\"%d %d\", &y.h, &y.m);\n  printf(\"%d\\\
+    n\", antes(x, y));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\ntypedef struct {\n  int h;\n  int m;\n} tTime;\n\n\
+    bool before(tTime a, tTime b) {\n  return a.h * 60 + a.m < b.h * 60 + b.m;\n}\n\nint main(void) {\n\
+    \  tTime x, y;\n  scanf(\"%d %d\", &x.h, &x.m);\n  scanf(\"%d %d\", &y.h, &y.m);\n  printf(\"%d\\\
+    n\", before(x, y));\n  return 0;\n}\n"
+casos:
+- 9 50 10 5
+- 10 5 9 50
+- 8 30 8 30
+- 8 29 8 30
+- 8 30 8 29
+pistas:
+- es: Las 9:50 van antes que las 10:05, aunque 50 sea mayor que 5.
+  en: 9:50 goes before 10:05, even though 50 is greater than 5.
+- es: Puedes pasar las dos a minutos.
+  en: You can turn both into minutes.
+explicacion:
+  es: En minutos, basta una comparación. También vale mirar primero las horas y, si son iguales, los minutos.
+  en: In minutes, one comparison is enough. You can also look at the hours first and, if they are equal,
+    at the minutes.

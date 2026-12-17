@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- buscar-en-una-tabla
+enunciado:
+  es: ¿Por qué suele devolver una búsqueda la posición, y no el dato encontrado?
+  en: Why does a search usually return the position, and not the item found?
+opciones:
+- texto:
+    es: Porque una función no puede devolver una estructura
+    en: Because a function cannot return a structure
+  porque:
+    es: Sí puede.
+    en: It can.
+- texto:
+    es: Porque la posición ocupa más
+    en: Because the position takes up more
+  porque:
+    es: Es un solo entero.
+    en: It is a single integer.
+- texto:
+    es: Porque el dato podría estar repetido
+    en: Because the item could be repeated
+  porque:
+    es: La posición tampoco lo evita.
+    en: The position does not avoid that either.
+- texto:
+    es: Porque así también puede decir que no está
+    en: Because that way it can also say it is not there
+  correcta: true
+  porque:
+    es: Con −1, que no es ninguna posición.
+    en: With −1, which is not a position.
+pistas:
+- es: ¿Qué devolvería si no hay nada que devolver?
+  en: What would it return if there is nothing to return?
+explicacion:
+  es: Y con la posición se puede leer, cambiar o quitar el dato.
+  en: And with the position you can read, change or remove the item.

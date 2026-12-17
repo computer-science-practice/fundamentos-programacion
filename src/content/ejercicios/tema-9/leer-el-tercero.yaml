@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vector-de-estructuras
+enunciado:
+  es: '`v` es un vector de productos. ¿Cómo se escribe en C el precio del tercero?'
+  en: '`v` is an array of products. How do you write the price of the third one in C?'
+opciones:
+- texto:
+    es: Como `v.precio[2]`
+    en: As `v.price[2]`
+  porque:
+    es: 'El vector no tiene campos: los tienen sus casillas.'
+    en: 'The array has no fields: its boxes do.'
+- texto:
+    es: Como `v[3].precio`
+    en: As `v[3].price`
+  porque:
+    es: Esa es la cuarta.
+    en: That is the fourth one.
+- texto:
+    es: Como `v[2].precio`
+    en: As `v[2].price`
+  correcta: true
+  porque:
+    es: Casilla 2 y, dentro, su precio.
+    en: Box 2 and, inside it, its price.
+- texto:
+    es: Como `precio.v[2]`
+    en: As `price.v[2]`
+  porque:
+    es: Se escribe de fuera hacia dentro.
+    en: It is written from the outside in.
+pistas:
+- es: ¿Qué se elige primero?
+  en: What do you choose first?
+explicacion:
+  es: Primero la casilla y después el campo.
+  en: First the box and then the field.

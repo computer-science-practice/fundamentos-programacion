@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- insertar-en-una-tabla
+enunciado:
+  es: Una tabla de C tiene `v[MAX]` y `n`. ¿Cuándo está llena?
+  en: A C table has `v[MAX]` and `n`. When is it full?
+opciones:
+- texto:
+    es: Cuando `t.v[MAX]` tiene un valor
+    en: When `t.v[MAX]` has a value
+  porque:
+    es: Esa casilla no existe.
+    en: That box does not exist.
+- texto:
+    es: Cuando `t.n == 0`
+    en: When `t.n == 0`
+  porque:
+    es: Así está vacía.
+    en: That is when it is empty.
+- texto:
+    es: Cuando `t.n == MAX`
+    en: When `t.n == MAX`
+  correcta: true
+  porque:
+    es: Todas las casillas, de 0 a `MAX - 1`, tienen dato.
+    en: All the boxes, from 0 to `MAX - 1`, hold an item.
+- texto:
+    es: Cuando `t.n == MAX - 1`
+    en: When `t.n == MAX - 1`
+  porque:
+    es: Todavía cabe uno.
+    en: There is still room for one.
+pistas:
+- es: '`n` cuenta los datos que hay.'
+  en: '`n` counts the items there are.'
+explicacion:
+  es: Antes de añadir se mira `t.n < MAX`.
+  en: Before adding, you check `t.n < MAX`.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estructuras-anidadas
+- vector-de-estructuras
+enunciado:
+  es: Una `tEmpresa e` tiene un vector `personal` de `tPersona`, y cada persona una `fecha` con `dia`,
+    `mes` y `anio`. ¿Cómo se llega en C al mes de la primera persona?
+  en: A `tCompany e` has an array `staff` of `tPerson`, and each person a `date` with `day`, `month` and
+    `year`. How do you reach the month of the first person in C?
+opciones:
+- texto:
+    es: Con `e.personal[0].fecha.mes`
+    en: With `e.staff[0].date.month`
+  correcta: true
+  porque:
+    es: Empresa, casilla, fecha y mes.
+    en: Company, box, date and month.
+- texto:
+    es: Con `mes.fecha.personal[0].e`
+    en: With `month.date.staff[0].e`
+  porque:
+    es: Está al revés.
+    en: It is backwards.
+- texto:
+    es: Con `e[0].personal.fecha.mes`
+    en: With `e[0].staff.date.month`
+  porque:
+    es: El vector es `personal`, no `e`.
+    en: The array is `staff`, not `e`.
+- texto:
+    es: Con `e.personal.fecha[0].mes`
+    en: With `e.staff.date[0].month`
+  porque:
+    es: El índice va pegado al vector.
+    en: The index goes right after the array.
+pistas:
+- es: Ve abriendo cajas desde la de fuera.
+  en: Open the boxes starting with the outer one.
+explicacion:
+  es: Cada punto entra en una estructura y cada corchete, en un vector.
+  en: Each dot goes into a structure and each bracket, into an array.

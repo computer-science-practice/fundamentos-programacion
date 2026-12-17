@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- copiar-y-comparar-estructuras
+enunciado:
+  es: ¿Por qué hay que escribir una función para saber si dos estructuras de C son iguales?
+  en: Why do you have to write a function to find out whether two C structures are equal?
+opciones:
+- texto:
+    es: Porque dos estructuras nunca pueden ser iguales
+    en: Because two structures can never be equal
+  porque:
+    es: Pueden tener los mismos valores.
+    en: They can hold the same values.
+- texto:
+    es: Porque los campos no tienen orden
+    en: Because the fields have no order
+  porque:
+    es: Lo tienen, y no importa aquí.
+    en: They do, and it does not matter here.
+- texto:
+    es: Porque `==` no sirve con estructuras
+    en: Because `==` does not work with structures
+  correcta: true
+  porque:
+    es: Se decide qué campos cuentan y cómo se comparan.
+    en: You decide which fields count and how they are compared.
+- texto:
+    es: Porque `==` solo mira el primer campo
+    en: Because `==` only looks at the first field
+  porque:
+    es: Ni siquiera compila.
+    en: It does not even compile.
+pistas:
+- es: ¿Se comparan igual un entero y un texto?
+  en: Are an integer and a string compared in the same way?
+explicacion:
+  es: Un campo de texto, por ejemplo, necesita `strcmp`.
+  en: A string field, for example, needs `strcmp`.

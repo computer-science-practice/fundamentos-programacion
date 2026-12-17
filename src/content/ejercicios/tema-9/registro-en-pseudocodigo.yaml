@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- estructura
+- campo
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "type\n  tPunto = record\n    x: integer;\n    y: integer;\n  end record\nend type\n\nalgorithm\
+    \ prueba\n  var\n    p: tPunto;\n  end var\n  p.x := 5;\n  p.y := 2;\n  p.x := p.x * p.y;\n  writeInteger(p.x\
+    \ - p.y);\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "type\n  tPoint = record\n    x: integer;\n    y: integer;\n  end record\nend type\n\nalgorithm\
+    \ test\n  var\n    p: tPoint;\n  end var\n  p.x := 5;\n  p.y := 2;\n  p.x := p.x * p.y;\n  writeInteger(p.x\
+    \ - p.y);\n  writeString(\"\\n\");\nend algorithm\n"
+pistas:
+- es: Sigue los dos campos por separado.
+  en: Follow the two fields separately.
+explicacion:
+  es: '`p.x` pasa a 10 y `p.y` sigue en 2: 8.'
+  en: '`p.x` becomes 10 and `p.y` is still 2: 8.'

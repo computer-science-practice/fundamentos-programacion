@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- filtrar-una-tabla
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int v[10];\n  int n;\n} tLista;\n\nint main(void) {\n \
+    \ tLista a = {{5, 12, 8, 20, 3}, 5}, r;\n  int i;\n  r.n = 0;\n  for (i = 0; i < a.n; i++) {\n   \
+    \ if (a.v[i] < 10) {\n      r.v[r.n] = a.v[i] + i;\n      r.n++;\n    }\n  }\n  for (i = 0; i < r.n;\
+    \ i++) {\n    printf(\"%d \", r.v[i]);\n  }\n  printf(\"= %d\\n\", r.n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int v[10];\n  int n;\n} tList;\n\nint main(void) {\n  tList\
+    \ a = {{5, 12, 8, 20, 3}, 5}, r;\n  int i;\n  r.n = 0;\n  for (i = 0; i < a.n; i++) {\n    if (a.v[i]\
+    \ < 10) {\n      r.v[r.n] = a.v[i] + i;\n      r.n++;\n    }\n  }\n  for (i = 0; i < r.n; i++) {\n\
+    \    printf(\"%d \", r.v[i]);\n  }\n  printf(\"= %d\\n\", r.n);\n  return 0;\n}\n"
+pistas:
+- es: '`i` es la posición en la tabla original.'
+  en: '`i` is the position in the original table.'
+explicacion:
+  es: 'Pasan 5, 8 y 3, que están en 0, 2 y 4: se guardan 5, 10 y 7, sin huecos.'
+  en: '5, 8 and 3 pass, at 0, 2 and 4: 5, 10 and 7 are stored, with no gaps.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- definir-una-estructura
+enunciado:
+  es: Después de `typedef struct { int x; int y; } tPunto;`, ¿cuántas variables hay?
+  en: After `typedef struct { int x; int y; } tPoint;`, how many variables are there?
+opciones:
+- texto:
+    es: Dos, `x` e `y`
+    en: Two, `x` and `y`
+  porque:
+    es: Son campos, y existen en cada variable de este tipo.
+    en: They are fields, and exist in each variable of this type.
+- texto:
+    es: Tres, contando los campos
+    en: Three, counting the fields
+  porque:
+    es: Todavía no se ha creado nada.
+    en: Nothing has been created yet.
+- texto:
+    es: Una, que se llama `tPunto`
+    en: One, called `tPoint`
+  porque:
+    es: Ese es el nombre del tipo.
+    en: That is the name of the type.
+- texto:
+    es: Ninguna
+    en: None
+  correcta: true
+  porque:
+    es: Solo se ha descrito el tipo.
+    en: Only the type has been described.
+pistas:
+- es: ¿Guarda algo un molde?
+  en: Does a mould hold anything?
+explicacion:
+  es: La variable se crea con `tPunto p;`.
+  en: The variable is created with `tPoint p;`.

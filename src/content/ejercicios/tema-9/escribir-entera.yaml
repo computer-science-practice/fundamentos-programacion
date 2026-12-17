@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- campo
+enunciado:
+  es: ¿Cómo se escribe en C una estructura entera con `printf`?
+  en: How do you write a whole structure with `printf` in C?
+opciones:
+- texto:
+    es: Con un formato especial para estructuras
+    en: With a special format for structures
+  porque:
+    es: No existe.
+    en: There is none.
+- texto:
+    es: Con `%s`, porque tiene nombre
+    en: With `%s`, because it has a name
+  porque:
+    es: '`%s` es para textos.'
+    en: '`%s` is for strings.'
+- texto:
+    es: Con `%d`, que escribe todos los campos
+    en: With `%d`, which writes all the fields
+  porque:
+    es: '`%d` escribe un solo entero.'
+    en: '`%d` writes a single integer.'
+- texto:
+    es: Campo a campo, cada uno con su formato
+    en: Field by field, each with its own format
+  correcta: true
+  porque:
+    es: '`printf` no conoce los tipos que defines tú.'
+    en: '`printf` does not know the types you define.'
+pistas:
+- es: ¿Qué formato tendría una planta?
+  en: What format would a plant have?
+explicacion:
+  es: Se suele hacer una función `void` que la escriba, y se usa cada vez.
+  en: You usually make a `void` function that writes it, and use it each time.

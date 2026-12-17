@@ -1,0 +1,24 @@
+tipo: salida
+dificultad: media
+conceptos:
+- insertar-en-una-tabla
+- tabla
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#define MAX 3\n\ntypedef struct {\n  int v[MAX];\n  int n;\n} tLista;\n\ntLista\
+    \ poner(tLista t, int x) {\n  if (t.n < MAX) {\n    t.v[t.n] = x;\n    t.n++;\n  }\n  return t;\n\
+    }\n\nint main(void) {\n  tLista t;\n  int i;\n  t.n = 0;\n  for (i = 1; i <= 5; i++) {\n    t = poner(t,\
+    \ i * 10);\n  }\n  printf(\"%d %d\\n\", t.n, t.v[t.n - 1]);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#define MAX 3\n\ntypedef struct {\n  int v[MAX];\n  int n;\n} tList;\n\ntList\
+    \ put(tList t, int x) {\n  if (t.n < MAX) {\n    t.v[t.n] = x;\n    t.n++;\n  }\n  return t;\n}\n\n\
+    int main(void) {\n  tList t;\n  int i;\n  t.n = 0;\n  for (i = 1; i <= 5; i++) {\n    t = put(t, i\
+    \ * 10);\n  }\n  printf(\"%d %d\\n\", t.n, t.v[t.n - 1]);\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuántos caben?
+  en: How many fit?
+explicacion:
+  es: Entran 10, 20 y 30. Los dos últimos no caben y no se guardan.
+  en: 10, 20 and 30 go in. The last two do not fit and are not stored.

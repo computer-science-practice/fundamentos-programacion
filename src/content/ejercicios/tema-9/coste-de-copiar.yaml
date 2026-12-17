@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estructuras-y-funciones
+enunciado:
+  es: Una función recibe una tabla con 10 000 productos y solo mira cuántos hay. ¿Qué inconveniente tiene
+    pasarla por valor?
+  en: A function receives a table with 10,000 products and only looks at how many there are. What is the
+    drawback of passing it by value?
+opciones:
+- texto:
+    es: La función podría vaciar la tabla original
+    en: The function could empty the original table
+  porque:
+    es: Solo tiene una copia.
+    en: It only has a copy.
+- texto:
+    es: El resultado puede salir distinto
+    en: The result may be different
+  porque:
+    es: La copia es exacta.
+    en: The copy is exact.
+- texto:
+    es: 'No se puede: hay un límite de campos'
+    en: 'It is not possible: there is a limit on fields'
+  porque:
+    es: Es válido.
+    en: It is valid.
+- texto:
+    es: Se copian los 10 000 en cada llamada
+    en: All 10,000 are copied in each call
+  correcta: true
+  porque:
+    es: Es mucho trabajo para leer un entero.
+    en: It is a lot of work to read one integer.
+pistas:
+- es: ¿Qué le llega a la función?
+  en: What reaches the function?
+explicacion:
+  es: El tema 10 enseña a pasar solo dónde está la tabla.
+  en: Topic 10 shows how to pass only where the table is.

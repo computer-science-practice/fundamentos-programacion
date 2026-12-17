@@ -1,0 +1,38 @@
+tipo: completar
+dificultad: media
+conceptos:
+- insertar-en-una-tabla
+- tabla
+enunciado:
+  es: Completa el programa para que guarde los números leídos hasta el 0 y escriba cuántos hay y el último.
+  en: Complete the program so that it stores the numbers read until the 0 and writes how many there are
+    and the last one.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int v[10];\n  int n;\n} tLista;\n\nint main(void) {\n \
+    \ tLista t;\n  int x;\n  t.n = ____;\n  scanf(\"%d\", &x);\n  while (x != 0 && t.n < 10) {\n    ____\
+    \ = x;\n    t.n++;\n    scanf(\"%d\", &x);\n  }\n  printf(\"%d %d\\n\", t.n, ____);\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int v[10];\n  int n;\n} tList;\n\nint main(void) {\n  tList\
+    \ t;\n  int x;\n  t.n = ____;\n  scanf(\"%d\", &x);\n  while (x != 0 && t.n < 10) {\n    ____ = x;\n\
+    \    t.n++;\n    scanf(\"%d\", &x);\n  }\n  printf(\"%d %d\\n\", t.n, ____);\n  return 0;\n}\n"
+huecos:
+  es:
+  - '0'
+  - t.v[t.n]
+  - t.v[t.n - 1]
+  en:
+  - '0'
+  - t.v[t.n]
+  - t.v[t.n - 1]
+casos:
+- 4 7 9 0
+- 5 0
+- 1 1 1 2 0
+pistas:
+- es: Si hay `n` datos, ¿cuál es la primera casilla libre?
+  en: If there are `n` items, which is the first free box?
+explicacion:
+  es: La tabla empieza con la cuenta a 0. La primera libre es `t.n`, y el último dato está justo antes.
+  en: The table starts with the count at 0. The first free one is `t.n`, and the last item is right before
+    it.

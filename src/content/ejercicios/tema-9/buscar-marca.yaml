@@ -1,0 +1,43 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- buscar-en-una-tabla
+enunciado:
+  es: Completa el programa para que escriba los kilómetros de la marca leída, o `nada` si no está.
+  en: Complete the program so that it writes the kilometres of the make read, or `none` if it is not there.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <string.h>\n\ntypedef struct {\n  char marca[10];\n  int puertas;\n\
+    \  int km;\n} tCoche;\n\ntypedef struct {\n  tCoche v[10];\n  int n;\n} tTabla;\n\nint buscar(tTabla\
+    \ t, const char marca[]) {\n  int i;\n  for (i = 0; i < t.n; i++) {\n    if (____) {\n      return\
+    \ ____;\n    }\n  }\n  return -1;\n}\n\nint main(void) {\n  tTabla t = {{{\"Ravo\", 5, 10}, {\"Lince\"\
+    , 3, 20}, {\"Nimbo\", 4, 30}}, 3};\n  char marca[10];\n  int p;\n  scanf(\"%9s\", marca);\n  p = buscar(t,\
+    \ marca);\n  if (____) {\n    printf(\"nada\\n\");\n  } else {\n    printf(\"%d\\n\", t.v[p].km);\n\
+    \  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n\ntypedef struct {\n  char make[10];\n  int doors;\n \
+    \ int km;\n} tCar;\n\ntypedef struct {\n  tCar v[10];\n  int n;\n} tTable;\n\nint find(tTable t, const\
+    \ char make[]) {\n  int i;\n  for (i = 0; i < t.n; i++) {\n    if (____) {\n      return ____;\n \
+    \   }\n  }\n  return -1;\n}\n\nint main(void) {\n  tTable t = {{{\"Ravo\", 5, 10}, {\"Lince\", 3,\
+    \ 20}, {\"Nimbo\", 4, 30}}, 3};\n  char make[10];\n  int p;\n  scanf(\"%9s\", make);\n  p = find(t,\
+    \ make);\n  if (____) {\n    printf(\"none\\n\");\n  } else {\n    printf(\"%d\\n\", t.v[p].km);\n\
+    \  }\n  return 0;\n}\n"
+huecos:
+  es:
+  - strcmp(t.v[i].marca, marca) == 0
+  - i
+  - p == -1
+  en:
+  - strcmp(t.v[i].make, make) == 0
+  - i
+  - p == -1
+casos:
+- Lince
+- Ravo
+- Otro
+- Nimbo
+pistas:
+- es: ¿Qué devuelve `buscar` si no lo encuentra?
+  en: What does the function return if it does not find it?
+explicacion:
+  es: Los textos se comparan con `strcmp`. Antes de usar la posición hay que comprobar que no es −1.
+  en: Strings are compared with `strcmp`. Before using the position you must check that it is not −1.

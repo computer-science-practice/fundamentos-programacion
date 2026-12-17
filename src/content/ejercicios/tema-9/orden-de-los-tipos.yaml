@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- definir-una-estructura
+- estructuras-anidadas
+enunciado:
+  es: En C, `tPedido` tiene un campo de tipo `tFecha` y hay una función que recibe un `tPedido`. ¿En qué
+    orden se escriben en el archivo?
+  en: In C, `tOrder` has a field of type `tDate` and there is a function that receives a `tOrder`. In
+    which order are they written in the file?
+opciones:
+- texto:
+    es: La función, `tPedido` y `tFecha`
+    en: The function, `tOrder` and `tDate`
+  porque:
+    es: La cabecera ya necesita el tipo.
+    en: The header already needs the type.
+- texto:
+    es: '`tPedido`, `tFecha` y la función'
+    en: '`tOrder`, `tDate` and the function'
+  porque:
+    es: Al leer `tPedido` no se sabe qué es `tFecha`.
+    en: On reading `tOrder`, it is not known what `tDate` is.
+- texto:
+    es: '`tFecha`, `tPedido` y la función'
+    en: '`tDate`, `tOrder` and the function'
+  correcta: true
+  porque:
+    es: Cada uno usa solo lo que ya se ha leído.
+    en: Each uses only what has already been read.
+- texto:
+    es: Da igual, si están los tres
+    en: It does not matter, as long as all three are there
+  porque:
+    es: C lee de arriba abajo.
+    en: C reads from top to bottom.
+pistas:
+- es: C lee el archivo de arriba abajo.
+  en: C reads the file from top to bottom.
+explicacion:
+  es: De dentro hacia fuera, y los tipos antes que las funciones.
+  en: From the inside out, and the types before the functions.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- buscar-en-una-tabla
+enunciado:
+  es: Una biblioteca guarda sus libros en una tabla. ¿Por qué campo conviene buscar uno en concreto?
+  en: A library stores its books in a table. Which field is best for finding a specific one?
+opciones:
+- texto:
+    es: Por el número de páginas
+    en: By the number of pages
+  porque:
+    es: Muchos coinciden.
+    en: Many coincide.
+- texto:
+    es: Por el título
+    en: By the title
+  porque:
+    es: Puede haber varios ejemplares o títulos iguales.
+    en: There may be several copies or identical titles.
+- texto:
+    es: Por un código que no se repita
+    en: By a code that is not repeated
+  correcta: true
+  porque:
+    es: Cada libro tiene el suyo.
+    en: Each book has its own.
+- texto:
+    es: Por el autor
+    en: By the author
+  porque:
+    es: Un autor tiene muchos libros.
+    en: An author has many books.
+pistas:
+- es: ¿Cuál señala a uno solo?
+  en: Which one points to just one?
+explicacion:
+  es: Los demás campos sirven para filtrar, que puede dar varios.
+  en: The other fields are for filtering, which may give several.

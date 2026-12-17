@@ -1,0 +1,29 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- tabla
+- buscar-en-una-tabla
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int valor;\n  int veces;\n} tDato;\n\ntypedef struct {\n\
+    \  tDato v[6];\n  int n;\n} tTabla;\n\nint main(void) {\n  int datos[6] = {3, 5, 3, 3, 8, 5};\n  tTabla\
+    \ t;\n  int i, j;\n  t.n = 0;\n  for (i = 0; i < 6; i++) {\n    j = 0;\n    while (j < t.n && t.v[j].valor\
+    \ != datos[i]) {\n      j++;\n    }\n    if (j == t.n) {\n      t.v[j].valor = datos[i];\n      t.v[j].veces\
+    \ = 0;\n      t.n++;\n    }\n    t.v[j].veces++;\n  }\n  for (i = 0; i < t.n; i++) {\n    printf(\"\
+    %d:%d \", t.v[i].valor, t.v[i].veces);\n  }\n  printf(\"%d\\n\", t.n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int value;\n  int times;\n} tItem;\n\ntypedef struct {\n\
+    \  tItem v[6];\n  int n;\n} tTable;\n\nint main(void) {\n  int items[6] = {3, 5, 3, 3, 8, 5};\n  tTable\
+    \ t;\n  int i, j;\n  t.n = 0;\n  for (i = 0; i < 6; i++) {\n    j = 0;\n    while (j < t.n && t.v[j].value\
+    \ != items[i]) {\n      j++;\n    }\n    if (j == t.n) {\n      t.v[j].value = items[i];\n      t.v[j].times\
+    \ = 0;\n      t.n++;\n    }\n    t.v[j].times++;\n  }\n  for (i = 0; i < t.n; i++) {\n    printf(\"\
+    %d:%d \", t.v[i].value, t.v[i].times);\n  }\n  printf(\"%d\\n\", t.n);\n  return 0;\n}\n"
+pistas:
+- es: ¿Qué significa que `j` llegue a `t.n`?
+  en: What does it mean if `j` reaches `t.n`?
+explicacion:
+  es: Cuenta cuántas veces sale cada valor. Si no está en la tabla, lo añade. Hay tres 3, dos 5 y un 8.
+  en: It counts how many times each value appears. If it is not in the table, it adds it. There are three
+    3s, two 5s and one 8.

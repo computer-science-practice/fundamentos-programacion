@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estructuras-y-funciones
+enunciado:
+  es: Una función de C tiene que calcular el cociente y el resto de una división. Con lo visto hasta ahora,
+    ¿cómo devuelve los dos?
+  en: A C function must calculate the quotient and the remainder of a division. With what has been covered
+    so far, how does it return both?
+opciones:
+- texto:
+    es: Cambiando los dos enteros que recibe
+    en: By changing the two integers it receives
+  porque:
+    es: Son copias.
+    en: They are copies.
+- texto:
+    es: Con dos `return` seguidos
+    en: With two `return` statements in a row
+  porque:
+    es: El primero termina la función.
+    en: The first one ends the function.
+- texto:
+    es: Con `return cociente, resto;`
+    en: With `return quotient, remainder;`
+  porque:
+    es: Solo devolvería uno de los dos.
+    en: It would only return one of the two.
+- texto:
+    es: En una estructura con dos campos
+    en: In a structure with two fields
+  correcta: true
+  porque:
+    es: Se devuelve entera, con un solo `return`.
+    en: It is returned whole, with a single `return`.
+pistas:
+- es: '`return` da un solo valor. ¿Puede llevar varios dentro?'
+  en: '`return` gives a single value. Can it hold several inside?'
+explicacion:
+  es: En el tema 10 se ve otra manera, con punteros.
+  en: Topic 10 shows another way, with pointers.

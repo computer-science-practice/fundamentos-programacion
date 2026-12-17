@@ -1,0 +1,36 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- estructuras-y-funciones
+enunciado:
+  es: Completa el programa para que escriba el menor y el mayor del vector.
+  en: Complete the program so that it writes the smallest and the largest of the array.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int min;\n  int max;\n} tPar;\n\n____ extremos(const int\
+    \ v[], int n) {\n  tPar r = {v[0], v[0]};\n  int i;\n  for (i = 1; i < n; i++) {\n    if (v[i] < r.min)\
+    \ {\n      r.min = v[i];\n    }\n    if (v[i] > ____) {\n      r.max = v[i];\n    }\n  }\n  ____\n\
+    }\n\nint main(void) {\n  int v[5] = {6, 2, 9, 4, 7};\n  ____ r = extremos(v, 5);\n  printf(\"%d %d\\\
+    n\", r.min, r.max);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int min;\n  int max;\n} tPair;\n\n____ ends(const int v[],\
+    \ int n) {\n  tPair r = {v[0], v[0]};\n  int i;\n  for (i = 1; i < n; i++) {\n    if (v[i] < r.min)\
+    \ {\n      r.min = v[i];\n    }\n    if (v[i] > ____) {\n      r.max = v[i];\n    }\n  }\n  ____\n\
+    }\n\nint main(void) {\n  int v[5] = {6, 2, 9, 4, 7};\n  ____ r = ends(v, 5);\n  printf(\"%d %d\\n\"\
+    , r.min, r.max);\n  return 0;\n}\n"
+huecos:
+  es:
+  - tPar
+  - r.max
+  - return r;
+  - tPar
+  en:
+  - tPair
+  - r.max
+  - return r;
+  - tPair
+pistas:
+- es: ¿De qué tipo es lo que devuelve?
+  en: What type does it return?
+explicacion:
+  es: Con una estructura, una función devuelve dos datos a la vez.
+  en: With a structure, a function returns two pieces of data at once.

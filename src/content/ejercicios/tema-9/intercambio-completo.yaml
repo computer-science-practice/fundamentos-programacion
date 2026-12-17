@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- vector-de-estructuras
+- copiar-y-comparar-estructuras
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPunto;\n\nint main(void) {\n  tPunto\
+    \ v[2] = {{1, 2}, {3, 4}}, t;\n  t = v[0];\n  v[0] = v[1];\n  v[1] = t;\n  t.x = 100;\n  printf(\"\
+    %d %d %d\\n\", v[0].x, v[0].y, v[1].x);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPoint;\n\nint main(void) {\n  tPoint\
+    \ v[2] = {{1, 2}, {3, 4}}, t;\n  t = v[0];\n  v[0] = v[1];\n  v[1] = t;\n  t.x = 100;\n  printf(\"\
+    %d %d %d\\n\", v[0].x, v[0].y, v[1].x);\n  return 0;\n}\n"
+pistas:
+- es: Cada asignación mueve los dos campos.
+  en: Each assignment moves both fields.
+explicacion:
+  es: Se intercambian enteros. Cambiar `t` después no afecta a `v[1]`, que es una copia.
+  en: They are swapped whole. Changing `t` afterwards does not affect `v[1]`, which is a copy.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estructura
+enunciado:
+  es: Para guardar el título, el año y la duración de una película, ¿qué conviene más?
+  en: To store the title, the year and the length of a film, what is best?
+opciones:
+- texto:
+    es: Tres funciones
+    en: Three functions
+  porque:
+    es: Una función no guarda datos.
+    en: A function does not store data.
+- texto:
+    es: Una estructura con tres campos
+    en: A structure with three fields
+  correcta: true
+  porque:
+    es: Son datos distintos de una misma cosa.
+    en: They are different data about the same thing.
+- texto:
+    es: Un vector de tres casillas
+    en: An array of three boxes
+  porque:
+    es: Los tipos son distintos.
+    en: The types are different.
+- texto:
+    es: Una matriz de tres columnas
+    en: A matrix with three columns
+  porque:
+    es: También obliga a un solo tipo.
+    en: It also forces a single type.
+pistas:
+- es: ¿Son los tres del mismo tipo?
+  en: Are all three of the same type?
+explicacion:
+  es: 'Datos distintos que van juntos: estructura.'
+  en: 'Different data that belong together: a structure.'

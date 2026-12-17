@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- vector-de-estructuras
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPunto;\n\nint main(void) {\n  tPunto\
+    \ v[3] = {{1, 2}, {3, 4}, {5, 6}};\n  printf(\"%d %d\\n\", v[1].x, v[2].y);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPoint;\n\nint main(void) {\n  tPoint\
+    \ v[3] = {{1, 2}, {3, 4}, {5, 6}};\n  printf(\"%d %d\\n\", v[1].x, v[2].y);\n  return 0;\n}\n"
+pistas:
+- es: Primero la casilla, desde 0, y después el campo.
+  en: First the box, from 0, and then the field.
+explicacion:
+  es: '`v[1]` es {3, 4} y `v[2]`, {5, 6}.'
+  en: '`v[1]` is {3, 4} and `v[2]`, {5, 6}.'

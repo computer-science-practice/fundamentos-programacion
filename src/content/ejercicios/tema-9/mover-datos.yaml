@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- vector-de-estructuras
+enunciado:
+  es: Los datos de 200 personas están en un vector de estructuras. ¿Qué se gana frente a tres vectores,
+    uno por dato?
+  en: The data of 200 people are in an array of structures. What do you gain over three arrays, one per
+    item?
+opciones:
+- texto:
+    es: Que se ordenan solos
+    en: That they sort themselves
+  porque:
+    es: Hay que ordenarlos igual.
+    en: They still have to be sorted.
+- texto:
+    es: Los datos de cada una van juntos
+    en: Each person's data go together
+  correcta: true
+  porque:
+    es: Una asignación los lleva todos.
+    en: One assignment takes them all.
+- texto:
+    es: Que no hace falta recorrerlos
+    en: That there is no need to go through them
+  porque:
+    es: Se recorren igual.
+    en: They are traversed all the same.
+- texto:
+    es: Que caben más personas
+    en: That more people fit
+  porque:
+    es: Los datos son los mismos.
+    en: The data are the same.
+pistas:
+- es: ¿Qué hay que hacer para intercambiar a dos personas?
+  en: What does it take to swap two people?
+explicacion:
+  es: Con vectores separados es fácil que un dato acabe con otra persona.
+  en: With separate arrays it is easy for a piece of data to end up with another person.

@@ -1,0 +1,27 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- definir-una-estructura
+- campo
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que guarde el punto (2, 5) y escriba
+    sus coordenadas.
+  en: This program has a mistake. Find it and fix it so that it stores the point (2, 5) and writes its
+    coordinates.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPunto;\n\nint main(void) {\n  tPunto\
+    \ p;\n  tPunto.x = 2;\n  tPunto.y = 5;\n  printf(\"%d %d\\n\", p.x, p.y);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPoint;\n\nint main(void) {\n  tPoint\
+    \ p;\n  tPoint.x = 2;\n  tPoint.y = 5;\n  printf(\"%d %d\\n\", p.x, p.y);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPunto;\n\nint main(void) {\n  tPunto\
+    \ p;\n  p.x = 2;\n  p.y = 5;\n  printf(\"%d %d\\n\", p.x, p.y);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPoint;\n\nint main(void) {\n  tPoint\
+    \ p;\n  p.x = 2;\n  p.y = 5;\n  printf(\"%d %d\\n\", p.x, p.y);\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuál es el tipo y cuál la variable?
+  en: Which is the type and which the variable?
+explicacion:
+  es: '`tPunto` es el molde y no guarda nada. Los campos son de la variable: `p.x`.'
+  en: '`tPoint` is the mould and stores nothing. The fields belong to the variable: `p.x`.'

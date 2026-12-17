@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tabla
+enunciado:
+  es: ¿Qué es lo primero que hay que hacer con una tabla nueva, `tTabla t;`?
+  en: What is the first thing to do with a new table, `tTable t;`?
+opciones:
+- texto:
+    es: 'Nada: nace vacía'
+    en: 'Nothing: it starts out empty'
+  porque:
+    es: Su cuenta no tiene valor.
+    en: Its count has no value.
+- texto:
+    es: Poner su cuenta a 0
+    en: Set its count to 0
+  correcta: true
+  porque:
+    es: Con eso ya está vacía.
+    en: With that it is empty.
+- texto:
+    es: Poner a 0 todas sus casillas
+    en: Set all its boxes to 0
+  porque:
+    es: 'No hace falta: no cuentan hasta que `n` las incluye.'
+    en: 'There is no need: they do not count until `n` includes them.'
+- texto:
+    es: Poner su cuenta a `MAX`
+    en: Set its count to `MAX`
+  porque:
+    es: Diría que está llena.
+    en: That would say it is full.
+pistas:
+- es: ¿Qué campo dice cuántos datos hay?
+  en: Which field says how many items there are?
+explicacion:
+  es: '`t.n = 0;` es todo lo que hace falta.'
+  en: '`t.n = 0;` is all that is needed.'

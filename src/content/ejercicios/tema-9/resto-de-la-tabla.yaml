@@ -1,0 +1,30 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- tabla
+- vector-de-estructuras
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba el menor de los números guardados.
+  en: This program has a mistake. Find it and fix it so that it writes the smallest of the numbers stored.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int v[10];\n  int n;\n} tLista;\n\nint main(void) {\n \
+    \ tLista t = {{8, 3, 5}, 3};\n  int i, m = t.v[0];\n  for (i = 1; i < 10; i++) {\n    if (t.v[i] <\
+    \ m) {\n      m = t.v[i];\n    }\n  }\n  printf(\"%d\\n\", m);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int v[10];\n  int n;\n} tList;\n\nint main(void) {\n  tList\
+    \ t = {{8, 3, 5}, 3};\n  int i, m = t.v[0];\n  for (i = 1; i < 10; i++) {\n    if (t.v[i] < m) {\n\
+    \      m = t.v[i];\n    }\n  }\n  printf(\"%d\\n\", m);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\ntypedef struct {\n  int v[10];\n  int n;\n} tLista;\n\nint main(void) {\n \
+    \ tLista t = {{8, 3, 5}, 3};\n  int i, m = t.v[0];\n  for (i = 1; i < t.n; i++) {\n    if (t.v[i]\
+    \ < m) {\n      m = t.v[i];\n    }\n  }\n  printf(\"%d\\n\", m);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int v[10];\n  int n;\n} tList;\n\nint main(void) {\n  tList\
+    \ t = {{8, 3, 5}, 3};\n  int i, m = t.v[0];\n  for (i = 1; i < t.n; i++) {\n    if (t.v[i] < m) {\n\
+    \      m = t.v[i];\n    }\n  }\n  printf(\"%d\\n\", m);\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuántas casillas tienen datos?
+  en: How many boxes hold data?
+explicacion:
+  es: El bucle recorre las 10 casillas, y las que no tienen datos están a 0. Hay que llegar solo hasta
+    `t.n`.
+  en: The loop goes through all 10 boxes, and those without data are at 0. It must only go up to `t.n`.
