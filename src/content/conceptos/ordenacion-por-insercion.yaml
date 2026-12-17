@@ -1,0 +1,13 @@
+nombre: { es: "Ordenación por inserción", en: "Insertion sort" }
+tipo: metodo
+definicion:
+  es: "Se coge cada dato y se mete en su sitio entre los anteriores, que ya están ordenados, desplazando los mayores."
+  en: "Each item is taken and put in its place among the earlier ones, which are already sorted, shifting the larger ones."
+ejemplo:
+  es: "Es como se ordenan las cartas en la mano."
+  en: "It is how you sort the cards in your hand."
+alias: { es: ["inserción"], en: ["insertion"] }
+relacionados: [desplazar-elementos, ordenacion-por-seleccion, parte-ordenada]
+errores:
+  - es: "Mirar `v[j]` antes de comprobar `j >= 0`."
+    en: "Looking at `v[j]` before checking `j >= 0`."

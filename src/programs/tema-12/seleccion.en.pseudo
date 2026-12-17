@@ -1,0 +1,39 @@
+action sort(inout v: vector of integer, n: integer)
+  var
+    i, j, m, t: integer;
+  end var
+  for i := 1 to n - 1 do
+    m := i;
+    for j := i + 1 to n do
+      if v[j] < v[m] then
+        m := j;
+      end if
+    end for
+    t := v[i];
+    v[i] := v[m];
+    v[m] := t;
+    show(v, n);
+  end for
+end action
+
+action show(v: vector of integer, n: integer)
+  var
+    i: integer;
+  end var
+  for i := 1 to n do
+    writeInteger(v[i]);
+    writeString(" ");
+  end for
+  writeString("\n");
+end action
+
+algorithm selection
+  var
+    v: vector [5] of integer;
+    i: integer;
+  end var
+  for i := 1 to 5 do
+    v[i] := readInteger();
+  end for
+  sort(v, 5);
+end algorithm

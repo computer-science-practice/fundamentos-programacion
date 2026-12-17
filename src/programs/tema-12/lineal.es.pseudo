@@ -1,0 +1,27 @@
+function buscar(v: vector of integer, n: integer, x: integer): integer
+  var
+    i: integer;
+  end var
+  for i := 1 to n do
+    if v[i] = x then
+      return i;
+    end if
+  end for
+  return 0;
+end function
+
+algorithm lineal
+  var
+    v: vector [6] of integer;
+    i, x: integer;
+  end var
+  for i := 1 to 6 do
+    v[i] := readInteger();
+  end for
+  x := readInteger();
+  if buscar(v, 6, x) > 0 then
+    writeString("Está\n");
+  else
+    writeString("No está\n");
+  end if
+end algorithm

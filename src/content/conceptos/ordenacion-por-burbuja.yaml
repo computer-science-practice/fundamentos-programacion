@@ -1,0 +1,13 @@
+nombre: { es: "Ordenación por burbuja", en: "Bubble sort" }
+tipo: metodo
+definicion:
+  es: "Se recorren las parejas vecinas y se intercambian las que están al revés. Cada pasada lleva el mayor al final. Cuando no hay cambios, está ordenado."
+  en: "You go through neighbouring pairs and swap those that are the wrong way round. Each pass takes the largest to the end. When there are no changes, it is sorted."
+ejemplo:
+  es: "29 10 14 → 10 14 29 en una pasada."
+  en: "29 10 14 → 10 14 29 in one pass."
+alias: { es: ["burbuja", "intercambio"], en: ["bubble", "exchange"] }
+relacionados: [variable-bandera, ordenacion-por-seleccion, parte-ordenada]
+errores:
+  - es: "Comparar el último con el siguiente, que no existe."
+    en: "Comparing the last one with the next, which does not exist."

@@ -1,0 +1,13 @@
+nombre: { es: "La parte ya ordenada", en: "The sorted part" }
+tipo: metodo
+definicion:
+  es: "Los tres métodos dividen el vector en una parte ordenada, que crece en cada pasada, y otra por ordenar. Saber cuál es ayuda a escribir bien los límites."
+  en: "All three methods split the array into a sorted part, which grows with each pass, and one still to be sorted. Knowing which is which helps to write the limits correctly."
+ejemplo:
+  es: "En la selección, después de `i` pasadas, los `i` primeros están en su sitio definitivo."
+  en: "In selection sort, after `i` passes, the first `i` are in their final place."
+alias: { es: ["invariante", "pasada"], en: ["invariant", "pass"] }
+relacionados: [ordenacion-por-seleccion, ordenacion-por-insercion, ordenacion-por-burbuja]
+errores:
+  - es: "Pensar que en la inserción los primeros ya están en su sitio definitivo: están ordenados entre ellos."
+    en: "Thinking that in insertion sort the first ones are already in their final place: they are sorted among themselves."

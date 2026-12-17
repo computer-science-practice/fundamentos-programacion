@@ -1,0 +1,13 @@
+nombre: { es: "Ordenación por selección", en: "Selection sort" }
+tipo: metodo
+definicion:
+  es: "Se busca el menor de todos y se intercambia con el primero; después, el menor del resto con el segundo, y así hasta el final."
+  en: "The smallest of all is found and swapped with the first; then, the smallest of the rest with the second, and so on until the end."
+ejemplo:
+  es: "29 10 14 → 10 29 14 → 10 14 29."
+  en: "29 10 14 → 10 29 14 → 10 14 29."
+alias: { es: ["selección"], en: ["selection"] }
+relacionados: [buscar-el-mayor, ordenacion-por-insercion, parte-ordenada]
+errores:
+  - es: "Intercambiar dentro del bucle de búsqueda, cada vez que aparece uno menor. Se intercambia una vez por pasada."
+    en: "Swapping inside the search loop, each time a smaller one appears. You swap once per pass."

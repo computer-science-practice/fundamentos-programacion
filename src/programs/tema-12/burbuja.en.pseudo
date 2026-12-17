@@ -1,0 +1,43 @@
+action sort(inout v: vector of integer, n: integer)
+  var
+    i, last, t: integer;
+    changes: boolean;
+  end var
+  last := n - 1;
+  changes := true;
+  while changes do
+    changes := false;
+    for i := 1 to last do
+      if v[i] > v[i + 1] then
+        t := v[i];
+        v[i] := v[i + 1];
+        v[i + 1] := t;
+        changes := true;
+      end if
+    end for
+    last := last - 1;
+    show(v, n);
+  end while
+end action
+
+action show(v: vector of integer, n: integer)
+  var
+    i: integer;
+  end var
+  for i := 1 to n do
+    writeInteger(v[i]);
+    writeString(" ");
+  end for
+  writeString("\n");
+end action
+
+algorithm bubble
+  var
+    v: vector [5] of integer;
+    i: integer;
+  end var
+  for i := 1 to 5 do
+    v[i] := readInteger();
+  end for
+  sort(v, 5);
+end algorithm

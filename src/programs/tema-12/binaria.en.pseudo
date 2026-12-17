@@ -1,0 +1,35 @@
+function find(v: vector of integer, n: integer, x: integer): integer
+  var
+    low, high, m: integer;
+  end var
+  low := 1;
+  high := n;
+  while low ≤ high do
+    m := (low + high) div 2;
+    if v[m] = x then
+      return m;
+    end if
+    if v[m] < x then
+      low := m + 1;
+    else
+      high := m - 1;
+    end if
+  end while
+  return 0;
+end function
+
+algorithm binary
+  var
+    v: vector [9] of integer;
+    i, x: integer;
+  end var
+  for i := 1 to 9 do
+    v[i] := 5 * i;
+  end for
+  x := readInteger();
+  if find(v, 9, x) > 0 then
+    writeString("Found\n");
+  else
+    writeString("Not found\n");
+  end if
+end algorithm

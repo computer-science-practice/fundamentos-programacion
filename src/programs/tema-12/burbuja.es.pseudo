@@ -1,0 +1,43 @@
+action ordenar(inout v: vector of integer, n: integer)
+  var
+    i, ultimo, t: integer;
+    cambios: boolean;
+  end var
+  ultimo := n - 1;
+  cambios := true;
+  while cambios do
+    cambios := false;
+    for i := 1 to ultimo do
+      if v[i] > v[i + 1] then
+        t := v[i];
+        v[i] := v[i + 1];
+        v[i + 1] := t;
+        cambios := true;
+      end if
+    end for
+    ultimo := ultimo - 1;
+    escribir(v, n);
+  end while
+end action
+
+action escribir(v: vector of integer, n: integer)
+  var
+    i: integer;
+  end var
+  for i := 1 to n do
+    writeInteger(v[i]);
+    writeString(" ");
+  end for
+  writeString("\n");
+end action
+
+algorithm burbuja
+  var
+    v: vector [5] of integer;
+    i: integer;
+  end var
+  for i := 1 to 5 do
+    v[i] := readInteger();
+  end for
+  ordenar(v, 5);
+end algorithm

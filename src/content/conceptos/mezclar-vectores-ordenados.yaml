@@ -1,0 +1,13 @@
+nombre: { es: "Mezclar vectores ordenados", en: "Merging sorted arrays" }
+tipo: metodo
+definicion:
+  es: "Con dos vectores ordenados se hace uno solo, también ordenado, cogiendo cada vez el menor de los dos primeros."
+  en: "Two sorted arrays are turned into a single one, also sorted, by taking the smaller of the two first items each time."
+ejemplo:
+  es: "3 8 15 y 5 9 dan 3 5 8 9 15."
+  en: "3 8 15 and 5 9 give 3 5 8 9 15."
+alias: { es: ["fusión", "intercalar"], en: ["merge"] }
+relacionados: [vector-ordenado, recorrer-un-vector]
+errores:
+  - es: "Olvidar los que quedan cuando uno de los dos se acaba."
+    en: "Forgetting the ones left when one of the two runs out."

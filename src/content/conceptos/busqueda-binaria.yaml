@@ -1,0 +1,15 @@
+nombre: { es: "Búsqueda binaria", en: "Binary search" }
+tipo: metodo
+definicion:
+  es: "En un vector ordenado, se mira el dato del centro y se descarta la mitad en la que no puede estar. Se repite con la otra mitad."
+  en: "In a sorted array, you look at the item in the middle and discard the half where it cannot be. You repeat with the other half."
+ejemplo:
+  es: "Con 1000 datos bastan 10 comparaciones como mucho; la lineal puede necesitar 1000."
+  en: "With 1000 items, 10 comparisons at most are enough; the linear one may need 1000."
+alias: { es: ["búsqueda dicotómica"], en: ["dichotomic search"] }
+relacionados: [busqueda-lineal, vector-ordenado]
+errores:
+  - es: "Usarla con un vector sin ordenar: puede decir que no está cuando sí está."
+    en: "Using it with an unsorted array: it may say it is not there when it is."
+  - es: "Escribir `ini = m` en lugar de `ini = m + 1`: puede no terminar."
+    en: "Writing `low = m` instead of `low = m + 1`: it may never end."

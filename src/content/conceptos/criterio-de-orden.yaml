@@ -1,0 +1,13 @@
+nombre: { es: "Criterio de orden", en: "Sort order" }
+tipo: metodo
+definicion:
+  es: "Lo que decide cuál de dos datos va antes. Con estructuras se elige un campo y, si empatan, otro. Conviene ponerlo en una función."
+  en: "What decides which of two items goes first. With structures you choose a field and, in a tie, another. It is best put in a function."
+ejemplo:
+  es: "`bool vaAntes(tCorredor a, tCorredor b)` compara tiempos y, si son iguales, nombres."
+  en: "`bool goesFirst(tRunner a, tRunner b)` compares times and, if they are equal, names."
+alias: { es: ["clave de ordenación", "desempate"], en: ["sort key", "tiebreak"] }
+relacionados: [vector-de-estructuras, comparar-textos, funcion-booleana]
+errores:
+  - es: "Mover solo el campo que se compara. Hay que mover la estructura entera."
+    en: "Moving only the field being compared. The whole structure has to be moved."

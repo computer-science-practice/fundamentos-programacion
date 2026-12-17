@@ -1,0 +1,13 @@
+nombre: { es: "Búsqueda lineal", en: "Linear search" }
+tipo: metodo
+definicion:
+  es: "Mirar las casillas una a una hasta encontrar el dato o llegar al final. Sirve para cualquier vector."
+  en: "Looking at the boxes one by one until the item is found or the end is reached. It works for any array."
+ejemplo:
+  es: "`for (i = 0; i < n; i++) { if (v[i] == x) { return i; } } return -1;`"
+  en: "`for (i = 0; i < n; i++) { if (v[i] == x) { return i; } } return -1;`"
+alias: { es: ["búsqueda secuencial"], en: ["sequential search"] }
+relacionados: [busqueda-binaria, buscar-en-una-tabla, recorrer-un-vector]
+errores:
+  - es: "Responder que no está dentro del bucle, al ver la primera casilla distinta."
+    en: "Answering that it is not there inside the loop, on seeing the first different box."

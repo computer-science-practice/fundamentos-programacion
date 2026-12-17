@@ -1,0 +1,13 @@
+nombre: { es: "Vector ordenado", en: "Sorted array" }
+tipo: definicion
+definicion:
+  es: "Vector en el que cada dato es menor o igual que el siguiente (orden creciente) o al revés (decreciente)."
+  en: "Array in which each item is less than or equal to the next (ascending order) or the other way round (descending)."
+ejemplo:
+  es: "3, 5, 5 y 9 están en orden creciente."
+  en: "3, 5, 5 and 9 are in ascending order."
+alias: { es: ["orden creciente", "orden decreciente"], en: ["ascending order", "descending order"] }
+relacionados: [busqueda-binaria, mezclar-vectores-ordenados]
+errores:
+  - es: "Añadir un dato al final y seguir tratándolo como ordenado."
+    en: "Adding an item at the end and still treating it as sorted."

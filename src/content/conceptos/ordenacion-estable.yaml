@@ -1,0 +1,13 @@
+nombre: { es: "Ordenación estable", en: "Stable sort" }
+tipo: definicion
+definicion:
+  es: "La que deja en el mismo orden que tenían los datos que empatan. La inserción y la burbuja lo son; la selección con intercambios, no."
+  en: "One that leaves tied items in the same order they had. Insertion and bubble sort are stable; selection sort with swaps is not."
+ejemplo:
+  es: "Una lista por nombres que se ordena por edad: con una estable, los de la misma edad siguen por nombres."
+  en: "A list by name that is then sorted by age: with a stable one, those of the same age are still in order of name."
+alias: { es: ["estabilidad"], en: ["stability"] }
+relacionados: [ordenacion-por-insercion, ordenacion-por-burbuja, criterio-de-orden]
+errores:
+  - es: "Escribir `>=` en lugar de `>` al comparar: la inserción deja de ser estable."
+    en: "Writing `>=` instead of `>` when comparing: insertion sort stops being stable."
