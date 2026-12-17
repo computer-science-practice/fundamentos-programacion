@@ -20,7 +20,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican por b
 
 6. [Funciones](tema-6/)
 7. [Vectores y matrices](tema-7/)
-8. Cadenas de texto
+8. [Cadenas de texto](tema-8/)
 9. Estructuras y tablas
 
 ## La memoria

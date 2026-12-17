@@ -1,0 +1,221 @@
+---
+title: 'Tema 8. Cadenas de texto'
+description: Cómo guarda textos un programa. La marca de final de C, leer palabras y líneas, recorrer, copiar, unir y comparar textos, y vectores de textos.
+sidebar:
+  label: '8. Cadenas de texto'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '../../../components/Memoria.astro';
+import Paralelo from '../../../components/Paralelo.astro';
+import Programa from '../../../components/Programa.astro';
+
+Nombres, direcciones, contraseñas, mensajes: buena parte de lo que maneja un programa es texto. Un `char` guarda una sola letra. Para una palabra hacen falta varias seguidas, y eso ya lo conoces: es
+un vector.
+
+## Guardar una palabra
+
+<Explica concepto="cadena-de-texto">
+
+Una **cadena de texto** son caracteres seguidos. En pseudocódigo es un tipo más, `string`, y no hay que pensar en el tamaño. En C es un **vector de `char`**, y el tamaño lo pones tú:
+
+<Paralelo nombre="tema-8/saludo" grupos="0:3 1:1 1:0 1:2 1:0 1:1 3:1 2:2 1:2" />
+
+Las funciones para textos de C están en `string.h`.
+
+Los valores iniciales se pueden dar con comillas, `char nombre[20] = "Marta";`. Pero solo al declarar. Después, `nombre = "Eva";` no compila, porque un vector no se asigna entero.
+
+</Explica>
+
+## Dónde acaba
+
+<Explica concepto="marca-de-final">
+
+En `char nombre[20]` caben 19 letras, y "Marta" solo usa 5. ¿Cómo sabe `printf` dónde parar? Porque detrás de la última letra hay una marca, el carácter `\0`:
+
+<Memoria nombre="tema-8/mayusculas" lenguaje="c" linea={13} pie="El texto &quot;1234 bcd&quot;, con su marca de final." />
+
+C la pone por su cuenta cuando el texto va entre comillas. También la ponen `scanf` y las funciones de `string.h`. Si montas un texto letra a letra, **la tienes que poner tú**.
+
+La marca ocupa una casilla. Para un texto de `n` letras hacen falta `n + 1`.
+
+</Explica>
+
+## Comillas simples o dobles
+
+<Explica concepto="caracter-o-texto">
+
+| | `'a'` | `"a"` |
+|---|---|---|
+| Qué es | Un carácter | Un texto |
+| Tipo en C | Un `char` | Un vector de `char` |
+| Casillas en C | 1 | 2: la `a` y el `\0` |
+| Formato | `%c` | `%s` |
+
+Las casillas de un texto son caracteres, así que van con comillas simples: `if (s[0] == 'M')`.
+
+En pseudocódigo también son dos tipos distintos, `char` y `string`. Para pasar de una letra a un texto está `charToString(c)`.
+
+</Explica>
+
+## Leer y escribir
+
+<Explica concepto="leer-y-escribir-textos">
+
+En C, `%s` escribe el texto entero. Para leer hay dos maneras:
+
+| | Lee | Cuidado |
+|---|---|---|
+| `scanf("%19s", s)` | **Una palabra**: se para en el primer espacio | Sin `&` |
+| `fgets(s, 20, stdin)` | **Una línea**, con sus espacios | Guarda también el `\n` |
+
+`scanf` no lleva `&` porque el nombre de un vector ya dice dónde está. El 19 es el máximo de letras: una menos que las casillas, para que quepa el `\0`.
+
+A `fgets` se le da el tamaño entero, 20, y ella sola deja sitio para la marca. `stdin` quiere decir "del teclado". Si la línea cabe, el `\n` del final se queda dentro. Para quitarlo:
+
+```c
+n = strlen(s);
+if (n > 0 && s[n - 1] == '\n') {
+  s[n - 1] = '\0';
+}
+```
+
+Un tropiezo típico: después de leer un número con `scanf`, el salto de línea sigue esperando, y `fgets` lee una línea vacía. Se arregla leyendo ese carácter antes, con `getchar();`.
+
+En pseudocódigo, `readString()` lee la línea entera, sin el salto.
+
+</Explica>
+
+## Cuántas letras tiene
+
+<Explica concepto="longitud-de-un-texto">
+
+`strlen(s)` cuenta los caracteres hasta la marca, sin contarla. En pseudocódigo, `length(s)`.
+
+No es el tamaño del vector. En `char nombre[20]` con "Marta", el tamaño es 20 y la longitud, 5. Es la capacidad y la ocupación del tema 7.
+
+Las letras con tilde y la `ñ` tienen trampa: con la codificación habitual ocupan **dos** `char`. `strlen("niño")` da 5. Por eso en los ejercicios de C los textos que se cuentan van sin ellas.
+
+</Explica>
+
+## Letra a letra
+
+<Explica concepto="recorrer-un-texto">
+
+En C no hace falta saber la longitud. Se sigue **hasta la marca**. Esta función cuenta las veces que sale una letra:
+
+<Paralelo nombre="tema-8/contar" grupos="0:2 1:1 1:0 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:0 1:1 1:0 1:1 2:1 1:2" />
+
+La función no necesita que le digan el tamaño, al contrario que con los vectores de números. El final está dentro del texto.
+
+Si en lugar de mirar hay que **cambiar** las letras, el parámetro va sin `const`. Como es un vector, cambia el original:
+
+<Programa nombre="tema-8/mayusculas" />
+
+En pseudocódigo se usa `s[i]`, desde 1 hasta `length(s)`.
+
+</Explica>
+
+## Copiar y unir
+
+<Explica concepto="copiar-y-unir-textos">
+
+| Para | Pseudocódigo | C |
+|---|---|---|
+| Copiar | `t := s;` | `strcpy(t, s);` |
+| Añadir al final | `t := concat(t, s);` | `strcat(t, s);` |
+
+En C, el primer dato es **dónde se guarda** y el segundo, de dónde sale. Es el mismo orden que en `t = s`.
+
+<Programa nombre="tema-8/usuario" />
+
+`strcat` busca el `\0` de `cuenta` y sigue desde ahí. Por eso antes hace falta un texto, aunque sea el vacío, `""`.
+
+</Explica>
+
+## Que quepa
+
+<Explica concepto="texto-que-no-cabe">
+
+Ni `strcpy` ni `strcat` comprueban si hay sitio. Tampoco `scanf` con `%s` a secas. Si el texto es más largo que el vector, **escriben fuera**. Muchos fallos de seguridad famosos han empezado así.
+
+En el programa anterior, 14 letras, un punto y otras 14 son 29. Con el `\0`, 30: justo lo que mide `cuenta`.
+
+Haz siempre esa cuenta. Y al leer, pon el límite: `%14s`.
+
+</Explica>
+
+## Iguales o en orden
+
+<Explica concepto="comparar-textos">
+
+`strcmp` compara dos textos letra a letra y devuelve un número:
+
+| `strcmp(a, b)` | Quiere decir |
+|---|---|
+| 0 | Son iguales |
+| Negativo | `a` va antes |
+| Positivo | `a` va después |
+
+<Programa nombre="tema-8/orden" />
+
+Cuidado con el 0: **es el sí**. `if (strcmp(a, b))` se cumple cuando son distintos. Escribe siempre la comparación entera, `== 0`.
+
+No basta con `a == b`. Compara dónde están los dos vectores, que son sitios distintos.
+
+El orden es el de los códigos de los caracteres, no el del diccionario. Todas las mayúsculas van antes que las minúsculas: "Zoe" va antes que "ana". Si un texto es el principio del otro, va antes el corto: "sol" antes que "solar".
+
+En pseudocódigo, `=`, `<` y `>` funcionan directamente con textos.
+
+</Explica>
+
+## De texto a número
+
+<Explica concepto="de-texto-a-numero">
+
+"472" es un texto: tres caracteres. Para sumarle 1 hay que convertirlo en un número. Cada cifra nueva empuja las anteriores un puesto a la izquierda, que es multiplicar por 10:
+
+```c
+int aNumero(const char s[]) {
+  int i, n = 0;
+  for (i = 0; s[i] != '\0'; i++) {
+    n = n * 10 + (s[i] - '0');
+  }
+  return n;
+}
+```
+
+`s[i] - '0'` es el valor de la cifra, como en el tema 3. Antes de convertir un dato de fuera, comprueba que todas lo son, con `isdigit`.
+
+</Explica>
+
+## Contar palabras
+
+Con una bandera se sabe si se está dentro de una palabra. Solo se cuenta **al entrar** en una, así que dos espacios seguidos no estropean nada:
+
+<Programa nombre="tema-8/palabras" />
+
+En C, `isspace` también reconoce el `\n` que deja `fgets`.
+
+## Muchos textos
+
+<Explica concepto="vector-de-textos">
+
+Si un texto es un vector, varios textos son una **matriz** de `char`. Cada fila, un texto:
+
+<Programa nombre="tema-8/nombres" />
+
+`char v[3][20]` son 3 textos de hasta 19 letras. Con **un** índice, `v[i]`, se habla del texto entero: se lee, se escribe y se compara. Con dos, `v[i][0]`, de una letra.
+
+En pseudocódigo es un `vector [3] of string`.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe una función que cuente las vocales de una palabra, en mayúscula o en minúscula. Pista: `tolower`.
+2. Escribe una función booleana que diga si una palabra se lee igual al revés, como "reconocer". Compara la primera con la última, la segunda con la penúltima…
+3. ¿Cuántas casillas necesita como mínimo un vector para guardar "lunes"? ¿Y `""`?
+4. Cambia el programa de las cuentas de usuario para que todo quede en minúsculas.
+5. Escribe un programa que lea cinco nombres y diga cuál va primero en orden alfabético.
