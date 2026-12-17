@@ -31,6 +31,6 @@ A condensed version of each topic, meant for revision.
 ## Algorithms and data structures
 
 12. [Searching and sorting](tema-12/)
-13. Recursion
+13. [Recursion](tema-13/)
 14. Stacks and queues
 15. Lists

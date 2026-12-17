@@ -31,6 +31,6 @@ Versión condensada de cada tema, pensada para repasar.
 ## Algoritmos y estructuras de datos
 
 12. [Buscar y ordenar](tema-12/)
-13. Recursividad
+13. [Recursividad](tema-13/)
 14. Pilas y colas
 15. Listas
