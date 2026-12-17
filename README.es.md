@@ -13,7 +13,7 @@ Web: https://computer-science-practice.github.io/fundamentos-programacion/
 |---|---|
 | Temario | Explicación completa de cada tema, con ejemplos propios. |
 | Conceptos | Una ficha por concepto: definiciones, instrucciones, métodos… |
-| Resumen | Versión condensada de cada tema, para repasar. |
+| Resumen | Versión condensada de cada tema, para repasar, y consulta rápida de pseudocódigo y C. |
 | Ejercicios | Práctica interactiva con pistas y explicación, y un examen por tema. |
 | Referencias | De dónde sale el material, con la bibliografía de la asignatura. |
 
@@ -58,7 +58,7 @@ src/content/docs/        ← páginas en español
 src/content/docs/en/     ← las mismas páginas en inglés
 src/content/conceptos/   ← fichas de concepto (una por archivo YAML, en los dos idiomas)
 src/content/ejercicios/  ← ejercicios (uno por archivo YAML, en una carpeta por tema)
-src/exercises/           ← tipos de ejercicio con programas: "¿Qué muestra?" y completar
+src/exercises/           ← tipos de ejercicio con programas: "¿Qué muestra?", completar, corregir y escribir
 src/figures/             ← diagramas de flujo, código en paralelo, tablas de seguimiento y dibujos de la memoria
 src/language/            ← intérprete de pseudocódigo y de C, con sus mensajes en src/content/i18n/
 src/programs/            ← programas de las páginas, que se pueden cambiar y ejecutar
