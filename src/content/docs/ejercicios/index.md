@@ -28,3 +28,7 @@ dices qué muestra un programa o rellenas sus huecos, y se ejecuta para corregir
 
 10. [Punteros](tema-10/) · [examen](tema-10/examen/)
 11. [Memoria dinámica](tema-11/) · [examen](tema-11/examen/)
+
+## Algoritmos y estructuras de datos
+
+12. [Buscar y ordenar](tema-12/) · [examen](tema-12/examen/)

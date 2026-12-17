@@ -45,7 +45,7 @@ empiezas de cero, lo mejor es seguir el orden.
 
 ### Algoritmos y estructuras de datos
 
-12. Buscar y ordenar
+12. [Buscar y ordenar](temario/tema-12/) · [resumen](resumen/tema-12/) · [ejercicios](ejercicios/tema-12/) · [examen](ejercicios/tema-12/examen/)
 13. Recursividad
 14. Pilas y colas
 15. Listas

@@ -28,3 +28,7 @@ you say what a program shows or fill in its gaps, and it is run to check your an
 
 10. [Pointers](tema-10/) · [exam](tema-10/examen/)
 11. [Dynamic memory](tema-11/) · [exam](tema-11/examen/)
+
+## Algorithms and data structures
+
+12. [Searching and sorting](tema-12/) · [exam](tema-12/examen/)

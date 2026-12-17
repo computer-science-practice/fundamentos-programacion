@@ -45,7 +45,7 @@ are starting from scratch it is best to follow the order.
 
 ### Algorithms and data structures
 
-12. Searching and sorting
+12. [Searching and sorting](temario/tema-12/) · [summary](resumen/tema-12/) · [exercises](ejercicios/tema-12/) · [exam](ejercicios/tema-12/examen/)
 13. Recursion
 14. Stacks and queues
 15. Lists
