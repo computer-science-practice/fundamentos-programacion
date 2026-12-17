@@ -1,0 +1,11 @@
+algorithm primero
+  var
+    n: integer;
+    p: pointer to integer;
+  end var
+  n := 5;
+  p := address(n);
+  p^ := p^ + 3;
+  writeInteger(n);
+  writeString("\n");
+end algorithm

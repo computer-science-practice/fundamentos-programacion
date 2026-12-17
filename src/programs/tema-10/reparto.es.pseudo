@@ -1,0 +1,15 @@
+action repartir(total: integer, personas: integer, out cada: integer, out sobran: integer)
+  cada := total div personas;
+  sobran := total mod personas;
+end action
+
+algorithm caramelos
+  var
+    cada, sobran: integer;
+  end var
+  repartir(50, 8, cada, sobran);
+  writeInteger(cada);
+  writeString(" y sobran ");
+  writeInteger(sobran);
+  writeString("\n");
+end algorithm

@@ -1,0 +1,24 @@
+type
+  tMovil = record
+    modelo: string;
+    carga: integer;
+  end record
+end type
+
+action cargar(inout m: tMovil, puntos: integer)
+  m.carga := m.carga + puntos;
+  if m.carga > 100 then
+    m.carga := 100;
+  end if
+end action
+
+algorithm bateria
+  var
+    mio: tMovil;
+  end var
+  mio.modelo := "Z3";
+  mio.carga := 70;
+  cargar(mio, 45);
+  writeInteger(mio.carga);
+  writeString("\n");
+end algorithm

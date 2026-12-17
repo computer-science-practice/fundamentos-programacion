@@ -1,0 +1,24 @@
+type
+  tPhone = record
+    model: string;
+    level: integer;
+  end record
+end type
+
+action charge(inout m: tPhone, points: integer)
+  m.level := m.level + points;
+  if m.level > 100 then
+    m.level := 100;
+  end if
+end action
+
+algorithm battery
+  var
+    mine: tPhone;
+  end var
+  mine.model := "Z3";
+  mine.level := 70;
+  charge(mine, 45);
+  writeInteger(mine.level);
+  writeString("\n");
+end algorithm

@@ -1,0 +1,13 @@
+nombre: { es: "Parámetros de entrada y de salida", en: "Input and output parameters" }
+tipo: regla
+definicion:
+  es: "En pseudocódigo, `in` es un dato que entra, `out` uno que sale e `inout` uno que entra y sale cambiado."
+  en: "In pseudocode, `in` is data that comes in, `out` data that goes out and `inout` data that comes in and goes out changed."
+ejemplo:
+  es: "`action repartir(total: integer, out cada: integer)`: se da el total y sale lo que toca a cada persona."
+  en: "`action share(total: integer, out each: integer)`: the total is given and what each person gets comes out."
+alias: { es: ["in", "out", "inout"], en: ["in", "out", "inout"] }
+relacionados: [paso-por-referencia, parametros-y-argumentos, accion]
+errores:
+  - es: "Dar un valor en un parámetro de salida: `repartir(50, 8)` no tiene dónde guardar el resultado."
+    en: "Giving a value to an output parameter: `share(50, 8)` has nowhere to store the result."

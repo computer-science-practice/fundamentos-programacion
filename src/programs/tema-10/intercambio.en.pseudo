@@ -1,0 +1,21 @@
+action swap(inout a: integer, inout b: integer)
+  var
+    t: integer;
+  end var
+  t := a;
+  a := b;
+  b := t;
+end action
+
+algorithm exchange
+  var
+    x, y: integer;
+  end var
+  x := readInteger();
+  y := readInteger();
+  swap(x, y);
+  writeInteger(x);
+  writeString(" ");
+  writeInteger(y);
+  writeString("\n");
+end algorithm

@@ -1,0 +1,13 @@
+nombre: { es: "Dos punteros al mismo dato", en: "Two pointers to the same data" }
+tipo: regla
+definicion:
+  es: "Varios punteros pueden apuntar a la misma variable. Lo que se cambia desde uno se ve desde todos."
+  en: "Several pointers can point to the same variable. What is changed through one is seen through all of them."
+ejemplo:
+  es: "Después de `q = p;`, `*q = 7;` cambia también lo que da `*p`."
+  en: "After `q = p;`, `*q = 7;` also changes what `*p` gives."
+alias: { es: ["alias"], en: ["alias"] }
+relacionados: [puntero, contenido-de-un-puntero]
+errores:
+  - es: "Pensar que `q = p;` hace una copia del dato."
+    en: "Thinking that `q = p;` makes a copy of the data."

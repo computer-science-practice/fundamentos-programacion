@@ -1,0 +1,15 @@
+action share(total: integer, people: integer, out each: integer, out left: integer)
+  each := total div people;
+  left := total mod people;
+end action
+
+algorithm sweets
+  var
+    each, left: integer;
+  end var
+  share(50, 8, each, left);
+  writeInteger(each);
+  writeString(" and left over: ");
+  writeInteger(left);
+  writeString("\n");
+end algorithm

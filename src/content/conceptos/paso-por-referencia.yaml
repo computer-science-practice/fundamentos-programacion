@@ -1,0 +1,13 @@
+nombre: { es: "Paso por referencia", en: "Pass by reference" }
+tipo: regla
+definicion:
+  es: "Dar a una función la dirección de una variable para que la pueda cambiar. En C el parámetro es un puntero y en la llamada se pone `&`."
+  en: "Giving a function the address of a variable so that it can change it. In C the parameter is a pointer and the call takes `&`."
+ejemplo:
+  es: "`void cambiar(int *a, int *b)` se llama con `cambiar(&x, &y);`."
+  en: "`void swap(int *a, int *b)` is called with `swap(&x, &y);`."
+alias: { es: ["por referencia"], en: ["by reference"] }
+relacionados: [parametros-de-salida, paso-por-valor, puntero]
+errores:
+  - es: "Cambiar dentro el puntero, `a = b;`, en vez de lo que hay en él, `*a = *b;`."
+    en: "Changing the pointer inside, `a = b;`, instead of what is in it, `*a = *b;`."

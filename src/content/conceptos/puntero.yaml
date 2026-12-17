@@ -1,0 +1,15 @@
+nombre: { es: "Puntero", en: "Pointer" }
+tipo: definicion
+definicion:
+  es: "Variable que guarda la dirección de otra. Se dice que apunta a ella. Tiene un tipo, que es el de aquello a lo que apunta."
+  en: "Variable that stores the address of another one. We say it points to it. It has a type, which is that of what it points to."
+ejemplo:
+  es: "En C, `int *p = &n;`; en pseudocódigo, `p: pointer to integer;` y `p := address(n);`."
+  en: "In C, `int *p = &n;`; in pseudocode, `p: pointer to integer;` and `p := address(n);`."
+alias: { es: ["apuntar", "referencia"], en: ["point", "reference"] }
+relacionados: [direccion-de-memoria, contenido-de-un-puntero, puntero-nulo]
+errores:
+  - es: "Escribir `int *p, q;` creyendo que los dos son punteros: `q` es un entero."
+    en: "Writing `int *p, q;` thinking both are pointers: `q` is an integer."
+  - es: "Guardar el valor en lugar de la dirección: `p = n;`."
+    en: "Storing the value instead of the address: `p = n;`."

@@ -1,0 +1,13 @@
+nombre: { es: "Lo que hay en un puntero", en: "Dereferencing" }
+tipo: regla
+definicion:
+  es: "Con `*p` en C, o `p^` en pseudocódigo, se usa la variable a la que apunta `p`, para leerla o para cambiarla."
+  en: "With `*p` in C, or `p^` in pseudocode, you use the variable `p` points to, to read it or to change it."
+ejemplo:
+  es: "Si `p` apunta a `n`, `*p = 8;` deja un 8 en `n`."
+  en: "If `p` points to `n`, `*p = 8;` leaves an 8 in `n`."
+alias: { es: ["desreferenciar", "indirección"], en: ["dereference", "indirection"] }
+relacionados: [puntero, dos-punteros-un-dato]
+errores:
+  - es: "Confundir `p = q;`, que cambia a quién apunta, con `*p = *q;`, que copia el valor."
+    en: "Confusing `p = q;`, which changes what it points to, with `*p = *q;`, which copies the value."

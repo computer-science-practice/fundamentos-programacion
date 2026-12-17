@@ -1,0 +1,13 @@
+nombre: { es: "Puntero que solo mira", en: "Read-only pointer" }
+tipo: regla
+definicion:
+  es: "Con `const` delante, la función puede leer lo que hay en el puntero, pero no cambiarlo. Evita copiar una estructura grande sin riesgo de estropearla."
+  en: "With `const` in front, the function can read what is in the pointer, but not change it. It avoids copying a large structure with no risk of spoiling it."
+ejemplo:
+  es: "`int cuantos(const tTabla *t) { return t->n; }`"
+  en: "`int howMany(const tTable *t) { return t->n; }`"
+alias: { es: ["const"], en: ["const"] }
+relacionados: [puntero-a-estructura, vector-como-parametro]
+errores:
+  - es: "Quitar el `const` para que compile. Si la función cambia el dato, que lo diga su cabecera."
+    en: "Removing the `const` to make it compile. If the function changes the data, its header should say so."

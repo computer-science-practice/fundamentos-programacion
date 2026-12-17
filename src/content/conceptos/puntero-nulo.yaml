@@ -1,0 +1,13 @@
+nombre: { es: "Puntero nulo", en: "Null pointer" }
+tipo: regla
+definicion:
+  es: "Valor especial para un puntero que no apunta a nada: `NULL` en C y `null` en pseudocódigo. Se puede comparar, pero no usar lo que hay en él."
+  en: "Special value for a pointer that points to nothing: `NULL` in C and `null` in pseudocode. It can be compared, but what is in it cannot be used."
+ejemplo:
+  es: "`if (p != NULL) { *p = 0; }`"
+  en: "`if (p != NULL) { *p = 0; }`"
+alias: { es: ["NULL", "null"], en: ["NULL", "null"] }
+relacionados: [puntero, puntero-no-valido]
+errores:
+  - es: "Usar `*p` sin comprobar antes si `p` puede ser nulo."
+    en: "Using `*p` without first checking whether `p` may be null."

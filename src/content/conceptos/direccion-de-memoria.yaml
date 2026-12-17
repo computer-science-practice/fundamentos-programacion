@@ -1,0 +1,13 @@
+nombre: { es: "Dirección de memoria", en: "Memory address" }
+tipo: definicion
+definicion:
+  es: "Número que dice en qué lugar de la memoria está una variable. En C se obtiene con `&`; en pseudocódigo, con `address`."
+  en: "Number that says where in memory a variable is. In C it is obtained with `&`; in pseudocode, with `address`."
+ejemplo:
+  es: "`&n` es dónde está `n`; `n`, lo que hay dentro. Por eso `scanf` lleva `&`: necesita saber dónde guardar."
+  en: "`&n` is where `n` is; `n`, what is inside it. That is why `scanf` takes `&`: it needs to know where to store."
+alias: { es: ["&", "address"], en: ["&", "address"] }
+relacionados: [puntero, variable, leer-datos]
+errores:
+  - es: "Pedir la dirección de algo que no es una variable: `&5` o `&(a + b)`."
+    en: "Asking for the address of something that is not a variable: `&5` or `&(a + b)`."

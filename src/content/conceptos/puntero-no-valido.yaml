@@ -1,0 +1,13 @@
+nombre: { es: "Puntero no válido", en: "Invalid pointer" }
+tipo: regla
+definicion:
+  es: "Puntero sin valor, o que apunta a una variable que ya no existe. Usar lo que hay en él es un error que C no detecta."
+  en: "Pointer without a value, or pointing to a variable that no longer exists. Using what is in it is an error that C does not detect."
+ejemplo:
+  es: "`int *p; *p = 3;` escribe en un lugar cualquiera."
+  en: "`int *p; *p = 3;` writes in some random place."
+alias: { es: ["puntero colgante"], en: ["dangling pointer"] }
+relacionados: [puntero, puntero-nulo, ambito, fuera-de-rango]
+errores:
+  - es: "Devolver la dirección de una variable local: desaparece al terminar la función."
+    en: "Returning the address of a local variable: it disappears when the function ends."

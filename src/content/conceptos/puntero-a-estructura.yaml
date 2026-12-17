@@ -1,0 +1,13 @@
+nombre: { es: "Puntero a una estructura", en: "Pointer to a structure" }
+tipo: regla
+definicion:
+  es: "Para llegar a un campo desde un puntero se usa en C la flecha: `p->campo`, que es lo mismo que `(*p).campo`. En pseudocódigo, `p^.campo`."
+  en: "To reach a field from a pointer, C uses the arrow: `p->field`, which is the same as `(*p).field`. In pseudocode, `p^.field`."
+ejemplo:
+  es: "`void cargar(tMovil *m) { m->carga = 100; }` se llama con `cargar(&mio);`."
+  en: "`void charge(tPhone *m) { m->level = 100; }` is called with `charge(&mine);`."
+alias: { es: ["flecha", "->"], en: ["arrow", "->"] }
+relacionados: [campo, paso-por-referencia, estructuras-y-funciones]
+errores:
+  - es: "Mezclarlos: con una variable va el punto y con un puntero, la flecha."
+    en: "Mixing them up: a variable takes the dot and a pointer, the arrow."

@@ -1,0 +1,13 @@
+nombre: { es: "Punteros y vectores", en: "Pointers and arrays" }
+tipo: regla
+definicion:
+  es: "En C, el nombre de un vector da la dirección de su primera casilla. Sumar 1 a un puntero lo lleva a la casilla siguiente: `v[i]` es lo mismo que `*(v + i)`."
+  en: "In C, the name of an array gives the address of its first box. Adding 1 to a pointer takes it to the next box: `v[i]` is the same as `*(v + i)`."
+ejemplo:
+  es: "Con `int v[4] = {3, 8, 2, 6}; int *p = v;`, `*p` es 3 y `*(p + 2)`, 2."
+  en: "With `int v[4] = {3, 8, 2, 6}; int *p = v;`, `*p` is 3 and `*(p + 2)`, 2."
+alias: { es: ["aritmética de punteros"], en: ["pointer arithmetic"] }
+relacionados: [vector, vector-como-parametro, puntero]
+errores:
+  - es: "Confundir `*p + 1`, el valor más 1, con `*(p + 1)`, la casilla siguiente."
+    en: "Confusing `*p + 1`, the value plus 1, with `*(p + 1)`, the next box."
