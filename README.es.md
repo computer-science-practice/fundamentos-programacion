@@ -15,10 +15,12 @@ Web: https://computer-science-practice.github.io/fundamentos-programacion/
 | Conceptos | Una ficha por concepto: definiciones, instrucciones, métodos… |
 | Resumen | Versión condensada de cada tema, para repasar, y consulta rápida de pseudocódigo y C. |
 | Ejercicios | Práctica interactiva con pistas y explicación, y un examen por tema. |
+| Práctica rápida | Ejercicios al azar de uno en uno, de los temas y niveles que elijas. |
+| Examen final | Diez preguntas al azar de los temas que elijas. |
+| Recursos | Vídeos, libros abiertos, herramientas y cursos externos. |
 | Referencias | De dónde sale el material, con la bibliografía de la asignatura. |
 
-Todo está en español y en inglés. El español es la versión de referencia. Los temas se publican
-por bloques.
+Todo está en español y en inglés. El español es la versión de referencia.
 
 ## Temario
 

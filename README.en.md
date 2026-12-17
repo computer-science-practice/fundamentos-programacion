@@ -14,10 +14,12 @@ Website: https://computer-science-practice.github.io/fundamentos-programacion/en
 | Concepts | One card per concept: definitions, statements, methods… |
 | Summary | A condensed version of each topic, for revision, and a quick reference for pseudocode and C. |
 | Exercises | Interactive practice with hints and explanations, and one exam per topic. |
+| Quick practice | Random exercises one at a time, from the topics and levels you choose. |
+| Final exam | Ten random questions from the topics you choose. |
+| Resources | Videos, open books, external tools and courses. |
 | References | Where the material comes from, with the subject bibliography. |
 
-Everything is in Spanish and English. Spanish is the reference version. Topics are published
-block by block.
+Everything is in Spanish and English. Spanish is the reference version.
 
 ## Syllabus
 
