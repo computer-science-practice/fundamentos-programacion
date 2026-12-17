@@ -13,13 +13,13 @@ ve primero en pseudocódigo, para pensar la solución, y al lado en C, para conv
 - **Temario**: la explicación completa de cada tema, con ejemplos propios.
 - **Conceptos**: una ficha por definición, instrucción o método. Los términos enlazados del texto
   abren una ventanita con la definición, sin salir de la página.
-- **Resumen**: cada tema en una página, para repasar.
+- **Resumen**: cada tema en una página, para repasar, y una consulta rápida de
+  [pseudocódigo y C](resumen/pseudocodigo-y-c/).
 - **Ejercicios**: de nivel fácil, medio y difícil, con pistas y corrección al momento. Los programas se
   ejecutan de verdad, en tu navegador. Cada tema tiene su examen.
 - **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
 
-Los temas se publican uno a uno, por bloques. Cada uno se apoya en los anteriores, así que, si
-empiezas de cero, lo mejor es seguir el orden.
+Cada tema se apoya en los anteriores, así que, si empiezas de cero, lo mejor es seguir el orden.
 
 ## Los temas
 

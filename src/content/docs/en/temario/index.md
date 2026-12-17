@@ -6,7 +6,8 @@ sidebar:
 tableOfContents: false
 ---
 
-A full explanation of each topic of the subject. Topics are published block by block.
+A full explanation of each topic of the subject. To check how something is written, see
+[Pseudocode and C](../resumen/pseudocodigo-y-c/).
 
 ## First programs
 

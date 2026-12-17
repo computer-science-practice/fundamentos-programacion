@@ -6,7 +6,8 @@ sidebar:
 tableOfContents: false
 ---
 
-Versión condensada de cada tema, pensada para repasar.
+Versión condensada de cada tema, pensada para repasar. Para ver de un vistazo cómo se escribe cada
+cosa en los dos lenguajes, [Pseudocódigo y C](pseudocodigo-y-c/).
 
 ## Primeros programas
 

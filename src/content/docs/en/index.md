@@ -13,13 +13,14 @@ comes first in pseudocode, to think out the solution, and next to it in C, to tu
 - **Lessons**: the full explanation of each topic, with original examples.
 - **Concepts**: one card per definition, statement or method. Linked terms in the text open a small
   window with the definition, without leaving the page.
-- **Summary**: each topic on one page, for revision.
+- **Summary**: each topic on one page, for revision, and a quick reference for
+  [pseudocode and C](resumen/pseudocodigo-y-c/).
 - **Exercises**: easy, medium and hard, with hints and instant feedback. The programs are really run, in
   your browser. Each topic has its own exam.
 - **[References](referencias/)**: where the material comes from, with the subject's bibliography.
 
-Topics are published one at a time, block by block. Each one builds on the previous ones, so if you
-are starting from scratch it is best to follow the order.
+Each topic builds on the previous ones, so if you are starting from scratch it is best to follow the
+order.
 
 ## The topics
 

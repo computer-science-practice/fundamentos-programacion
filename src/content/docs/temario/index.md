@@ -6,7 +6,8 @@ sidebar:
 tableOfContents: false
 ---
 
-Explicación completa de cada tema de la asignatura. Los temas se publican por bloques.
+Explicación completa de cada tema de la asignatura. Para consultar cómo se escribe algo, mira
+[Pseudocódigo y C](../resumen/pseudocodigo-y-c/).
 
 ## Primeros programas
 

@@ -6,7 +6,8 @@ sidebar:
 tableOfContents: false
 ---
 
-A condensed version of each topic, meant for revision.
+A condensed version of each topic, meant for revision. To see at a glance how each thing is written in
+both languages, [Pseudocode and C](pseudocodigo-y-c/).
 
 ## First programs
 
