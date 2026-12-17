@@ -1,0 +1,22 @@
+algorithm words
+  var
+    text: string;
+    i, n: integer;
+    inside: boolean;
+  end var
+  text := readString();
+  n := 0;
+  inside := false;
+  for i := 1 to length(text) do
+    if text[i] = ' ' then
+      inside := false;
+    else
+      if not inside then
+        n := n + 1;
+        inside := true;
+      end if
+    end if
+  end for
+  writeInteger(n);
+  writeString("\n");
+end algorithm

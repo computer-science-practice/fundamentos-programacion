@@ -1,0 +1,21 @@
+function times(s: string, c: char): integer
+  var
+    i, n: integer;
+  end var
+  n := 0;
+  for i := 1 to length(s) do
+    if s[i] = c then
+      n := n + 1;
+    end if
+  end for
+  return n;
+end function
+
+algorithm letters
+  var
+    word: string;
+  end var
+  word := readString();
+  writeInteger(times(word, 'a'));
+  writeString("\n");
+end algorithm

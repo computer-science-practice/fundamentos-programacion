@@ -1,0 +1,13 @@
+nombre: { es: "Marca de final", en: "Null terminator" }
+tipo: regla
+definicion:
+  es: "Carácter `\\0` con el que C señala dónde acaba un texto. Ocupa una casilla, así que hace falta siempre una más que letras."
+  en: "Character `\\0` with which C marks where a text ends. It takes up one box, so one more than the number of letters is always needed."
+ejemplo:
+  es: "\"sol\" ocupa 4 casillas: `s`, `o`, `l` y `\\0`."
+  en: "\"sun\" takes up 4 boxes: `s`, `u`, `n` and `\\0`."
+alias: { es: ["carácter nulo", "\\0"], en: ["null character", "\\0"] }
+relacionados: [cadena-de-texto, texto-que-no-cabe, recorrer-un-texto]
+errores:
+  - es: "Montar un texto letra a letra y olvidar el `\\0` del final."
+    en: "Building a text letter by letter and forgetting the `\\0` at the end."

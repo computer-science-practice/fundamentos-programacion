@@ -1,0 +1,22 @@
+algorithm palabras
+  var
+    linea: string;
+    i, n: integer;
+    dentro: boolean;
+  end var
+  linea := readString();
+  n := 0;
+  dentro := false;
+  for i := 1 to length(linea) do
+    if linea[i] = ' ' then
+      dentro := false;
+    else
+      if not dentro then
+        n := n + 1;
+        dentro := true;
+      end if
+    end if
+  end for
+  writeInteger(n);
+  writeString("\n");
+end algorithm

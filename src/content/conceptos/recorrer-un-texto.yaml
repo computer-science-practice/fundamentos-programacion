@@ -1,0 +1,13 @@
+nombre: { es: "Recorrer un texto", en: "Traversing a string" }
+tipo: metodo
+definicion:
+  es: "Pasar por sus letras, una a una. En C se sigue hasta encontrar el `\\0`, sin necesidad de saber la longitud."
+  en: "Going through its letters, one by one. In C you go on until the `\\0` is found, with no need to know the length."
+ejemplo:
+  es: "`for (i = 0; s[i] != '\\0'; i++) { … }`"
+  en: "`for (i = 0; s[i] != '\\0'; i++) { … }`"
+alias: { es: ["letra a letra"], en: ["letter by letter"] }
+relacionados: [recorrer-un-vector, marca-de-final]
+errores:
+  - es: "Recorrer el vector entero: detrás del `\\0` no hay nada del texto."
+    en: "Going through the whole array: after the `\\0` there is nothing of the text."

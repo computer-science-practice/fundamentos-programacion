@@ -1,0 +1,17 @@
+algorithm orden
+  var
+    a, b: string;
+  end var
+  a := readString();
+  b := readString();
+  if a = b then
+    writeString("Son iguales\n");
+  else
+    if a < b then
+      writeString(a);
+    else
+      writeString(b);
+    end if
+    writeString(" va antes\n");
+  end if
+end algorithm

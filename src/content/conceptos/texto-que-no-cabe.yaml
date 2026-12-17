@@ -1,0 +1,13 @@
+nombre: { es: "Texto que no cabe", en: "String that does not fit" }
+tipo: regla
+definicion:
+  es: "`strcpy`, `strcat` y `scanf(\"%s\")` no miran si hay sitio. Si el texto es más largo, escriben fuera del vector."
+  en: "`strcpy`, `strcat` and `scanf(\"%s\")` do not check whether there is room. If the text is longer, they write outside the array."
+ejemplo:
+  es: "\"Hola\" necesita 5 casillas: en `char s[4];` no cabe."
+  en: "\"Hello\" needs 6 boxes: it does not fit in `char s[5];`."
+alias: { es: ["desbordamiento"], en: ["buffer overflow"] }
+relacionados: [marca-de-final, fuera-de-rango, leer-y-escribir-textos]
+errores:
+  - es: "Contar solo las letras."
+    en: "Counting only the letters."

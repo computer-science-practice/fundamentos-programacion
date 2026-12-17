@@ -1,0 +1,15 @@
+nombre: { es: "Leer y escribir textos", en: "Reading and writing strings" }
+tipo: regla
+definicion:
+  es: "En C se usa `%s`. `scanf` lee una sola palabra y no lleva `&`, porque el nombre de un vector ya dice dónde está. `fgets` lee una línea entera."
+  en: "In C `%s` is used. `scanf` reads a single word and takes no `&`, because the name of an array already says where it is. `fgets` reads a whole line."
+ejemplo:
+  es: "`char s[20]; scanf(\"%19s\", s);` lee hasta 19 letras. `fgets(s, 20, stdin);` lee la línea, con su salto."
+  en: "`char s[20]; scanf(\"%19s\", s);` reads up to 19 letters. `fgets(s, 20, stdin);` reads the line, with its new line."
+alias: { es: ["scanf", "fgets", "readString"], en: ["scanf", "fgets", "readString"] }
+relacionados: [cadena-de-texto, leer-datos, texto-que-no-cabe]
+errores:
+  - es: "Escribir `scanf(\"%s\", s)` sin límite: si la palabra es larga, se sale del vector."
+    en: "Writing `scanf(\"%s\", s)` with no limit: if the word is long, it goes off the array."
+  - es: "Olvidar que `fgets` guarda también el `\\n`."
+    en: "Forgetting that `fgets` stores the `\\n` too."

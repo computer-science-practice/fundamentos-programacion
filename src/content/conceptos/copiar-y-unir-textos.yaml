@@ -1,0 +1,13 @@
+nombre: { es: "Copiar y unir textos", en: "Copying and joining strings" }
+tipo: regla
+definicion:
+  es: "En C, `strcpy(destino, origen)` copia un texto y `strcat(destino, origen)` lo añade al final. Están en `string.h`. En pseudocódigo, `:=` y `concat`."
+  en: "In C, `strcpy(target, source)` copies a text and `strcat(target, source)` adds it at the end. They are in `string.h`. In pseudocode, `:=` and `concat`."
+ejemplo:
+  es: "`strcpy(s, \"sol\"); strcat(s, \"es\");` deja \"soles\" en `s`."
+  en: "`strcpy(s, \"sun\"); strcat(s, \"ny\");` leaves \"sunny\" in `s`."
+alias: { es: ["strcpy", "strcat", "concat"], en: ["strcpy", "strcat", "concat"] }
+relacionados: [cadena-de-texto, texto-que-no-cabe, comparar-textos]
+errores:
+  - es: "Usar `strcat` con un vector que todavía no tiene ningún texto: no sabe dónde empezar."
+    en: "Using `strcat` with an array that has no text yet: it does not know where to start."

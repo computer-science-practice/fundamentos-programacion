@@ -1,0 +1,11 @@
+algorithm greeting
+  var
+    name: string;
+  end var
+  name := readString();
+  writeString("Hello, ");
+  writeString(name);
+  writeString("\n");
+  writeInteger(length(name));
+  writeString(" letters\n");
+end algorithm

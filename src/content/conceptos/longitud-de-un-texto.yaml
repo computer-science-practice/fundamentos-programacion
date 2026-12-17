@@ -1,0 +1,13 @@
+nombre: { es: "Longitud de un texto", en: "Length of a string" }
+tipo: regla
+definicion:
+  es: "Cuántos caracteres tiene, sin contar la marca de final. En C, `strlen`, de `string.h`; en pseudocódigo, `length`."
+  en: "How many characters it has, not counting the terminator. In C, `strlen`, from `string.h`; in pseudocode, `length`."
+ejemplo:
+  es: "`strlen(\"casa\")` da 4, aunque el texto esté en un `char s[50]`."
+  en: "`strlen(\"home\")` gives 4, even if the text is in a `char s[50]`."
+alias: { es: ["strlen", "length"], en: ["strlen", "length"] }
+relacionados: [marca-de-final, capacidad-y-ocupacion]
+errores:
+  - es: "Confundirla con el tamaño del vector."
+    en: "Confusing it with the size of the array."

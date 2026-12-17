@@ -1,0 +1,13 @@
+nombre: { es: "Carácter o texto", en: "Character or string" }
+tipo: regla
+definicion:
+  es: "Con comillas simples, `'a'` es un solo `char`. Con comillas dobles, `\"a\"` es un texto de una letra, que en C ocupa dos casillas."
+  en: "With single quotes, `'a'` is a single `char`. With double quotes, `\"a\"` is a text of one letter, which in C takes up two boxes."
+ejemplo:
+  es: "`s[0] = 'M';` cambia una letra. `printf(\"%c\", 'a')` escribe un carácter y `printf(\"%s\", \"a\")`, un texto."
+  en: "`s[0] = 'M';` changes one letter. `printf(\"%c\", 'a')` writes a character and `printf(\"%s\", \"a\")`, a text."
+alias: { es: ["comillas"], en: ["quotes"] }
+relacionados: [cadena-de-texto, operaciones-con-caracteres]
+errores:
+  - es: "Comparar una casilla con un texto: `s[0] == \"M\"`. Son cosas distintas."
+    en: "Comparing a box with a text: `s[0] == \"M\"`. They are different things."

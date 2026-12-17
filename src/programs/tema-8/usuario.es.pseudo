@@ -1,0 +1,11 @@
+algorithm usuario
+  var
+    nombre, apellido, cuenta: string;
+  end var
+  nombre := readString();
+  apellido := readString();
+  cuenta := concat(nombre, ".");
+  cuenta := concat(cuenta, apellido);
+  writeString(cuenta);
+  writeString("\n");
+end algorithm

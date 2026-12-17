@@ -1,0 +1,17 @@
+algorithm order
+  var
+    a, b: string;
+  end var
+  a := readString();
+  b := readString();
+  if a = b then
+    writeString("They are equal\n");
+  else
+    if a < b then
+      writeString(a);
+    else
+      writeString(b);
+    end if
+    writeString(" goes first\n");
+  end if
+end algorithm

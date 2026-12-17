@@ -1,0 +1,13 @@
+nombre: { es: "Vector de textos", en: "Array of strings" }
+tipo: definicion
+definicion:
+  es: "Varios textos con un solo nombre. En C es una matriz de `char`: cada fila es un texto, y se usa con un solo índice."
+  en: "Several texts under a single name. In C it is a matrix of `char`: each row is a text, and it is used with a single index."
+ejemplo:
+  es: "`char dias[7][10];` guarda siete textos de hasta 9 letras. `dias[0]` es el primero y `dias[0][0]`, su primera letra."
+  en: "`char days[7][10];` stores seven texts of up to 9 letters. `days[0]` is the first one and `days[0][0]`, its first letter."
+alias: { es: ["lista de nombres"], en: ["list of names"] }
+relacionados: [matriz, cadena-de-texto]
+errores:
+  - es: "Cambiar el orden de los tamaños: primero cuántos textos hay y después lo que ocupa cada uno."
+    en: "Swapping the sizes: first how many texts there are and then how much each one takes up."

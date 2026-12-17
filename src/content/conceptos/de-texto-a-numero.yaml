@@ -1,0 +1,13 @@
+nombre: { es: "De texto a número", en: "From string to number" }
+tipo: metodo
+definicion:
+  es: "Para convertir cifras escritas en un número se recorren de izquierda a derecha, multiplicando por 10 lo que se lleva y sumando la cifra."
+  en: "To turn written digits into a number, they are traversed from left to right, multiplying by 10 what you have and adding the digit."
+ejemplo:
+  es: "Con \"472\": 4, después 4 · 10 + 7 = 47 y 47 · 10 + 2 = 472."
+  en: "With \"472\": 4, then 4 · 10 + 7 = 47 and 47 · 10 + 2 = 472."
+alias: { es: ["cifra", "convertir"], en: ["digit", "convert"] }
+relacionados: [recorrer-un-texto, operaciones-con-caracteres, contador-y-acumulador]
+errores:
+  - es: "Sumar el carácter sin quitarle el `'0'`: el código de `'4'` es 52, no 4."
+    en: "Adding the character without subtracting `'0'`: the code of `'4'` is 52, not 4."

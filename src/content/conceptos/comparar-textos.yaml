@@ -1,0 +1,15 @@
+nombre: { es: "Comparar textos", en: "Comparing strings" }
+tipo: regla
+definicion:
+  es: "En C, `strcmp(a, b)` da 0 si son iguales, un número negativo si `a` va antes y uno positivo si va después. En pseudocódigo se usan `=`, `<` y `>`."
+  en: "In C, `strcmp(a, b)` gives 0 if they are equal, a negative number if `a` goes first and a positive one if it goes after. In pseudocode you use `=`, `<` and `>`."
+ejemplo:
+  es: "`if (strcmp(clave, \"abre\") == 0)` comprueba si son iguales."
+  en: "`if (strcmp(key, \"open\") == 0)` checks whether they are equal."
+alias: { es: ["strcmp", "orden alfabético"], en: ["strcmp", "alphabetical order"] }
+relacionados: [cadena-de-texto, copiar-y-comparar-vectores]
+errores:
+  - es: "Escribir `if (strcmp(a, b))` para saber si son iguales: es justo lo contrario, porque el 0 es falso."
+    en: "Writing `if (strcmp(a, b))` to find out whether they are equal: it is exactly the opposite, because 0 is false."
+  - es: "Usar `==`, que compara dónde están."
+    en: "Using `==`, which compares where they are."

@@ -1,0 +1,13 @@
+nombre: { es: "Cadena de texto", en: "String" }
+tipo: definicion
+definicion:
+  es: "Caracteres seguidos que forman una palabra o una frase. En pseudocódigo es el tipo `string`. C no tiene un tipo propio: es un vector de `char`."
+  en: "Characters in a row that form a word or a sentence. In pseudocode it is the type `string`. C has no type of its own: it is an array of `char`."
+ejemplo:
+  es: "En C, `char nombre[20] = \"Marta\";`; en pseudocódigo, `nombre: string;` y `nombre := \"Marta\";`."
+  en: "In C, `char name[20] = \"Marta\";`; in pseudocode, `name: string;` and `name := \"Marta\";`."
+alias: { es: ["string", "cadena", "texto"], en: ["string", "text"] }
+relacionados: [marca-de-final, vector, caracter-o-texto]
+errores:
+  - es: "En C, dar un texto con `=` después de declarar: `nombre = \"Eva\";` no compila."
+    en: "In C, giving a text with `=` after declaring: `name = \"Eva\";` does not compile."

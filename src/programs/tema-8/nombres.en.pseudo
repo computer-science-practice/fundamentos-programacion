@@ -1,0 +1,17 @@
+algorithm names
+  var
+    v: vector [3] of string;
+    i, longest: integer;
+  end var
+  for i := 1 to 3 do
+    v[i] := readString();
+  end for
+  longest := 1;
+  for i := 2 to 3 do
+    if length(v[i]) > length(v[longest]) then
+      longest := i;
+    end if
+  end for
+  writeString(v[longest]);
+  writeString("\n");
+end algorithm
