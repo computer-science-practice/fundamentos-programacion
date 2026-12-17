@@ -1,0 +1,208 @@
+---
+title: 'Tema 9. Estructuras y tablas'
+description: Cómo reunir datos distintos en una sola variable. Definir estructuras, usarlas en funciones, meter unas dentro de otras y montar tablas en las que buscar, añadir y filtrar.
+sidebar:
+  label: '9. Estructuras y tablas'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '../../../components/Memoria.astro';
+import Paralelo from '../../../components/Paralelo.astro';
+import Programa from '../../../components/Programa.astro';
+
+Un vivero apunta de cada planta el nombre, la altura y si es de interior. Con lo que sabes, serían tres variables para cada planta. Para cien plantas, tres vectores, y cuidado con
+que no se descoloquen: si se quita un nombre y no su altura, todo deja de cuadrar.
+
+Esos tres datos van juntos. Una **estructura** los guarda juntos.
+
+## Datos que van juntos
+
+<Explica concepto="estructura">
+
+Una estructura es un tipo nuevo, hecho a medida. Se describe qué datos lleva y después se usa como cualquier otro tipo:
+
+<Paralelo nombre="tema-9/planta" grupos="0:4 1:0 1:1 1:1 1:1 1:1 1:1 1:0 1:1 1:1 1:0 1:1 1:0 1:1 1:1 1:1 1:1 2:1 1:1 1:2" />
+
+Un vector y una estructura guardan varios valores, pero no sirven para lo mismo:
+
+| | Vector | Estructura |
+|---|---|---|
+| Los datos son | Del mismo tipo | De cualquier tipo |
+| Se eligen | Por su posición: `v[2]` | Por su nombre: `p.altura` |
+| Ejemplo | Las temperaturas de una semana | Los datos de una planta |
+
+</Explica>
+
+## Describir el tipo
+
+<Explica concepto="definir-una-estructura">
+
+Hay dos pasos, y conviene no mezclarlos:
+
+1. **Describir el tipo**, una vez, encima de las funciones. Es el molde: no guarda nada.
+2. **Declarar variables** de ese tipo, donde hagan falta: `tPlanta p;`.
+
+En C el nombre del tipo va al final, detrás de la llave, y después un `;` que se olvida mucho. En pseudocódigo se usa el bloque `type`, el mismo de los enumerados del tema 2.
+
+Verás también otra forma de C, `struct planta { … };`, sin `typedef`. Entonces hay que escribir siempre las dos palabras: `struct planta p;`. Con `typedef` basta una.
+
+Empezar los tipos propios por `t` es una costumbre, no una obligación. Ayuda a distinguirlos de las variables.
+
+</Explica>
+
+## Llegar a cada dato
+
+<Explica concepto="campo">
+
+Cada dato es un **campo**. Se escribe la variable, un punto y el nombre del campo: `p.altura`. Con eso se hace lo mismo que con cualquier variable de su tipo: `p.altura = p.altura + 0.1;`, `scanf("%f", &p.altura);`.
+
+`nombre` es un texto, así que sigue las reglas del tema 8: en C se copia con `strcpy`.
+
+Los valores iniciales de C van entre llaves, **en el orden de los campos**: `tPlanta p = {"ficus", 1.5, true};`.
+
+No se puede leer ni escribir una estructura de una vez. `printf` no sabe qué campos tiene: hay que escribirlos uno a uno.
+
+</Explica>
+
+## Copiar sí, comparar no
+
+<Explica concepto="copiar-y-comparar-estructuras">
+
+Al contrario que un vector, una estructura **sí se copia con `=`**: `b = a;`. Se copian todos los campos, y también los vectores que haya dentro. Desde ese momento son independientes.
+
+Comparar no se puede. `a == b` no compila. Se escribe una función que compare los campos que importan:
+
+```c
+bool mismaHora(tHora a, tHora b) {
+  return a.h == b.h && a.m == b.m;
+}
+```
+
+Qué significa "iguales" lo decides tú. Dos plantas con el mismo nombre y distinta altura, ¿son la misma?
+
+</Explica>
+
+## Estructuras en las funciones
+
+<Explica concepto="estructuras-y-funciones">
+
+Una función puede recibir una estructura y **devolver otra**. Así se devuelven varios datos a la vez, que con un `return` no se podía. ¿A qué hora acaba una película de 135 minutos?
+
+<Paralelo nombre="tema-9/hora" grupos="0:2 1:0 1:1 1:1 1:1 1:1 1:0 1:1 1:1 1:0 1:1 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:0 1:1 1:0 2:1 1:1 4:1 1:2" />
+
+Las estructuras se pasan **por valor**: a la función le llega una copia. ¿Qué escribe este programa?
+
+<Programa nombre="tema-9/copia" />
+
+Sale `50 3`. Ni la copia `b` ni la función `ganar` han tocado `a`. Para que cambie, la función tiene que devolver la estructura y quien llama, guardarla: `a = ganar(a);`.
+
+Copiar una estructura grande en cada llamada cuesta tiempo. En el tema 10 se ve cómo evitarlo.
+
+</Explica>
+
+## Una dentro de otra
+
+<Explica concepto="estructuras-anidadas">
+
+Un campo puede ser de cualquier tipo, también otra estructura o un vector. Un concierto tiene una fecha, y la fecha tiene día y mes:
+
+<Programa nombre="tema-9/anidada" />
+
+<Memoria nombre="tema-9/anidada" lenguaje="c" linea={19} pie="Cada nivel se abre con un punto o con unos corchetes." />
+
+Se lee de fuera hacia dentro: `c.cuando.mes` es "del concierto, la fecha, y de la fecha, el mes".
+
+La estructura de dentro se describe primero, porque la de fuera la usa.
+
+</Explica>
+
+## Muchas iguales
+
+<Explica concepto="vector-de-estructuras">
+
+Cien plantas son un vector de cien estructuras: `tPlanta v[100];`. Primero se elige la casilla y después el campo:
+
+- `v[4]` es la quinta planta, entera.
+- `v[4].altura` es su altura.
+- `v[4].nombre[0]` es la primera letra de su nombre.
+
+Para saber la altura media se recorre el vector sumando `v[i].altura`. Y si hay que intercambiar dos plantas, basta con una asignación para cada una: se mueven con todos sus datos. Con tres vectores separados habría que mover tres cosas, y acordarse.
+
+</Explica>
+
+## Una tabla
+
+<Explica concepto="tabla">
+
+En el tema 7, un vector a medio llenar necesitaba otra variable, `n`, con la cuenta. Las dos van siempre juntas, así que se meten en una estructura. A eso lo llamamos **tabla**:
+
+```c
+typedef struct {
+  tProducto v[MAX];
+  int n;
+} tTabla;
+```
+
+Este programa guarda tres productos y busca el precio de uno:
+
+<Programa nombre="tema-9/tienda" />
+
+<Memoria nombre="tema-9/tienda" linea={50} pie="Tres casillas ocupadas y dos libres: n dice hasta dónde hay datos." />
+
+Lo primero es `t.n = 0;`. Sin eso, la tabla no está vacía: tiene una cuenta cualquiera.
+
+</Explica>
+
+<Explica concepto="insertar-en-una-tabla">
+
+**Añadir** es siempre igual: mirar si cabe, guardar en la primera casilla libre y sumar 1. En C la primera libre es justo `t.v[t.n]`; en pseudocódigo se suma antes, porque se empieza en 1.
+
+Si la tabla está llena, aquí no se hace nada. En un programa de verdad hay que avisar.
+
+En C, `insertar` devuelve la tabla cambiada y quien la llama la guarda. En pseudocódigo el parámetro es `inout`.
+
+</Explica>
+
+<Explica concepto="buscar-en-una-tabla">
+
+**Buscar** devuelve una posición, porque con ella se llega a todos los datos: el precio, el nombre y lo que haya. ¿Y si no está? Se devuelve una posición imposible: −1 en C, 0 en pseudocódigo.
+
+Quien llama tiene que **mirarlo antes de usarla**. `t.v[-1]` se sale del vector.
+
+Se busca por un campo que distinga a cada uno. Con personas el nombre no sirve, porque se repite. Por eso casi todo tiene un código: el DNI, la matrícula, el número de cliente.
+
+</Explica>
+
+<Explica concepto="filtrar-una-tabla">
+
+**Filtrar** es quedarse con los que cumplen algo. El resultado es otra tabla, con su propia cuenta:
+
+```c
+tTabla baratos(tTabla t, int maximo) {
+  tTabla r;
+  int i;
+  r.n = 0;
+  for (i = 0; i < t.n; i++) {
+    if (t.v[i].precio <= maximo) {
+      r.v[r.n] = t.v[i];
+      r.n++;
+    }
+  }
+  return r;
+}
+```
+
+Hay dos índices. `i` avanza siempre; `r.n`, solo cuando se guarda uno. Así no quedan huecos.
+
+Con el mismo recorrido se cuentan, se suman o se busca el más caro de los que cumplen.
+
+</Explica>
+
+## Para practicar
+
+1. Define una estructura para una canción, con título, duración en segundos y si es instrumental. Escribe una función que diga si dura más de 4 minutos.
+2. Escribe una función que reciba dos `tHora` y diga cuál va antes.
+3. En el programa de la tienda, añade un campo `unidades` y una función que calcule cuánto vale todo lo que hay: precio por unidades.
+4. Escribe una función que quite de la tabla el producto de una posición. Es el mismo bucle del tema 7, pero con estructuras.
+5. Usa `baratos` en el programa de la tienda y escribe los nombres de los que salgan.

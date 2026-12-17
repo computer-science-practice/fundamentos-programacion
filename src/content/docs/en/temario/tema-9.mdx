@@ -1,0 +1,208 @@
+---
+title: 'Topic 9. Structures and tables'
+description: How to gather different data in a single variable. Defining structures, using them in functions, nesting them and building tables to search, add to and filter.
+sidebar:
+  label: '9. Structures and tables'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '../../../../components/Memoria.astro';
+import Paralelo from '../../../../components/Paralelo.astro';
+import Programa from '../../../../components/Programa.astro';
+
+A plant nursery notes down the name, the height and whether it is an indoor one for each plant. With what you know, that would be three variables for each plant. For a hundred plants, three arrays, and you have to take care
+that they stay in step: if a name is removed and its height is not, nothing matches any more.
+
+Those three pieces of data belong together. A **structure** keeps them together.
+
+## Data that belong together
+
+<Explica concepto="estructura">
+
+A structure is a new, made-to-measure type. You describe what data it holds and then use it like any other type:
+
+<Paralelo nombre="tema-9/planta" grupos="0:4 1:0 1:1 1:1 1:1 1:1 1:1 1:0 1:1 1:1 1:0 1:1 1:0 1:1 1:1 1:1 1:1 2:1 1:1 1:2" />
+
+An array and a structure both store several values, but they are not for the same thing:
+
+| | Array | Structure |
+|---|---|---|
+| The data are | Of the same type | Of any type |
+| They are chosen | By position: `v[2]` | By name: `p.height` |
+| Example | The temperatures of a week | The details of a plant |
+
+</Explica>
+
+## Describing the type
+
+<Explica concepto="definir-una-estructura">
+
+There are two steps, and it is best not to mix them up:
+
+1. **Describing the type**, once, above the functions. It is the mould: it stores nothing.
+2. **Declaring variables** of that type, wherever they are needed: `tPlant p;`.
+
+In C the name of the type goes at the end, after the brace, followed by a `;` that is often forgotten. In pseudocode you use the `type` block, the same one as for the enumerated types in topic 2.
+
+You will also see another form in C, `struct plant { … };`, without `typedef`. Then you always have to write both words: `struct plant p;`. With `typedef` one is enough.
+
+Starting your own types with `t` is a custom, not a requirement. It helps to tell them apart from variables.
+
+</Explica>
+
+## Reaching each piece of data
+
+<Explica concepto="campo">
+
+Each piece of data is a **field**. You write the variable, a dot and the name of the field: `p.height`. With that you do the same as with any variable of its type: `p.height = p.height + 0.1;`, `scanf("%f", &p.height);`.
+
+`name` is a string, so it follows the rules of topic 8: in C it is copied with `strcpy`.
+
+Initial values in C go in braces, **in the order of the fields**: `tPlant p = {"ficus", 1.5, true};`.
+
+A structure cannot be read or written all at once. `printf` does not know which fields it has: you have to write them one by one.
+
+</Explica>
+
+## Copying yes, comparing no
+
+<Explica concepto="copiar-y-comparar-estructuras">
+
+Unlike an array, a structure **is copied with `=`**: `b = a;`. All the fields are copied, including any arrays inside. From then on they are independent.
+
+Comparing is not possible. `a == b` does not compile. You write a function that compares the fields that matter:
+
+```c
+bool sameTime(tTime a, tTime b) {
+  return a.h == b.h && a.m == b.m;
+}
+```
+
+You decide what "equal" means. Two plants with the same name and a different height: are they the same one?
+
+</Explica>
+
+## Structures in functions
+
+<Explica concepto="estructuras-y-funciones">
+
+A function can receive a structure and **return another one**. This is how you return several pieces of data at once, which a `return` could not do before. What time does a 135-minute film end?
+
+<Paralelo nombre="tema-9/hora" grupos="0:2 1:0 1:1 1:1 1:1 1:1 1:0 1:1 1:1 1:0 1:1 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:0 1:1 1:0 2:1 1:1 4:1 1:2" />
+
+Structures are passed **by value**: a copy reaches the function. What does this program write?
+
+<Programa nombre="tema-9/copia" />
+
+You get `50 3`. Neither the copy `b` nor the function `win` has touched `a`. For it to change, the function has to return the structure and the caller has to store it: `a = win(a);`.
+
+Copying a large structure in each call takes time. Topic 10 shows how to avoid it.
+
+</Explica>
+
+## One inside another
+
+<Explica concepto="estructuras-anidadas">
+
+A field can be of any type, including another structure or an array. A concert has a date, and the date has a day and a month:
+
+<Programa nombre="tema-9/anidada" />
+
+<Memoria nombre="tema-9/anidada" lenguaje="c" linea={19} pie="Each level is opened with a dot or with brackets." />
+
+It is read from the outside in: `c.when.month` is "of the concert, the date, and of the date, the month".
+
+The inner structure is described first, because the outer one uses it.
+
+</Explica>
+
+## Many of the same kind
+
+<Explica concepto="vector-de-estructuras">
+
+A hundred plants are an array of a hundred structures: `tPlant v[100];`. First you choose the box and then the field:
+
+- `v[4]` is the fifth plant, whole.
+- `v[4].height` is its height.
+- `v[4].name[0]` is the first letter of its name.
+
+To find the average height you go through the array adding `v[i].height`. And if two plants have to be swapped, one assignment for each is enough: they move with all their data. With three separate arrays you would have to move three things, and remember to.
+
+</Explica>
+
+## A table
+
+<Explica concepto="tabla">
+
+In topic 7, a partly filled array needed another variable, `n`, with the count. The two always go together, so they are put in a structure. We call that a **table**:
+
+```c
+typedef struct {
+  tProduct v[MAX];
+  int n;
+} tTable;
+```
+
+This program stores three products and looks up the price of one:
+
+<Programa nombre="tema-9/tienda" />
+
+<Memoria nombre="tema-9/tienda" linea={50} pie="Three boxes in use and two free: n says how far the data go." />
+
+The first thing is `t.n = 0;`. Without it, the table is not empty: it has some random count.
+
+</Explica>
+
+<Explica concepto="insertar-en-una-tabla">
+
+**Adding** is always the same: check whether it fits, store in the first free box and add 1. In C the first free one is exactly `t.v[t.n]`; in pseudocode you add first, because you start at 1.
+
+If the table is full, nothing is done here. A real program must say so.
+
+In C, `insert` returns the changed table and the caller stores it. In pseudocode the parameter is `inout`.
+
+</Explica>
+
+<Explica concepto="buscar-en-una-tabla">
+
+**Searching** returns a position, because it leads to all the data: the price, the name and whatever there is. And if it is not there? An impossible position is returned: −1 in C, 0 in pseudocode.
+
+The caller has to **check it before using it**. `t.v[-1]` goes off the array.
+
+You search by a field that tells each one apart. With people the name is no use, because it repeats. That is why almost everything has a code: an ID number, a number plate, a customer number.
+
+</Explica>
+
+<Explica concepto="filtrar-una-tabla">
+
+**Filtering** is keeping those that meet some condition. The result is another table, with its own count:
+
+```c
+tTable cheap(tTable t, int limit) {
+  tTable r;
+  int i;
+  r.n = 0;
+  for (i = 0; i < t.n; i++) {
+    if (t.v[i].price <= limit) {
+      r.v[r.n] = t.v[i];
+      r.n++;
+    }
+  }
+  return r;
+}
+```
+
+There are two indices. `i` always advances; `r.n`, only when one is stored. That way no gaps are left.
+
+The same traversal can count them, add them up or find the most expensive of those that qualify.
+
+</Explica>
+
+## Practice
+
+1. Define a structure for a song, with title, length in seconds and whether it is instrumental. Write a function that says whether it lasts more than 4 minutes.
+2. Write a function that receives two `tTime` and says which one goes first.
+3. In the shop program, add a field `units` and a function that calculates how much everything in stock is worth: price times units.
+4. Write a function that removes from the table the product at a given position. It is the same loop as in topic 7, but with structures.
+5. Use `cheap` in the shop program and write the names of those you get.
