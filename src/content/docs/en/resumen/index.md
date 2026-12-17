@@ -20,7 +20,7 @@ A condensed version of each topic, meant for revision.
 
 6. [Functions](tema-6/)
 7. [Arrays and matrices](tema-7/)
-8. Strings
+8. [Strings](tema-8/)
 9. Structures and tables
 
 ## Memory
