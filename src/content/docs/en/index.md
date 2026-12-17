@@ -40,7 +40,7 @@ are starting from scratch it is best to follow the order.
 
 ### Memory
 
-10. Pointers
+10. [Pointers](temario/tema-10/) · [summary](resumen/tema-10/) · [exercises](ejercicios/tema-10/) · [exam](ejercicios/tema-10/examen/)
 11. Dynamic memory
 
 ### Algorithms and data structures

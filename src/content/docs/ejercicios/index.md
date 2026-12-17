@@ -23,3 +23,7 @@ dices qué muestra un programa o rellenas sus huecos, y se ejecuta para corregir
 7. [Vectores y matrices](tema-7/) · [examen](tema-7/examen/)
 8. [Cadenas de texto](tema-8/) · [examen](tema-8/examen/)
 9. [Estructuras y tablas](tema-9/) · [examen](tema-9/examen/)
+
+## La memoria
+
+10. [Punteros](tema-10/) · [examen](tema-10/examen/)

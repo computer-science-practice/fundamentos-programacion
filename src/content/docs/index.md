@@ -40,7 +40,7 @@ empiezas de cero, lo mejor es seguir el orden.
 
 ### La memoria
 
-10. Punteros
+10. [Punteros](temario/tema-10/) · [resumen](resumen/tema-10/) · [ejercicios](ejercicios/tema-10/) · [examen](ejercicios/tema-10/examen/)
 11. Memoria dinámica
 
 ### Algoritmos y estructuras de datos
