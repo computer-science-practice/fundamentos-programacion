@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- recursion-o-bucle
+enunciado:
+  es: ¿Para cuál de estas tareas es más natural la recursión?
+  en: For which of these tasks is recursion most natural?
+opciones:
+- texto:
+    es: Escribir una línea de 20 guiones
+    en: Writing a line of 20 hyphens
+  porque:
+    es: Es repetir lo mismo 20 veces.
+    en: It is repeating the same thing 20 times.
+- texto:
+    es: Recorrer carpetas con otras dentro
+    en: Going through nested folders
+  correcta: true
+  porque:
+    es: Cada carpeta es el mismo problema.
+    en: Each folder is the same problem.
+- texto:
+    es: Leer datos hasta que llegue un 0
+    en: Reading data until a 0 arrives
+  porque:
+    es: Es un centinela.
+    en: It is a sentinel.
+- texto:
+    es: Sumar los números del 1 al 100
+    en: Adding the numbers from 1 to 100
+  porque:
+    es: Es una cuenta para un `for`.
+    en: It is a count for a `for`.
+pistas:
+- es: ¿Cuál contiene problemas iguales dentro?
+  en: Which one contains problems of the same kind inside?
+explicacion:
+  es: Si no se sabe cuántos niveles hay, un bucle se complica mucho.
+  en: If you do not know how many levels there are, a loop gets very complicated.

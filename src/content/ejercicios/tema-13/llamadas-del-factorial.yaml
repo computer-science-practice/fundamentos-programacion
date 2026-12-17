@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- pila-de-llamadas
+enunciado:
+  es: ¿Cuántas llamadas a `factorial` hay sin terminar, como mucho, al calcular `factorial(6)` hasta el
+    caso base 0?
+  en: At most, how many calls to `factorial` are unfinished when calculating `factorial(6)` down to the
+    base case 0?
+opciones:
+- texto:
+    es: Hay una
+    en: There is one
+  porque:
+    es: Cada una espera a la siguiente.
+    en: Each one waits for the next.
+- texto:
+    es: Hay setecientas veinte
+    en: There are seven hundred and twenty
+  porque:
+    es: Ese es el resultado.
+    en: That is the result.
+- texto:
+    es: Hay seis
+    en: There are six
+  porque:
+    es: Falta contar la del 0.
+    en: The one for 0 has not been counted.
+- texto:
+    es: Hay siete
+    en: There are seven
+  correcta: true
+  porque:
+    es: Las de 6, 5, 4, 3, 2, 1 y 0.
+    en: Those of 6, 5, 4, 3, 2, 1 and 0.
+pistas:
+- es: Escribe los valores de `n`.
+  en: Write the values of `n`.
+explicacion:
+  es: La memoria que hace falta crece con `n`.
+  en: The memory needed grows with `n`.

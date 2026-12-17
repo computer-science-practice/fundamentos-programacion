@@ -1,0 +1,32 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- caso-base
+- recursion-infinita
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que sume `n`, `n - 2`, `n - 4`… mientras
+    sean positivos.
+  en: This program has a mistake. Find it and fix it so that it adds `n`, `n - 2`, `n - 4`… while they
+    are positive.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint f(int n) {\n  if (n == 0) {\n    return 0;\n  }\n  return n + f(n - 2);\n\
+    }\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", f(n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint f(int n) {\n  if (n == 0) {\n    return 0;\n  }\n  return n + f(n - 2);\n\
+    }\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", f(n));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint f(int n) {\n  if (n <= 0) {\n    return 0;\n  }\n  return n + f(n - 2);\n\
+    }\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", f(n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint f(int n) {\n  if (n <= 0) {\n    return 0;\n  }\n  return n + f(n - 2);\n\
+    }\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", f(n));\n  return 0;\n}\n"
+casos:
+- '6'
+- '5'
+- '1'
+- '0'
+pistas:
+- es: Prueba con un número impar.
+  en: Try an odd number.
+explicacion:
+  es: 'Con 5 pasa a 3, a 1 y a −1: se salta el 0. El caso base tiene que ser `n <= 0`.'
+  en: 'With 5 it goes to 3, to 1 and to −1: it skips 0. The base case must be `n <= 0`.'

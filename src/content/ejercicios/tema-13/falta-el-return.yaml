@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- caso-recursivo
+enunciado:
+  es: En una búsqueda recursiva se escribe `buscar(v, m + 1, fin, x);` sin `return`. ¿Qué pasa?
+  en: In a recursive search you write `find(v, m + 1, high, x);` without `return`. What happens?
+opciones:
+- texto:
+    es: El resultado llega igual, por la pila
+    en: The result arrives anyway, through the stack
+  porque:
+    es: Cada llamada tiene que devolverlo a la anterior.
+    en: Each call must return it to the one before.
+- texto:
+    es: El resultado se calcula, pero se pierde
+    en: The result is calculated, but lost
+  correcta: true
+  porque:
+    es: No llega a quien había preguntado.
+    en: It does not reach whoever asked.
+- texto:
+    es: La función no termina nunca
+    en: The function never ends
+  porque:
+    es: Sí termina, sin dar la respuesta.
+    en: It does end, without giving the answer.
+- texto:
+    es: Se busca dos veces en la misma mitad
+    en: The same half is searched twice
+  porque:
+    es: Se busca una sola vez.
+    en: It is searched only once.
+pistas:
+- es: ¿Quién recibe lo que devuelve la llamada?
+  en: Who receives what the call returns?
+explicacion:
+  es: El resultado sube llamada a llamada, y cada una tiene que pasarlo con `return`.
+  en: The result goes up call by call, and each must pass it on with `return`.

@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- caso-recursivo
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint f(int n) {\n  if (n < 10) {\n    return n;\n  }\n  return n % 10 + f(n\
+    \ / 10);\n}\n\nint main(void) {\n  printf(\"%d\\n\", f(2574));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint f(int n) {\n  if (n < 10) {\n    return n;\n  }\n  return n % 10 + f(n\
+    \ / 10);\n}\n\nint main(void) {\n  printf(\"%d\\n\", f(2574));\n  return 0;\n}\n"
+pistas:
+- es: '`n % 10` es la última cifra y `n / 10`, el resto del número.'
+  en: '`n % 10` is the last digit and `n / 10`, the rest of the number.'
+explicacion:
+  es: 4 + 7 + 5 + 2 = 18.
+  en: 4 + 7 + 5 + 2 = 18.

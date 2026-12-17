@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- caso-base
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint f(int n) {\n  if (n == 0) {\n    return 5;\n  }\n  return 2 * f(n - 1);\n\
+    }\n\nint main(void) {\n  printf(\"%d %d\\n\", f(0), f(1));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint f(int n) {\n  if (n == 0) {\n    return 5;\n  }\n  return 2 * f(n - 1);\n\
+    }\n\nint main(void) {\n  printf(\"%d %d\\n\", f(0), f(1));\n  return 0;\n}\n"
+pistas:
+- es: '`f(0)` no llama a nadie.'
+  en: '`f(0)` calls nobody.'
+explicacion:
+  es: '`f(0)` es 5 y `f(1)`, el doble.'
+  en: '`f(0)` is 5 and `f(1)`, twice that.'

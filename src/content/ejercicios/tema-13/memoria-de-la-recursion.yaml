@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recursion-o-bucle
+enunciado:
+  es: ¿Qué gasta más memoria para sumar de 1 a 1000?
+  en: Which uses more memory to add from 1 to 1000?
+opciones:
+- texto:
+    es: Las dos igual
+    en: Both the same
+  porque:
+    es: Cada llamada ocupa su sitio.
+    en: Each call takes up its own space.
+- texto:
+    es: El bucle
+    en: The loop
+  porque:
+    es: Usa siempre las mismas variables.
+    en: It always uses the same variables.
+- texto:
+    es: Depende del resultado
+    en: It depends on the result
+  porque:
+    es: Depende de cuántas llamadas esperan.
+    en: It depends on how many calls are waiting.
+- texto:
+    es: La recursión
+    en: Recursion
+  correcta: true
+  porque:
+    es: Llega a tener 1001 llamadas esperando.
+    en: It gets to have 1001 calls waiting.
+pistas:
+- es: ¿Cuántas variables hay a la vez en cada caso?
+  en: How many variables are there at once in each case?
+explicacion:
+  es: Si solo hay que acumular, mejor un bucle.
+  en: If you only have to accumulate, a loop is better.

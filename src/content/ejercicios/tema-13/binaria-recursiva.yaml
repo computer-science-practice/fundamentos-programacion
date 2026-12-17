@@ -1,0 +1,42 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- recursion-con-vectores
+enunciado:
+  es: Completa el programa para que escriba la posición del número, o -1 si no está.
+  en: Complete the program so that it writes the position of the number, or -1 if it is not there.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint buscar(const int v[], int ini, int fin, int x) {\n  int m = (ini + fin)\
+    \ / 2;\n  if (____) {\n    return -1;\n  }\n  if (v[m] == x) {\n    return m;\n  }\n  if (v[m] < x)\
+    \ {\n    return buscar(v, ____, fin, x);\n  }\n  return buscar(v, ini, ____, x);\n}\n\nint main(void)\
+    \ {\n  int v[6] = {3, 7, 11, 15, 19, 23}, x;\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", buscar(v,\
+    \ 0, 5, x));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint find(const int v[], int low, int high, int x) {\n  int m = (low + high)\
+    \ / 2;\n  if (____) {\n    return -1;\n  }\n  if (v[m] == x) {\n    return m;\n  }\n  if (v[m] < x)\
+    \ {\n    return find(v, ____, high, x);\n  }\n  return find(v, low, ____, x);\n}\n\nint main(void)\
+    \ {\n  int v[6] = {3, 7, 11, 15, 19, 23}, x;\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", find(v, 0,\
+    \ 5, x));\n  return 0;\n}\n"
+huecos:
+  es:
+  - ini > fin
+  - m + 1
+  - m - 1
+  en:
+  - low > high
+  - m + 1
+  - m - 1
+casos:
+- '19'
+- '3'
+- '23'
+- '11'
+- '12'
+- '1'
+- '99'
+pistas:
+- es: ¿Cuándo no queda ninguna casilla por mirar?
+  en: When is there no box left to look at?
+explicacion:
+  es: La zona vacía es el caso base. Si no, se busca en la mitad que queda, sin el centro.
+  en: The empty zone is the base case. Otherwise, you search the remaining half, without the middle.

@@ -1,0 +1,36 @@
+tipo: escribir
+dificultad: media
+conceptos:
+- pensar-en-recursivo
+enunciado:
+  es: 'Escribe en C la función `producto`, que multiplica dos enteros sin usar `*`, con recursión: 4 ·
+    3 es 4 más 4 · 2. `b` es 0 o más. `main` ya está hecho.'
+  en: 'Write in C the function `product`, which multiplies two integers without using `*`, with recursion:
+    4 · 3 is 4 plus 4 · 2. `b` is 0 or more. `main` is already done.'
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint producto(int a, int b) {\n  /* escribe aqui */\n}\n\nint main(void) {\n\
+    \  int x, y;\n  scanf(\"%d %d\", &x, &y);\n  printf(\"%d\\n\", producto(x, y));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint product(int a, int b) {\n  /* write here */\n}\n\nint main(void) {\n  int\
+    \ x, y;\n  scanf(\"%d %d\", &x, &y);\n  printf(\"%d\\n\", product(x, y));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint producto(int a, int b) {\n  if (b == 0) {\n    return 0;\n  }\n  return\
+    \ a + producto(a, b - 1);\n}\n\nint main(void) {\n  int x, y;\n  scanf(\"%d %d\", &x, &y);\n  printf(\"\
+    %d\\n\", producto(x, y));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint product(int a, int b) {\n  if (b == 0) {\n    return 0;\n  }\n  return\
+    \ a + product(a, b - 1);\n}\n\nint main(void) {\n  int x, y;\n  scanf(\"%d %d\", &x, &y);\n  printf(\"\
+    %d\\n\", product(x, y));\n  return 0;\n}\n"
+casos:
+- 4 3
+- 7 0
+- 0 5
+- -2 6
+- 9 1
+pistas:
+- es: ¿Cuánto da cualquier número por 0?
+  en: What does any number times 0 give?
+- es: Si ya tuvieras `a` por `b - 1`, ¿qué faltaría?
+  en: If you already had `a` times `b - 1`, what would be missing?
+explicacion:
+  es: El caso base es multiplicar por 0. El recursivo suma una vez `a` y deja el resto a la llamada.
+  en: The base case is multiplying by 0. The recursive one adds `a` once and leaves the rest to the call.

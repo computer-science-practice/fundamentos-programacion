@@ -1,0 +1,36 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- antes-y-despues
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba las cifras de `n` en su orden,
+    separadas por un guion.
+  en: This program has a mistake. Find it and fix it so that it writes the digits of `n` in their own
+    order, separated by a hyphen.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid f(int n) {\n  printf(\"-%d\", n % 10);\n  if (n >= 10) {\n    f(n / 10);\n\
+    \  }\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  f(n);\n  printf(\"\\n\");\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\nvoid f(int n) {\n  printf(\"-%d\", n % 10);\n  if (n >= 10) {\n    f(n / 10);\n\
+    \  }\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  f(n);\n  printf(\"\\n\");\n  return\
+    \ 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nvoid f(int n) {\n  if (n >= 10) {\n    f(n / 10);\n  }\n  printf(\"-%d\", n\
+    \ % 10);\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  f(n);\n  printf(\"\\n\");\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\nvoid f(int n) {\n  if (n >= 10) {\n    f(n / 10);\n  }\n  printf(\"-%d\", n\
+    \ % 10);\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  f(n);\n  printf(\"\\n\");\n  return\
+    \ 0;\n}\n"
+casos:
+- '307'
+- '5'
+- '1234'
+pistas:
+- es: '¿Qué cifra se conoce primero: la primera o la última?'
+  en: 'Which digit is known first: the first or the last?'
+explicacion:
+  es: '`n % 10` es la última cifra. Para que salga la última, hay que escribirla a la vuelta, después
+    de la llamada.'
+  en: '`n % 10` is the last digit. For it to come out last, it must be written on the way back, after
+    the call.'

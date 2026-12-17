@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- caso-base
+- recursion-infinita
+enunciado:
+  es: ¿Cuál de estas llamadas no termina con `int f(int n) { if (n == 1) { return 0; } return 1 + f(n
+    / 2); }`?
+  en: Which of these calls does not end with `int f(int n) { if (n == 1) { return 0; } return 1 + f(n
+    / 2); }`?
+opciones:
+- texto:
+    es: La llamada `f(7)`
+    en: The call `f(7)`
+  porque:
+    es: 7, 3 y 1.
+    en: 7, 3 and 1.
+- texto:
+    es: La llamada `f(64)`
+    en: The call `f(64)`
+  porque:
+    es: 64, 32, 16, 8, 4, 2 y 1.
+    en: 64, 32, 16, 8, 4, 2 and 1.
+- texto:
+    es: La llamada `f(1)`
+    en: The call `f(1)`
+  porque:
+    es: Es el caso base.
+    en: It is the base case.
+- texto:
+    es: La llamada `f(0)`
+    en: The call `f(0)`
+  correcta: true
+  porque:
+    es: '0 entre 2 es 0: nunca llega a 1.'
+    en: '0 divided by 2 is 0: it never reaches 1.'
+pistas:
+- es: Divide cada uno entre 2 hasta llegar a 1.
+  en: Divide each one by 2 until you reach 1.
+explicacion:
+  es: Cualquier número desde 1 acaba en 1 al dividir entre 2 sin decimales. El 0, no.
+  en: Any number from 1 up ends at 1 when divided by 2 without decimals. 0 does not.

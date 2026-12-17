@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: media
+conceptos:
+- antes-y-despues
+- pila-de-llamadas
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid f(int n) {\n  printf(\"%d\", n);\n  if (n > 1) {\n    f(n - 1);\n    printf(\"\
+    %d\", n);\n  }\n}\n\nint main(void) {\n  f(3);\n  printf(\"\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid f(int n) {\n  printf(\"%d\", n);\n  if (n > 1) {\n    f(n - 1);\n    printf(\"\
+    %d\", n);\n  }\n}\n\nint main(void) {\n  f(3);\n  printf(\"\\n\");\n  return 0;\n}\n"
+pistas:
+- es: La de `n` igual a 1 solo escribe una vez.
+  en: The one with `n` equal to 1 only writes once.
+explicacion:
+  es: Baja 3, 2, 1 y sube 2, 3.
+  en: It goes down 3, 2, 1 and comes up 2, 3.

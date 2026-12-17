@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- antes-y-despues
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid cuenta(int n) {\n  if (n > 0) {\n    cuenta(n - 1);\n    printf(\"%d\"\
+    , n);\n  }\n}\n\nint main(void) {\n  cuenta(4);\n  printf(\"\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid count(int n) {\n  if (n > 0) {\n    count(n - 1);\n    printf(\"%d\",\
+    \ n);\n  }\n}\n\nint main(void) {\n  count(4);\n  printf(\"\\n\");\n  return 0;\n}\n"
+pistas:
+- es: ¿Qué tiene que terminar antes de escribir el 4?
+  en: What must finish before the 4 is written?
+explicacion:
+  es: 'Se escribe después de la llamada, a la vuelta: la primera en escribir es la del 1.'
+  en: 'It writes after the call, on the way back: the first to write is the one with 1.'

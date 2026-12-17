@@ -1,0 +1,34 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- caso-base
+- caso-recursivo
+enunciado:
+  es: Completa el programa para que escriba el factorial del número leído.
+  en: Complete the program so that it writes the factorial of the number read.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint factorial(int n) {\n  if (n == 0) {\n    return ____;\n  }\n  return n\
+    \ * ____;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", factorial(n));\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\nint factorial(int n) {\n  if (n == 0) {\n    return ____;\n  }\n  return n\
+    \ * ____;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", factorial(n));\n\
+    \  return 0;\n}\n"
+huecos:
+  es:
+  - '1'
+  - factorial(n - 1)
+  en:
+  - '1'
+  - factorial(n - 1)
+casos:
+- '4'
+- '0'
+- '1'
+- '7'
+pistas:
+- es: 4! es 4 por 3!.
+  en: 4! is 4 times 3!.
+explicacion:
+  es: El caso base da 1 y el recursivo multiplica por el factorial del anterior.
+  en: The base case gives 1 and the recursive one multiplies by the factorial of the one before.

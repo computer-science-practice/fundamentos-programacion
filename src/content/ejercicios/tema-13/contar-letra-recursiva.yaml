@@ -1,0 +1,36 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- recursion-con-vectores
+- pensar-en-recursivo
+enunciado:
+  es: Escribe en C la función `veces`, recursiva, que cuenta cuántas veces sale la letra `c` en el texto
+    `s`. En "banana" hay 3 aes. `main` ya está hecho.
+  en: Write in C the recursive function `times`, which counts how many times the letter `c` appears in
+    the string `s`. In "banana" there are 3 a's. `main` is already done.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint veces(const char *s, char c) {\n  /* escribe aqui */\n}\n\nint main(void)\
+    \ {\n  char s[30];\n  scanf(\"%29s\", s);\n  printf(\"%d\\n\", veces(s, 'a'));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint times(const char *s, char c) {\n  /* write here */\n}\n\nint main(void)\
+    \ {\n  char s[30];\n  scanf(\"%29s\", s);\n  printf(\"%d\\n\", times(s, 'a'));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint veces(const char *s, char c) {\n  if (*s == '\\0') {\n    return 0;\n \
+    \ }\n  if (*s == c) {\n    return 1 + veces(s + 1, c);\n  }\n  return veces(s + 1, c);\n}\n\nint main(void)\
+    \ {\n  char s[30];\n  scanf(\"%29s\", s);\n  printf(\"%d\\n\", veces(s, 'a'));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint times(const char *s, char c) {\n  if (*s == '\\0') {\n    return 0;\n \
+    \ }\n  if (*s == c) {\n    return 1 + times(s + 1, c);\n  }\n  return times(s + 1, c);\n}\n\nint main(void)\
+    \ {\n  char s[30];\n  scanf(\"%29s\", s);\n  printf(\"%d\\n\", times(s, 'a'));\n  return 0;\n}\n"
+casos:
+- banana
+- sol
+- a
+- aaaa
+pistas:
+- es: En un texto vacío no hay ninguna.
+  en: There are none in an empty string.
+- es: Mira la primera letra y deja el resto, `s + 1`, a la llamada.
+  en: Look at the first letter and leave the rest, `s + 1`, to the call.
+explicacion:
+  es: Se mira una letra y la llamada cuenta las demás. El caso base es el texto vacío.
+  en: One letter is looked at and the call counts the others. The base case is the empty string.

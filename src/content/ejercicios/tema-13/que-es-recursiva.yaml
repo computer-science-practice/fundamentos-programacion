@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recursividad
+enunciado:
+  es: ¿Cuándo es recursiva una función?
+  en: When is a function recursive?
+opciones:
+- texto:
+    es: Cuando devuelve otra función
+    en: When it returns another function
+  porque:
+    es: Devuelve un valor, como las demás.
+    en: It returns a value, like the others.
+- texto:
+    es: Cuando se llama muchas veces desde `main`
+    en: When it is called many times from `main`
+  porque:
+    es: Eso no la cambia.
+    en: That does not change it.
+- texto:
+    es: Cuando se llama a sí misma
+    en: When it calls itself
+  correcta: true
+  porque:
+    es: Directamente o a través de otra.
+    en: Directly or through another one.
+- texto:
+    es: Cuando tiene un bucle dentro
+    en: When it has a loop inside
+  porque:
+    es: Eso es repetir con un bucle.
+    en: That is repeating with a loop.
+pistas:
+- es: ¿A quién llama?
+  en: Whom does it call?
+explicacion:
+  es: Por lo demás, es una función como cualquier otra.
+  en: Otherwise, it is a function like any other.

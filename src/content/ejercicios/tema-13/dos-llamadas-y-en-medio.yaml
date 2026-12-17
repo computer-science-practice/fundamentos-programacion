@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- recursion-multiple
+- antes-y-despues
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid f(int n) {\n  if (n > 0) {\n    f(n - 1);\n    printf(\"%d\", n);\n  \
+    \  f(n - 1);\n  }\n}\n\nint main(void) {\n  f(3);\n  printf(\"\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid f(int n) {\n  if (n > 0) {\n    f(n - 1);\n    printf(\"%d\", n);\n  \
+    \  f(n - 1);\n  }\n}\n\nint main(void) {\n  f(3);\n  printf(\"\\n\");\n  return 0;\n}\n"
+pistas:
+- es: Empieza por `f(1)` y después haz `f(2)`.
+  en: Start with `f(1)` and then do `f(2)`.
+explicacion:
+  es: '`f(1)` escribe 1; `f(2)`, 121; `f(3)`, 121 3 121. Es el orden de los discos de Hanói.'
+  en: '`f(1)` writes 1; `f(2)`, 121; `f(3)`, 121 3 121. It is the order of the discs in Hanoi.'

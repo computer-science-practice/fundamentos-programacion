@@ -1,0 +1,24 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- recursividad
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool impar(int n);\n\nbool par(int n) {\n  if (n ==\
+    \ 0) {\n    return true;\n  }\n  return impar(n - 1);\n}\n\nbool impar(int n) {\n  if (n == 0) {\n\
+    \    return false;\n  }\n  return par(n - 1);\n}\n\nint main(void) {\n  printf(\"%d %d\\n\", par(4),\
+    \ par(7));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool odd(int n);\n\nbool even(int n) {\n  if (n ==\
+    \ 0) {\n    return true;\n  }\n  return odd(n - 1);\n}\n\nbool odd(int n) {\n  if (n == 0) {\n   \
+    \ return false;\n  }\n  return even(n - 1);\n}\n\nint main(void) {\n  printf(\"%d %d\\n\", even(4),\
+    \ even(7));\n  return 0;\n}\n"
+pistas:
+- es: Se llaman la una a la otra, bajando de uno en uno.
+  en: They call each other, going down one at a time.
+explicacion:
+  es: 4 es par si 3 es impar, y así hasta 0. Con 7 se llega a 0 desde la otra función, que da falso.
+  en: 4 is even if 3 is odd, and so on down to 0. With 7, 0 is reached in the other function, which gives
+    false.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recursion-multiple
+- recursion-o-bucle
+enunciado:
+  es: ¿Por qué `formas(n - 1) + formas(n - 2)` es tan lento con `n` igual a 45?
+  en: Why is `ways(n - 1) + ways(n - 2)` so slow with `n` equal to 45?
+opciones:
+- texto:
+    es: Porque la pila llega a millones de llamadas
+    en: Because the stack reaches millions of calls
+  porque:
+    es: A la vez no pasa de 45.
+    en: At any one time it is no more than 45.
+- texto:
+    es: Porque calcula lo mismo muchísimas veces
+    en: Because it calculates the same thing a great many times
+  correcta: true
+  porque:
+    es: '`formas(43)` se calcula dos veces; `formas(42)`, tres; `formas(41)`, cinco.'
+    en: '`ways(43)` is calculated twice; `ways(42)`, three times; `ways(41)`, five.'
+- texto:
+    es: Porque sumar es más lento que multiplicar
+    en: Because adding is slower than multiplying
+  porque:
+    es: No lo es.
+    en: It is not.
+- texto:
+    es: Porque le falta un caso base
+    en: Because a base case is missing
+  porque:
+    es: 'Lo tiene: `n <= 1`.'
+    en: 'It has one: `n <= 1`.'
+pistas:
+- es: Dibuja las llamadas de `formas(5)`.
+  en: Draw the calls of `ways(5)`.
+explicacion:
+  es: Guardando los resultados ya calculados, o con un bucle, es inmediato.
+  en: By storing the results already calculated, or with a loop, it is instant.

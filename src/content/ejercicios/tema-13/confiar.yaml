@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- pensar-en-recursivo
+enunciado:
+  es: Para escribir una función recursiva, ¿qué se supone de la llamada más pequeña?
+  en: To write a recursive function, what do you assume about the smaller call?
+opciones:
+- texto:
+    es: Que ya da la respuesta correcta
+    en: That it already gives the right answer
+  correcta: true
+  porque:
+    es: Solo falta usarla bien.
+    en: All that is left is using it properly.
+- texto:
+    es: Que hay que seguirla hasta el final
+    en: That it must be followed to the end
+  porque:
+    es: Es la forma más fácil de perderse.
+    en: That is the easiest way to get lost.
+- texto:
+    es: Que devuelve el caso base
+    en: That it returns the base case
+  porque:
+    es: Solo a veces.
+    en: Only sometimes.
+- texto:
+    es: Que cambia las variables de esta
+    en: That it changes the variables of this one
+  porque:
+    es: Tiene las suyas.
+    en: It has its own.
+pistas:
+- es: Piensa en la persona de delante en la cola.
+  en: Think of the person in front of you in the queue.
+explicacion:
+  es: Si el caso base es correcto y cada paso también, todo lo es.
+  en: If the base case is right and so is each step, it all is.

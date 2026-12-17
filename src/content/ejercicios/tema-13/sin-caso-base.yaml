@@ -1,0 +1,25 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- recursion-infinita
+- caso-base
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba la suma de 1 a 5.
+  en: This program has a mistake. Find it and fix it so that it writes the sum from 1 to 5.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint suma(int n) {\n  return n + suma(n - 1);\n}\n\nint main(void) {\n  printf(\"\
+    %d\\n\", suma(5));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint sum(int n) {\n  return n + sum(n - 1);\n}\n\nint main(void) {\n  printf(\"\
+    %d\\n\", sum(5));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint suma(int n) {\n  if (n == 0) {\n    return 0;\n  }\n  return n + suma(n\
+    \ - 1);\n}\n\nint main(void) {\n  printf(\"%d\\n\", suma(5));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint sum(int n) {\n  if (n == 0) {\n    return 0;\n  }\n  return n + sum(n -\
+    \ 1);\n}\n\nint main(void) {\n  printf(\"%d\\n\", sum(5));\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuándo deja de llamarse?
+  en: When does it stop calling itself?
+explicacion:
+  es: 'Falta el caso base: con 0 se devuelve 0, sin llamar a nadie.'
+  en: 'The base case is missing: with 0 it returns 0, without calling anyone.'

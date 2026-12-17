@@ -1,0 +1,34 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- recursion-multiple
+enunciado:
+  es: Completa el programa para que escriba los movimientos de las torres de Hanói con dos discos, de
+    A a C.
+  en: Complete the program so that it writes the moves of the towers of Hanoi with two discs, from A to
+    C.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid mover(int n, char desde, char hasta, char otro) {\n  if (n > 0) {\n  \
+    \  mover(n - 1, desde, ____, hasta);\n    printf(\"%c%c\\n\", desde, hasta);\n    mover(n - 1, ____,\
+    \ hasta, ____);\n  }\n}\n\nint main(void) {\n  mover(2, 'A', 'C', 'B');\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid move(int n, char source, char target, char other) {\n  if (n > 0) {\n\
+    \    move(n - 1, source, ____, target);\n    printf(\"%c%c\\n\", source, target);\n    move(n - 1,\
+    \ ____, target, ____);\n  }\n}\n\nint main(void) {\n  move(2, 'A', 'C', 'B');\n  return 0;\n}\n"
+huecos:
+  es:
+  - otro
+  - otro
+  - desde
+  en:
+  - other
+  - other
+  - source
+pistas:
+- es: Los de arriba se apartan al otro palo y luego vuelven encima del grande.
+  en: Those on top are set aside on the other peg and then go back on top of the large one.
+explicacion:
+  es: Primero, los pequeños al palo auxiliar. Después, del auxiliar al destino, con el de salida como
+    apoyo.
+  en: First, the small ones to the spare peg. Then, from the spare to the target, with the starting peg
+    as support.

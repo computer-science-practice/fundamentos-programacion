@@ -1,0 +1,27 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- caso-recursivo
+- recursion-infinita
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba 2 elevado a 5.
+  en: This program has a mistake. Find it and fix it so that it writes 2 to the power of 5.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint potencia(int b, int e) {\n  if (e == 0) {\n    return 1;\n  }\n  return\
+    \ b * potencia(b, e);\n}\n\nint main(void) {\n  printf(\"%d\\n\", potencia(2, 5));\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\nint power(int b, int e) {\n  if (e == 0) {\n    return 1;\n  }\n  return b\
+    \ * power(b, e);\n}\n\nint main(void) {\n  printf(\"%d\\n\", power(2, 5));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint potencia(int b, int e) {\n  if (e == 0) {\n    return 1;\n  }\n  return\
+    \ b * potencia(b, e - 1);\n}\n\nint main(void) {\n  printf(\"%d\\n\", potencia(2, 5));\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\nint power(int b, int e) {\n  if (e == 0) {\n    return 1;\n  }\n  return b\
+    \ * power(b, e - 1);\n}\n\nint main(void) {\n  printf(\"%d\\n\", power(2, 5));\n  return 0;\n}\n"
+pistas:
+- es: ¿Con qué exponente se llama?
+  en: With which exponent is it called?
+explicacion:
+  es: Se llama con el mismo `e`, y nunca llega a 0. Tiene que ser `e - 1`.
+  en: It is called with the same `e`, and never reaches 0. It must be `e - 1`.

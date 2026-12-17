@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- antes-y-despues
+enunciado:
+  es: Una función recursiva lee un número y, si no es 0, se llama a sí misma y después lo escribe. Se
+    leen 4, 7, 9 y 0. ¿Qué sale?
+  en: A recursive function reads a number and, if it is not 0, calls itself and then writes it. 4, 7,
+    9 and 0 are read. What comes out?
+opciones:
+- texto:
+    es: El 0 cuatro veces
+    en: The 0 four times
+  porque:
+    es: Cada llamada tiene su variable.
+    en: Each call has its own variable.
+- texto:
+    es: Solo el número 9
+    en: Only the number 9
+  porque:
+    es: Cada llamada escribe el suyo.
+    en: Each call writes its own.
+- texto:
+    es: Los números 4, 7 y 9
+    en: The numbers 4, 7 and 9
+  porque:
+    es: Así saldría escribiendo antes de la llamada.
+    en: That would happen if it wrote before the call.
+- texto:
+    es: Los números 9, 7 y 4
+    en: The numbers 9, 7 and 4
+  correcta: true
+  porque:
+    es: Cada uno espera a los siguientes.
+    en: Each one waits for the following ones.
+pistas:
+- es: ¿Quién escribe primero?
+  en: Who writes first?
+explicacion:
+  es: 'La pila de llamadas guarda los números: se dan la vuelta sin ningún vector.'
+  en: 'The call stack keeps the numbers: they are reversed without any array.'

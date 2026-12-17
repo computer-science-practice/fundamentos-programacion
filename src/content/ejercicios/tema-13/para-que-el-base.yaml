@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- caso-base
+enunciado:
+  es: ¿Para qué sirve el caso base?
+  en: What is the base case for?
+opciones:
+- texto:
+    es: Para que las llamadas terminen
+    en: So that the calls end
+  correcta: true
+  porque:
+    es: Da una respuesta sin llamar a nadie.
+    en: It gives an answer without calling anyone.
+- texto:
+    es: Para dar un valor inicial a las variables
+    en: To give the variables an initial value
+  porque:
+    es: Los parámetros ya lo traen.
+    en: The parameters already have one.
+- texto:
+    es: Para que la función vaya más rápida
+    en: To make the function faster
+  porque:
+    es: 'Sin él no es lenta: no acaba.'
+    en: 'Without it, it is not slow: it does not end.'
+- texto:
+    es: Para guardar el resultado final
+    en: To store the final result
+  porque:
+    es: El resultado se forma a la vuelta.
+    en: The result is built on the way back.
+pistas:
+- es: ¿Qué pasaría sin él?
+  en: What would happen without it?
+explicacion:
+  es: Es lo primero que se escribe.
+  en: It is the first thing to write.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- recursion-infinita
+enunciado:
+  es: '`factorial` tiene `n == 0` como caso base. ¿Qué pasa con `factorial(-3)` en C?'
+  en: '`factorial` has `n == 0` as its base case. What happens with `factorial(-3)` in C?'
+opciones:
+- texto:
+    es: Que C avisa al compilar
+    en: C warns you when compiling
+  porque:
+    es: El compilador no sabe qué dato va a llegar.
+    en: The compiler does not know what data will arrive.
+- texto:
+    es: Que se llama hasta llenar la pila
+    en: It calls itself until the stack is full
+  correcta: true
+  porque:
+    es: Pasa a −4, −5…, y nunca a 0.
+    en: It goes to −4, −5…, and never to 0.
+- texto:
+    es: Que devuelve 1
+    en: It returns 1
+  porque:
+    es: Eso solo lo da con 0.
+    en: It only gives that with 0.
+- texto:
+    es: Que devuelve −6
+    en: It returns −6
+  porque:
+    es: No llega a devolver nada.
+    en: It never gets to return anything.
+pistas:
+- es: ¿Se acerca a 0 restando 1?
+  en: Does it get closer to 0 by subtracting 1?
+explicacion:
+  es: O se comprueba antes, o el caso base es `n <= 0`.
+  en: Either it is checked first, or the base case is `n <= 0`.

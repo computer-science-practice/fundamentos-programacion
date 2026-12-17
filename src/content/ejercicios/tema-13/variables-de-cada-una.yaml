@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pila-de-llamadas
+enunciado:
+  es: Hay tres llamadas de la misma función sin terminar. ¿Cuántas copias de su variable local `x` hay?
+  en: There are three unfinished calls of the same function. How many copies of its local variable `x`
+    are there?
+opciones:
+- texto:
+    es: 'Dos: la primera y la última'
+    en: 'Two: the first and the last'
+  porque:
+    es: Las de en medio también esperan.
+    en: Those in between are waiting too.
+- texto:
+    es: Ninguna hasta que acaben
+    en: None until they end
+  porque:
+    es: Existen mientras esperan.
+    en: They exist while waiting.
+- texto:
+    es: Una, que comparten
+    en: One, which they share
+  porque:
+    es: Las locales son de cada llamada.
+    en: Local variables belong to each call.
+- texto:
+    es: Tres, una por llamada
+    en: Three, one per call
+  correcta: true
+  porque:
+    es: Cada una tiene la suya.
+    en: Each has its own.
+pistas:
+- es: ¿Cuándo nace una variable local?
+  en: When is a local variable created?
+explicacion:
+  es: Por eso una recursión muy larga gasta mucha memoria.
+  en: That is why a very long recursion uses a lot of memory.

@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- caso-recursivo
+- recursividad
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint mcd(int a, int b) {\n  printf(\"%d,%d \", a, b);\n  if (b == 0) {\n   \
+    \ return a;\n  }\n  return mcd(b, a % b);\n}\n\nint main(void) {\n  printf(\"%d\\n\", mcd(84, 36));\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\nint gcd(int a, int b) {\n  printf(\"%d,%d \", a, b);\n  if (b == 0) {\n   \
+    \ return a;\n  }\n  return gcd(b, a % b);\n}\n\nint main(void) {\n  printf(\"%d\\n\", gcd(84, 36));\n\
+    \  return 0;\n}\n"
+pistas:
+- es: 84 entre 36 da 2 y sobran 12.
+  en: 84 divided by 36 gives 2, with 12 left over.
+explicacion:
+  es: Pasa por (84, 36), (36, 12) y (12, 0). El resultado es 12.
+  en: It goes through (84, 36), (36, 12) and (12, 0). The result is 12.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recursion-multiple
+enunciado:
+  es: Con 3 discos, las torres de Hanói necesitan 7 movimientos. ¿Y con 4?
+  en: With 3 discs, the towers of Hanoi need 7 moves. And with 4?
+opciones:
+- texto:
+    es: Con cuatro son catorce
+    en: With four it is fourteen
+  porque:
+    es: Falta el movimiento del grande.
+    en: The move of the large one is missing.
+- texto:
+    es: Con cuatro son quince
+    en: With four it is fifteen
+  correcta: true
+  porque:
+    es: 7 para apartar, 1 para el grande y 7 para volver.
+    en: 7 to set aside, 1 for the large one and 7 to come back.
+- texto:
+    es: Con cuatro son once
+    en: With four it is eleven
+  porque:
+    es: No se suma siempre lo mismo.
+    en: You do not always add the same amount.
+- texto:
+    es: Con cuatro son ocho
+    en: With four it is eight
+  porque:
+    es: Hay que mover los tres pequeños dos veces.
+    en: The three small ones have to be moved twice.
+pistas:
+- es: ¿Cuántas veces se mueven los 3 de arriba?
+  en: How many times do the top 3 move?
+explicacion:
+  es: 'Es el doble más 1: 1, 3, 7, 15, 31…'
+  en: 'It is twice as many plus 1: 1, 3, 7, 15, 31…'

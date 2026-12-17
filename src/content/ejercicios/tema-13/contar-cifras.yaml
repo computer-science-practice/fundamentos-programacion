@@ -1,0 +1,36 @@
+tipo: completar
+dificultad: media
+conceptos:
+- pensar-en-recursivo
+enunciado:
+  es: Completa el programa para que escriba cuántas cifras tiene un número que no es negativo.
+  en: Complete the program so that it writes how many digits a non-negative number has.
+lenguaje: pseudocodigo
+programa:
+  es: "function cifras(n: integer): integer\n  if ____ then\n    return 1;\n  end if\n  return ____ +\
+    \ cifras(____);\nend function\n\nalgorithm prueba\n  var\n    n: integer;\n  end var\n  n := readInteger();\n\
+    \  writeInteger(cifras(n));\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "function digits(n: integer): integer\n  if ____ then\n    return 1;\n  end if\n  return ____ +\
+    \ digits(____);\nend function\n\nalgorithm test\n  var\n    n: integer;\n  end var\n  n := readInteger();\n\
+    \  writeInteger(digits(n));\n  writeString(\"\\n\");\nend algorithm\n"
+huecos:
+  es:
+  - n < 10
+  - '1'
+  - n div 10
+  en:
+  - n < 10
+  - '1'
+  - n div 10
+casos:
+- '2048'
+- '7'
+- '0'
+- '10'
+- '99999'
+pistas:
+- es: ¿Qué número tiene una sola cifra?
+  en: Which number has a single digit?
+explicacion:
+  es: Con menos de 10 hay una. Si no, se quita una cifra y se suma 1.
+  en: Below 10 there is one. Otherwise, one digit is removed and 1 is added.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recursion-con-vectores
+- caso-base
+enunciado:
+  es: ¿Cuál es el caso base más sencillo para sumar un vector con recursión?
+  en: What is the simplest base case for adding up an array with recursion?
+opciones:
+- texto:
+    es: El vector que tiene solo ceros
+    en: The array that holds only zeros
+  porque:
+    es: No se sabe sin mirarlo.
+    en: You cannot tell without looking.
+- texto:
+    es: El vector con la mitad de las casillas
+    en: The array with half of its boxes
+  porque:
+    es: Todavía habría que sumarlas.
+    en: They would still have to be added.
+- texto:
+    es: El vector sin casillas, que suma 0
+    en: The array with no boxes, which adds up to 0
+  correcta: true
+  porque:
+    es: No hay nada que sumar.
+    en: There is nothing to add.
+- texto:
+    es: El vector con todas las casillas
+    en: The array with all its boxes
+  porque:
+    es: Ese es el problema entero.
+    en: That is the whole problem.
+pistas:
+- es: ¿Cuál se contesta sin hacer ninguna cuenta?
+  en: Which one is answered without any calculation?
+explicacion:
+  es: Con `n == 0` se devuelve 0.
+  en: With `n == 0` it returns 0.

@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- recursividad
+- caso-recursivo
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint suma(int n) {\n  if (n == 0) {\n    return 0;\n  }\n  return n + suma(n\
+    \ - 1);\n}\n\nint main(void) {\n  printf(\"%d\\n\", suma(4));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint sum(int n) {\n  if (n == 0) {\n    return 0;\n  }\n  return n + sum(n -\
+    \ 1);\n}\n\nint main(void) {\n  printf(\"%d\\n\", sum(4));\n  return 0;\n}\n"
+pistas:
+- es: Escribe qué suma cada llamada.
+  en: Write what each call adds.
+explicacion:
+  es: 4 + 3 + 2 + 1 + 0 = 10.
+  en: 4 + 3 + 2 + 1 + 0 = 10.

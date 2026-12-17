@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- recursion-con-vectores
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint mayor(const int v[], int n) {\n  int m;\n  if (n == 1) {\n    return v[0];\n\
+    \  }\n  m = mayor(v, n - 1);\n  printf(\"%d \", m);\n  if (v[n - 1] > m) {\n    return v[n - 1];\n\
+    \  }\n  return m;\n}\n\nint main(void) {\n  int v[4] = {4, 9, 7, 2};\n  printf(\"%d\\n\", mayor(v,\
+    \ 4));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint largest(const int v[], int n) {\n  int m;\n  if (n == 1) {\n    return\
+    \ v[0];\n  }\n  m = largest(v, n - 1);\n  printf(\"%d \", m);\n  if (v[n - 1] > m) {\n    return v[n\
+    \ - 1];\n  }\n  return m;\n}\n\nint main(void) {\n  int v[4] = {4, 9, 7, 2};\n  printf(\"%d\\n\",\
+    \ largest(v, 4));\n  return 0;\n}\n"
+pistas:
+- es: El `printf` está después de la llamada.
+  en: The `printf` is after the call.
+explicacion:
+  es: 'A la vuelta, `m` es el mayor de los anteriores: 4, después 9 y 9.'
+  en: 'On the way back, `m` is the largest of the earlier ones: 4, then 9 and 9.'

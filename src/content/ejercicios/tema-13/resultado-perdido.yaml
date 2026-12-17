@@ -1,0 +1,35 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- caso-recursivo
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que cuente cuántos números del 1 a `n`
+    son múltiplos de 3.
+  en: This program has a mistake. Find it and fix it so that it counts how many numbers from 1 to `n`
+    are multiples of 3.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint f(int n) {\n  if (n == 0) {\n    return 0;\n  }\n  if (n % 3 == 0) {\n\
+    \    return 1;\n  }\n  return f(n - 1);\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n \
+    \ printf(\"%d\\n\", f(n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint f(int n) {\n  if (n == 0) {\n    return 0;\n  }\n  if (n % 3 == 0) {\n\
+    \    return 1;\n  }\n  return f(n - 1);\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n \
+    \ printf(\"%d\\n\", f(n));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint f(int n) {\n  if (n == 0) {\n    return 0;\n  }\n  if (n % 3 == 0) {\n\
+    \    return 1 + f(n - 1);\n  }\n  return f(n - 1);\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\"\
+    , &n);\n  printf(\"%d\\n\", f(n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint f(int n) {\n  if (n == 0) {\n    return 0;\n  }\n  if (n % 3 == 0) {\n\
+    \    return 1 + f(n - 1);\n  }\n  return f(n - 1);\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\"\
+    , &n);\n  printf(\"%d\\n\", f(n));\n  return 0;\n}\n"
+casos:
+- '10'
+- '2'
+- '3'
+- '30'
+pistas:
+- es: ¿Qué hace al encontrar el primer múltiplo?
+  en: What does it do on finding the first multiple?
+explicacion:
+  es: 'Al encontrar uno devuelve 1 y no sigue. Tiene que sumar los que faltan: `1 + f(n - 1)`.'
+  en: 'On finding one it returns 1 and does not go on. It must add the remaining ones: `1 + f(n - 1)`.'

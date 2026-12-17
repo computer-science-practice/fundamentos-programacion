@@ -1,0 +1,40 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- recursion-con-vectores
+- caso-base
+enunciado:
+  es: Completa el programa para que diga 1 si la palabra se lee igual al revés y 0 si no.
+  en: Complete the program so that it says 1 if the word reads the same backwards and 0 if not.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <string.h>\n#include <stdbool.h>\n\nbool igual(const char s[], int\
+    \ i, int j) {\n  if (____) {\n    return true;\n  }\n  if (s[i] != s[j]) {\n    return ____;\n  }\n\
+    \  return igual(s, ____);\n}\n\nint main(void) {\n  char s[30];\n  int n;\n  scanf(\"%29s\", s);\n\
+    \  n = strlen(s);\n  printf(\"%d\\n\", igual(s, 0, n - 1));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n#include <stdbool.h>\n\nbool same(const char s[], int\
+    \ i, int j) {\n  if (____) {\n    return true;\n  }\n  if (s[i] != s[j]) {\n    return ____;\n  }\n\
+    \  return same(s, ____);\n}\n\nint main(void) {\n  char s[30];\n  int n;\n  scanf(\"%29s\", s);\n\
+    \  n = strlen(s);\n  printf(\"%d\\n\", same(s, 0, n - 1));\n  return 0;\n}\n"
+huecos:
+  es:
+  - i >= j
+  - 'false'
+  - i + 1, j - 1
+  en:
+  - i >= j
+  - 'false'
+  - i + 1, j - 1
+casos:
+- radar
+- anna
+- abca
+- x
+- ab
+pistas:
+- es: Se comparan los extremos. ¿Cuándo ya no queda nada que comparar?
+  en: The ends are compared. When is there nothing left to compare?
+explicacion:
+  es: Si los extremos coinciden, falta ver lo de dentro, que es una palabra más corta. Con una letra o
+    ninguna, sí.
+  en: If the ends match, what is inside remains, which is a shorter word. With one letter or none, yes.

@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- caso-recursivo
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "function pasos(n: integer): integer\n  if n ≤ 0 then\n    return 0;\n  end if\n  return 1 + pasos(n\
+    \ - 5);\nend function\n\nalgorithm prueba\n  writeInteger(pasos(12));\n  writeString(\"\\n\");\nend\
+    \ algorithm\n"
+  en: "function steps(n: integer): integer\n  if n ≤ 0 then\n    return 0;\n  end if\n  return 1 + steps(n\
+    \ - 5);\nend function\n\nalgorithm test\n  writeInteger(steps(12));\n  writeString(\"\\n\");\nend\
+    \ algorithm\n"
+pistas:
+- es: 'Escribe los valores de `n`: 12, 7…'
+  en: 'Write the values of `n`: 12, 7…'
+explicacion:
+  es: '12, 7, 2 y −3: cada uno suma 1 menos el último, que es el caso base.'
+  en: '12, 7, 2 and −3: each adds 1 except the last, which is the base case.'

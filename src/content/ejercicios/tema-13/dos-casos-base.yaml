@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- caso-base
+- recursion-multiple
+enunciado:
+  es: ¿Por qué `formas`, que llama con `n - 1` y con `n - 2`, usa el caso base `n <= 1` y no solo `n ==
+    0`?
+  en: Why does `ways`, which calls with `n - 1` and `n - 2`, use the base case `n <= 1` and not just `n
+    == 0`?
+opciones:
+- texto:
+    es: Porque con `n` igual a 1 llamaría con −1
+    en: Because with `n` equal to 1 it would call with −1
+  correcta: true
+  porque:
+    es: Se saltaría el 0 y no pararía.
+    en: It would skip 0 and not stop.
+- texto:
+    es: Porque si no calcularía de más
+    en: Because otherwise it would calculate too much
+  porque:
+    es: Directamente no acabaría.
+    en: It would simply not end.
+- texto:
+    es: Porque 0 no es un número de escalones válido
+    en: Because 0 is not a valid number of steps
+  porque:
+    es: 'Hay una forma: no moverse.'
+    en: 'There is one way: not moving.'
+- texto:
+    es: Porque así devuelve dos resultados
+    en: Because that way it returns two results
+  porque:
+    es: Devuelve uno solo.
+    en: It returns just one.
+pistas:
+- es: ¿Qué llamadas hace con `n` igual a 1?
+  en: Which calls does it make with `n` equal to 1?
+explicacion:
+  es: Si se resta 2, hacen falta dos valores de parada seguidos.
+  en: If you subtract 2, two consecutive stopping values are needed.

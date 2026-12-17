@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- recursion-con-vectores
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint f(const int v[], int n) {\n  if (n == 0) {\n    return 0;\n  }\n  if (v[n\
+    \ - 1] % 2 == 0) {\n    return 1 + f(v, n - 1);\n  }\n  return f(v, n - 1);\n}\n\nint main(void) {\n\
+    \  int v[5] = {3, 8, 2, 6, 5};\n  printf(\"%d\\n\", f(v, 5));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint f(const int v[], int n) {\n  if (n == 0) {\n    return 0;\n  }\n  if (v[n\
+    \ - 1] % 2 == 0) {\n    return 1 + f(v, n - 1);\n  }\n  return f(v, n - 1);\n}\n\nint main(void) {\n\
+    \  int v[5] = {3, 8, 2, 6, 5};\n  printf(\"%d\\n\", f(v, 5));\n  return 0;\n}\n"
+pistas:
+- es: ¿Qué tiene que pasar para que sume 1?
+  en: What must happen for it to add 1?
+explicacion:
+  es: 'Cuenta los pares: 8, 2 y 6.'
+  en: 'It counts the even ones: 8, 2 and 6.'

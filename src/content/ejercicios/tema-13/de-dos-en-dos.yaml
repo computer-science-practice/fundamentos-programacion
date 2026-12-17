@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: media
+conceptos:
+- caso-base
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint f(int n) {\n  if (n <= 0) {\n    return n;\n  }\n  return f(n - 2);\n}\n\
+    \nint main(void) {\n  printf(\"%d %d\\n\", f(6), f(7));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint f(int n) {\n  if (n <= 0) {\n    return n;\n  }\n  return f(n - 2);\n}\n\
+    \nint main(void) {\n  printf(\"%d %d\\n\", f(6), f(7));\n  return 0;\n}\n"
+pistas:
+- es: ¿En qué número se para cada una?
+  en: At which number does each one stop?
+explicacion:
+  es: Con 6 llega a 0; con 7 se salta el 0 y acaba en −1. Con `n == 0` de caso base, no pararía.
+  en: With 6 it reaches 0; with 7 it skips 0 and ends at −1. With `n == 0` as the base case it would not
+    stop.

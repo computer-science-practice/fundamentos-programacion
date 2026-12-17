@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- antes-y-despues
+enunciado:
+  es: Una acción recursiva escribe las casillas de un vector desde la última hasta la primera. Si se llama
+    con `n - 1`, ¿dónde va la escritura de `v[n - 1]`?
+  en: A recursive action writes the boxes of an array from last to first. If it calls with `n - 1`, where
+    does the writing of `v[n - 1]` go?
+opciones:
+- texto:
+    es: Da igual
+    en: It does not matter
+  porque:
+    es: El orden cambia.
+    en: The order changes.
+- texto:
+    es: En el caso base
+    en: In the base case
+  porque:
+    es: Ahí no queda ninguna.
+    en: There are none left there.
+- texto:
+    es: Antes de la llamada
+    en: Before the call
+  correcta: true
+  porque:
+    es: La última sale la primera.
+    en: The last one comes out first.
+- texto:
+    es: Después de la llamada
+    en: After the call
+  porque:
+    es: Saldrían de la primera a la última.
+    en: They would come out from first to last.
+pistas:
+- es: ¿Cuál tiene que salir primero?
+  en: Which one must come out first?
+explicacion:
+  es: Antes de la llamada, el orden es el de la ida.
+  en: Before the call, the order is that of the way in.

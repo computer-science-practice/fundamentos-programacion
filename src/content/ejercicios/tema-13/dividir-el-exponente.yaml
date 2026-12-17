@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- caso-recursivo
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint f(int b, int e) {\n  int m;\n  printf(\"%d \", e);\n  if (e == 0) {\n \
+    \   return 1;\n  }\n  m = f(b, e / 2);\n  if (e % 2 == 0) {\n    return m * m;\n  }\n  return m *\
+    \ m * b;\n}\n\nint main(void) {\n  printf(\"%d\\n\", f(2, 10));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint f(int b, int e) {\n  int m;\n  printf(\"%d \", e);\n  if (e == 0) {\n \
+    \   return 1;\n  }\n  m = f(b, e / 2);\n  if (e % 2 == 0) {\n    return m * m;\n  }\n  return m *\
+    \ m * b;\n}\n\nint main(void) {\n  printf(\"%d\\n\", f(2, 10));\n  return 0;\n}\n"
+pistas:
+- es: 'Escribe primero los valores de `e`: se divide entre 2.'
+  en: 'First write the values of `e`: it is halved.'
+explicacion:
+  es: '`e` pasa por 10, 5, 2, 1 y 0. A la vuelta: 1, 2, 4, 32 y 1024. Con 5 llamadas calcula 2¹⁰.'
+  en: '`e` goes through 10, 5, 2, 1 and 0. On the way back: 1, 2, 4, 32 and 1024. With 5 calls it calculates
+    2¹⁰.'

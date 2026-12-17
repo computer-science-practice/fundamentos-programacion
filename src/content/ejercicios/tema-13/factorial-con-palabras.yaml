@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- caso-recursivo
+enunciado:
+  es: ¿Cómo se explica 7! con un factorial más pequeño?
+  en: How is 7! explained with a smaller factorial?
+opciones:
+- texto:
+    es: Es 7 por 6!
+    en: It is 7 times 6!
+  correcta: true
+  porque:
+    es: 6! ya reúne los demás.
+    en: 6! already gathers the others.
+- texto:
+    es: Es el doble de 6!
+    en: It is twice 6!
+  porque:
+    es: Es 7 veces 6!.
+    en: It is 7 times 6!.
+- texto:
+    es: Es 7 más 6!
+    en: It is 7 plus 6!
+  porque:
+    es: Un factorial es un producto.
+    en: A factorial is a product.
+- texto:
+    es: Es 7 por 7
+    en: It is 7 times 7
+  porque:
+    es: Eso es un cuadrado.
+    en: That is a square.
+pistas:
+- es: 7 · 6 · 5 · 4 · 3 · 2 · 1.
+  en: 7 · 6 · 5 · 4 · 3 · 2 · 1.
+explicacion:
+  es: 'Esa frase es justo el caso recursivo: `n * factorial(n - 1)`.'
+  en: 'That sentence is exactly the recursive case: `n * factorial(n - 1)`.'

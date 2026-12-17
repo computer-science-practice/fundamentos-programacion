@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: media
+conceptos:
+- caso-recursivo
+- caso-base
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "function potencia(base: integer, e: integer): integer\n  if e = 0 then\n    return 1;\n  end if\n\
+    \  return base * potencia(base, e - 1);\nend function\n\nalgorithm prueba\n  writeInteger(potencia(3,\
+    \ 4));\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "function power(base: integer, e: integer): integer\n  if e = 0 then\n    return 1;\n  end if\n\
+    \  return base * power(base, e - 1);\nend function\n\nalgorithm test\n  writeInteger(power(3, 4));\n\
+    \  writeString(\"\\n\");\nend algorithm\n"
+pistas:
+- es: ¿Cuántas veces se multiplica por 3?
+  en: How many times is it multiplied by 3?
+explicacion:
+  es: 3 · 3 · 3 · 3 · 1 = 81.
+  en: 3 · 3 · 3 · 3 · 1 = 81.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- caso-recursivo
+enunciado:
+  es: ¿Qué tiene que cumplir siempre la llamada recursiva?
+  en: What must the recursive call always do?
+opciones:
+- texto:
+    es: Estar en la primera línea
+    en: Be on the first line
+  porque:
+    es: Lo primero suele ser el caso base.
+    en: The base case usually goes first.
+- texto:
+    es: Acercarse al caso base
+    en: Get closer to the base case
+  correcta: true
+  porque:
+    es: Si no, no termina.
+    en: Otherwise, it does not end.
+- texto:
+    es: Usar un dato mayor que el anterior
+    en: Use data larger than before
+  porque:
+    es: Suele ser al revés.
+    en: It is usually the other way round.
+- texto:
+    es: Devolver siempre un 1
+    en: Always return a 1
+  porque:
+    es: Depende del problema.
+    en: It depends on the problem.
+pistas:
+- es: ¿Con qué dato se llama en el factorial?
+  en: What data is the factorial called with?
+explicacion:
+  es: Cada llamada resuelve un problema un poco más pequeño.
+  en: Each call solves a slightly smaller problem.

@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- recursion-multiple
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint f(int n) {\n  if (n <= 1) {\n    return 1;\n  }\n  return 1 + f(n - 1)\
+    \ + f(n - 2);\n}\n\nint main(void) {\n  printf(\"%d\\n\", f(5));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint f(int n) {\n  if (n <= 1) {\n    return 1;\n  }\n  return 1 + f(n - 1)\
+    \ + f(n - 2);\n}\n\nint main(void) {\n  printf(\"%d\\n\", f(5));\n  return 0;\n}\n"
+pistas:
+- es: Calcula `f(2)`, `f(3)` y `f(4)` antes.
+  en: Work out `f(2)`, `f(3)` and `f(4)` first.
+explicacion:
+  es: '`f(2)` es 3, `f(3)` es 5, `f(4)` es 9 y `f(5)`, 15. Es justo el número de llamadas que se hacen.'
+  en: '`f(2)` is 3, `f(3)` is 5, `f(4)` is 9 and `f(5)`, 15. It is exactly the number of calls made.'
