@@ -21,7 +21,7 @@ Versión condensada de cada tema, pensada para repasar.
 6. [Funciones](tema-6/)
 7. [Vectores y matrices](tema-7/)
 8. [Cadenas de texto](tema-8/)
-9. Estructuras y tablas
+9. [Estructuras y tablas](tema-9/)
 
 ## La memoria
 
