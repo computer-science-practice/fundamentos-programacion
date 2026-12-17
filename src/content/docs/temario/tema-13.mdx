@@ -1,0 +1,192 @@
+---
+title: 'Tema 13. Recursividad'
+description: Funciones que se llaman a sí mismas. Caso base y caso recursivo, la pila de llamadas, qué pasa a la ida y a la vuelta, recursión con vectores y cuándo conviene.
+sidebar:
+  label: '13. Recursividad'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '../../../components/Memoria.astro';
+import Paralelo from '../../../components/Paralelo.astro';
+import Programa from '../../../components/Programa.astro';
+
+Hay una cola muy larga y quieres saber qué puesto ocupas, pero solo ves a la persona de delante. Le preguntas qué puesto tiene ella. No lo sabe, y pregunta a la siguiente. Así hasta la primera, que contesta: "soy la 1".
+La segunda responde "entonces, yo la 2", y la respuesta vuelve hasta ti.
+
+Nadie ha contado la cola entera. Cada persona ha hecho lo mismo: preguntar por un problema **un poco más pequeño** y sumar 1.
+
+## Una función que se llama a sí misma
+
+<Explica concepto="recursividad">
+
+El **factorial** de un número es el producto de todos los que hay hasta él: 4! = 4 · 3 · 2 · 1 = 24. Visto de otra manera, 4! es 4 por 3!. El factorial se explica con otro factorial.
+
+Eso se puede escribir tal cual:
+
+<Paralelo nombre="tema-13/factorial" grupos="0:2 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:0 1:1 1:0 1:1 2:1 1:2" />
+
+Una función que se llama a sí misma es **recursiva**. No hay ninguna regla nueva: es una llamada como las del tema 6. Lo nuevo es que la función llamada es la misma.
+
+</Explica>
+
+## Dónde se para
+
+<Explica concepto="caso-base">
+
+El **caso base** es el que se contesta sin preguntar a nadie: la primera persona de la cola, o 0! = 1. Va lo primero, con un `if`.
+
+Sin él, las llamadas no acabarían nunca. Y no basta con que exista: tiene que ser imposible saltárselo. Se puede tener más de uno.
+
+Elige el más pequeño que tenga sentido. Con vectores suele ser el vacío; con textos, `""`; con números, 0 o 1.
+
+</Explica>
+
+<Explica concepto="caso-recursivo">
+
+El **caso recursivo** es el resto: se llama a la función con un dato **más cercano al caso base** y se usa la respuesta. En el factorial, el dato es `n - 1` y con la respuesta se multiplica.
+
+Tiene que cumplir dos cosas:
+
+1. El dato se acerca al caso base en cada llamada.
+2. El resultado de la llamada se aprovecha. `factorial(n - 1);` sola calcula y lo tira.
+
+</Explica>
+
+## Qué pasa por dentro
+
+<Explica concepto="pila-de-llamadas">
+
+Cada llamada tiene **sus propias variables**, como siempre. Si la función se llama a sí misma, hay varias copias de `n` a la vez, cada una con su valor. Las que esperan se apilan una sobre otra: es la **pila de llamadas**.
+
+Así está la memoria al calcular 3!, justo al llegar al caso base:
+
+<Memoria nombre="tema-13/factorial" lenguaje="c" linea={5} pie="Cuatro llamadas sin terminar, cada una con su n." />
+
+Desde aquí se deshace el camino:
+
+| Llamada | Espera | Devuelve |
+|---|---|---|
+| `factorial(0)` | Nada: caso base | 1 |
+| `factorial(1)` | `1 * 1` | 1 |
+| `factorial(2)` | `2 * 1` | 2 |
+| `factorial(3)` | `3 * 2` | 6 |
+
+Pruébalo con el paso a paso en cualquiera de los programas de este tema.
+
+</Explica>
+
+<Explica concepto="recursion-infinita">
+
+Si no se llega al caso base, se siguen apilando llamadas hasta que no cabe ni una más. El programa se interrumpe: es el **desbordamiento de la pila**.
+
+`factorial(-1)` hace eso: −2, −3, −4… nunca es 0. Hay dos soluciones: escribir en la especificación que `n` tiene que ser 0 o más, o poner un caso base más amplio, `n <= 0`.
+
+Un bucle infinito puede estar dando vueltas para siempre. Una recursión infinita se estrella enseguida.
+
+</Explica>
+
+## A la ida y a la vuelta
+
+<Explica concepto="antes-y-despues">
+
+¿Qué escribe este programa? Piénsalo antes de ejecutarlo:
+
+<Programa nombre="tema-13/ida-y-vuelta" />
+
+Primero baja 3, 2, 1. Después sube **1, 2, 3**. Lo que va antes de la llamada se hace a la ida. Lo que va después espera a que la otra termine, y se hace a la vuelta, en orden contrario.
+
+Eso sirve para dar la vuelta a las cosas. Al pasar un número a binario dividiendo entre 2, las cifras salen al revés. Si se escriben **a la vuelta**, salen bien:
+
+<Programa nombre="tema-13/binario" />
+
+</Explica>
+
+## Cómo se escribe una
+
+<Explica concepto="pensar-en-recursivo">
+
+Seguir todas las llamadas en la cabeza es un lío y no hace falta. Contesta a tres preguntas:
+
+1. **¿Cuál es el caso más sencillo?** ¿Y qué se contesta?
+2. **¿Cómo hago el problema un poco más pequeño?**
+3. **Si ya tuviera resuelto el pequeño, ¿qué me falta?**
+
+La tercera es la clave: se da por hecho que la llamada pequeña funciona. Por ejemplo, para contar las cifras de un número: si es menor que 10, tiene 1. Si no, le quito una cifra, `n / 10`, y la respuesta es lo que dé, más 1.
+
+```c
+int cifras(int n) {
+  if (n < 10) {
+    return 1;
+  }
+  return 1 + cifras(n / 10);
+}
+```
+
+Si el caso base está bien y el paso también, el resto sale solo.
+
+</Explica>
+
+## Con vectores
+
+<Explica concepto="recursion-con-vectores">
+
+Un vector más pequeño es **el mismo vector con menos casillas**. No se copia nada: se cambia el número que se pasa.
+
+<Programa nombre="tema-13/suma" />
+
+En C, con `n` casillas la última es `v[n - 1]`; en pseudocódigo, `v[n]`.
+
+La búsqueda binaria del tema 12 también se explica sola: mirar el centro y **buscar en una mitad**, que es el mismo problema. El caso base es una zona vacía:
+
+<Programa nombre="tema-13/binaria" />
+
+Fíjate en los `return` de las llamadas. Sin ellos, la respuesta se encuentra, pero no llega a quien preguntó.
+
+</Explica>
+
+## Más de una llamada
+
+<Explica concepto="recursion-multiple">
+
+Subes una escalera de `n` escalones y en cada paso puedes subir 1 o 2. ¿De cuántas formas? El primer paso es de 1, y quedan `n - 1`, o de 2, y quedan `n - 2`:
+
+<Programa nombre="tema-13/escalones" />
+
+Son dos líneas, pero cuidado. `formas(5)` llama a `formas(4)` y a `formas(3)`, y `formas(4)` vuelve a calcular `formas(3)`. Lo mismo se calcula una y otra vez. Para 30 escalones son más de dos millones de llamadas. Con un bucle que guarde los dos últimos resultados bastan 29 vueltas.
+
+En otros problemas las dos llamadas sí hacen trabajo distinto. Las **torres de Hanói**: hay que pasar unos discos de un palo a otro, de uno en uno y sin poner nunca uno grande encima de uno pequeño.
+
+Parece difícil hasta que se piensa en recursivo. Para mover 3 discos de A a C: muevo los 2 de arriba a B, muevo el grande a C y muevo los 2 de B a C.
+
+<Programa nombre="tema-13/hanoi" />
+
+Son 7 movimientos para 3 discos. Para `n`, 2ⁿ − 1.
+
+</Explica>
+
+## Recursión o bucle
+
+<Explica concepto="recursion-o-bucle">
+
+Todo lo que hace una función recursiva se puede hacer con bucles, y al revés. ¿Cuál elijo?
+
+| | Bucle | Recursión |
+|---|---|---|
+| Memoria | Las mismas variables todo el rato | Una copia por cada llamada que espera |
+| Va bien para | Recorrer, contar, acumular | Problemas que se parten en otros iguales |
+| Ejemplos | Factorial, sumar un vector | Hanói, búsqueda binaria, ordenar por mitades |
+
+El factorial con recursión es un buen ejemplo para aprender, pero en un programa de verdad se hace con un `for`.
+
+Si las dos versiones se entienden igual de bien, el bucle. Si la recursiva son cuatro líneas y la otra cuarenta, la recursiva.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe una función recursiva que calcule la suma de 1 a `n`.
+2. ¿Qué escribe `void f(int n) { if (n > 0) { f(n - 2); printf("%d ", n); } }` con `f(7)`?
+3. Escribe una función recursiva que cuente las veces que sale una letra en un texto de C. Pista: `s + 1` es el texto sin la primera letra.
+4. ¿Cuántas llamadas hace `formas(4)`, contando la primera?
+5. Escribe con recursión el mayor de un vector.

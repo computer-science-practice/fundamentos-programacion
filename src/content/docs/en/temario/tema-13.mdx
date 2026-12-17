@@ -1,0 +1,192 @@
+---
+title: 'Topic 13. Recursion'
+description: Functions that call themselves. Base case and recursive case, the call stack, what happens on the way in and on the way back, recursion with arrays and when to use it.
+sidebar:
+  label: '13. Recursion'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '../../../../components/Memoria.astro';
+import Paralelo from '../../../../components/Paralelo.astro';
+import Programa from '../../../../components/Programa.astro';
+
+There is a very long queue and you want to know your place in it, but you can only see the person in front. You ask them what place they have. They do not know, and ask the next one. And so on to the first, who answers: "I am number 1".
+The second says "then I am number 2", and the answer travels back to you.
+
+Nobody has counted the whole queue. Each person has done the same thing: ask about a **slightly smaller** problem and add 1.
+
+## A function that calls itself
+
+<Explica concepto="recursividad">
+
+The **factorial** of a number is the product of all those up to it: 4! = 4 · 3 · 2 · 1 = 24. Seen another way, 4! is 4 times 3!. The factorial is explained with another factorial.
+
+That can be written just as it is:
+
+<Paralelo nombre="tema-13/factorial" grupos="0:2 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:0 1:1 1:0 1:1 2:1 1:2" />
+
+A function that calls itself is **recursive**. There is no new rule: it is a call like those of topic 6. What is new is that the function being called is the same one.
+
+</Explica>
+
+## Where it stops
+
+<Explica concepto="caso-base">
+
+The **base case** is the one answered without asking anyone: the first person in the queue, or 0! = 1. It goes first, with an `if`.
+
+Without it, the calls would never end. And it is not enough for it to exist: it must be impossible to skip. There can be more than one.
+
+Choose the smallest one that makes sense. With arrays it is usually the empty one; with strings, `""`; with numbers, 0 or 1.
+
+</Explica>
+
+<Explica concepto="caso-recursivo">
+
+The **recursive case** is the rest: the function is called with data **closer to the base case** and the answer is used. In the factorial, the data is `n - 1` and the answer is multiplied.
+
+It must meet two conditions:
+
+1. The data gets closer to the base case in each call.
+2. The result of the call is used. `factorial(n - 1);` on its own calculates and throws it away.
+
+</Explica>
+
+## What happens inside
+
+<Explica concepto="pila-de-llamadas">
+
+Each call has **its own variables**, as always. If the function calls itself, there are several copies of `n` at once, each with its own value. Those that are waiting are stacked one on top of another: this is the **call stack**.
+
+This is the memory when calculating 3!, just on reaching the base case:
+
+<Memoria nombre="tema-13/factorial" lenguaje="c" linea={5} pie="Four unfinished calls, each with its own n." />
+
+From here the path is retraced:
+
+| Call | Waits for | Returns |
+|---|---|---|
+| `factorial(0)` | Nothing: base case | 1 |
+| `factorial(1)` | `1 * 1` | 1 |
+| `factorial(2)` | `2 * 1` | 2 |
+| `factorial(3)` | `3 * 2` | 6 |
+
+Try it step by step with any of the programs in this topic.
+
+</Explica>
+
+<Explica concepto="recursion-infinita">
+
+If the base case is not reached, calls keep piling up until not one more fits. The program stops: this is a **stack overflow**.
+
+`factorial(-1)` does that: −2, −3, −4… it is never 0. There are two solutions: writing in the specification that `n` must be 0 or more, or setting a wider base case, `n <= 0`.
+
+An infinite loop may go round for ever. An infinite recursion crashes straight away.
+
+</Explica>
+
+## On the way in and on the way back
+
+<Explica concepto="antes-y-despues">
+
+What does this program write? Think about it before running it:
+
+<Programa nombre="tema-13/ida-y-vuelta" />
+
+First it goes down 3, 2, 1. Then it comes up **1, 2, 3**. What goes before the call is done on the way in. What goes after waits for the other one to finish, and is done on the way back, in reverse order.
+
+This is useful for turning things round. When a number is turned into binary by dividing by 2, the digits come out backwards. If they are written **on the way back**, they come out right:
+
+<Programa nombre="tema-13/binario" />
+
+</Explica>
+
+## How to write one
+
+<Explica concepto="pensar-en-recursivo">
+
+Following every call in your head is a mess, and there is no need. Answer three questions:
+
+1. **What is the simplest case?** And what is the answer?
+2. **How do I make the problem a little smaller?**
+3. **If I already had the small one solved, what is missing?**
+
+The third is the key: you take for granted that the small call works. For example, to count the digits of a number: if it is less than 10, it has 1. Otherwise, I take one digit off, `n / 10`, and the answer is whatever that gives, plus 1.
+
+```c
+int digits(int n) {
+  if (n < 10) {
+    return 1;
+  }
+  return 1 + digits(n / 10);
+}
+```
+
+If the base case is right and so is the step, the rest takes care of itself.
+
+</Explica>
+
+## With arrays
+
+<Explica concepto="recursion-con-vectores">
+
+A smaller array is **the same array with fewer boxes**. Nothing is copied: you change the number you pass.
+
+<Programa nombre="tema-13/suma" />
+
+In C, with `n` boxes the last one is `v[n - 1]`; in pseudocode, `v[n]`.
+
+The binary search of topic 12 also explains itself: look at the middle and **search in one half**, which is the same problem. The base case is an empty zone:
+
+<Programa nombre="tema-13/binaria" />
+
+Notice the `return` of the calls. Without them, the answer is found, but it does not reach whoever asked.
+
+</Explica>
+
+## More than one call
+
+<Explica concepto="recursion-multiple">
+
+You climb a staircase of `n` steps and can go up 1 or 2 at a time. In how many ways? The first move is 1, leaving `n - 1`, or 2, leaving `n - 2`:
+
+<Programa nombre="tema-13/escalones" />
+
+It is two lines, but take care. `ways(5)` calls `ways(4)` and `ways(3)`, and `ways(4)` calculates `ways(3)` again. The same thing is calculated over and over. For 30 steps it is over two million calls. With a loop that keeps the last two results, 29 iterations are enough.
+
+In other problems the two calls do different work. The **towers of Hanoi**: some discs have to be moved from one peg to another, one at a time and never putting a large one on top of a small one.
+
+It looks hard until you think recursively. To move 3 discs from A to C: I move the top 2 to B, move the large one to C and move the 2 from B to C.
+
+<Programa nombre="tema-13/hanoi" />
+
+That is 7 moves for 3 discs. For `n`, 2ⁿ − 1.
+
+</Explica>
+
+## Recursion or loop
+
+<Explica concepto="recursion-o-bucle">
+
+Everything a recursive function does can be done with loops, and vice versa. Which one should I choose?
+
+| | Loop | Recursion |
+|---|---|---|
+| Memory | The same variables all the time | One copy for each waiting call |
+| Good for | Traversing, counting, accumulating | Problems that split into others of the same kind |
+| Examples | Factorial, adding up an array | Hanoi, binary search, sorting by halves |
+
+The recursive factorial is a good example for learning, but in a real program it is done with a `for`.
+
+If both versions are equally clear, the loop. If the recursive one is four lines and the other forty, the recursive one.
+
+</Explica>
+
+## Practice
+
+1. Write a recursive function that calculates the sum from 1 to `n`.
+2. What does `void f(int n) { if (n > 0) { f(n - 2); printf("%d ", n); } }` write with `f(7)`?
+3. Write a recursive function that counts how many times a letter appears in a C string. Hint: `s + 1` is the string without its first letter.
+4. How many calls does `ways(4)` make, counting the first one?
+5. Write the maximum of an array using recursion.
