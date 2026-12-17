@@ -26,7 +26,7 @@ Versión condensada de cada tema, pensada para repasar.
 ## La memoria
 
 10. [Punteros](tema-10/)
-11. Memoria dinámica
+11. [Memoria dinámica](tema-11/)
 
 ## Algoritmos y estructuras de datos
 
