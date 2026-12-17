@@ -17,6 +17,12 @@ ve primero en pseudocódigo, para pensar la solución, y al lado en C, para conv
   [pseudocódigo y C](resumen/pseudocodigo-y-c/).
 - **Ejercicios**: de nivel fácil, medio y difícil, con pistas y corrección al momento. Los programas se
   ejecutan de verdad, en tu navegador. Cada tema tiene su examen.
+- **[Práctica rápida](practica-rapida/)**: ejercicios al azar de uno en uno, para un rato suelto.
+  Eliges los temas y el nivel, y lo dejas cuando quieras.
+- **[Examen final](examen-final/)**: diez preguntas de nivel medio y difícil de los temas que
+  elijas, sin saber de cuál es cada una.
+- **[Recursos](recursos/)**: vídeos, libros abiertos y herramientas para ver qué hace un programa por
+  dentro.
 - **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
 
 Cada tema se apoya en los anteriores, así que, si empiezas de cero, lo mejor es seguir el orden.
@@ -49,3 +55,6 @@ Cada tema se apoya en los anteriores, así que, si empiezas de cero, lo mejor es
 13. [Recursividad](temario/tema-13/) · [resumen](resumen/tema-13/) · [ejercicios](ejercicios/tema-13/) · [examen](ejercicios/tema-13/examen/)
 14. [Pilas y colas](temario/tema-14/) · [resumen](resumen/tema-14/) · [ejercicios](ejercicios/tema-14/) · [examen](ejercicios/tema-14/examen/)
 15. [Listas](temario/tema-15/) · [resumen](resumen/tema-15/) · [ejercicios](ejercicios/tema-15/) · [examen](ejercicios/tema-15/examen/)
+
+Cuando hayas terminado los temas que entran en tu examen, haz el [examen final](examen-final/):
+marca esos temas y comprueba si sabes reconocer qué pide cada pregunta.

@@ -17,6 +17,11 @@ comes first in pseudocode, to think out the solution, and next to it in C, to tu
   [pseudocode and C](resumen/pseudocodigo-y-c/).
 - **Exercises**: easy, medium and hard, with hints and instant feedback. The programs are really run, in
   your browser. Each topic has its own exam.
+- **[Quick practice](practica-rapida/)**: random exercises one at a time, for when you have a
+  moment. You choose the topics and the level, and stop whenever you want.
+- **[Final exam](examen-final/)**: ten medium and hard questions from the topics you choose, without
+  knowing which topic each one comes from.
+- **[Resources](recursos/)**: videos, open books and tools to see what a program does on the inside.
 - **[References](referencias/)**: where the material comes from, with the subject's bibliography.
 
 Each topic builds on the previous ones, so if you are starting from scratch it is best to follow the
@@ -50,3 +55,6 @@ order.
 13. [Recursion](temario/tema-13/) · [summary](resumen/tema-13/) · [exercises](ejercicios/tema-13/) · [exam](ejercicios/tema-13/examen/)
 14. [Stacks and queues](temario/tema-14/) · [summary](resumen/tema-14/) · [exercises](ejercicios/tema-14/) · [exam](ejercicios/tema-14/examen/)
 15. [Lists](temario/tema-15/) · [summary](resumen/tema-15/) · [exercises](ejercicios/tema-15/) · [exam](ejercicios/tema-15/examen/)
+
+Once you have finished the topics in your exam, take the [final exam](examen-final/): tick those
+topics and check whether you can recognise what each question asks for.
