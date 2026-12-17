@@ -1,0 +1,13 @@
+nombre: { es: "Pila", en: "Stack" }
+tipo: definicion
+definicion:
+  es: "Colección en la que se añade y se quita siempre por el mismo extremo, la cima. El último en entrar es el primero en salir."
+  en: "Collection in which items are always added and removed at the same end, the top. The last one in is the first one out."
+ejemplo:
+  es: "Una pila de platos, o el botón de deshacer."
+  en: "A stack of plates, or the undo button."
+alias: { es: ["LIFO", "cima"], en: ["LIFO", "top"] }
+relacionados: [operaciones-de-pila, cola, pila-de-llamadas]
+errores:
+  - es: "Querer sacar uno de en medio: solo se llega a la cima."
+    en: "Trying to take one from the middle: only the top can be reached."

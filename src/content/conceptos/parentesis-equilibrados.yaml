@@ -1,0 +1,13 @@
+nombre: { es: "Paréntesis bien puestos", en: "Balanced brackets" }
+tipo: metodo
+definicion:
+  es: "Al abrir, se apila; al cerrar, se desapila y se comprueba que hace pareja. Están bien si al final no queda nada en la pila."
+  en: "On opening, push; on closing, pop and check that they match. They are right if nothing is left on the stack at the end."
+ejemplo:
+  es: "`(a[i])` está bien; `(a[i)]`, no: se cierra antes el de fuera."
+  en: "`(a[i])` is right; `(a[i)]` is not: the outer one is closed first."
+alias: { es: ["paréntesis", "corchetes"], en: ["parentheses", "brackets"] }
+relacionados: [pila, operaciones-de-pila]
+errores:
+  - es: "Contar solo cuántos se abren y se cierran: `)(` tiene los mismos y está mal."
+    en: "Only counting how many open and close: `)(` has the same number and is wrong."

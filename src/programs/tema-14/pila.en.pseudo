@@ -1,0 +1,53 @@
+const
+  MAX: integer = 5;
+end const
+
+type
+  tStack = record
+    v: vector [MAX] of integer;
+    n: integer;
+  end record
+end type
+
+action create(out p: tStack)
+  p.n := 0;
+end action
+
+function isEmpty(p: tStack): boolean
+  return p.n = 0;
+end function
+
+function isFull(p: tStack): boolean
+  return p.n = MAX;
+end function
+
+{ Pre: the stack is not full. }
+action push(inout p: tStack, x: integer)
+  p.n := p.n + 1;
+  p.v[p.n] := x;
+end action
+
+{ Pre: the stack is not empty. }
+action pop(inout p: tStack, out x: integer)
+  x := p.v[p.n];
+  p.n := p.n - 1;
+end action
+
+algorithm backwards
+  var
+    p: tStack;
+    x: integer;
+  end var
+  create(p);
+  x := readInteger();
+  while x ≠ 0 and not isFull(p) do
+    push(p, x);
+    x := readInteger();
+  end while
+  while not isEmpty(p) do
+    pop(p, x);
+    writeInteger(x);
+    writeString(" ");
+  end while
+  writeString("\n");
+end algorithm

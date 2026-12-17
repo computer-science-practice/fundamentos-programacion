@@ -1,0 +1,13 @@
+nombre: { es: "Expresión postfija", en: "Postfix expression" }
+tipo: metodo
+definicion:
+  es: "Forma de escribir cuentas con el operador detrás de los datos. No necesita paréntesis y se calcula con una pila."
+  en: "Way of writing calculations with the operator after the data. It needs no parentheses and is calculated with a stack."
+ejemplo:
+  es: "(3 + 4) · 2 se escribe `3 4 + 2 *`."
+  en: "(3 + 4) · 2 is written `3 4 + 2 *`."
+alias: { es: ["notación polaca inversa"], en: ["reverse Polish notation"] }
+relacionados: [pila, prioridad-de-operadores]
+errores:
+  - es: "Cambiar el orden en una resta: el primero que sale de la pila es el segundo de la cuenta."
+    en: "Swapping the order in a subtraction: the first one off the stack is the second in the calculation."

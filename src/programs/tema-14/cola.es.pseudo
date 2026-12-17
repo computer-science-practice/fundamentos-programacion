@@ -1,0 +1,49 @@
+const
+  MAX: integer = 4;
+end const
+
+type
+  tCola = record
+    v: vector [MAX] of integer;
+    primero: integer;
+    n: integer;
+  end record
+end type
+
+action crear(out c: tCola)
+  c.primero := 1;
+  c.n := 0;
+end action
+
+{ Pre: la cola no está llena. }
+action encolar(inout c: tCola, x: integer)
+  c.v[(c.primero + c.n - 1) mod MAX + 1] := x;
+  c.n := c.n + 1;
+end action
+
+{ Pre: la cola no está vacía. }
+action desencolar(inout c: tCola, out x: integer)
+  x := c.v[c.primero];
+  c.primero := c.primero mod MAX + 1;
+  c.n := c.n - 1;
+end action
+
+algorithm turnos
+  var
+    c: tCola;
+    i, x: integer;
+  end var
+  crear(c);
+  for i := 1 to 4 do
+    encolar(c, 10 * i);
+  end for
+  desencolar(c, x);
+  desencolar(c, x);
+  encolar(c, 50);
+  while c.n > 0 do
+    desencolar(c, x);
+    writeInteger(x);
+    writeString(" ");
+  end while
+  writeString("\n");
+end algorithm

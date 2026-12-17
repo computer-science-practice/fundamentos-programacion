@@ -1,0 +1,13 @@
+nombre: { es: "Cola circular", en: "Circular queue" }
+tipo: metodo
+definicion:
+  es: "Cola en un vector en la que, después de la última casilla, se vuelve a la primera. Se guarda dónde está el primero y cuántos hay."
+  en: "Queue in an array in which, after the last box, you go back to the first. You keep where the first one is and how many there are."
+ejemplo:
+  es: "En C, el hueco libre es `(primero + n) % MAX`."
+  en: "In C, the free place is `(front + n) % MAX`."
+alias: { es: ["buffer circular"], en: ["circular buffer", "ring buffer"] }
+relacionados: [cola, division-entera-y-resto, capacidad-y-ocupacion]
+errores:
+  - es: "Olvidar el resto: `primero + n` se sale del vector."
+    en: "Forgetting the remainder: `front + n` goes off the array."

@@ -1,0 +1,13 @@
+nombre: { es: "Tipo abstracto de datos", en: "Abstract data type" }
+tipo: definicion
+definicion:
+  es: "Un tipo descrito por lo que se puede hacer con él, sus operaciones, y no por cómo está hecho por dentro."
+  en: "A type described by what can be done with it, its operations, and not by how it is built inside."
+ejemplo:
+  es: "De una pila basta saber que se puede apilar, desapilar y preguntar si está vacía."
+  en: "Of a stack it is enough to know that you can push, pop and ask whether it is empty."
+alias: { es: ["TAD", "operaciones"], en: ["ADT", "operations"] }
+relacionados: [pila, cola, descomposicion, estructura]
+errores:
+  - es: "Tocar desde fuera los campos de dentro, `p.n = 3;`, en lugar de usar las operaciones."
+    en: "Touching the inner fields from outside, `p.n = 3;`, instead of using the operations."

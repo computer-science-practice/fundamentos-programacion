@@ -1,0 +1,13 @@
+nombre: { es: "Cola", en: "Queue" }
+tipo: definicion
+definicion:
+  es: "Colección en la que se añade por el final y se quita por el principio. El primero en entrar es el primero en salir."
+  en: "Collection in which items are added at the back and removed from the front. The first one in is the first one out."
+ejemplo:
+  es: "La fila del supermercado, o los documentos que esperan a una impresora."
+  en: "The line at the supermarket, or the documents waiting for a printer."
+alias: { es: ["FIFO", "fila"], en: ["FIFO", "line"] }
+relacionados: [operaciones-de-cola, pila, cola-circular]
+errores:
+  - es: "Confundirla con una pila: la pila da la vuelta al orden y la cola lo conserva."
+    en: "Confusing it with a stack: a stack reverses the order and a queue keeps it."

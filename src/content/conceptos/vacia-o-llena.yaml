@@ -1,0 +1,13 @@
+nombre: { es: "Vacía o llena", en: "Empty or full" }
+tipo: regla
+definicion:
+  es: "No se puede sacar de una pila o una cola vacía, ni meter en una llena. Hay que preguntarlo antes."
+  en: "You cannot take from an empty stack or queue, nor put into a full one. You have to ask first."
+ejemplo:
+  es: "`if (!estaVacia(&p)) { desapilar(&p, &x); }`"
+  en: "`if (!isEmpty(&p)) { pop(&p, &x); }`"
+alias: { es: ["precondición"], en: ["precondition"] }
+relacionados: [operaciones-de-pila, operaciones-de-cola, especificacion]
+errores:
+  - es: "Sacar sin preguntar: en un vector, se usa la casilla −1."
+    en: "Taking without asking: in an array, box −1 is used."

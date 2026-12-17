@@ -1,0 +1,49 @@
+const
+  MAX: integer = 4;
+end const
+
+type
+  tQueue = record
+    v: vector [MAX] of integer;
+    front: integer;
+    n: integer;
+  end record
+end type
+
+action create(out c: tQueue)
+  c.front := 1;
+  c.n := 0;
+end action
+
+{ Pre: the queue is not full. }
+action enqueue(inout c: tQueue, x: integer)
+  c.v[(c.front + c.n - 1) mod MAX + 1] := x;
+  c.n := c.n + 1;
+end action
+
+{ Pre: the queue is not empty. }
+action dequeue(inout c: tQueue, out x: integer)
+  x := c.v[c.front];
+  c.front := c.front mod MAX + 1;
+  c.n := c.n - 1;
+end action
+
+algorithm turns
+  var
+    c: tQueue;
+    i, x: integer;
+  end var
+  create(c);
+  for i := 1 to 4 do
+    enqueue(c, 10 * i);
+  end for
+  dequeue(c, x);
+  dequeue(c, x);
+  enqueue(c, 50);
+  while c.n > 0 do
+    dequeue(c, x);
+    writeInteger(x);
+    writeString(" ");
+  end while
+  writeString("\n");
+end algorithm

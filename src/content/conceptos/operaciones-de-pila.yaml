@@ -1,0 +1,13 @@
+nombre: { es: "Operaciones de una pila", en: "Stack operations" }
+tipo: regla
+definicion:
+  es: "Crear una vacía, apilar (poner encima), desapilar (quitar el de encima), mirar la cima y preguntar si está vacía o llena."
+  en: "Create an empty one, push (put on top), pop (take the one on top), look at the top and ask whether it is empty or full."
+ejemplo:
+  es: "Apilar 1, 2 y 3 y desapilar una vez deja 1 y 2, con el 2 en la cima."
+  en: "Pushing 1, 2 and 3 and popping once leaves 1 and 2, with 2 on top."
+alias: { es: ["apilar", "desapilar", "push", "pop"], en: ["push", "pop"] }
+relacionados: [pila, pila-con-vector, vacia-o-llena]
+errores:
+  - es: "Desapilar para mirar: el dato se pierde si no se vuelve a apilar."
+    en: "Popping in order to look: the item is lost unless it is pushed back."

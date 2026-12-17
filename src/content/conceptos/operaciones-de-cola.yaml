@@ -1,0 +1,13 @@
+nombre: { es: "Operaciones de una cola", en: "Queue operations" }
+tipo: regla
+definicion:
+  es: "Crear una vacía, encolar (poner al final), desencolar (quitar el primero), mirar el primero y preguntar si está vacía o llena."
+  en: "Create an empty one, enqueue (put at the back), dequeue (take the first), look at the first and ask whether it is empty or full."
+ejemplo:
+  es: "Encolar 1, 2 y 3 y desencolar una vez deja 2 y 3, con el 2 el primero."
+  en: "Enqueuing 1, 2 and 3 and dequeuing once leaves 2 and 3, with 2 first."
+alias: { es: ["encolar", "desencolar"], en: ["enqueue", "dequeue"] }
+relacionados: [cola, cola-circular, vacia-o-llena]
+errores:
+  - es: "Desencolar por el mismo lado por el que se encola."
+    en: "Dequeuing from the same side you enqueue."

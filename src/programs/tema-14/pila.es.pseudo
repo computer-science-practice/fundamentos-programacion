@@ -1,0 +1,53 @@
+const
+  MAX: integer = 5;
+end const
+
+type
+  tPila = record
+    v: vector [MAX] of integer;
+    n: integer;
+  end record
+end type
+
+action crear(out p: tPila)
+  p.n := 0;
+end action
+
+function estaVacia(p: tPila): boolean
+  return p.n = 0;
+end function
+
+function estaLlena(p: tPila): boolean
+  return p.n = MAX;
+end function
+
+{ Pre: la pila no está llena. }
+action apilar(inout p: tPila, x: integer)
+  p.n := p.n + 1;
+  p.v[p.n] := x;
+end action
+
+{ Pre: la pila no está vacía. }
+action desapilar(inout p: tPila, out x: integer)
+  x := p.v[p.n];
+  p.n := p.n - 1;
+end action
+
+algorithm alReves
+  var
+    p: tPila;
+    x: integer;
+  end var
+  crear(p);
+  x := readInteger();
+  while x ≠ 0 and not estaLlena(p) do
+    apilar(p, x);
+    x := readInteger();
+  end while
+  while not estaVacia(p) do
+    desapilar(p, x);
+    writeInteger(x);
+    writeString(" ");
+  end while
+  writeString("\n");
+end algorithm

@@ -1,0 +1,13 @@
+nombre: { es: "Pila con un vector", en: "Stack with an array" }
+tipo: metodo
+definicion:
+  es: "Un vector y un contador `n`. La cima es el último dato, así que apilar y desapilar no mueven a los demás."
+  en: "An array and a counter `n`. The top is the last item, so pushing and popping do not move the others."
+ejemplo:
+  es: "En C, apilar es `p->v[p->n] = x; p->n++;` y desapilar, `p->n--; *x = p->v[p->n];`."
+  en: "In C, pushing is `p->v[p->n] = x; p->n++;` and popping, `p->n--; *x = p->v[p->n];`."
+alias: { es: ["cima", "contador"], en: ["top", "counter"] }
+relacionados: [tabla, operaciones-de-pila]
+errores:
+  - es: "Poner la cima en la casilla 0: habría que desplazar todo cada vez."
+    en: "Putting the top in box 0: everything would have to be shifted each time."
