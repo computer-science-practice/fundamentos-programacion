@@ -25,7 +25,7 @@ A condensed version of each topic, meant for revision.
 
 ## Memory
 
-10. Pointers
+10. [Pointers](tema-10/)
 11. Dynamic memory
 
 ## Algorithms and data structures
