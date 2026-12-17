@@ -1,0 +1,13 @@
+nombre: { es: "Estructura", en: "Structure" }
+tipo: definicion
+definicion:
+  es: "Tipo que reúne en una sola variable varios datos relacionados, cada uno con su nombre y su tipo. En pseudocódigo es `record`; en C, `struct`."
+  en: "Type that gathers several related pieces of data in a single variable, each with its own name and type. In pseudocode it is `record`; in C, `struct`."
+ejemplo:
+  es: "Una planta con su nombre, su altura y si es de interior."
+  en: "A plant with its name, its height and whether it is an indoor one."
+alias: { es: ["registro", "struct", "record"], en: ["record", "struct"] }
+relacionados: [campo, definir-una-estructura, vector]
+errores:
+  - es: "Confundirla con un vector: en un vector todos los valores son del mismo tipo y se eligen por posición."
+    en: "Confusing it with an array: in an array all values are of the same type and are chosen by position."

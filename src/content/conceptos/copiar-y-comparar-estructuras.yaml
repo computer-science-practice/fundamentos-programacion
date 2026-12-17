@@ -1,0 +1,13 @@
+nombre: { es: "Copiar y comparar estructuras", en: "Copying and comparing structures" }
+tipo: regla
+definicion:
+  es: "Una estructura se copia entera con una asignación, incluidos los vectores que tenga dentro. Para compararlas hay que ir campo a campo."
+  en: "A structure is copied whole with an assignment, including any arrays inside it. To compare them you have to go field by field."
+ejemplo:
+  es: "`b = a;` copia. `a.h == b.h && a.m == b.m` dice si dos horas son iguales."
+  en: "`b = a;` copies. `a.h == b.h && a.m == b.m` says whether two times are equal."
+alias: { es: ["asignación de estructuras"], en: ["structure assignment"] }
+relacionados: [estructura, copiar-y-comparar-vectores]
+errores:
+  - es: "Escribir `a == b`: no compila."
+    en: "Writing `a == b`: it does not compile."

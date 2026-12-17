@@ -1,0 +1,13 @@
+nombre: { es: "Buscar en una tabla", en: "Searching a table" }
+tipo: metodo
+definicion:
+  es: "Se compara un campo de cada casilla hasta encontrar el que se busca, y se devuelve su posición. Si no está, se devuelve una que no existe."
+  en: "A field of each box is compared until the one wanted is found, and its position is returned. If it is not there, a position that does not exist is returned."
+ejemplo:
+  es: "En C se devuelve −1 si no está; en pseudocódigo, 0."
+  en: "In C, −1 is returned if it is not there; in pseudocode, 0."
+alias: { es: ["búsqueda por clave"], en: ["search by key"] }
+relacionados: [tabla, funcion-booleana, comparar-textos]
+errores:
+  - es: "Usar la posición sin mirar antes si se ha encontrado."
+    en: "Using the position without first checking whether it was found."

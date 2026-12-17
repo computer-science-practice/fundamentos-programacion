@@ -1,0 +1,13 @@
+nombre: { es: "Campo", en: "Field" }
+tipo: definicion
+definicion:
+  es: "Cada uno de los datos de una estructura. Se llega a él con un punto, y se usa como cualquier variable de su tipo."
+  en: "Each piece of data in a structure. It is reached with a dot, and is used like any variable of its type."
+ejemplo:
+  es: "`inicio.m = 30;` cambia los minutos. `scanf(\"%d\", &inicio.m);` los lee."
+  en: "`start.m = 30;` changes the minutes. `scanf(\"%d\", &start.m);` reads them."
+alias: { es: ["punto", "miembro"], en: ["dot", "member"] }
+relacionados: [estructura, estructuras-anidadas]
+errores:
+  - es: "Escribir la variable entera donde hace falta un campo: `printf(\"%d\", inicio)`."
+    en: "Writing the whole variable where a field is needed: `printf(\"%d\", start)`."

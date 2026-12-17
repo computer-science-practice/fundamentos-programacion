@@ -1,0 +1,13 @@
+nombre: { es: "Añadir a una tabla", en: "Adding to a table" }
+tipo: metodo
+definicion:
+  es: "Si cabe, se guarda el dato en la primera casilla libre y se suma 1 a la cuenta."
+  en: "If it fits, the item is stored in the first free box and 1 is added to the count."
+ejemplo:
+  es: "`if (t.n < MAX) { t.v[t.n] = p; t.n++; }`"
+  en: "`if (t.n < MAX) { t.v[t.n] = p; t.n++; }`"
+alias: { es: ["insertar", "alta"], en: ["insert"] }
+relacionados: [tabla, capacidad-y-ocupacion, desplazar-elementos]
+errores:
+  - es: "No comprobar si está llena."
+    en: "Not checking whether it is full."

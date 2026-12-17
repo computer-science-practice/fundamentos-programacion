@@ -1,0 +1,13 @@
+nombre: { es: "Estructuras y funciones", en: "Structures and functions" }
+tipo: regla
+definicion:
+  es: "Una función recibe una copia de la estructura, como con un entero, y puede devolver una entera. Es la forma de devolver varios datos a la vez."
+  en: "A function receives a copy of the structure, as with an integer, and can return a whole one. It is the way to return several pieces of data at once."
+ejemplo:
+  es: "`tHora sumar(tHora t, int minutos)` se usa con `final = sumar(inicio, 135);`."
+  en: "`tTime add(tTime t, int minutes)` is used with `finish = add(start, 135);`."
+alias: { es: ["devolver varios valores"], en: ["return several values"] }
+relacionados: [estructura, paso-por-valor, valor-de-retorno]
+errores:
+  - es: "Esperar que cambie la estructura que se pasa. Llega una copia, aunque dentro tenga un vector."
+    en: "Expecting the structure you pass to change. A copy arrives, even if there is an array inside."

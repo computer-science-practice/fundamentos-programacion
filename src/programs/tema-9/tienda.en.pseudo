@@ -1,0 +1,57 @@
+const
+  MAX: integer = 5;
+end const
+
+type
+  tProduct = record
+    name: string;
+    price: integer;
+  end record
+  tTable = record
+    v: vector [MAX] of tProduct;
+    n: integer;
+  end record
+end type
+
+action insert(inout t: tTable, p: tProduct)
+  if t.n < MAX then
+    t.n := t.n + 1;
+    t.v[t.n] := p;
+  end if
+end action
+
+{ Post: position of the product, or 0 if it is not there. }
+function find(t: tTable, name: string): integer
+  var
+    i: integer;
+  end var
+  for i := 1 to t.n do
+    if t.v[i].name = name then
+      return i;
+    end if
+  end for
+  return 0;
+end function
+
+algorithm shop
+  var
+    t: tTable;
+    p: tProduct;
+    i, pos: integer;
+    name: string;
+  end var
+  t.n := 0;
+  for i := 1 to 3 do
+    p.name := readString();
+    p.price := readInteger();
+    insert(t, p);
+  end for
+  name := readString();
+  pos := find(t, name);
+  if pos > 0 then
+    writeInteger(t.v[pos].price);
+    writeString("\n");
+  else
+    writeString("Not found\n");
+  end if
+end algorithm

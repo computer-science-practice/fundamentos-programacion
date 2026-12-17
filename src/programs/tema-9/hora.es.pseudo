@@ -1,0 +1,30 @@
+type
+  tHora = record
+    h: integer;
+    m: integer;
+  end record
+end type
+
+function sumar(t: tHora, minutos: integer): tHora
+  var
+    r: tHora;
+    total: integer;
+  end var
+  total := t.h * 60 + t.m + minutos;
+  r.h := total div 60 mod 24;
+  r.m := total mod 60;
+  return r;
+end function
+
+algorithm pelicula
+  var
+    inicio, final: tHora;
+  end var
+  inicio.h := readInteger();
+  inicio.m := readInteger();
+  final := sumar(inicio, 135);
+  writeInteger(final.h);
+  writeString(" h ");
+  writeInteger(final.m);
+  writeString(" min\n");
+end algorithm

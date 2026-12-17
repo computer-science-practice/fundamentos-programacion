@@ -1,0 +1,13 @@
+nombre: { es: "Tabla", en: "Table" }
+tipo: definicion
+definicion:
+  es: "Estructura con un vector y la cantidad de casillas ocupadas. Así los datos y su cuenta van siempre juntos."
+  en: "A structure with an array and the number of boxes in use. That way the data and their count always go together."
+ejemplo:
+  es: "`typedef struct { tProducto v[MAX]; int n; } tTabla;`"
+  en: "`typedef struct { tProduct v[MAX]; int n; } tTable;`"
+alias: { es: ["tabla de datos"], en: ["data table"] }
+relacionados: [capacidad-y-ocupacion, vector-de-estructuras, insertar-en-una-tabla]
+errores:
+  - es: "Olvidar `t.n = 0;` antes de empezar: una tabla nueva no está vacía, está sin definir."
+    en: "Forgetting `t.n = 0;` before starting: a new table is not empty, it is undefined."

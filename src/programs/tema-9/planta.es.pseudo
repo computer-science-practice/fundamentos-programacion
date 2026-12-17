@@ -1,0 +1,20 @@
+type
+  tPlanta = record
+    nombre: string;
+    altura: real;
+    interior: boolean;
+  end record
+end type
+
+algorithm vivero
+  var
+    p: tPlanta;
+  end var
+  p.nombre := "ficus";
+  p.altura := 1.5;
+  p.interior := true;
+  if p.interior then
+    writeString(p.nombre);
+    writeString(" es de interior\n");
+  end if
+end algorithm

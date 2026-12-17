@@ -1,0 +1,30 @@
+type
+  tTime = record
+    h: integer;
+    m: integer;
+  end record
+end type
+
+function add(t: tTime, minutes: integer): tTime
+  var
+    r: tTime;
+    total: integer;
+  end var
+  total := t.h * 60 + t.m + minutes;
+  r.h := total div 60 mod 24;
+  r.m := total mod 60;
+  return r;
+end function
+
+algorithm film
+  var
+    start, finish: tTime;
+  end var
+  start.h := readInteger();
+  start.m := readInteger();
+  finish := add(start, 135);
+  writeInteger(finish.h);
+  writeString(" h ");
+  writeInteger(finish.m);
+  writeString(" min\n");
+end algorithm

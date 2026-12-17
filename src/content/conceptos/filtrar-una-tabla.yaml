@@ -1,0 +1,13 @@
+nombre: { es: "Filtrar una tabla", en: "Filtering a table" }
+tipo: metodo
+definicion:
+  es: "Recorrer la tabla y quedarse con los datos que cumplen una condición, para contarlos, sumarlos, escribirlos o copiarlos a otra tabla."
+  en: "Going through the table and keeping the items that meet a condition, to count, add, write or copy them to another table."
+ejemplo:
+  es: "`if (t.v[i].precio < 10) { r.v[r.n] = t.v[i]; r.n++; }`"
+  en: "`if (t.v[i].price < 10) { r.v[r.n] = t.v[i]; r.n++; }`"
+alias: { es: ["seleccionar", "criterio"], en: ["select", "criterion"] }
+relacionados: [tabla, buscar-en-una-tabla, contador-y-acumulador]
+errores:
+  - es: "Copiar en la misma posición, `r.v[i]`: quedan huecos."
+    en: "Copying to the same position, `r.v[i]`: gaps are left."

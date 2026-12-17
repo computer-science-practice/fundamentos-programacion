@@ -1,0 +1,15 @@
+nombre: { es: "Definir una estructura", en: "Defining a structure" }
+tipo: regla
+definicion:
+  es: "Primero se describe el tipo, fuera de las funciones, y después se declaran variables de ese tipo. Describirlo no crea ninguna variable."
+  en: "First the type is described, outside the functions, and then variables of that type are declared. Describing it creates no variable."
+ejemplo:
+  es: "`typedef struct { int h; int m; } tHora;` y, en la función, `tHora inicio;`."
+  en: "`typedef struct { int h; int m; } tTime;` and, in the function, `tTime start;`."
+alias: { es: ["typedef", "type"], en: ["typedef", "type"] }
+relacionados: [estructura, campo, tipo-enumerado]
+errores:
+  - es: "Olvidar el `;` del final en C: `} tHora;`."
+    en: "Forgetting the final `;` in C: `} tTime;`."
+  - es: "Usar el tipo como si fuera una variable: `tHora.h = 3;`."
+    en: "Using the type as if it were a variable: `tTime.h = 3;`."

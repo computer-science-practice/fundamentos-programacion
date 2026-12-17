@@ -1,0 +1,13 @@
+nombre: { es: "Estructuras dentro de otras", en: "Nested structures" }
+tipo: regla
+definicion:
+  es: "Un campo puede ser otra estructura o un vector. Se escriben los puntos y los corchetes de fuera hacia dentro."
+  en: "A field can be another structure or an array. Dots and brackets are written from the outside in."
+ejemplo:
+  es: "`c.cuando.mes` es el mes de la fecha del concierto. `c.precios[0]`, su primer precio."
+  en: "`c.when.month` is the month of the date of the concert. `c.prices[0]`, its first price."
+alias: { es: ["anidar", "composición"], en: ["nesting", "composition"] }
+relacionados: [campo, vector-de-estructuras]
+errores:
+  - es: "Saltarse un nivel: `c.mes` no existe si el mes está dentro de `cuando`."
+    en: "Skipping a level: `c.month` does not exist if the month is inside `when`."

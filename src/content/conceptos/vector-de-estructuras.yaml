@@ -1,0 +1,13 @@
+nombre: { es: "Vector de estructuras", en: "Array of structures" }
+tipo: definicion
+definicion:
+  es: "Un vector en el que cada casilla es una estructura. Primero se elige la casilla y después el campo."
+  en: "An array in which each box is a structure. First you choose the box and then the field."
+ejemplo:
+  es: "`v[2].precio` es el precio del tercer producto."
+  en: "`v[2].price` is the price of the third product."
+alias: { es: ["lista de registros"], en: ["list of records"] }
+relacionados: [vector, estructuras-anidadas, tabla]
+errores:
+  - es: "Poner el índice en el campo: `v.precio[2]` no es lo mismo."
+    en: "Putting the index on the field: `v.price[2]` is not the same."

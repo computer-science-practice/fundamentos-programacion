@@ -1,0 +1,20 @@
+type
+  tPlant = record
+    name: string;
+    height: real;
+    indoor: boolean;
+  end record
+end type
+
+algorithm nursery
+  var
+    p: tPlant;
+  end var
+  p.name := "ficus";
+  p.height := 1.5;
+  p.indoor := true;
+  if p.indoor then
+    writeString(p.name);
+    writeString(" is an indoor plant\n");
+  end if
+end algorithm
