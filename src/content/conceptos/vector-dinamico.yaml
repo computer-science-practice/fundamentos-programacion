@@ -1,0 +1,13 @@
+nombre: { es: "Vector dinámico", en: "Dynamic array" }
+tipo: metodo
+definicion:
+  es: "Vector reservado con `malloc`, con el tamaño decidido al ejecutar. Se usa con corchetes, como los demás, y hay que guardar aparte cuántas casillas tiene."
+  en: "Array reserved with `malloc`, with its size decided when running. It is used with brackets, like the others, and its number of boxes has to be kept separately."
+ejemplo:
+  es: "`int *v = malloc(n * sizeof(int));` y después `v[0]`, `v[1]`…"
+  en: "`int *v = malloc(n * sizeof(int));` and then `v[0]`, `v[1]`…"
+alias: { es: ["tamaño variable"], en: ["variable size"] }
+relacionados: [reservar-memoria, vector, punteros-y-vectores]
+errores:
+  - es: "Salirse: tiene `n` casillas y la última es `v[n - 1]`."
+    en: "Going off the end: it has `n` boxes and the last one is `v[n - 1]`."

@@ -1,0 +1,13 @@
+nombre: { es: "Estructuras en memoria dinámica", en: "Structures in dynamic memory" }
+tipo: metodo
+definicion:
+  es: "Se reserva la estructura y, si tiene campos que son punteros, también lo que va en cada uno. Se libera al revés: primero lo de dentro."
+  en: "The structure is reserved and, if it has pointer fields, so is what goes in each one. It is freed in reverse: what is inside goes first."
+ejemplo:
+  es: "`free(m->nombre); free(m);`"
+  en: "`free(m->name); free(m);`"
+alias: { es: ["campos dinámicos"], en: ["dynamic fields"] }
+relacionados: [puntero-a-estructura, liberar-memoria, texto-que-no-cabe]
+errores:
+  - es: "Liberar primero la estructura: se pierde el camino hasta lo de dentro."
+    en: "Freeing the structure first: the way to what is inside is lost."

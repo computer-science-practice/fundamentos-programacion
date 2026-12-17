@@ -1,0 +1,10 @@
+algorithm one
+  var
+    p: pointer to integer;
+  end var
+  alloc(p);
+  p^ := 25;
+  writeInteger(p^);
+  writeString("\n");
+  free(p);
+end algorithm

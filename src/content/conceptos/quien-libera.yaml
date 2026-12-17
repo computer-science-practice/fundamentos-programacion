@@ -1,0 +1,13 @@
+nombre: { es: "Quién libera", en: "Who frees" }
+tipo: metodo
+definicion:
+  es: "Cada bloque reservado necesita un responsable. Si una función devuelve memoria nueva, su comentario dice que la tiene que liberar quien la llama."
+  en: "Each reserved block needs someone in charge. If a function returns new memory, its comment says that the caller has to free it."
+ejemplo:
+  es: "\"Devuelve un vector nuevo. Lo libera quien llama.\""
+  en: "\"Returns a new array. The caller frees it.\""
+alias: { es: ["propiedad", "responsable"], en: ["ownership", "owner"] }
+relacionados: [liberar-memoria, fuga-de-memoria, especificacion]
+errores:
+  - es: "Que lo liberen los dos, o ninguno."
+    en: "Both of them freeing it, or neither."

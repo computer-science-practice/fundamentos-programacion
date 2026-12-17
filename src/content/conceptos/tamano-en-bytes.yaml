@@ -1,0 +1,15 @@
+nombre: { es: "sizeof", en: "sizeof" }
+tipo: regla
+definicion:
+  es: "Da cuántos bytes ocupa un tipo. Se usa para calcular cuánta memoria hay que reservar."
+  en: "Gives how many bytes a type takes up. It is used to work out how much memory to reserve."
+ejemplo:
+  es: "`10 * sizeof(tPlanta)` son los bytes de diez plantas, ocupe lo que ocupe cada una."
+  en: "`10 * sizeof(tPlant)` is the bytes of ten plants, whatever each one takes up."
+alias: { es: ["bytes", "sizeof"], en: ["bytes", "sizeof"] }
+relacionados: [reservar-memoria, tipo-de-dato]
+errores:
+  - es: "Reservar `n` bytes en lugar de `n * sizeof(int)`."
+    en: "Reserving `n` bytes instead of `n * sizeof(int)`."
+  - es: "Aplicarlo a un puntero para saber cuántas casillas hay: da lo que ocupa la dirección."
+    en: "Applying it to a pointer to find out how many boxes there are: it gives the size of the address."

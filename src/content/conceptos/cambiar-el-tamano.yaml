@@ -1,0 +1,13 @@
+nombre: { es: "Cambiar el tamaño", en: "Resizing" }
+tipo: metodo
+definicion:
+  es: "`realloc(v, bytes)` da un bloque con el nuevo tamaño y los datos que había. Puede estar en otro sitio, así que hay que quedarse con la dirección que devuelve."
+  en: "`realloc(v, bytes)` gives a block of the new size with the data there was. It may be somewhere else, so you have to keep the address it returns."
+ejemplo:
+  es: "`mas = realloc(v, 2 * n * sizeof(int)); if (mas != NULL) { v = mas; }`"
+  en: "`bigger = realloc(v, 2 * n * sizeof(int)); if (bigger != NULL) { v = bigger; }`"
+alias: { es: ["realloc", "crecer"], en: ["realloc", "grow"] }
+relacionados: [vector-dinamico, capacidad-y-ocupacion, comprobar-la-reserva]
+errores:
+  - es: "Escribir `v = realloc(v, …);`: si falla, se pierde la dirección del bloque viejo."
+    en: "Writing `v = realloc(v, …);`: if it fails, the address of the old block is lost."

@@ -1,0 +1,13 @@
+nombre: { es: "Reservar memoria", en: "Allocating memory" }
+tipo: regla
+definicion:
+  es: "En C, `malloc(bytes)` reserva memoria y da la dirección en la que empieza. Está en `stdlib.h`. En pseudocódigo, `alloc(p)` o `alloc(p, n)`."
+  en: "In C, `malloc(bytes)` reserves memory and gives the address where it starts. It is in `stdlib.h`. In pseudocode, `alloc(p)` or `alloc(p, n)`."
+ejemplo:
+  es: "`v = malloc(n * sizeof(int));` reserva sitio para `n` enteros."
+  en: "`v = malloc(n * sizeof(int));` reserves room for `n` integers."
+alias: { es: ["malloc", "alloc"], en: ["malloc", "alloc"] }
+relacionados: [memoria-dinamica, tamano-en-bytes, comprobar-la-reserva]
+errores:
+  - es: "Contar con que la memoria reservada está a 0. Tiene cualquier cosa."
+    en: "Counting on reserved memory being 0. It holds anything at all."

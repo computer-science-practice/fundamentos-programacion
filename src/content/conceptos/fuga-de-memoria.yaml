@@ -1,0 +1,13 @@
+nombre: { es: "Fuga de memoria", en: "Memory leak" }
+tipo: definicion
+definicion:
+  es: "Memoria reservada que ya no se puede liberar o que nadie libera. En un programa que funciona mucho tiempo, acaba agotándola."
+  en: "Reserved memory that can no longer be freed or that nobody frees. In a program that runs for a long time, it ends up running out."
+ejemplo:
+  es: "`p = malloc(40); p = NULL;` pierde la única dirección de esa memoria."
+  en: "`p = malloc(40); p = NULL;` loses the only address of that memory."
+alias: { es: ["memory leak"], en: ["memory leak"] }
+relacionados: [liberar-memoria, quien-libera]
+errores:
+  - es: "Reservar dentro de un bucle y liberar solo al final, fuera de él."
+    en: "Allocating inside a loop and freeing only once at the end, outside it."

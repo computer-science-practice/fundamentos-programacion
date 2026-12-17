@@ -1,0 +1,13 @@
+nombre: { es: "Comprobar la reserva", en: "Checking the allocation" }
+tipo: metodo
+definicion:
+  es: "`malloc` y `realloc` dan `NULL` si no hay memoria. Hay que mirarlo antes de usar el puntero."
+  en: "`malloc` and `realloc` give `NULL` if there is no memory. This must be checked before using the pointer."
+ejemplo:
+  es: "`if (v == NULL) { return 1; }`"
+  en: "`if (v == NULL) { return 1; }`"
+alias: { es: ["falta de memoria"], en: ["out of memory"] }
+relacionados: [reservar-memoria, puntero-nulo]
+errores:
+  - es: "Comprobarlo después de haber usado ya el puntero."
+    en: "Checking it after the pointer has already been used."

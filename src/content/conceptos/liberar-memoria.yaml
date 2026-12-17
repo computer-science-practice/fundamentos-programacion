@@ -1,0 +1,15 @@
+nombre: { es: "Liberar memoria", en: "Freeing memory" }
+tipo: regla
+definicion:
+  es: "`free(p)` devuelve la memoria reservada. Se llama una vez por cada reserva, con la dirección en la que empieza."
+  en: "`free(p)` gives back the reserved memory. It is called once for each allocation, with the address where it starts."
+ejemplo:
+  es: "`free(v); v = NULL;` libera el vector y deja claro que ya no hay nada."
+  en: "`free(v); v = NULL;` frees the array and makes it clear that nothing is there any more."
+alias: { es: ["free"], en: ["free"] }
+relacionados: [memoria-dinamica, fuga-de-memoria, usar-tras-liberar]
+errores:
+  - es: "Liberar dos veces lo mismo."
+    en: "Freeing the same thing twice."
+  - es: "Liberar una variable normal, que no viene de `malloc`."
+    en: "Freeing an ordinary variable, which does not come from `malloc`."

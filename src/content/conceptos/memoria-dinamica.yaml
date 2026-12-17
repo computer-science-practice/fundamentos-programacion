@@ -1,0 +1,13 @@
+nombre: { es: "Memoria dinámica", en: "Dynamic memory" }
+tipo: definicion
+definicion:
+  es: "Memoria que el programa pide mientras se ejecuta, con el tamaño que necesita en ese momento. Dura hasta que se libera, aunque termine la función que la pidió."
+  en: "Memory that the program asks for while running, of the size it needs at that moment. It lasts until it is freed, even if the function that asked for it ends."
+ejemplo:
+  es: "Para guardar los `n` datos que diga el usuario, sin fijar antes un máximo."
+  en: "To store the `n` items the user asks for, without setting a maximum beforehand."
+alias: { es: ["montón", "heap"], en: ["heap"] }
+relacionados: [reservar-memoria, liberar-memoria, ambito, puntero]
+errores:
+  - es: "Creer que se libera sola al salir de la función."
+    en: "Believing it is freed by itself on leaving the function."

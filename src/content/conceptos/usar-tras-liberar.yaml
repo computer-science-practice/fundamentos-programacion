@@ -1,0 +1,13 @@
+nombre: { es: "Usar memoria liberada", en: "Use after free" }
+tipo: regla
+definicion:
+  es: "Después de `free(p)`, `p` sigue guardando la dirección, pero ahí ya no hay nada suyo. Leer o escribir es un error que C no siempre detecta."
+  en: "After `free(p)`, `p` still holds the address, but nothing there belongs to it any more. Reading or writing is an error that C does not always detect."
+ejemplo:
+  es: "`free(v); printf(\"%d\", v[0]);` puede escribir un número que parece bueno."
+  en: "`free(v); printf(\"%d\", v[0]);` may write a number that looks right."
+alias: { es: ["puntero colgante"], en: ["dangling pointer"] }
+relacionados: [liberar-memoria, puntero-no-valido, dos-punteros-un-dato]
+errores:
+  - es: "Olvidar que otro puntero apuntaba a la misma memoria."
+    en: "Forgetting that another pointer pointed to the same memory."

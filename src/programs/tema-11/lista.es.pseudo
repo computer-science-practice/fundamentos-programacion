@@ -1,0 +1,17 @@
+algorithm lista
+  var
+    v: pointer to integer;
+    n, i: integer;
+  end var
+  n := readInteger();
+  alloc(v, n);
+  for i := 1 to n do
+    v[i] := readInteger();
+  end for
+  for i := n to 1 step -1 do
+    writeInteger(v[i]);
+    writeString(" ");
+  end for
+  writeString("\n");
+  free(v);
+end algorithm
