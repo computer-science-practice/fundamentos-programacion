@@ -41,7 +41,7 @@ empiezas de cero, lo mejor es seguir el orden.
 ### La memoria
 
 10. [Punteros](temario/tema-10/) · [resumen](resumen/tema-10/) · [ejercicios](ejercicios/tema-10/) · [examen](ejercicios/tema-10/examen/)
-11. Memoria dinámica
+11. [Memoria dinámica](temario/tema-11/) · [resumen](resumen/tema-11/) · [ejercicios](ejercicios/tema-11/) · [examen](ejercicios/tema-11/examen/)
 
 ### Algoritmos y estructuras de datos
 
