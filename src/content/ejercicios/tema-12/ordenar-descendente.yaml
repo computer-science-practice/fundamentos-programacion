@@ -11,7 +11,7 @@ enunciado:
     you like. `main` is already done.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nvoid ordenar(int v[], int n) {\n  /* escribe aqui */\n}\n\nint main(void) {\n\
+  es: "#include <stdio.h>\nvoid ordenar(int v[], int n) {\n  /* escribe aquí */\n}\n\nint main(void) {\n\
     \  int v[6], i;\n  for (i = 0; i < 6; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  ordenar(v, 6);\n \
     \ for (i = 0; i < 6; i++) {\n    printf(\"%d\\n\", v[i]);\n  }\n  return 0;\n}\n"
   en: "#include <stdio.h>\nvoid sort(int v[], int n) {\n  /* write here */\n}\n\nint main(void) {\n  int\

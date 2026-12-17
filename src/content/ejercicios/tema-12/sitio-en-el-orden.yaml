@@ -12,7 +12,7 @@ enunciado:
     10, at 3. `main` is already done.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint sitio(const int v[], int n, int x) {\n  /* escribe aqui */\n}\n\nint main(void)\
+  es: "#include <stdio.h>\nint sitio(const int v[], int n, int x) {\n  /* escribe aquí */\n}\n\nint main(void)\
     \ {\n  int v[5] = {10, 20, 20, 30, 40}, x;\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", sitio(v, 5,\
     \ x));\n  return 0;\n}\n"
   en: "#include <stdio.h>\nint place(const int v[], int n, int x) {\n  /* write here */\n}\n\nint main(void)\

@@ -7,7 +7,7 @@ typedef struct {
   int tiempo;
 } tCorredor;
 
-/* Va antes el de menos tiempo; si empatan, por orden alfabetico. */
+/* Va antes el de menos tiempo; si empatan, por orden alfabético. */
 bool vaAntes(tCorredor a, tCorredor b) {
   if (a.tiempo != b.tiempo) {
     return a.tiempo < b.tiempo;

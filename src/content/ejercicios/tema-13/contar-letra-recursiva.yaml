@@ -10,7 +10,7 @@ enunciado:
     the string `s`. In "banana" there are 3 a's. `main` is already done.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint veces(const char *s, char c) {\n  /* escribe aqui */\n}\n\nint main(void)\
+  es: "#include <stdio.h>\nint veces(const char *s, char c) {\n  /* escribe aquí */\n}\n\nint main(void)\
     \ {\n  char s[30];\n  scanf(\"%29s\", s);\n  printf(\"%d\\n\", veces(s, 'a'));\n  return 0;\n}\n"
   en: "#include <stdio.h>\nint times(const char *s, char c) {\n  /* write here */\n}\n\nint main(void)\
     \ {\n  char s[30];\n  scanf(\"%29s\", s);\n  printf(\"%d\\n\", times(s, 'a'));\n  return 0;\n}\n"

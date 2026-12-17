@@ -1,9 +1,9 @@
-{ Pre: anio > 0. Post: dice si ese anio tiene 366 dias. }
+{ Pre: anio > 0. Post: dice si ese año tiene 366 días. }
 function esBisiesto(anio: integer): boolean
   return anio mod 4 = 0 and anio mod 100 ≠ 0 or anio mod 400 = 0;
 end function
 
-{ Pre: mes de 1 a 12. Post: cuantos dias tiene ese mes. }
+{ Pre: mes de 1 a 12. Post: cuántos días tiene ese mes. }
 function diasDelMes(mes: integer, anio: integer): integer
   if mes = 2 then
     if esBisiesto(anio) then
@@ -17,7 +17,7 @@ function diasDelMes(mes: integer, anio: integer): integer
   return 31;
 end function
 
-{ Pre: la fecha existe. Post: su posicion dentro del anio, desde 1. }
+{ Pre: la fecha existe. Post: su posición dentro del año, desde 1. }
 function posicion(dia: integer, mes: integer, anio: integer): integer
   var
     i, total: integer;

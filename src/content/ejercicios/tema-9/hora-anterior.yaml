@@ -10,7 +10,7 @@ enunciado:
 lenguaje: c
 programa:
   es: "#include <stdio.h>\n#include <stdbool.h>\n\ntypedef struct {\n  int h;\n  int m;\n} tHora;\n\n\
-    bool antes(tHora a, tHora b) {\n  /* escribe aqui */\n}\n\nint main(void) {\n  tHora x, y;\n  scanf(\"\
+    bool antes(tHora a, tHora b) {\n  /* escribe aquí */\n}\n\nint main(void) {\n  tHora x, y;\n  scanf(\"\
     %d %d\", &x.h, &x.m);\n  scanf(\"%d %d\", &y.h, &y.m);\n  printf(\"%d\\n\", antes(x, y));\n  return\
     \ 0;\n}\n"
   en: "#include <stdio.h>\n#include <stdbool.h>\n\ntypedef struct {\n  int h;\n  int m;\n} tTime;\n\n\

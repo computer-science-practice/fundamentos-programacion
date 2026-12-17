@@ -11,7 +11,7 @@ enunciado:
 lenguaje: c
 programa:
   es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool ordenado(const int v[], int n) {\n  /* escribe\
-    \ aqui */\n}\n\nint main(void) {\n  int v[10], n, i;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++)\
+    \ aquí */\n}\n\nint main(void) {\n  int v[10], n, i;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++)\
     \ {\n    scanf(\"%d\", &v[i]);\n  }\n  printf(\"%d\\n\", ordenado(v, n));\n  return 0;\n}\n"
   en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool sorted(const int v[], int n) {\n  /* write here\
     \ */\n}\n\nint main(void) {\n  int v[10], n, i;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++) {\n\

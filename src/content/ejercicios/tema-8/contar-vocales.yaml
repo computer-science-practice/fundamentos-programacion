@@ -9,7 +9,7 @@ enunciado:
     With "education" it gives 5. `main` is already done.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint vocales(const char s[]) {\n  /* escribe aqui */\n}\n\nint main(void) {\n\
+  es: "#include <stdio.h>\nint vocales(const char s[]) {\n  /* escribe aquí */\n}\n\nint main(void) {\n\
     \  char s[30];\n  scanf(\"%29s\", s);\n  printf(\"%d\\n\", vocales(s));\n  return 0;\n}\n"
   en: "#include <stdio.h>\nint vowels(const char s[]) {\n  /* write here */\n}\n\nint main(void) {\n \
     \ char s[30];\n  scanf(\"%29s\", s);\n  printf(\"%d\\n\", vowels(s));\n  return 0;\n}\n"

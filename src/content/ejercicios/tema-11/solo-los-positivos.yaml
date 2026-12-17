@@ -12,7 +12,7 @@ enunciado:
 lenguaje: c
 programa:
   es: "#include <stdio.h>\n#include <stdlib.h>\n\nint *positivos(const int v[], int n, int *m) {\n  /*\
-    \ escribe aqui */\n}\n\nint main(void) {\n  int v[6], *r, m, i;\n  for (i = 0; i < 6; i++) {\n   \
+    \ escribe aquí */\n}\n\nint main(void) {\n  int v[6], *r, m, i;\n  for (i = 0; i < 6; i++) {\n   \
     \ scanf(\"%d\", &v[i]);\n  }\n  r = positivos(v, 6, &m);\n  for (i = 0; i < m; i++) {\n    printf(\"\
     %d\\n\", r[i]);\n  }\n  printf(\"%d\\n\", m);\n  free(r);\n  return 0;\n}\n"
   en: "#include <stdio.h>\n#include <stdlib.h>\n\nint *positives(const int v[], int n, int *m) {\n  /*\

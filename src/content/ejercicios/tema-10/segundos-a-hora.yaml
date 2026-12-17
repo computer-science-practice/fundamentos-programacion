@@ -9,7 +9,7 @@ enunciado:
     and seconds they make. 3725 seconds are 1 hour, 2 minutes and 5 seconds.
 lenguaje: pseudocodigo
 programa:
-  es: "action convertir(total: integer, out h: integer, out m: integer, out s: integer)\n  { escribe aqui\
+  es: "action convertir(total: integer, out h: integer, out m: integer, out s: integer)\n  { escribe aquí\
     \ }\nend action\n\nalgorithm prueba\n  var\n    n, h, m, s: integer;\n  end var\n  n := readInteger();\n\
     \  convertir(n, h, m, s);\n  writeInteger(h);\n  writeString(\" \");\n  writeInteger(m);\n  writeString(\"\
     \ \");\n  writeInteger(s);\n  writeString(\"\\n\");\nend algorithm\n"

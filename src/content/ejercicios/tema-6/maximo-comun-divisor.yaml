@@ -10,7 +10,7 @@ enunciado:
     greatest common divisor: the largest number that divides both. With 12 and 18 it is 6.'
 lenguaje: pseudocodigo
 programa:
-  es: "function mcd(a: integer, b: integer): integer\n  { escribe aqui }\nend function\n\nalgorithm prueba\n\
+  es: "function mcd(a: integer, b: integer): integer\n  { escribe aquí }\nend function\n\nalgorithm prueba\n\
     \  var\n    x, y: integer;\n  end var\n  x := readInteger();\n  y := readInteger();\n  writeInteger(mcd(x,\
     \ y));\n  writeString(\"\\n\");\nend algorithm\n"
   en: "function gcd(a: integer, b: integer): integer\n  { write here }\nend function\n\nalgorithm test\n\

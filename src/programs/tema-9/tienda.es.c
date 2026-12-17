@@ -21,7 +21,7 @@ tTabla insertar(tTabla t, tProducto p) {
   return t;
 }
 
-/* Post: posicion del producto, o -1 si no esta. */
+/* Post: posición del producto, o -1 si no está. */
 int buscar(tTabla t, const char nombre[]) {
   int i;
   for (i = 0; i < t.n; i++) {

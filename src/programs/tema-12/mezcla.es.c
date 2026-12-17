@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-/* Pre: a y b estan ordenados. Post: r tiene los n + m datos, ordenados. */
+/* Pre: a y b están ordenados. Post: r tiene los n + m datos, ordenados. */
 void mezclar(const int a[], int n, const int b[], int m, int r[]) {
   int i = 0, j = 0, k = 0;
   while (i < n && j < m) {

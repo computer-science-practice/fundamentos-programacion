@@ -9,7 +9,7 @@ enunciado:
     4 · 3 is 4 plus 4 · 2. `b` is 0 or more. `main` is already done.'
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint producto(int a, int b) {\n  /* escribe aqui */\n}\n\nint main(void) {\n\
+  es: "#include <stdio.h>\nint producto(int a, int b) {\n  /* escribe aquí */\n}\n\nint main(void) {\n\
     \  int x, y;\n  scanf(\"%d %d\", &x, &y);\n  printf(\"%d\\n\", producto(x, y));\n  return 0;\n}\n"
   en: "#include <stdio.h>\nint product(int a, int b) {\n  /* write here */\n}\n\nint main(void) {\n  int\
     \ x, y;\n  scanf(\"%d %d\", &x, &y);\n  printf(\"%d\\n\", product(x, y));\n  return 0;\n}\n"

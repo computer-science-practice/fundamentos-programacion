@@ -10,7 +10,7 @@ enunciado:
     `main` is already done.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint menor(int a, int b, int c) {\n  /* escribe aqui */\n}\n\nint main(void)\
+  es: "#include <stdio.h>\nint menor(int a, int b, int c) {\n  /* escribe aquí */\n}\n\nint main(void)\
     \ {\n  int x, y, z;\n  scanf(\"%d %d %d\", &x, &y, &z);\n  printf(\"%d\\n\", menor(x, y, z));\n  return\
     \ 0;\n}\n"
   en: "#include <stdio.h>\nint smallest(int a, int b, int c) {\n  /* write here */\n}\n\nint main(void)\

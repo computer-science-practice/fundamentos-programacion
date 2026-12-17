@@ -20,7 +20,7 @@ action insertar(inout t: tTabla, p: tProducto)
   end if
 end action
 
-{ Post: posicion del producto, o 0 si no esta. }
+{ Post: posición del producto, o 0 si no está. }
 function buscar(t: tTabla, nombre: string): integer
   var
     i: integer;
