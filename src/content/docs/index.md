@@ -35,7 +35,7 @@ empiezas de cero, lo mejor es seguir el orden.
 
 6. [Funciones](temario/tema-6/) · [resumen](resumen/tema-6/) · [ejercicios](ejercicios/tema-6/) · [examen](ejercicios/tema-6/examen/)
 7. [Vectores y matrices](temario/tema-7/) · [resumen](resumen/tema-7/) · [ejercicios](ejercicios/tema-7/) · [examen](ejercicios/tema-7/examen/)
-8. Cadenas de texto
+8. [Cadenas de texto](temario/tema-8/) · [resumen](resumen/tema-8/) · [ejercicios](ejercicios/tema-8/) · [examen](ejercicios/tema-8/examen/)
 9. Estructuras y tablas
 
 ### La memoria

@@ -21,3 +21,4 @@ you say what a program shows or fill in its gaps, and it is run to check your an
 
 6. [Functions](tema-6/) · [exam](tema-6/examen/)
 7. [Arrays and matrices](tema-7/) · [exam](tema-7/examen/)
+8. [Strings](tema-8/) · [exam](tema-8/examen/)
