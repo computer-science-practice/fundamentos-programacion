@@ -73,7 +73,9 @@ repositorio compartido [toolkit](https://github.com/computer-science-practice/to
 
 ## Despliegue
 
-Cada cambio que llega a `main` publica la web en GitHub Pages automáticamente.
+Los cambios entran por pull request: `main` está protegida y solo se une lo que pasa las pruebas,
+la compilación y las comprobaciones de la web, que se lanzan solas en cada pull request. Cada unión a
+`main` publica la web en GitHub Pages automáticamente.
 
 ## Licencia
 
