@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- ordenacion-por-burbuja
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[4] = {4, 3, 2, 1};\n  int i, j, t, n = 0;\n  for\
+    \ (i = 3; i > 0; i--) {\n    for (j = 0; j < i; j++) {\n      if (v[j] > v[j + 1]) {\n        t =\
+    \ v[j];\n        v[j] = v[j + 1];\n        v[j + 1] = t;\n        n++;\n      }\n    }\n  }\n  printf(\"\
+    %d %d\\n\", v[0], n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[4] = {4, 3, 2, 1};\n  int i, j, t, n = 0;\n  for\
+    \ (i = 3; i > 0; i--) {\n    for (j = 0; j < i; j++) {\n      if (v[j] > v[j + 1]) {\n        t =\
+    \ v[j];\n        v[j] = v[j + 1];\n        v[j + 1] = t;\n        n++;\n      }\n    }\n  }\n  printf(\"\
+    %d %d\\n\", v[0], n);\n  return 0;\n}\n"
+pistas:
+- es: 'Está justo al revés: cambia en todas las comparaciones.'
+  en: 'It is exactly backwards: it swaps in every comparison.'
+explicacion:
+  es: 3 + 2 + 1 = 6 comparaciones, y en todas hay cambio.
+  en: 3 + 2 + 1 = 6 comparisons, with a swap in each one.

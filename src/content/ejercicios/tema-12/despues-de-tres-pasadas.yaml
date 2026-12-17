@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- parte-ordenada
+enunciado:
+  es: En una selección creciente de 10 datos se han hecho 3 pasadas. ¿Qué se sabe seguro?
+  en: In an ascending selection sort of 10 items 3 passes have been done. What is known for certain?
+opciones:
+- texto:
+    es: Que los 3 primeros están ordenados, pero puede entrar otro
+    en: The first 3 are sorted, but another may go in
+  porque:
+    es: Eso pasa en la inserción.
+    en: That happens in insertion sort.
+- texto:
+    es: Que los 3 primeros son los menores y no se moverán
+    en: The first 3 are the smallest and will not move
+  correcta: true
+  porque:
+    es: Cada pasada coloca uno para siempre.
+    en: Each pass places one for good.
+- texto:
+    es: Que los 3 últimos son los mayores
+    en: The last 3 are the largest
+  porque:
+    es: Eso pasa en la burbuja.
+    en: That happens in bubble sort.
+- texto:
+    es: Nada hasta que termine
+    en: Nothing until it ends
+  porque:
+    es: La parte ordenada ya es buena.
+    en: The sorted part is already good.
+pistas:
+- es: ¿A quién se elige en cada pasada?
+  en: Which one is chosen in each pass?
+explicacion:
+  es: Por eso el bucle de dentro empieza en `i + 1`.
+  en: That is why the inner loop starts at `i + 1`.

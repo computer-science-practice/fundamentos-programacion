@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vector-ordenado
+enunciado:
+  es: ¿Cuál de estos vectores está en orden creciente?
+  en: Which of these arrays is in ascending order?
+opciones:
+- texto:
+    es: El que tiene 2, 5, 4 y 9
+    en: The one with 2, 5, 4 and 9
+  porque:
+    es: El 4 va detrás del 5.
+    en: The 4 goes after the 5.
+- texto:
+    es: El que tiene 9, 5, 2 y 2
+    en: The one with 9, 5, 2 and 2
+  porque:
+    es: Es decreciente.
+    en: It is descending.
+- texto:
+    es: El que tiene 1, 3, 5 y 2
+    en: The one with 1, 3, 5 and 2
+  porque:
+    es: Falla el último.
+    en: The last one fails.
+- texto:
+    es: El que tiene 2, 2, 5 y 9
+    en: The one with 2, 2, 5 and 9
+  correcta: true
+  porque:
+    es: Puede haber iguales seguidos.
+    en: There may be equal ones in a row.
+pistas:
+- es: Compara cada uno con el siguiente.
+  en: Compare each one with the next.
+explicacion:
+  es: Cada dato tiene que ser menor o igual que el siguiente.
+  en: Each item must be less than or equal to the next.

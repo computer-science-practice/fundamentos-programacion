@@ -1,0 +1,40 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- ordenacion-por-insercion
+enunciado:
+  es: Completa el programa para que ordene los cinco números por inserción.
+  en: Complete the program so that it sorts the five numbers by insertion.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid ordenar(int v[], int n) {\n  int i, j, x;\n  for (i = 1; i < n; i++) {\n\
+    \    x = ____;\n    j = i - 1;\n    while (____ && v[j] > x) {\n      v[j + 1] = v[j];\n      j--;\n\
+    \    }\n    v[____] = x;\n  }\n}\n\nint main(void) {\n  int v[5], i;\n  for (i = 0; i < 5; i++) {\n\
+    \    scanf(\"%d\", &v[i]);\n  }\n  ordenar(v, 5);\n  for (i = 0; i < 5; i++) {\n    printf(\"%d\\\
+    n\", v[i]);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid sort(int v[], int n) {\n  int i, j, x;\n  for (i = 1; i < n; i++) {\n\
+    \    x = ____;\n    j = i - 1;\n    while (____ && v[j] > x) {\n      v[j + 1] = v[j];\n      j--;\n\
+    \    }\n    v[____] = x;\n  }\n}\n\nint main(void) {\n  int v[5], i;\n  for (i = 0; i < 5; i++) {\n\
+    \    scanf(\"%d\", &v[i]);\n  }\n  sort(v, 5);\n  for (i = 0; i < 5; i++) {\n    printf(\"%d\\n\"\
+    , v[i]);\n  }\n  return 0;\n}\n"
+huecos:
+  es:
+  - v[i]
+  - j >= 0
+  - j + 1
+  en:
+  - v[i]
+  - j >= 0
+  - j + 1
+casos:
+- 7 2 9 1 5
+- 5 4 3 2 1
+- 1 2 3 4 5
+- 3 3 1 1 2
+pistas:
+- es: Al salir del bucle, `j` está en uno que no hay que mover.
+  en: On leaving the loop, `j` is at one that does not have to move.
+explicacion:
+  es: Se guarda el dato, se desplazan los mayores sin salirse por delante, y el hueco queda en `j + 1`.
+  en: The item is kept, the larger ones are shifted without going off the front, and the gap is at `j
+    + 1`.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mezclar-vectores-ordenados
+enunciado:
+  es: ¿Qué tienen que cumplir dos vectores para poder mezclarlos como en el tema?
+  en: What must two arrays meet to be merged as in this topic?
+opciones:
+- texto:
+    es: Estar uno creciente y otro decreciente
+    en: One being ascending and the other descending
+  porque:
+    es: Los dos en el mismo orden.
+    en: Both in the same order.
+- texto:
+    es: Estar los dos ordenados
+    en: Both being sorted
+  correcta: true
+  porque:
+    es: Por eso basta con mirar el primero de cada uno.
+    en: That is why looking at the first of each is enough.
+- texto:
+    es: No tener datos en común
+    en: Having no items in common
+  porque:
+    es: Los repetidos se copian los dos.
+    en: Repeated ones are both copied.
+- texto:
+    es: Tener el mismo tamaño
+    en: Being the same size
+  porque:
+    es: Pueden ser distintos.
+    en: They may differ.
+pistas:
+- es: ¿Por qué solo se comparan los primeros?
+  en: Why are only the first ones compared?
+explicacion:
+  es: Si no están ordenados, el menor podría estar en cualquier sitio.
+  en: If they are not sorted, the smallest could be anywhere.

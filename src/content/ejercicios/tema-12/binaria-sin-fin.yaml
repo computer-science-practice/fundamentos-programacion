@@ -1,0 +1,42 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- busqueda-binaria
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que termine siempre y escriba la posición,
+    o -1.
+  en: This program has a mistake. Find it and fix it so that it always ends and writes the position, or
+    -1.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {2, 4, 6, 8, 10}, x;\n  int ini = 0, fin =\
+    \ 4, m, pos = -1;\n  scanf(\"%d\", &x);\n  while (ini <= fin && pos == -1) {\n    m = (ini + fin)\
+    \ / 2;\n    if (v[m] == x) {\n      pos = m;\n    } else if (v[m] < x) {\n      ini = m;\n    } else\
+    \ {\n      fin = m - 1;\n    }\n  }\n  printf(\"%d\\n\", pos);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {2, 4, 6, 8, 10}, x;\n  int low = 0, high\
+    \ = 4, m, pos = -1;\n  scanf(\"%d\", &x);\n  while (low <= high && pos == -1) {\n    m = (low + high)\
+    \ / 2;\n    if (v[m] == x) {\n      pos = m;\n    } else if (v[m] < x) {\n      low = m;\n    } else\
+    \ {\n      high = m - 1;\n    }\n  }\n  printf(\"%d\\n\", pos);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {2, 4, 6, 8, 10}, x;\n  int ini = 0, fin =\
+    \ 4, m, pos = -1;\n  scanf(\"%d\", &x);\n  while (ini <= fin && pos == -1) {\n    m = (ini + fin)\
+    \ / 2;\n    if (v[m] == x) {\n      pos = m;\n    } else if (v[m] < x) {\n      ini = m + 1;\n   \
+    \ } else {\n      fin = m - 1;\n    }\n  }\n  printf(\"%d\\n\", pos);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {2, 4, 6, 8, 10}, x;\n  int low = 0, high\
+    \ = 4, m, pos = -1;\n  scanf(\"%d\", &x);\n  while (low <= high && pos == -1) {\n    m = (low + high)\
+    \ / 2;\n    if (v[m] == x) {\n      pos = m;\n    } else if (v[m] < x) {\n      low = m + 1;\n   \
+    \ } else {\n      high = m - 1;\n    }\n  }\n  printf(\"%d\\n\", pos);\n  return 0;\n}\n"
+casos:
+- '10'
+- '2'
+- '7'
+- '6'
+- '11'
+pistas:
+- es: 'Síguelo buscando el 10: ¿cambia `ini` siempre?'
+  en: 'Follow it searching for 10: does `low` always change?'
+explicacion:
+  es: 'Con `ini = m`, cuando quedan dos casillas `m` es la primera y la zona no encoge. El centro ya se
+    ha mirado: `m + 1`.'
+  en: 'With `low = m`, when two boxes are left `m` is the first and the zone does not shrink. The middle
+    has been checked: `m + 1`.'

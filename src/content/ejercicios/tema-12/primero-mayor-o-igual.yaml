@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- vector-ordenado
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[6] = {3, 6, 6, 10, 14, 20};\n  int i = 0;\n  while\
+    \ (i < 6 && v[i] < 9) {\n    i++;\n  }\n  printf(\"%d %d\\n\", i, v[i]);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[6] = {3, 6, 6, 10, 14, 20};\n  int i = 0;\n  while\
+    \ (i < 6 && v[i] < 9) {\n    i++;\n  }\n  printf(\"%d %d\\n\", i, v[i]);\n  return 0;\n}\n"
+pistas:
+- es: Se para en el primero que no es menor que 9.
+  en: It stops at the first one that is not less than 9.
+explicacion:
+  es: Está ordenado, así que el 9 iría en la posición 3, delante del 10.
+  en: It is sorted, so 9 would go at position 3, before 10.

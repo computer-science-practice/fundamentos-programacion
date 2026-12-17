@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- ordenacion-por-burbuja
+- ordenacion-por-seleccion
+enunciado:
+  es: Un vector 6 3 8 1 pasa a ser 3 6 1 8 después de una pasada. ¿Qué método es?
+  en: An array 6 3 8 1 becomes 3 6 1 8 after one pass. Which method is it?
+opciones:
+- texto:
+    es: La selección
+    en: Selection sort
+  porque:
+    es: Daría 1 3 8 6.
+    en: It would give 1 3 8 6.
+- texto:
+    es: La burbuja
+    en: Bubble sort
+  correcta: true
+  porque:
+    es: 6 y 3 se cambian, 6 y 8 no, 8 y 1 sí.
+    en: 6 and 3 are swapped, 6 and 8 are not, 8 and 1 are.
+- texto:
+    es: Ninguno de los tres
+    en: None of the three
+  porque:
+    es: Uno sí lo hace.
+    en: One of them does.
+- texto:
+    es: La inserción
+    en: Insertion sort
+  porque:
+    es: Daría 3 6 8 1.
+    en: It would give 3 6 8 1.
+pistas:
+- es: Haz la primera pasada con cada método.
+  en: Do the first pass with each method.
+explicacion:
+  es: En la burbuja, el mayor acaba al final en la primera pasada.
+  en: In bubble sort, the largest ends up last in the first pass.

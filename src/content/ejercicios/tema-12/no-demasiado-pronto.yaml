@@ -1,0 +1,38 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- busqueda-lineal
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que diga 1 si el número está y 0 si no.
+  en: This program has a mistake. Find it and fix it so that it says 1 if the number is there and 0 if
+    not.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint esta(const int v[], int n, int x) {\n  int i;\n  for (i = 0; i < n; i++)\
+    \ {\n    if (v[i] == x) {\n      return 1;\n    } else {\n      return 0;\n    }\n  }\n  return 0;\n\
+    }\n\nint main(void) {\n  int v[4] = {6, 3, 8, 1}, x;\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", esta(v,\
+    \ 4, x));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint contains(const int v[], int n, int x) {\n  int i;\n  for (i = 0; i < n;\
+    \ i++) {\n    if (v[i] == x) {\n      return 1;\n    } else {\n      return 0;\n    }\n  }\n  return\
+    \ 0;\n}\n\nint main(void) {\n  int v[4] = {6, 3, 8, 1}, x;\n  scanf(\"%d\", &x);\n  printf(\"%d\\\
+    n\", contains(v, 4, x));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint esta(const int v[], int n, int x) {\n  int i;\n  for (i = 0; i < n; i++)\
+    \ {\n    if (v[i] == x) {\n      return 1;\n    }\n  }\n  return 0;\n}\n\nint main(void) {\n  int\
+    \ v[4] = {6, 3, 8, 1}, x;\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", esta(v, 4, x));\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\nint contains(const int v[], int n, int x) {\n  int i;\n  for (i = 0; i < n;\
+    \ i++) {\n    if (v[i] == x) {\n      return 1;\n    }\n  }\n  return 0;\n}\n\nint main(void) {\n\
+    \  int v[4] = {6, 3, 8, 1}, x;\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", contains(v, 4, x));\n  return\
+    \ 0;\n}\n"
+casos:
+- '8'
+- '6'
+- '1'
+- '5'
+pistas:
+- es: ¿Cuántas casillas mira si se busca el 8?
+  en: How many boxes does it look at when searching for 8?
+explicacion:
+  es: Con el `else` contesta después de mirar solo la primera. El no va detrás del bucle.
+  en: With the `else` it answers after looking only at the first. The no goes after the loop.

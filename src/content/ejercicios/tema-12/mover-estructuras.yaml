@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- criterio-de-orden
+enunciado:
+  es: Para pasar de ordenar enteros a ordenar estructuras por un campo, ¿qué hay que cambiar?
+  en: To go from sorting integers to sorting structures by a field, what has to change?
+opciones:
+- texto:
+    es: Solo el tipo del vector
+    en: Only the type of the array
+  porque:
+    es: Dos estructuras no se comparan con `>`.
+    en: Two structures cannot be compared with `>`.
+- texto:
+    es: El método entero
+    en: The whole method
+  porque:
+    es: Los bucles son iguales.
+    en: The loops are the same.
+- texto:
+    es: La comparación y la variable auxiliar
+    en: The comparison and the auxiliary variable
+  correcta: true
+  porque:
+    es: El método es el mismo.
+    en: The method is the same.
+- texto:
+    es: 'Nada: funciona igual'
+    en: 'Nothing: it works the same'
+  porque:
+    es: '`v[j] > x` no compila.'
+    en: '`v[j] > x` does not compile.'
+pistas:
+- es: ¿Qué se puede hacer con una estructura y qué no?
+  en: What can and cannot be done with a structure?
+explicacion:
+  es: Se copian con `=`, pero la comparación hay que decirla.
+  en: They are copied with `=`, but the comparison has to be spelled out.

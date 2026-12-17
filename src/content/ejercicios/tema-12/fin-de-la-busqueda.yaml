@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- busqueda-binaria
+enunciado:
+  es: En una búsqueda binaria, `ini` vale 5 y `fin`, 4. ¿Qué significa?
+  en: In a binary search, `low` is 5 and `high` is 4. What does it mean?
+opciones:
+- texto:
+    es: Que hay un error en el programa
+    en: That there is a mistake in the program
+  porque:
+    es: Es el final normal cuando no está.
+    en: It is the normal ending when it is not there.
+- texto:
+    es: Que el dato está en la 4 o en la 5
+    en: That the item is at 4 or at 5
+  porque:
+    es: Las dos se han descartado.
+    en: Both have been discarded.
+- texto:
+    es: Que hay que empezar otra vez
+    en: That you have to start again
+  porque:
+    es: Daría lo mismo.
+    en: It would give the same.
+- texto:
+    es: Que el dato no está
+    en: That the item is not there
+  correcta: true
+  porque:
+    es: La zona en la que podía estar se ha quedado vacía.
+    en: The zone where it could be has become empty.
+pistas:
+- es: ¿Cuántas casillas hay desde la 5 hasta la 4?
+  en: How many boxes are there from 5 to 4?
+explicacion:
+  es: Por eso el bucle sigue solo mientras `ini <= fin`.
+  en: That is why the loop goes on only while `low <= high`.

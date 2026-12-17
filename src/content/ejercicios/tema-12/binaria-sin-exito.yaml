@@ -1,0 +1,25 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- busqueda-binaria
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    v: vector [7] of integer;\n    i, ini, fin, m: integer;\n  end var\n\
+    \  for i := 1 to 7 do\n    v[i] := 10 * i;\n  end for\n  ini := 1;\n  fin := 7;\n  while ini ≤ fin\
+    \ do\n    m := (ini + fin) div 2;\n    writeInteger(v[m]);\n    writeString(\" \");\n    if v[m] <\
+    \ 25 then\n      ini := m + 1;\n    else\n      fin := m - 1;\n    end if\n  end while\n  writeInteger(ini);\n\
+    \  writeInteger(fin);\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    v: vector [7] of integer;\n    i, low, high, m: integer;\n  end var\n\
+    \  for i := 1 to 7 do\n    v[i] := 10 * i;\n  end for\n  low := 1;\n  high := 7;\n  while low ≤ high\
+    \ do\n    m := (low + high) div 2;\n    writeInteger(v[m]);\n    writeString(\" \");\n    if v[m]\
+    \ < 25 then\n      low := m + 1;\n    else\n      high := m - 1;\n    end if\n  end while\n  writeInteger(low);\n\
+    \  writeInteger(high);\n  writeString(\"\\n\");\nend algorithm\n"
+pistas:
+- es: El vector tiene 10, 20, 30… Se busca dónde iría el 25.
+  en: The array holds 10, 20, 30… It looks for where 25 would go.
+explicacion:
+  es: 'Mira 40, 20 y 30. Acaba con `ini` en 3 y `fin` en 2: el 25 iría entre los dos.'
+  en: 'It looks at 40, 20 and 30. It ends with `low` at 3 and `high` at 2: 25 would go between them.'

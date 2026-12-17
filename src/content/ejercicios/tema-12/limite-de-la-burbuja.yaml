@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ordenacion-por-burbuja
+- parte-ordenada
+enunciado:
+  es: En la burbuja, ¿por qué el bucle de dentro puede acabar una casilla antes en cada pasada?
+  en: In bubble sort, why can the inner loop end one box earlier in each pass?
+opciones:
+- texto:
+    es: Porque cada pasada quita un dato
+    en: Because each pass removes an item
+  porque:
+    es: No se quita ninguno.
+    en: None is removed.
+- texto:
+    es: Porque el último de la zona ya es el mayor
+    en: Because the last of the zone is already the largest
+  correcta: true
+  porque:
+    es: No hay que volver a compararlo.
+    en: It does not need comparing again.
+- texto:
+    es: Porque la bandera está a falso
+    en: Because the flag is false
+  porque:
+    es: La bandera decide si hay otra pasada.
+    en: The flag decides whether there is another pass.
+- texto:
+    es: Porque el primero ya es el menor
+    en: Because the first is already the smallest
+  porque:
+    es: Al menor le puede costar varias pasadas llegar.
+    en: The smallest may take several passes to get there.
+pistas:
+- es: ¿Dónde acaba el mayor después de una pasada?
+  en: Where does the largest end up after a pass?
+explicacion:
+  es: Después de `k` pasadas, los `k` últimos están en su sitio definitivo.
+  en: After `k` passes, the last `k` are in their final place.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- ordenacion-por-insercion
+enunciado:
+  es: Un vector de 1000 datos ya está ordenado, salvo uno. ¿Qué método aprovecha mejor eso?
+  en: An array of 1000 items is already sorted, except for one. Which method makes best use of that?
+opciones:
+- texto:
+    es: La inserción
+    en: Insertion sort
+  correcta: true
+  porque:
+    es: Cada dato ya en su sitio se comprueba con una comparación.
+    en: Each item already in place is checked with one comparison.
+- texto:
+    es: 'Da igual: los tres tardan lo mismo'
+    en: 'It makes no difference: all three take the same'
+  porque:
+    es: Depende de cómo estén los datos.
+    en: It depends on the state of the data.
+- texto:
+    es: 'Ninguno: hay que volver a escribirlo'
+    en: 'None: it has to be rewritten'
+  porque:
+    es: Cualquiera lo ordenaría.
+    en: Any of them would sort it.
+- texto:
+    es: La selección
+    en: Selection sort
+  porque:
+    es: Hace siempre las mismas comparaciones.
+    en: It always does the same comparisons.
+pistas:
+- es: ¿Cuál no hace casi nada si el dato ya está bien?
+  en: Which one does almost nothing if the item is already right?
+explicacion:
+  es: La selección busca el menor del resto aunque ya esté el primero.
+  en: Selection sort looks for the smallest of the rest even if it is already first.

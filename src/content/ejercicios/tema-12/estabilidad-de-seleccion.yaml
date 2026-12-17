@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ordenacion-estable
+- ordenacion-por-seleccion
+enunciado:
+  es: ¿Por qué la selección con intercambios no es estable?
+  en: Why is selection sort with swaps not stable?
+opciones:
+- texto:
+    es: Porque elige el último de los menores
+    en: Because it chooses the last of the smallest
+  porque:
+    es: Con `<` elige el primero.
+    en: With `<` it chooses the first.
+- texto:
+    es: Porque hace muchas comparaciones
+    en: Because it does many comparisons
+  porque:
+    es: Eso no cambia el orden de los iguales.
+    en: That does not change the order of equal items.
+- texto:
+    es: Porque un intercambio puede saltar por encima de un igual
+    en: Because a swap may jump over an equal item
+  correcta: true
+  porque:
+    es: Con 2a 2b 1, el 1 se cambia con 2a, que queda detrás de 2b.
+    en: With 2a 2b 1, the 1 is swapped with 2a, which ends up behind 2b.
+- texto:
+    es: Porque solo funciona con números
+    en: Because it only works with numbers
+  porque:
+    es: Funciona con cualquier dato.
+    en: It works with any data.
+pistas:
+- es: Prueba con 2a 2b 1.
+  en: Try it with 2a 2b 1.
+explicacion:
+  es: 'La inserción mueve los datos de uno en uno y solo si son mayores: no adelanta a ninguno igual.'
+  en: 'Insertion sort moves items one step at a time and only if they are larger: it overtakes no equal
+    one.'

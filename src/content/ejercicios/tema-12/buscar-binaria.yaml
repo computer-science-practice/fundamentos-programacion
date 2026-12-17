@@ -1,0 +1,42 @@
+tipo: completar
+dificultad: media
+conceptos:
+- busqueda-binaria
+enunciado:
+  es: Completa el programa para que escriba la posición con una búsqueda binaria, o -1 si no está.
+  en: Complete the program so that it writes the position using a binary search, or -1 if it is not there.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint buscar(const int v[], int n, int x) {\n  int ini = 0, fin = ____, m;\n\
+    \  while (____) {\n    m = (ini + fin) / 2;\n    if (v[m] == x) {\n      return m;\n    }\n    if\
+    \ (v[m] < x) {\n      ini = ____;\n    } else {\n      fin = m - 1;\n    }\n  }\n  return -1;\n}\n\
+    \nint main(void) {\n  int v[8] = {1, 4, 9, 16, 25, 36, 49, 64}, x;\n  scanf(\"%d\", &x);\n  printf(\"\
+    %d\\n\", buscar(v, 8, x));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint find(const int v[], int n, int x) {\n  int low = 0, high = ____, m;\n \
+    \ while (____) {\n    m = (low + high) / 2;\n    if (v[m] == x) {\n      return m;\n    }\n    if\
+    \ (v[m] < x) {\n      low = ____;\n    } else {\n      high = m - 1;\n    }\n  }\n  return -1;\n}\n\
+    \nint main(void) {\n  int v[8] = {1, 4, 9, 16, 25, 36, 49, 64}, x;\n  scanf(\"%d\", &x);\n  printf(\"\
+    %d\\n\", find(v, 8, x));\n  return 0;\n}\n"
+huecos:
+  es:
+  - n - 1
+  - ini <= fin
+  - m + 1
+  en:
+  - n - 1
+  - low <= high
+  - m + 1
+casos:
+- '36'
+- '1'
+- '64'
+- '9'
+- '50'
+- '0'
+- '100'
+pistas:
+- es: Una zona de una sola casilla también hay que mirarla.
+  en: A zone of a single box must be looked at too.
+explicacion:
+  es: La última casilla es `n - 1`, se sigue mientras quede alguna, y el centro ya mirado se quita.
+  en: The last box is `n - 1`, you go on while there is any left, and the middle already checked is removed.

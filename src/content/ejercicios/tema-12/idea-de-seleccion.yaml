@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ordenacion-por-seleccion
+enunciado:
+  es: ¿Qué hace cada pasada de la ordenación por selección?
+  en: What does each pass of selection sort do?
+opciones:
+- texto:
+    es: Busca el menor de los que quedan y lo pone en su sitio
+    en: It finds the smallest of those left and puts it in its place
+  correcta: true
+  porque:
+    es: Un intercambio por pasada.
+    en: One swap per pass.
+- texto:
+    es: Compara cada dato con su vecino
+    en: It compares each item with its neighbour
+  porque:
+    es: Eso es la burbuja.
+    en: That is bubble sort.
+- texto:
+    es: Parte el vector por la mitad
+    en: It splits the array in half
+  porque:
+    es: Eso recuerda a la búsqueda binaria.
+    en: That resembles binary search.
+- texto:
+    es: Mete el siguiente dato entre los anteriores
+    en: It puts the next item among the earlier ones
+  porque:
+    es: Eso es la inserción.
+    en: That is insertion sort.
+pistas:
+- es: 'El nombre lo dice: se selecciona uno.'
+  en: 'The name says it: one is selected.'
+explicacion:
+  es: Selección, inserción y burbuja se distinguen por lo que hace una pasada.
+  en: Selection, insertion and bubble sort differ in what one pass does.

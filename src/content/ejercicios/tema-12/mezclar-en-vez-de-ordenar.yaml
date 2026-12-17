@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mezclar-vectores-ordenados
+enunciado:
+  es: Hay dos listas ordenadas de 500 datos. ¿Por qué es mejor mezclarlas que juntarlas y ordenar?
+  en: There are two sorted lists of 500 items. Why is merging them better than joining and sorting them?
+opciones:
+- texto:
+    es: Porque así se quitan los repetidos
+    en: Because that removes the repeats
+  porque:
+    es: Los conserva todos.
+    en: It keeps them all.
+- texto:
+    es: Porque al mezclar no hace falta otro vector
+    en: Because merging needs no other array
+  porque:
+    es: 'Sí: el resultado va en uno nuevo.'
+    en: 'It does: the result goes into a new one.'
+- texto:
+    es: Basta con pasar una vez por cada lista
+    en: It is enough to go once through each list
+  correcta: true
+  porque:
+    es: Como mucho, una comparación por dato.
+    en: At most, one comparison per item.
+- texto:
+    es: Porque ordenar no funciona con 1000 datos
+    en: Because sorting does not work with 1000 items
+  porque:
+    es: Funciona con cualquier cantidad.
+    en: It works with any amount.
+pistas:
+- es: ¿Qué se sabe del primero de cada lista?
+  en: What is known about the first of each list?
+explicacion:
+  es: El menor que queda es siempre uno de los dos primeros.
+  en: The smallest one left is always one of the two first ones.

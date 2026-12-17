@@ -1,0 +1,25 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- ordenacion-estable
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  char c;\n  int n;\n} tDato;\n\nint main(void) {\n  tDato\
+    \ v[4] = {{'a', 2}, {'b', 1}, {'c', 2}, {'d', 1}};\n  tDato x;\n  int i, j;\n  for (i = 1; i < 4;\
+    \ i++) {\n    x = v[i];\n    j = i - 1;\n    while (j >= 0 && v[j].n > x.n) {\n      v[j + 1] = v[j];\n\
+    \      j--;\n    }\n    v[j + 1] = x;\n  }\n  for (i = 0; i < 4; i++) {\n    printf(\"%c\", v[i].c);\n\
+    \  }\n  printf(\"\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  char c;\n  int n;\n} tItem;\n\nint main(void) {\n  tItem\
+    \ v[4] = {{'a', 2}, {'b', 1}, {'c', 2}, {'d', 1}};\n  tItem x;\n  int i, j;\n  for (i = 1; i < 4;\
+    \ i++) {\n    x = v[i];\n    j = i - 1;\n    while (j >= 0 && v[j].n > x.n) {\n      v[j + 1] = v[j];\n\
+    \      j--;\n    }\n    v[j + 1] = x;\n  }\n  for (i = 0; i < 4; i++) {\n    printf(\"%c\", v[i].c);\n\
+    \  }\n  printf(\"\\n\");\n  return 0;\n}\n"
+pistas:
+- es: Con `>`, los que empatan no se adelantan.
+  en: With `>`, tied items do not overtake each other.
+explicacion:
+  es: Primero los de 1, "b" y "d", y después los de 2, "a" y "c", cada grupo en su orden.
+  en: First those with 1, "b" and "d", and then those with 2, "a" and "c", each group in its own order.

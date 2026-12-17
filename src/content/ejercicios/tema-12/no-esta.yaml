@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- busqueda-lineal
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[4] = {4, 9, 2, 7};\n  int i = 0;\n  while (i <\
+    \ 4 && v[i] != 5) {\n    i++;\n  }\n  if (i == 4) {\n    printf(\"no\\n\");\n  } else {\n    printf(\"\
+    %d\\n\", i);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[4] = {4, 9, 2, 7};\n  int i = 0;\n  while (i <\
+    \ 4 && v[i] != 5) {\n    i++;\n  }\n  if (i == 4) {\n    printf(\"no\\n\");\n  } else {\n    printf(\"\
+    %d\\n\", i);\n  }\n  return 0;\n}\n"
+pistas:
+- es: ¿Hay algún 5?
+  en: Is there any 5?
+explicacion:
+  es: 'No hay ningún 5: `i` llega a 4, que quiere decir que no está.'
+  en: 'There is no 5: `i` reaches 4, which means it is not there.'

@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- ordenacion-por-seleccion
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int i, j, n = 0;\n  for (i = 0; i < 5; i++) {\n    for\
+    \ (j = i + 1; j < 6; j++) {\n      n++;\n    }\n  }\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int i, j, n = 0;\n  for (i = 0; i < 5; i++) {\n    for\
+    \ (j = i + 1; j < 6; j++) {\n      n++;\n    }\n  }\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+pistas:
+- es: Son los bucles de la selección con 6 datos.
+  en: These are the loops of selection sort with 6 items.
+explicacion:
+  es: 5 + 4 + 3 + 2 + 1 = 15 comparaciones, estén como estén los datos.
+  en: 5 + 4 + 3 + 2 + 1 = 15 comparisons, whatever state the data are in.

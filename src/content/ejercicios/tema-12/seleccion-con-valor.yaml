@@ -1,0 +1,40 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- ordenacion-por-seleccion
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que ordene los números sin perder ninguno.
+  en: This program has a mistake. Find it and fix it so that it sorts the numbers without losing any.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid ordenar(int v[], int n) {\n  int i, j, m;\n  for (i = 0; i < n - 1; i++)\
+    \ {\n    m = i;\n    for (j = i + 1; j < n; j++) {\n      if (v[j] < v[m]) {\n        m = j;\n   \
+    \   }\n    }\n    v[i] = v[m];\n    v[m] = v[i];\n  }\n}\n\nint main(void) {\n  int v[4], i;\n  for\
+    \ (i = 0; i < 4; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  ordenar(v, 4);\n  printf(\"%d %d %d %d\\\
+    n\", v[0], v[1], v[2], v[3]);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid sort(int v[], int n) {\n  int i, j, m;\n  for (i = 0; i < n - 1; i++)\
+    \ {\n    m = i;\n    for (j = i + 1; j < n; j++) {\n      if (v[j] < v[m]) {\n        m = j;\n   \
+    \   }\n    }\n    v[i] = v[m];\n    v[m] = v[i];\n  }\n}\n\nint main(void) {\n  int v[4], i;\n  for\
+    \ (i = 0; i < 4; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  sort(v, 4);\n  printf(\"%d %d %d %d\\n\"\
+    , v[0], v[1], v[2], v[3]);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nvoid ordenar(int v[], int n) {\n  int i, j, m, t;\n  for (i = 0; i < n - 1;\
+    \ i++) {\n    m = i;\n    for (j = i + 1; j < n; j++) {\n      if (v[j] < v[m]) {\n        m = j;\n\
+    \      }\n    }\n    t = v[i];\n    v[i] = v[m];\n    v[m] = t;\n  }\n}\n\nint main(void) {\n  int\
+    \ v[4], i;\n  for (i = 0; i < 4; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  ordenar(v, 4);\n  printf(\"\
+    %d %d %d %d\\n\", v[0], v[1], v[2], v[3]);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid sort(int v[], int n) {\n  int i, j, m, t;\n  for (i = 0; i < n - 1; i++)\
+    \ {\n    m = i;\n    for (j = i + 1; j < n; j++) {\n      if (v[j] < v[m]) {\n        m = j;\n   \
+    \   }\n    }\n    t = v[i];\n    v[i] = v[m];\n    v[m] = t;\n  }\n}\n\nint main(void) {\n  int v[4],\
+    \ i;\n  for (i = 0; i < 4; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  sort(v, 4);\n  printf(\"%d %d\
+    \ %d %d\\n\", v[0], v[1], v[2], v[3]);\n  return 0;\n}\n"
+casos:
+- 5 2 7 1
+- 1 2 3 4
+- 4 3 2 1
+pistas:
+- es: Sigue las dos últimas líneas con 5 y 2.
+  en: Follow the last two lines with 5 and 2.
+explicacion:
+  es: El intercambio pierde el valor de `v[i]`. Hace falta una variable para guardarlo.
+  en: The swap loses the value of `v[i]`. A variable is needed to keep it.

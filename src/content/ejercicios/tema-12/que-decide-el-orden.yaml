@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- criterio-de-orden
+enunciado:
+  es: Se ordenan alumnos por nota, de mayor a menor. Si dos tienen la misma nota, ¿cuál va antes?
+  en: Students are sorted by mark, from highest to lowest. If two have the same mark, which goes first?
+opciones:
+- texto:
+    es: Lo decide quien escribe el criterio
+    en: Whoever writes the sort order decides
+  correcta: true
+  porque:
+    es: Por ejemplo, por orden alfabético.
+    en: For example, in alphabetical order.
+- texto:
+    es: 'Ninguno: no se pueden ordenar'
+    en: 'Neither: they cannot be sorted'
+  porque:
+    es: Se pueden, con un desempate.
+    en: They can, with a tiebreak.
+- texto:
+    es: El que tenga el nombre más corto
+    en: The one with the shortest name
+  porque:
+    es: Solo si se elige así.
+    en: Only if that is what you choose.
+- texto:
+    es: Siempre el primero que se leyó
+    en: Always the first one read
+  porque:
+    es: Depende del método.
+    en: It depends on the method.
+pistas:
+- es: ¿Dice algo la nota en un empate?
+  en: Does the mark say anything in a tie?
+explicacion:
+  es: Un buen criterio dice también qué hacer con los empates.
+  en: A good sort order also says what to do with ties.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ordenacion-por-insercion
+enunciado:
+  es: Alguien ordena las cartas cogiendo una y metiéndola entre las que ya tiene en la mano. ¿Qué método
+    usa?
+  en: Someone sorts their cards by taking one and putting it among those already in their hand. Which
+    method are they using?
+opciones:
+- texto:
+    es: La selección
+    en: Selection sort
+  porque:
+    es: Buscaría la menor de las que quedan.
+    en: It would look for the lowest of those left.
+- texto:
+    es: La burbuja
+    en: Bubble sort
+  porque:
+    es: Cambiaría cartas vecinas.
+    en: It would swap neighbouring cards.
+- texto:
+    es: La búsqueda binaria
+    en: Binary search
+  porque:
+    es: No ordena.
+    en: It does not sort.
+- texto:
+    es: La inserción
+    en: Insertion sort
+  correcta: true
+  porque:
+    es: Las de la mano están siempre ordenadas.
+    en: Those in the hand are always sorted.
+pistas:
+- es: ¿Qué se hace con cada carta?
+  en: What is done with each card?
+explicacion:
+  es: Para meterla, las mayores se apartan un sitio.
+  en: To put it in, the higher ones move one place.

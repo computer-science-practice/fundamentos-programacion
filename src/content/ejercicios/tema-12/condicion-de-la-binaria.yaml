@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- busqueda-binaria
+enunciado:
+  es: ¿Qué tiene que cumplir un vector para poder usar la búsqueda binaria?
+  en: What must an array meet for binary search to be used?
+opciones:
+- texto:
+    es: Ser de números enteros
+    en: Being made of integers
+  porque:
+    es: Vale con cualquier dato que se pueda comparar.
+    en: Any data that can be compared will do.
+- texto:
+    es: Tener un número par de datos
+    en: Having an even number of items
+  porque:
+    es: Vale cualquier cantidad.
+    en: Any amount is fine.
+- texto:
+    es: No tener datos repetidos
+    en: Having no repeated items
+  porque:
+    es: Puede tenerlos.
+    en: It may have them.
+- texto:
+    es: Estar ordenado
+    en: Being sorted
+  correcta: true
+  porque:
+    es: Si no, no se sabe qué mitad descartar.
+    en: Otherwise you do not know which half to discard.
+pistas:
+- es: ¿Por qué funciona con un diccionario?
+  en: Why does it work with a dictionary?
+explicacion:
+  es: Si el del centro es menor, todos los de su izquierda también lo son.
+  en: If the middle one is smaller, so are all those to its left.

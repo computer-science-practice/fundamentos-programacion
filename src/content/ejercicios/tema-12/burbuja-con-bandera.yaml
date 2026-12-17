@@ -1,0 +1,40 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- ordenacion-por-burbuja
+enunciado:
+  es: Completa el programa para que ordene los números y escriba cuántas pasadas ha dado.
+  en: Complete the program so that it sorts the numbers and writes how many passes it has done.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nint main(void) {\n  int v[4], i, t, pasadas = 0;\n\
+    \  bool cambios = true;\n  for (i = 0; i < 4; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  while (cambios)\
+    \ {\n    cambios = ____;\n    for (i = 0; i < ____; i++) {\n      if (v[i] > v[i + 1]) {\n       \
+    \ t = v[i];\n        v[i] = v[i + 1];\n        v[i + 1] = t;\n        cambios = ____;\n      }\n \
+    \   }\n    pasadas++;\n  }\n  printf(\"%d %d %d %d: %d\\n\", v[0], v[1], v[2], v[3], pasadas);\n \
+    \ return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nint main(void) {\n  int v[4], i, t, passes = 0;\n \
+    \ bool changes = true;\n  for (i = 0; i < 4; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  while (changes)\
+    \ {\n    changes = ____;\n    for (i = 0; i < ____; i++) {\n      if (v[i] > v[i + 1]) {\n       \
+    \ t = v[i];\n        v[i] = v[i + 1];\n        v[i + 1] = t;\n        changes = ____;\n      }\n \
+    \   }\n    passes++;\n  }\n  printf(\"%d %d %d %d: %d\\n\", v[0], v[1], v[2], v[3], passes);\n  return\
+    \ 0;\n}\n"
+huecos:
+  es:
+  - 'false'
+  - '3'
+  - 'true'
+  en:
+  - 'false'
+  - '3'
+  - 'true'
+casos:
+- 1 2 4 3
+- 1 2 3 4
+- 4 3 2 1
+pistas:
+- es: Al empezar una pasada todavía no ha habido cambios.
+  en: At the start of a pass there have been no changes yet.
+explicacion:
+  es: Con 4 datos hay 3 parejas. La bandera se baja al empezar y sube si hay un cambio.
+  en: With 4 items there are 3 pairs. The flag is lowered at the start and goes up if there is a swap.

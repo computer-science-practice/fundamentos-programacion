@@ -1,0 +1,41 @@
+tipo: completar
+dificultad: media
+conceptos:
+- criterio-de-orden
+enunciado:
+  es: 'Completa el programa para que escriba cuál de las dos personas va antes: por edad y, si empatan,
+    por nombre.'
+  en: 'Complete the program so that it writes which of the two people goes first: by age and, in a tie,
+    by name.'
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <string.h>\n#include <stdbool.h>\n\ntypedef struct {\n  char nombre[10];\n\
+    \  int edad;\n} tPersona;\n\nbool vaAntes(tPersona a, tPersona b) {\n  if (____) {\n    return a.edad\
+    \ < b.edad;\n  }\n  return strcmp(a.nombre, b.nombre) ____;\n}\n\nint main(void) {\n  tPersona a,\
+    \ b;\n  scanf(\"%9s %d\", a.nombre, &a.edad);\n  scanf(\"%9s %d\", b.nombre, &b.edad);\n  if (vaAntes(a,\
+    \ b)) {\n    printf(\"%s\\n\", a.nombre);\n  } else {\n    printf(\"%s\\n\", b.nombre);\n  }\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n#include <stdbool.h>\n\ntypedef struct {\n  char name[10];\n\
+    \  int age;\n} tPerson;\n\nbool goesFirst(tPerson a, tPerson b) {\n  if (____) {\n    return a.age\
+    \ < b.age;\n  }\n  return strcmp(a.name, b.name) ____;\n}\n\nint main(void) {\n  tPerson a, b;\n \
+    \ scanf(\"%9s %d\", a.name, &a.age);\n  scanf(\"%9s %d\", b.name, &b.age);\n  if (goesFirst(a, b))\
+    \ {\n    printf(\"%s\\n\", a.name);\n  } else {\n    printf(\"%s\\n\", b.name);\n  }\n  return 0;\n\
+    }\n"
+huecos:
+  es:
+  - a.edad != b.edad
+  - < 0
+  en:
+  - a.age != b.age
+  - < 0
+casos:
+- Luis 30 Eva 30
+- Luis 20 Eva 30
+- Ana 41 Zoe 40
+- Ana 5 Zoe 5
+pistas:
+- es: ¿Cuándo hace falta mirar el nombre?
+  en: When do you need to look at the name?
+explicacion:
+  es: Si las edades son distintas, deciden ellas. Si no, decide el orden alfabético.
+  en: If the ages differ, they decide. Otherwise, alphabetical order does.

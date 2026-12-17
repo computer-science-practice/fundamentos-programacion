@@ -1,0 +1,41 @@
+tipo: escribir
+dificultad: media
+conceptos:
+- vector-ordenado
+- busqueda-lineal
+enunciado:
+  es: Escribe en C la función `sitio`, que dice en qué posición hay que meter `x` en un vector ordenado
+    para que siga ordenado. Si hay iguales, delante de ellos. En 2, 5 y 9, el 7 va en la 2 y el 10, en
+    la 3. `main` ya está hecho.
+  en: Write in C the function `place`, which says at which position `x` should be inserted in a sorted
+    array so that it stays sorted. If there are equal ones, before them. In 2, 5 and 9, 7 goes at 2 and
+    10, at 3. `main` is already done.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint sitio(const int v[], int n, int x) {\n  /* escribe aqui */\n}\n\nint main(void)\
+    \ {\n  int v[5] = {10, 20, 20, 30, 40}, x;\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", sitio(v, 5,\
+    \ x));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint place(const int v[], int n, int x) {\n  /* write here */\n}\n\nint main(void)\
+    \ {\n  int v[5] = {10, 20, 20, 30, 40}, x;\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", place(v, 5,\
+    \ x));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint sitio(const int v[], int n, int x) {\n  int i = 0;\n  while (i < n && v[i]\
+    \ < x) {\n    i++;\n  }\n  return i;\n}\n\nint main(void) {\n  int v[5] = {10, 20, 20, 30, 40}, x;\n\
+    \  scanf(\"%d\", &x);\n  printf(\"%d\\n\", sitio(v, 5, x));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint place(const int v[], int n, int x) {\n  int i = 0;\n  while (i < n && v[i]\
+    \ < x) {\n    i++;\n  }\n  return i;\n}\n\nint main(void) {\n  int v[5] = {10, 20, 20, 30, 40}, x;\n\
+    \  scanf(\"%d\", &x);\n  printf(\"%d\\n\", place(v, 5, x));\n  return 0;\n}\n"
+casos:
+- '25'
+- '5'
+- '10'
+- '20'
+- '50'
+pistas:
+- es: Avanza mientras los datos sean menores que `x`.
+  en: Move on while the items are less than `x`.
+- es: ¿Y si todos son menores?
+  en: What if all of them are smaller?
+explicacion:
+  es: Se cuentan los menores que `x`. Si lo son todos, el sitio es `n`, al final.
+  en: You count those less than `x`. If all of them are, the place is `n`, at the end.

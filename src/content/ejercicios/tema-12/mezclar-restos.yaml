@@ -1,0 +1,34 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- mezclar-vectores-ordenados
+enunciado:
+  es: Completa el programa para que escriba los dos vectores mezclados en orden.
+  en: Complete the program so that it writes the two arrays merged in order.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int a[4] = {1, 5, 8, 9}, b[2] = {3, 6};\n  int i = 0,\
+    \ j = 0;\n  while (____) {\n    if (a[i] <= b[j]) {\n      printf(\"%d\\n\", a[i]);\n      i++;\n\
+    \    } else {\n      printf(\"%d\\n\", b[j]);\n      ____;\n    }\n  }\n  while (____) {\n    printf(\"\
+    %d\\n\", a[i]);\n    i++;\n  }\n  while (j < 2) {\n    printf(\"%d\\n\", b[j]);\n    j++;\n  }\n \
+    \ return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int a[4] = {1, 5, 8, 9}, b[2] = {3, 6};\n  int i = 0,\
+    \ j = 0;\n  while (____) {\n    if (a[i] <= b[j]) {\n      printf(\"%d\\n\", a[i]);\n      i++;\n\
+    \    } else {\n      printf(\"%d\\n\", b[j]);\n      ____;\n    }\n  }\n  while (____) {\n    printf(\"\
+    %d\\n\", a[i]);\n    i++;\n  }\n  while (j < 2) {\n    printf(\"%d\\n\", b[j]);\n    j++;\n  }\n \
+    \ return 0;\n}\n"
+huecos:
+  es:
+  - i < 4 && j < 2
+  - j++
+  - i < 4
+  en:
+  - i < 4 && j < 2
+  - j++
+  - i < 4
+pistas:
+- es: Para comparar, tiene que quedar algo en los dos.
+  en: To compare, there must be something left in both.
+explicacion:
+  es: Se comparan mientras quedan datos en los dos; después se escribe lo que sobra de uno.
+  en: They are compared while there are items left in both; then what is left of one is written.

@@ -1,0 +1,24 @@
+tipo: salida
+dificultad: media
+conceptos:
+- ordenacion-por-seleccion
+- vector-ordenado
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[4] = {3, 8, 1, 6};\n  int i, j, m, t;\n  for (i\
+    \ = 0; i < 3; i++) {\n    m = i;\n    for (j = i + 1; j < 4; j++) {\n      if (v[j] > v[m]) {\n  \
+    \      m = j;\n      }\n    }\n    t = v[i];\n    v[i] = v[m];\n    v[m] = t;\n  }\n  for (i = 0;\
+    \ i < 4; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"fin\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[4] = {3, 8, 1, 6};\n  int i, j, m, t;\n  for (i\
+    \ = 0; i < 3; i++) {\n    m = i;\n    for (j = i + 1; j < 4; j++) {\n      if (v[j] > v[m]) {\n  \
+    \      m = j;\n      }\n    }\n    t = v[i];\n    v[i] = v[m];\n    v[m] = t;\n  }\n  for (i = 0;\
+    \ i < 4; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"end\\n\");\n  return 0;\n}\n"
+pistas:
+- es: Mira el sentido de la comparación.
+  en: Look at the direction of the comparison.
+explicacion:
+  es: Busca el mayor en cada pasada, así que ordena de mayor a menor.
+  en: It looks for the largest in each pass, so it sorts from largest to smallest.

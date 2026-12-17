@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- ordenacion-por-insercion
+- fuera-de-rango
+enunciado:
+  es: En la inserción se escribe `while (j >= 0 && v[j] > x)`. ¿Por qué en ese orden?
+  en: In insertion sort you write `while (j >= 0 && v[j] > x)`. Why in that order?
+opciones:
+- texto:
+    es: Para no mirar `v[-1]`
+    en: To avoid looking at `v[-1]`
+  correcta: true
+  porque:
+    es: Si `j` es −1, `&&` no mira la segunda parte.
+    en: If `j` is −1, `&&` does not look at the second part.
+- texto:
+    es: 'Da igual: `&&` mira siempre las dos partes'
+    en: 'It does not matter: `&&` always looks at both parts'
+  porque:
+    es: Para en cuanto una es falsa.
+    en: It stops as soon as one is false.
+- texto:
+    es: Para que vaya más deprisa
+    en: To make it faster
+  porque:
+    es: Lo importante es que sea correcto.
+    en: What matters is that it is correct.
+- texto:
+    es: Porque C exige poner antes los números
+    en: Because C requires numbers to go first
+  porque:
+    es: No hay ninguna regla así.
+    en: There is no such rule.
+pistas:
+- es: ¿Qué pasa si `x` es el menor de todos?
+  en: What happens if `x` is the smallest of all?
+explicacion:
+  es: Cuando el dato va el primero, `j` llega a −1.
+  en: When the item goes first, `j` reaches −1.

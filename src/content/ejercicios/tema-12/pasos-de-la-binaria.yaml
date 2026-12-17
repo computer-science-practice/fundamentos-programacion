@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: media
+conceptos:
+- busqueda-binaria
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[7] = {2, 5, 8, 12, 16, 23, 38};\n  int ini = 0,\
+    \ fin = 6, m, x = 23;\n  while (ini <= fin) {\n    m = (ini + fin) / 2;\n    printf(\"%d \", v[m]);\n\
+    \    if (v[m] == x) {\n      break;\n    }\n    if (v[m] < x) {\n      ini = m + 1;\n    } else {\n\
+    \      fin = m - 1;\n    }\n  }\n  printf(\"= %d\\n\", m);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[7] = {2, 5, 8, 12, 16, 23, 38};\n  int low = 0,\
+    \ high = 6, m, x = 23;\n  while (low <= high) {\n    m = (low + high) / 2;\n    printf(\"%d \", v[m]);\n\
+    \    if (v[m] == x) {\n      break;\n    }\n    if (v[m] < x) {\n      low = m + 1;\n    } else {\n\
+    \      high = m - 1;\n    }\n  }\n  printf(\"= %d\\n\", m);\n  return 0;\n}\n"
+pistas:
+- es: 'Calcula `m` en cada vuelta: la primera es 3.'
+  en: 'Work out `m` in each iteration: the first is 3.'
+explicacion:
+  es: 'Mira el 12, que es menor; la zona pasa a 4–6, con el centro en 5: el 23.'
+  en: 'It looks at 12, which is smaller; the zone becomes 4–6, with the middle at 5: the 23.'

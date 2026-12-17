@@ -1,0 +1,24 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- ordenacion-por-burbuja
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {1, 2, 5, 3, 4};\n  int i, t, pasadas = 0,\
+    \ cambios = 1;\n  while (cambios) {\n    cambios = 0;\n    for (i = 0; i < 4; i++) {\n      if (v[i]\
+    \ > v[i + 1]) {\n        t = v[i];\n        v[i] = v[i + 1];\n        v[i + 1] = t;\n        cambios\
+    \ = 1;\n      }\n    }\n    pasadas++;\n  }\n  printf(\"%d %d\\n\", pasadas, v[4]);\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {1, 2, 5, 3, 4};\n  int i, t, passes = 0,\
+    \ changes = 1;\n  while (changes) {\n    changes = 0;\n    for (i = 0; i < 4; i++) {\n      if (v[i]\
+    \ > v[i + 1]) {\n        t = v[i];\n        v[i] = v[i + 1];\n        v[i + 1] = t;\n        changes\
+    \ = 1;\n      }\n    }\n    passes++;\n  }\n  printf(\"%d %d\\n\", passes, v[4]);\n  return 0;\n}\n"
+pistas:
+- es: Hace falta una pasada más para ver que no hay cambios.
+  en: One more pass is needed to see that there are no changes.
+explicacion:
+  es: La primera lleva el 5 al final y todo queda ordenado. La segunda no cambia nada, y para.
+  en: The first takes the 5 to the end and everything is sorted. The second changes nothing, and it stops.

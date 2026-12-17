@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- ordenacion-por-insercion
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {2, 4, 7, 9, 5};\n  int i, j = 3, x = v[4];\n\
+    \  while (j >= 0 && v[j] > x) {\n    v[j + 1] = v[j];\n    j--;\n  }\n  v[j + 1] = x;\n  for (i =\
+    \ 0; i < 5; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"%d\\n\", j);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {2, 4, 7, 9, 5};\n  int i, j = 3, x = v[4];\n\
+    \  while (j >= 0 && v[j] > x) {\n    v[j + 1] = v[j];\n    j--;\n  }\n  v[j + 1] = x;\n  for (i =\
+    \ 0; i < 5; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"%d\\n\", j);\n  return 0;\n}\n"
+pistas:
+- es: ¿En qué dato se para el bucle?
+  en: At which item does the loop stop?
+explicacion:
+  es: El 9 y el 7 dan un paso a la derecha. Se para en el 4, con `j` en 1, y el 5 va justo detrás.
+  en: 9 and 7 take a step to the right. It stops at the 4, with `j` at 1, and the 5 goes right after it.

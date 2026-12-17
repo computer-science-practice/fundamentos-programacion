@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- busqueda-binaria
+enunciado:
+  es: ¿Cuántas casillas mira como mucho una búsqueda binaria en 100 datos?
+  en: At most, how many boxes does a binary search look at in 100 items?
+opciones:
+- texto:
+    es: Mira cincuenta
+    en: It looks at fifty
+  porque:
+    es: Eso sería la mitad de la lineal.
+    en: That would be half of the linear one.
+- texto:
+    es: Mira cien
+    en: It looks at a hundred
+  porque:
+    es: Esa es la lineal.
+    en: That is the linear one.
+- texto:
+    es: Mira dos
+    en: It looks at two
+  porque:
+    es: Con dos no da para descartar tanto.
+    en: Two are not enough to discard that much.
+- texto:
+    es: Mira siete
+    en: It looks at seven
+  correcta: true
+  porque:
+    es: 100, 50, 25, 12, 6, 3 y 1.
+    en: 100, 50, 25, 12, 6, 3 and 1.
+pistas:
+- es: ¿Cuántas veces se puede partir 100 por la mitad?
+  en: How many times can 100 be halved?
+explicacion:
+  es: Cada paso deja la mitad o menos. Con 200 datos harían falta solo 8.
+  en: Each step leaves half or less. With 200 items only 8 would be needed.

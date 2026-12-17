@@ -1,0 +1,43 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- ordenacion-por-seleccion
+- ordenacion-por-insercion
+- ordenacion-por-burbuja
+enunciado:
+  es: Escribe en C la función `ordenar`, que deja el vector de mayor a menor. Usa el método que quieras.
+    `main` ya está hecho.
+  en: Write in C the function `sort`, which leaves the array from largest to smallest. Use whichever method
+    you like. `main` is already done.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid ordenar(int v[], int n) {\n  /* escribe aqui */\n}\n\nint main(void) {\n\
+    \  int v[6], i;\n  for (i = 0; i < 6; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  ordenar(v, 6);\n \
+    \ for (i = 0; i < 6; i++) {\n    printf(\"%d\\n\", v[i]);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid sort(int v[], int n) {\n  /* write here */\n}\n\nint main(void) {\n  int\
+    \ v[6], i;\n  for (i = 0; i < 6; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  sort(v, 6);\n  for (i =\
+    \ 0; i < 6; i++) {\n    printf(\"%d\\n\", v[i]);\n  }\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nvoid ordenar(int v[], int n) {\n  int i, j, x;\n  for (i = 1; i < n; i++) {\n\
+    \    x = v[i];\n    j = i - 1;\n    while (j >= 0 && v[j] < x) {\n      v[j + 1] = v[j];\n      j--;\n\
+    \    }\n    v[j + 1] = x;\n  }\n}\n\nint main(void) {\n  int v[6], i;\n  for (i = 0; i < 6; i++) {\n\
+    \    scanf(\"%d\", &v[i]);\n  }\n  ordenar(v, 6);\n  for (i = 0; i < 6; i++) {\n    printf(\"%d\\\
+    n\", v[i]);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid sort(int v[], int n) {\n  int i, j, x;\n  for (i = 1; i < n; i++) {\n\
+    \    x = v[i];\n    j = i - 1;\n    while (j >= 0 && v[j] < x) {\n      v[j + 1] = v[j];\n      j--;\n\
+    \    }\n    v[j + 1] = x;\n  }\n}\n\nint main(void) {\n  int v[6], i;\n  for (i = 0; i < 6; i++) {\n\
+    \    scanf(\"%d\", &v[i]);\n  }\n  sort(v, 6);\n  for (i = 0; i < 6; i++) {\n    printf(\"%d\\n\"\
+    , v[i]);\n  }\n  return 0;\n}\n"
+casos:
+- 3 9 1 7 5 2
+- 1 2 3 4 5 6
+- 4 4 4 0 -1 8
+pistas:
+- es: Elige uno de los tres métodos y escribe primero el creciente.
+  en: Choose one of the three methods and write the ascending one first.
+- es: Después, da la vuelta a una sola comparación.
+  en: Then, turn a single comparison round.
+explicacion:
+  es: Es el mismo método con la comparación al revés. La solución usa la inserción, pero valen los tres.
+  en: It is the same method with the comparison reversed. The solution uses insertion sort, but all three
+    are fine.

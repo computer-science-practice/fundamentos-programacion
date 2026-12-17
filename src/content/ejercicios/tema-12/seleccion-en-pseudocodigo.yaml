@@ -1,0 +1,39 @@
+tipo: completar
+dificultad: media
+conceptos:
+- ordenacion-por-seleccion
+enunciado:
+  es: Completa el programa para que ordene los cuatro números por selección.
+  en: Complete the program so that it sorts the four numbers by selection.
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    v: vector [4] of integer;\n    i, j, m, t: integer;\n  end var\n \
+    \ for i := 1 to 4 do\n    v[i] := readInteger();\n  end for\n  for i := 1 to ____ do\n    m := i;\n\
+    \    for j := ____ to 4 do\n      if v[j] < v[m] then\n        m := ____;\n      end if\n    end for\n\
+    \    t := v[i];\n    v[i] := v[m];\n    v[m] := t;\n  end for\n  for i := 1 to 4 do\n    writeInteger(v[i]);\n\
+    \    writeString(\"\\n\");\n  end for\nend algorithm\n"
+  en: "algorithm test\n  var\n    v: vector [4] of integer;\n    i, j, m, t: integer;\n  end var\n  for\
+    \ i := 1 to 4 do\n    v[i] := readInteger();\n  end for\n  for i := 1 to ____ do\n    m := i;\n  \
+    \  for j := ____ to 4 do\n      if v[j] < v[m] then\n        m := ____;\n      end if\n    end for\n\
+    \    t := v[i];\n    v[i] := v[m];\n    v[m] := t;\n  end for\n  for i := 1 to 4 do\n    writeInteger(v[i]);\n\
+    \    writeString(\"\\n\");\n  end for\nend algorithm\n"
+huecos:
+  es:
+  - '3'
+  - i + 1
+  - j
+  en:
+  - '3'
+  - i + 1
+  - j
+casos:
+- 5 1 8 3
+- 4 3 2 1
+- 1 2 3 4
+- 2 2 1 1
+pistas:
+- es: '`m` guarda una posición, no un valor.'
+  en: '`m` keeps a position, not a value.'
+explicacion:
+  es: Bastan 3 pasadas. Cada una busca el menor a partir del siguiente y guarda su posición.
+  en: 3 passes are enough. Each one looks for the smallest from the next one on and keeps its position.

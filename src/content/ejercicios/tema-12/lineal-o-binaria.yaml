@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- busqueda-lineal
+enunciado:
+  es: Un vector **sin ordenar** tiene 50 datos y se busca uno solo una vez. ¿Qué conviene?
+  en: An **unsorted** array has 50 items and you search for one just once. What is best?
+opciones:
+- texto:
+    es: Una búsqueda lineal
+    en: A linear search
+  correcta: true
+  porque:
+    es: No necesita nada más.
+    en: It needs nothing else.
+- texto:
+    es: Una búsqueda binaria directa
+    en: A binary search straight away
+  porque:
+    es: Podría decir que no está cuando sí está.
+    en: It might say it is not there when it is.
+- texto:
+    es: Mirar solo el primero y el último
+    en: Looking only at the first and the last
+  porque:
+    es: Puede estar en medio.
+    en: It may be in the middle.
+- texto:
+    es: Ordenarlo y después buscar
+    en: Sorting it and then searching
+  porque:
+    es: Ordenar cuesta más que mirar los 50.
+    en: Sorting costs more than looking at the 50.
+pistas:
+- es: ¿Compensa ordenar para buscar una vez?
+  en: Is it worth sorting to search once?
+explicacion:
+  es: Ordenar compensa si se va a buscar muchas veces.
+  en: Sorting is worth it if you are going to search many times.

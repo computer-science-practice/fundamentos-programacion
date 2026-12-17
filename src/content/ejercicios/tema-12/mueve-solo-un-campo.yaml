@@ -1,0 +1,34 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- criterio-de-orden
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que ponga primero a quien tiene más puntos,
+    con su nombre.
+  en: This program has a mistake. Find it and fix it so that it puts whoever has more points first, with
+    their name.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  char nombre[10];\n  int puntos;\n} tJugador;\n\nint main(void)\
+    \ {\n  tJugador a = {\"Iris\", 10}, b = {\"Omar\", 25};\n  int t;\n  if (b.puntos > a.puntos) {\n\
+    \    t = a.puntos;\n    a.puntos = b.puntos;\n    b.puntos = t;\n  }\n  printf(\"%s %d\\n\", a.nombre,\
+    \ a.puntos);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  char name[10];\n  int points;\n} tPlayer;\n\nint main(void)\
+    \ {\n  tPlayer a = {\"Iris\", 10}, b = {\"Omar\", 25};\n  int t;\n  if (b.points > a.points) {\n \
+    \   t = a.points;\n    a.points = b.points;\n    b.points = t;\n  }\n  printf(\"%s %d\\n\", a.name,\
+    \ a.points);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\ntypedef struct {\n  char nombre[10];\n  int puntos;\n} tJugador;\n\nint main(void)\
+    \ {\n  tJugador a = {\"Iris\", 10}, b = {\"Omar\", 25};\n  tJugador t;\n  if (b.puntos > a.puntos)\
+    \ {\n    t = a;\n    a = b;\n    b = t;\n  }\n  printf(\"%s %d\\n\", a.nombre, a.puntos);\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  char name[10];\n  int points;\n} tPlayer;\n\nint main(void)\
+    \ {\n  tPlayer a = {\"Iris\", 10}, b = {\"Omar\", 25};\n  tPlayer t;\n  if (b.points > a.points) {\n\
+    \    t = a;\n    a = b;\n    b = t;\n  }\n  printf(\"%s %d\\n\", a.name, a.points);\n  return 0;\n\
+    }\n"
+pistas:
+- es: ¿De quién son los 25 puntos al final?
+  en: Whose are the 25 points at the end?
+explicacion:
+  es: Solo se intercambian los puntos, y los 25 acaban con otra persona. Hay que mover la estructura entera.
+  en: Only the points are swapped, and the 25 end up with someone else. The whole structure must be moved.

@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- mezclar-vectores-ordenados
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int a[2] = {4, 10}, b[2] = {6, 7};\n  int i = 0, j =\
+    \ 0, k;\n  for (k = 0; k < 3; k++) {\n    if (a[i] <= b[j]) {\n      printf(\"%d \", a[i]);\n    \
+    \  i++;\n    } else {\n      printf(\"%d \", b[j]);\n      j++;\n    }\n  }\n  printf(\"fin\\n\");\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int a[2] = {4, 10}, b[2] = {6, 7};\n  int i = 0, j =\
+    \ 0, k;\n  for (k = 0; k < 3; k++) {\n    if (a[i] <= b[j]) {\n      printf(\"%d \", a[i]);\n    \
+    \  i++;\n    } else {\n      printf(\"%d \", b[j]);\n      j++;\n    }\n  }\n  printf(\"end\\n\");\n\
+    \  return 0;\n}\n"
+pistas:
+- es: Compara siempre los dos que están los primeros.
+  en: Always compare the two that come first.
+explicacion:
+  es: '4 contra 6: el 4. 10 contra 6: el 6. 10 contra 7: el 7.'
+  en: '4 against 6: the 4. 10 against 6: the 6. 10 against 7: the 7.'

@@ -1,0 +1,25 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- criterio-de-orden
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  char titulo[10];\n  int paginas;\n} tLibro;\n\nint main(void)\
+    \ {\n  tLibro v[3] = {{\"Nube\", 120}, {\"Arco\", 300}, {\"Faro\", 80}};\n  tLibro x;\n  int i, j;\n\
+    \  for (i = 1; i < 3; i++) {\n    x = v[i];\n    j = i - 1;\n    while (j >= 0 && v[j].paginas > x.paginas)\
+    \ {\n      v[j + 1] = v[j];\n      j--;\n    }\n    v[j + 1] = x;\n  }\n  printf(\"%s %s %s\\n\",\
+    \ v[0].titulo, v[1].titulo, v[2].titulo);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  char title[10];\n  int pages;\n} tBook;\n\nint main(void)\
+    \ {\n  tBook v[3] = {{\"Cloud\", 120}, {\"Arch\", 300}, {\"Light\", 80}};\n  tBook x;\n  int i, j;\n\
+    \  for (i = 1; i < 3; i++) {\n    x = v[i];\n    j = i - 1;\n    while (j >= 0 && v[j].pages > x.pages)\
+    \ {\n      v[j + 1] = v[j];\n      j--;\n    }\n    v[j + 1] = x;\n  }\n  printf(\"%s %s %s\\n\",\
+    \ v[0].title, v[1].title, v[2].title);\n  return 0;\n}\n"
+pistas:
+- es: ¿Por qué campo compara?
+  en: Which field does it compare by?
+explicacion:
+  es: 'Ordena por páginas: 80, 120 y 300. Los títulos se mueven con ellas.'
+  en: 'It sorts by pages: 80, 120 and 300. The titles move with them.'

@@ -1,0 +1,24 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- ordenacion-por-insercion
+- parte-ordenada
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {8, 3, 6, 1, 4};\n  int i, j, x;\n  for (i\
+    \ = 1; i < 3; i++) {\n    x = v[i];\n    j = i - 1;\n    while (j >= 0 && v[j] > x) {\n      v[j +\
+    \ 1] = v[j];\n      j--;\n    }\n    v[j + 1] = x;\n  }\n  for (i = 0; i < 5; i++) {\n    printf(\"\
+    %d \", v[i]);\n  }\n  printf(\"fin\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {8, 3, 6, 1, 4};\n  int i, j, x;\n  for (i\
+    \ = 1; i < 3; i++) {\n    x = v[i];\n    j = i - 1;\n    while (j >= 0 && v[j] > x) {\n      v[j +\
+    \ 1] = v[j];\n      j--;\n    }\n    v[j + 1] = x;\n  }\n  for (i = 0; i < 5; i++) {\n    printf(\"\
+    %d \", v[i]);\n  }\n  printf(\"end\\n\");\n  return 0;\n}\n"
+pistas:
+- es: El bucle de fuera solo da dos vueltas.
+  en: The outer loop only does two iterations.
+explicacion:
+  es: Quedan ordenados los tres primeros, entre ellos. El 1 y el 4 ni se han mirado.
+  en: The first three end up sorted among themselves. 1 and 4 have not even been looked at.

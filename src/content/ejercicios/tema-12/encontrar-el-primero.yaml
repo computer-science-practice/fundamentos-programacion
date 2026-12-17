@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- busqueda-binaria
+enunciado:
+  es: En 3, 7, 7, 7, 9 se busca el 7 con la búsqueda binaria del tema. ¿Qué posición da en C?
+  en: In 3, 7, 7, 7, 9 you search for 7 with the binary search of this topic. Which position does it give
+    in C?
+opciones:
+- texto:
+    es: La del último 7, la 3
+    en: That of the last 7, 3
+  porque:
+    es: No llega a mirarla.
+    en: It never looks at it.
+- texto:
+    es: La del primer 7, la 1
+    en: That of the first 7, 1
+  porque:
+    es: Para eso habría que seguir buscando a la izquierda.
+    en: You would have to keep searching to the left.
+- texto:
+    es: La del centro, la 2
+    en: The middle one, 2
+  correcta: true
+  porque:
+    es: Es la primera que mira.
+    en: It is the first one it looks at.
+- texto:
+    es: Da −1, porque hay repetidos
+    en: It gives −1, because there are repeats
+  porque:
+    es: Los repetidos no molestan.
+    en: Repeats are not a problem.
+pistas:
+- es: ¿Qué casilla se mira primero?
+  en: Which box is looked at first?
+explicacion:
+  es: Encuentra uno, no necesariamente el primero.
+  en: It finds one, not necessarily the first.

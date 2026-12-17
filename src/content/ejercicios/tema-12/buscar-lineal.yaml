@@ -1,0 +1,37 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- busqueda-lineal
+enunciado:
+  es: Completa el programa para que escriba la posición del número buscado, o -1 si no está.
+  en: Complete the program so that it writes the position of the number wanted, or -1 if it is not there.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint buscar(const int v[], int n, int x) {\n  int i;\n  for (i = 0; i < n; i++)\
+    \ {\n    if (____) {\n      return ____;\n    }\n  }\n  return ____;\n}\n\nint main(void) {\n  int\
+    \ v[5] = {4, 8, 15, 16, 23}, x;\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", buscar(v, 5, x));\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\nint find(const int v[], int n, int x) {\n  int i;\n  for (i = 0; i < n; i++)\
+    \ {\n    if (____) {\n      return ____;\n    }\n  }\n  return ____;\n}\n\nint main(void) {\n  int\
+    \ v[5] = {4, 8, 15, 16, 23}, x;\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", find(v, 5, x));\n  return\
+    \ 0;\n}\n"
+huecos:
+  es:
+  - v[i] == x
+  - i
+  - '-1'
+  en:
+  - v[i] == x
+  - i
+  - '-1'
+casos:
+- '15'
+- '4'
+- '5'
+- '23'
+pistas:
+- es: ¿Cuándo se puede decir que no está?
+  en: When can you say it is not there?
+explicacion:
+  es: Al encontrarlo se devuelve la posición. Si el bucle acaba, no estaba.
+  en: On finding it the position is returned. If the loop ends, it was not there.

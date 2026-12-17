@@ -1,0 +1,41 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- ordenacion-por-burbuja
+- fuera-de-rango
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que ordene los cuatro números.
+  en: This program has a mistake. Find it and fix it so that it sorts the four numbers.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid ordenar(int v[], int n) {\n  int i, j, t;\n  for (i = 0; i < n; i++) {\n\
+    \    for (j = 0; j < n; j++) {\n      if (v[j] > v[j + 1]) {\n        t = v[j];\n        v[j] = v[j\
+    \ + 1];\n        v[j + 1] = t;\n      }\n    }\n  }\n}\n\nint main(void) {\n  int v[4], i;\n  for\
+    \ (i = 0; i < 4; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  ordenar(v, 4);\n  printf(\"%d %d %d %d\\\
+    n\", v[0], v[1], v[2], v[3]);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid sort(int v[], int n) {\n  int i, j, t;\n  for (i = 0; i < n; i++) {\n\
+    \    for (j = 0; j < n; j++) {\n      if (v[j] > v[j + 1]) {\n        t = v[j];\n        v[j] = v[j\
+    \ + 1];\n        v[j + 1] = t;\n      }\n    }\n  }\n}\n\nint main(void) {\n  int v[4], i;\n  for\
+    \ (i = 0; i < 4; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  sort(v, 4);\n  printf(\"%d %d %d %d\\n\"\
+    , v[0], v[1], v[2], v[3]);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nvoid ordenar(int v[], int n) {\n  int i, j, t;\n  for (i = 0; i < n; i++) {\n\
+    \    for (j = 0; j < n - 1; j++) {\n      if (v[j] > v[j + 1]) {\n        t = v[j];\n        v[j]\
+    \ = v[j + 1];\n        v[j + 1] = t;\n      }\n    }\n  }\n}\n\nint main(void) {\n  int v[4], i;\n\
+    \  for (i = 0; i < 4; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  ordenar(v, 4);\n  printf(\"%d %d %d\
+    \ %d\\n\", v[0], v[1], v[2], v[3]);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid sort(int v[], int n) {\n  int i, j, t;\n  for (i = 0; i < n; i++) {\n\
+    \    for (j = 0; j < n - 1; j++) {\n      if (v[j] > v[j + 1]) {\n        t = v[j];\n        v[j]\
+    \ = v[j + 1];\n        v[j + 1] = t;\n      }\n    }\n  }\n}\n\nint main(void) {\n  int v[4], i;\n\
+    \  for (i = 0; i < 4; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  sort(v, 4);\n  printf(\"%d %d %d %d\\\
+    n\", v[0], v[1], v[2], v[3]);\n  return 0;\n}\n"
+casos:
+- 3 1 4 2
+- 4 3 2 1
+- 1 1 0 0
+pistas:
+- es: ¿Con quién se compara el último?
+  en: What is the last one compared with?
+explicacion:
+  es: Con `j` igual a 3 mira `v[4]`, que no existe. El bucle de dentro llega hasta `n - 1`.
+  en: When `j` is 3 it looks at `v[4]`, which does not exist. The inner loop goes up to `n - 1`.
