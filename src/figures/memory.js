@@ -144,6 +144,8 @@ export function drawMemory(picture, lang, before = null) {
 	// Los bloques reservados: los que se enlazan van en la misma fila.
 	const heap = rows(picture).map((row) => row.map((block) => ({ block, part: block.view.kind === 'cell' || block.view.kind === 'array' ? padded(part(block.view, false)) : part(block.view, false) })));
 	const start = left + COLUMN;
+	/** Los recuadros de los bloques: una flecha que tendría que pasar por encima de alguno los rodea. @type {{ x: number; y: number; width: number; height: number }[]} */
+	const blocks = [];
 	let right = left;
 	y = 1;
 	for (const row of heap) {
@@ -156,6 +158,7 @@ export function drawMemory(picture, lang, before = null) {
 				height = 0;
 			}
 			body += drawn.draw(x, y);
+			blocks.push({ x, y, width: drawn.width, height: drawn.height });
 			right = Math.max(right, x + drawn.width);
 			x += drawn.width + 34;
 			height = Math.max(height, drawn.height);
@@ -165,9 +168,19 @@ export function drawMemory(picture, lang, before = null) {
 	}
 
 	let turns = 0;
+	let lanes = 0;
 	for (const { x, y: from, to } of arrows) {
 		const box = places.get(to) ?? places.get(to.replace(/:.*/, ':0'));
 		if (!box) continue;
+		const target = blocks.find((block) => block.x <= box.x && box.x < block.x + block.width && block.y <= box.y && box.y < block.y + block.height);
+		const middle = box.y + box.height / 2;
+		const between = target ? blocks.filter((block) => block !== target && block.x > x && block.x + block.width < target.x && block.y < Math.max(from, middle) && block.y + block.height > Math.min(from, middle)) : [];
+		if (target && between.length) {
+			const lane = Math.max(from, ...[target, ...between].map((block) => block.y + block.height)) + 12 + 8 * lanes++;
+			body += around(x, from, target, lane);
+			bottom = Math.max(bottom, lane + 2);
+			continue;
+		}
 		const [line, reach] = arrow(x, from, box, left, () => 22 + 11 * (turns++ % 5));
 		body += line;
 		right = Math.max(right, reach);
@@ -226,6 +239,12 @@ function arrow(x, y, box, edge, bend) {
 	// De una variable a otra, o hacia atrás: se rodea por la derecha.
 	if (box.slot) return [line([side + 20, y], [box.x + box.width / 2, box.y - 34], [box.x + box.width / 2, box.y], [0, 1]), side];
 	return [line([side + 14, y], [side + 14, middle], [box.x + box.width, middle], [-1, 0]), side + 4];
+}
+
+/** Una flecha que pasa por debajo de los bloques y entra en el suyo desde abajo. @param {number} x @param {number} y @param {{ x: number; y: number; width: number; height: number }} target @param {number} lane */
+function around(x, y, target, lane) {
+	const [end, low] = [target.x + target.width / 2, target.y + target.height];
+	return `<path class="memoria-flecha" d="M${round(x)} ${round(y)}C${round(x + 45)} ${round(y)} ${round(x + 40)} ${round(lane)} ${round(x + 90)} ${round(lane)}L${round(end - 30)} ${round(lane)}C${round(end - 8)} ${round(lane)} ${round(end)} ${round(lane)} ${round(end)} ${round(low + 5)}"/><path class="memoria-punta" d="M${round(end)} ${round(low)}L${round(end - 4.5)} ${round(low + 8)}L${round(end + 4.5)} ${round(low + 8)}Z"/>`;
 }
 
 /** El dibujo con palabras, para quien no lo ve. @param {Picture} picture @param {'es' | 'en'} lang */
