@@ -33,7 +33,7 @@ are starting from scratch it is best to follow the order.
 
 ### Organizing code and data
 
-6. Functions
+6. [Functions](temario/tema-6/) · [summary](resumen/tema-6/) · [exercises](ejercicios/tema-6/) · [exam](ejercicios/tema-6/examen/)
 7. Arrays and matrices
 8. Strings
 9. Structures and tables

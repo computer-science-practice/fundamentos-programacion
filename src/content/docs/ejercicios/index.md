@@ -16,3 +16,7 @@ dices qué muestra un programa o rellenas sus huecos, y se ejecuta para corregir
 3. [Expresiones](tema-3/) · [examen](tema-3/examen/)
 4. [Condicionales](tema-4/) · [examen](tema-4/examen/)
 5. [Bucles](tema-5/) · [examen](tema-5/examen/)
+
+## Organizar el código y los datos
+
+6. [Funciones](tema-6/) · [examen](tema-6/examen/)
