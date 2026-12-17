@@ -1,0 +1,234 @@
+---
+title: 'Topic 6. Functions'
+description: How to split a program into parts. Functions and actions, parameters, return, local variables, pass by value, prototypes and library functions.
+sidebar:
+  label: '6. Functions'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '../../../../components/Memoria.astro';
+import Paralelo from '../../../../components/Paralelo.astro';
+import Programa from '../../../../components/Programa.astro';
+
+A train leaves at 9:40 and arrives at 12:05. To find out how long it takes, the easiest way is to turn both times into minutes and subtract. The same calculation,
+`hours * 60 + minutes`, appears twice. In a large program it would appear twenty times, and correcting it would mean looking for it in twenty places.
+
+A **function** is a piece of a program with a name. It is written once and used wherever it is needed.
+
+## Writing a function
+
+<Explica concepto="funcion">
+
+You have already used functions: `readInteger()` in pseudocode, `printf` in C. Now you write your own. Here, `inMinutes` turns a time into minutes:
+
+<Paralelo nombre="tema-6/viaje" grupos="0:2 1:1 1:1 1:1 1:1 1:1 1:0 1:1 1:0 2:1 1:1 2:1 1:1 2:1 1:2" />
+
+A function has two parts:
+
+- The **header** says what it is called, what data it needs and what type the result is. In C the type of the result goes first, `int inMinutes(…)`; in pseudocode, at the end, `: integer`.
+- The **body** says how it is calculated.
+
+In C, `main` is just another function. It is the one that runs at the start, and the others go outside it, never inside.
+
+Writing a function does not run anything. It only gets it ready.
+
+</Explica>
+
+## Using it
+
+<Explica concepto="llamada">
+
+To run it you have to **call** it: its name and, in parentheses, the data. In `departure = inMinutes(h, m);` this happens:
+
+1. `main` stops at that line.
+2. `inMinutes` is run, with 9 and 40.
+3. The function returns 580 and disappears.
+4. `main` goes on from where it was and stores the 580.
+
+This is the memory in the second step, with both functions under way:
+
+<Memoria nombre="tema-6/viaje" lenguaje="c" linea={4} pie="First call: main waits for inMinutes to finish." />
+
+A call is worth the same as its result, so it can go wherever a number would: inside a calculation, a condition or another call. `inMinutes(12, 5) - inMinutes(9, 40)` gives 145.
+
+</Explica>
+
+## The data it receives
+
+<Explica concepto="parametros-y-argumentos">
+
+The names are similar and it is worth telling them apart:
+
+- The **parameters** are in the header. They are variables of the function: `hours` and `minutes`.
+- The **arguments** are in the call. They are the actual values: what `h` and `m` hold, or directly `inMinutes(9, 40)`.
+
+The first argument goes to the first parameter, the second to the second. **It is the order that counts, not the name.** `inMinutes(40, 9)` calculates the minutes in 40 hours and 9 minutes, and nobody warns you.
+
+There must be as many arguments as parameters, and of the same type. In pseudocode they are not mixed. C converts as in an assignment: if the parameter is an integer and 2,7 arrives, it receives 2.
+
+Each C parameter needs its type: `int hours, int minutes`. If there are none, you write `void`, as in `int main(void)`, and in the call the parentheses are left empty.
+
+</Explica>
+
+## The result
+
+<Explica concepto="valor-de-retorno">
+
+`return` does two things at once: **it gives the result and ends the function**. Whatever comes after it is not run.
+
+```c
+int larger(int a, int b) {
+  if (a > b) {
+    return a;
+  }
+  return b;
+}
+```
+
+No `else` is needed. If the second `return` is reached, it is because the first one was not run.
+
+Every path must end in a `return`. If a C function ends without one and its result is used, you get anything at all. The compiler usually warns you, and so does this site.
+
+**Returning is not writing.** With `return`, the value goes back to the program, which can add it, store it or compare it. With `printf` it goes to the screen, and the program is left without it.
+
+</Explica>
+
+## Doing instead of calculating
+
+<Explica concepto="accion">
+
+Some pieces of a program give no result: drawing a line, writing a menu. In pseudocode they are called **actions**. In C they are functions of type `void`:
+
+<Paralelo nombre="tema-6/recibo" grupos="0:2 1:1 1:0 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:2" />
+
+The call goes on its own, like any other statement: `line(12);`. It cannot be stored or put inside a calculation, because it has no value.
+
+To end a `void` function early there is `return;`, with no value. It is not used in a pseudocode action.
+
+| | Function | Action |
+|---|---|---|
+| What for | Calculating a value | Doing something |
+| Pseudocode | `function … : type` | `action …` |
+| C | `int`, `float`, `bool`… | `void` |
+| How it is called | Inside an expression | On its own line |
+
+</Explica>
+
+## Each function, its own variables
+
+<Explica concepto="ambito">
+
+The variables of a function are **local**: they only exist inside it and while it is running. The same goes for the parameters. Two consequences:
+
+- Two functions can use the same name without getting in each other's way. The `n` of one is not the `n` of the other.
+- A function does not see the variables of whoever calls it. If it needs some data, it must arrive as a parameter.
+
+They do not remember anything either: in each call they are created afresh and without a value.
+
+In C you can also declare a variable outside all functions. It is a **global variable**, and all of them see it. It seems handy, but any function can change it, and when the value is wrong you do not know which one did it. We do not use them here. Constants can go outside, because they do not change.
+
+</Explica>
+
+## Only a copy arrives
+
+<Explica concepto="paso-por-valor">
+
+What does this program write?
+
+<Programa nombre="tema-6/copia" />
+
+Inside you get 20 and outside, 10. The function receives **a copy of the value**, not the variable. This is called **pass by value**:
+
+<Memoria nombre="tema-6/copia" lenguaje="c" linea={5} pie="Multiplying by 2 only changes the copy." />
+
+If the function has to give a new value, let it return it, and the caller stores it: `points = twice(points);`.
+
+In our pseudocode a parameter like this is an **input** one, and it simply cannot be changed. You can write `in` before it, `in n: integer`, but there is no need. Changing an outside variable is possible too: it is covered in topic 10, because in C it takes pointers.
+
+</Explica>
+
+## Order in C
+
+<Explica concepto="prototipo">
+
+C reads the file from top to bottom. When it reaches a call, it must already know which function it is. There are two ways:
+
+- Writing the function **above** whoever uses it, as we have done so far.
+- Putting its **prototype** at the top, the header ending in `;`, and the whole function further down.
+
+<Programa nombre="tema-6/prototipo" />
+
+With prototypes, `main` stays at the start and the program reads from the general to the detail. If the prototype and the function do not match, it is an error.
+
+In pseudocode the order does not matter.
+
+</Explica>
+
+## Ready-made functions
+
+<Explica concepto="funciones-de-biblioteca">
+
+A file such as `stdio.h` contains, above all, prototypes. That is why it has to be included: without it, C does not know what `printf` is. Two other useful libraries:
+
+| Function | Library | What it gives |
+|---|---|---|
+| `abs(n)` | `stdlib.h` | The integer without its sign: `abs(-7)` gives 7 |
+| `toupper(c)`, `tolower(c)` | `ctype.h` | The letter in upper or lower case |
+| `isdigit(c)` | `ctype.h` | Whether the character is a digit |
+| `isalpha(c)` | `ctype.h` | Whether it is a letter |
+| `isspace(c)` | `ctype.h` | Whether it is a space, a new line… |
+
+The last three give 0 if it is not and **some other number** if it is, not always 1. They are used as a condition, `if (isdigit(c))`, without comparing them with anything.
+
+If it already exists and does what you need, use it: it has been thoroughly tested.
+
+</Explica>
+
+## Yes or no questions
+
+<Explica concepto="funcion-booleana">
+
+In topic 5, finding out whether a number is prime needed a flag. With a function it is shorter, because `return` leaves the loop:
+
+<Paralelo nombre="tema-6/primos" grupos="0:3 1:1 1:0 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:0 1:1 1:0 1:1 1:1 2:1 1:1 1:1 1:1 1:2" />
+
+`main` reads almost like a sentence: "if it is prime, write it". Give these functions a name that is a question: `isPrime`, `hasErrors`.
+
+Notice where each `return` is. With **one** divisor we already know it is not prime, and we leave inside the loop. To say yes we must have tried **all** of them, and that is why it goes outside.
+
+Return the condition directly. `return n > 1;` does the same as an `if` with `return true;` and `return false;`.
+
+</Explica>
+
+## Splitting the problem
+
+<Explica concepto="descomposicion">
+
+Which day of the year is 1 March? Counted all at once it is a mess. In parts, it is not:
+
+1. Add the days of the earlier months and those of the month itself. This needs to know **how many days a month has**.
+2. For that, with February, you need to know **whether it is a leap year**.
+3. And that is a single condition.
+
+Each question is a function, and each function uses the next one:
+
+<Programa nombre="tema-6/fecha" />
+
+Three rules for splitting well:
+
+- **One function, one thing.** If explaining what it does takes an "and also", it is two.
+- **Let it return, not write.** `daysInMonth` works in any program because it does not decide what to do with the result.
+- **Write its specification.** A comment with what it needs and what it gives, as in topic 1. Whoever uses it will not have to read the body.
+
+Besides, each function is tested separately. If `isLeap` is right for 2024, 2023, 1900 and 2000, the mistake is somewhere else.
+
+</Explica>
+
+## Practice
+
+1. Write a function that receives three integers and returns the smallest.
+2. What happens if in the `duplicate` program the function returns `n` and `main` has `points = duplicate(points);`? Change the program and check it. Mind the type.
+3. Write a Boolean function that says whether three lengths can be the sides of a triangle: each one must be less than the sum of the other two.
+4. Write `power(base, exponent)` with a loop. What does it return with exponent 0?
+5. Add to the date program a function that says whether a date exists, and use it before calculating.

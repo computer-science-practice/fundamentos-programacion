@@ -1,0 +1,234 @@
+---
+title: 'Tema 6. Funciones'
+description: Cómo dividir un programa en partes. Funciones y acciones, parámetros, return, variables locales, paso por valor, prototipos y funciones de biblioteca.
+sidebar:
+  label: '6. Funciones'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '../../../components/Memoria.astro';
+import Paralelo from '../../../components/Paralelo.astro';
+import Programa from '../../../components/Programa.astro';
+
+Un tren sale a las 9:40 y llega a las 12:05. Para saber cuánto tarda, lo más fácil es pasar las dos horas a minutos y restar. La misma cuenta,
+`horas * 60 + minutos`, sale dos veces. En un programa grande saldría veinte, y corregirla sería buscarla en veinte sitios.
+
+Una **función** es un trozo de programa con nombre. Se escribe una vez y se usa donde haga falta.
+
+## Escribir una función
+
+<Explica concepto="funcion">
+
+Ya has usado funciones: `readInteger()` en pseudocódigo, `printf` en C. Ahora escribes las tuyas. Aquí, `enMinutos` pasa una hora a minutos:
+
+<Paralelo nombre="tema-6/viaje" grupos="0:2 1:1 1:1 1:1 1:1 1:1 1:0 1:1 1:0 2:1 1:1 2:1 1:1 2:1 1:2" />
+
+Una función tiene dos partes:
+
+- La **cabecera** dice cómo se llama, qué datos necesita y de qué tipo es el resultado. En C el tipo del resultado va delante, `int enMinutos(…)`; en pseudocódigo, al final, `: integer`.
+- El **cuerpo** dice cómo se calcula.
+
+En C, `main` es una función más. Es la que se ejecuta al empezar, y las demás van fuera de ella, nunca dentro.
+
+Escribir una función no ejecuta nada. Solo la deja preparada.
+
+</Explica>
+
+## Usarla
+
+<Explica concepto="llamada">
+
+Para ejecutarla hay que **llamarla**: su nombre y, entre paréntesis, los datos. En `salida = enMinutos(h, m);` pasa esto:
+
+1. `main` se queda parado en esa línea.
+2. Se ejecuta `enMinutos`, con 9 y 40.
+3. La función devuelve 580 y desaparece.
+4. `main` sigue donde estaba y guarda el 580.
+
+Así está la memoria en el segundo paso, con las dos funciones en marcha:
+
+<Memoria nombre="tema-6/viaje" lenguaje="c" linea={4} pie="Primera llamada: main espera a que enMinutos termine." />
+
+Una llamada vale lo mismo que su resultado, así que puede ir donde iría un número: dentro de una cuenta, de una condición o de otra llamada. `enMinutos(12, 5) - enMinutos(9, 40)` da 145.
+
+</Explica>
+
+## Los datos que recibe
+
+<Explica concepto="parametros-y-argumentos">
+
+Los nombres se parecen y conviene distinguirlos:
+
+- Los **parámetros** están en la cabecera. Son variables de la función: `horas` y `minutos`.
+- Los **argumentos** están en la llamada. Son los valores concretos: lo que valen `h` y `m`, o directamente `enMinutos(9, 40)`.
+
+El primer argumento va al primer parámetro, el segundo al segundo. **Cuenta el orden, no el nombre.** `enMinutos(40, 9)` calcula los minutos de las 40 horas y 9 minutos, y nadie avisa.
+
+Tiene que haber tantos argumentos como parámetros, y del mismo tipo. En pseudocódigo no se mezclan. C convierte como en una asignación: si el parámetro es entero y llega un 2,7, recibe un 2.
+
+Cada parámetro de C lleva su tipo: `int horas, int minutos`. Si no hay ninguno, se escribe `void`, como en `int main(void)`, y en la llamada se dejan los paréntesis vacíos.
+
+</Explica>
+
+## El resultado
+
+<Explica concepto="valor-de-retorno">
+
+`return` hace dos cosas a la vez: **da el resultado y termina la función**. Lo que venga detrás ya no se ejecuta.
+
+```c
+int mayor(int a, int b) {
+  if (a > b) {
+    return a;
+  }
+  return b;
+}
+```
+
+No hace falta `else`. Si se llega al segundo `return`, es porque el primero no se ha ejecutado.
+
+Todos los caminos tienen que acabar en un `return`. Si una función de C termina sin él y se usa su resultado, sale cualquier cosa. El compilador suele avisar, y esta web también.
+
+**Devolver no es escribir.** Con `return`, el valor vuelve al programa, que puede sumarlo, guardarlo o compararlo. Con `printf` va a la pantalla, y el programa se queda sin él.
+
+</Explica>
+
+## Hacer en vez de calcular
+
+<Explica concepto="accion">
+
+Hay trozos de programa que no dan ningún resultado: dibujar una línea, escribir un menú. En pseudocódigo se llaman **acciones**. En C son funciones de tipo `void`, "vacío":
+
+<Paralelo nombre="tema-6/recibo" grupos="0:2 1:1 1:0 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:2" />
+
+La llamada va sola, como una instrucción más: `linea(12);`. No se puede guardar ni meter en una cuenta, porque no vale nada.
+
+Para terminar antes una función `void` está `return;`, sin valor. En una acción del pseudocódigo no se usa.
+
+| | Función | Acción |
+|---|---|---|
+| Para qué | Calcular un valor | Hacer algo |
+| Pseudocódigo | `function … : tipo` | `action …` |
+| C | `int`, `float`, `bool`… | `void` |
+| Cómo se llama | Dentro de una expresión | Sola, en su línea |
+
+</Explica>
+
+## Cada función, sus variables
+
+<Explica concepto="ambito">
+
+Las variables de una función son **locales**: solo existen dentro de ella y mientras se ejecuta. Lo mismo pasa con los parámetros. Dos consecuencias:
+
+- Dos funciones pueden usar el mismo nombre sin molestarse. La `n` de una no es la `n` de otra.
+- Una función no ve las variables de quien la llama. Si necesita un dato, tiene que llegarle como parámetro.
+
+Tampoco recuerdan nada: en cada llamada nacen de nuevo y sin valor.
+
+En C también se puede declarar una variable fuera de todas las funciones. Es una **variable global**, y la ven todas. Parece cómodo, pero cualquier función puede cambiarla, y cuando el valor está mal no se sabe quién ha sido. Aquí no las usamos. Las constantes sí pueden ir fuera, porque no cambian.
+
+</Explica>
+
+## Solo llega una copia
+
+<Explica concepto="paso-por-valor">
+
+¿Qué escribe este programa?
+
+<Programa nombre="tema-6/copia" />
+
+Dentro sale 20 y fuera, 10. La función recibe **una copia del valor**, no la variable. Se llama **paso por valor**:
+
+<Memoria nombre="tema-6/copia" lenguaje="c" linea={5} pie="Al multiplicar por 2 solo cambia la copia." />
+
+Si la función tiene que dar un valor nuevo, que lo devuelva, y quien llama lo guarda: `puntos = doble(puntos);`.
+
+En nuestro pseudocódigo un parámetro así es de **entrada**, y directamente no se puede cambiar. Se puede escribir `in` delante, `in n: integer`, pero no hace falta. Cambiar una variable de fuera también es posible: se ve en el tema 10, porque en C hacen falta punteros.
+
+</Explica>
+
+## El orden en C
+
+<Explica concepto="prototipo">
+
+C lee el archivo de arriba abajo. Cuando llega a una llamada, ya tiene que saber qué función es. Hay dos maneras:
+
+- Escribir la función **encima** de quien la usa, como hasta ahora.
+- Poner arriba su **prototipo**, la cabecera terminada en `;`, y la función entera más abajo.
+
+<Programa nombre="tema-6/prototipo" />
+
+Con prototipos, `main` queda al principio y el programa se lee de lo general al detalle. Si el prototipo y la función no coinciden, es un error.
+
+En pseudocódigo da igual el orden.
+
+</Explica>
+
+## Funciones que vienen hechas
+
+<Explica concepto="funciones-de-biblioteca">
+
+Un archivo como `stdio.h` contiene, sobre todo, prototipos. Por eso hay que incluirlo: sin él, C no sabe qué es `printf`. Otras dos bibliotecas útiles:
+
+| Función | Biblioteca | Qué da |
+|---|---|---|
+| `abs(n)` | `stdlib.h` | El entero sin signo: `abs(-7)` da 7 |
+| `toupper(c)`, `tolower(c)` | `ctype.h` | La letra en mayúscula o en minúscula |
+| `isdigit(c)` | `ctype.h` | Si el carácter es una cifra |
+| `isalpha(c)` | `ctype.h` | Si es una letra |
+| `isspace(c)` | `ctype.h` | Si es un espacio, un salto de línea… |
+
+Las tres últimas dan 0 si no lo es y **otro número** si lo es, no siempre el 1. Se usan como condición, `if (isdigit(c))`, sin compararlas con nada.
+
+Si ya existe y hace lo que necesitas, úsala: está más que probada.
+
+</Explica>
+
+## Preguntas de sí o no
+
+<Explica concepto="funcion-booleana">
+
+En el tema 5, saber si un número es primo necesitaba una bandera. Con una función es más corto, porque `return` sale del bucle:
+
+<Paralelo nombre="tema-6/primos" grupos="0:3 1:1 1:0 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:0 1:1 1:0 1:1 1:1 2:1 1:1 1:1 1:1 1:2" />
+
+`main` se lee casi como una frase: "si es primo, escríbelo". Pon a estas funciones un nombre que sea una pregunta: `esPrimo`, `hayErrores`.
+
+Fíjate en dónde está cada `return`. Con **un** divisor ya se sabe que no es primo, y se sale dentro del bucle. Para decir que sí hay que haberlos probado **todos**, y por eso va fuera.
+
+Devuelve la condición directamente. `return n > 1;` hace lo mismo que un `if` con `return true;` y `return false;`.
+
+</Explica>
+
+## Dividir el problema
+
+<Explica concepto="descomposicion">
+
+¿Qué puesto ocupa en el año el 1 de marzo? Contado de golpe es un lío. Por partes, no:
+
+1. Sumar los días de los meses anteriores y los del propio mes. Necesita saber **cuántos días tiene un mes**.
+2. Para eso, con febrero, hay que saber **si el año es bisiesto**.
+3. Y eso es una sola condición.
+
+Cada pregunta es una función, y cada función usa la siguiente:
+
+<Programa nombre="tema-6/fecha" />
+
+Tres reglas para dividir bien:
+
+- **Una función, una cosa.** Si para explicar qué hace dices "y además", son dos.
+- **Que devuelva, no que escriba.** `diasDelMes` sirve en cualquier programa porque no decide qué hacer con el resultado.
+- **Escribe su especificación.** Un comentario con lo que necesita y lo que da, como en el tema 1. Quien la use no tendrá que leer el cuerpo.
+
+Además, cada función se prueba por separado. Si `esBisiesto` acierta con 2024, 2023, 1900 y 2000, el fallo está en otra parte.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe una función que reciba tres enteros y devuelva el menor.
+2. ¿Qué pasa si en el programa de `duplicar` la función devuelve `n` y en `main` se escribe `puntos = duplicar(puntos);`? Cambia el programa y compruébalo. Cuidado con el tipo.
+3. Escribe una función booleana que diga si tres longitudes pueden ser los lados de un triángulo: cada una tiene que ser menor que la suma de las otras dos.
+4. Escribe `potencia(base, exponente)` con un bucle. ¿Qué devuelve con exponente 0?
+5. Añade al programa de la fecha una función que diga si una fecha existe, y úsala antes de calcular.
