@@ -1,0 +1,14 @@
+action mover(n: integer, desde: char, hasta: char, otro: char)
+  if n > 0 then
+    mover(n - 1, desde, otro, hasta);
+    writeChar(desde);
+    writeString(" -> ");
+    writeChar(hasta);
+    writeString("\n");
+    mover(n - 1, otro, hasta, desde);
+  end if
+end action
+
+algorithm torres
+  mover(3, 'A', 'C', 'B');
+end algorithm

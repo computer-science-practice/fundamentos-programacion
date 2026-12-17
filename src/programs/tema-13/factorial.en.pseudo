@@ -1,0 +1,15 @@
+function factorial(n: integer): integer
+  if n = 0 then
+    return 1;
+  end if
+  return n * factorial(n - 1);
+end function
+
+algorithm calculate
+  var
+    n: integer;
+  end var
+  n := readInteger();
+  writeInteger(factorial(n));
+  writeString("\n");
+end algorithm

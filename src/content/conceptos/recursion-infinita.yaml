@@ -1,0 +1,13 @@
+nombre: { es: "Recursión que no termina", en: "Infinite recursion" }
+tipo: regla
+definicion:
+  es: "Si nunca se llega al caso base, las llamadas se acumulan hasta llenar la memoria de la pila, y el programa se interrumpe."
+  en: "If the base case is never reached, the calls pile up until the stack memory is full, and the program stops."
+ejemplo:
+  es: "`factorial(-1)` pasa a −2, −3… y no llega a 0."
+  en: "`factorial(-1)` goes to −2, −3… and does not reach 0."
+alias: { es: ["desbordamiento de la pila"], en: ["stack overflow"] }
+relacionados: [caso-base, pila-de-llamadas, bucle-infinito]
+errores:
+  - es: "No pensar en los datos que no deberían llegar, como los negativos."
+    en: "Not thinking about data that should not arrive, such as negatives."

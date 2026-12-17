@@ -1,0 +1,13 @@
+nombre: { es: "Pila de llamadas", en: "Call stack" }
+tipo: definicion
+definicion:
+  es: "Memoria en la que se guardan las variables de cada llamada que no ha terminado. Cada una tiene las suyas, aunque sea la misma función."
+  en: "Memory that stores the variables of each call that has not finished. Each has its own, even if it is the same function."
+ejemplo:
+  es: "Al calcular el factorial de 3 llega a haber cuatro llamadas a la vez, con `n` igual a 3, 2, 1 y 0."
+  en: "When calculating the factorial of 3 there are up to four calls at once, with `n` equal to 3, 2, 1 and 0."
+alias: { es: ["call stack"], en: ["call stack"] }
+relacionados: [llamada, ambito, recursion-infinita]
+errores:
+  - es: "Pensar que todas comparten la misma `n`."
+    en: "Thinking that they all share the same `n`."

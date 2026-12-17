@@ -1,0 +1,13 @@
+nombre: { es: "Caso base", en: "Base case" }
+tipo: regla
+definicion:
+  es: "Caso tan sencillo que se responde directamente, sin otra llamada. Es el que hace que la recursión termine."
+  en: "Case so simple that it is answered directly, with no further call. It is what makes recursion end."
+ejemplo:
+  es: "El factorial de 0 es 1. La suma de un vector vacío es 0."
+  en: "The factorial of 0 is 1. The sum of an empty array is 0."
+alias: { es: ["condición de parada"], en: ["stopping condition"] }
+relacionados: [recursividad, caso-recursivo, recursion-infinita]
+errores:
+  - es: "Poner un caso base al que no se llega siempre: con `n == 0` y restando 2, un número impar se lo salta."
+    en: "Setting a base case that is not always reached: with `n == 0` and subtracting 2, an odd number skips it."

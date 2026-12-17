@@ -1,0 +1,13 @@
+nombre: { es: "Recursión o bucle", en: "Recursion or loop" }
+tipo: metodo
+definicion:
+  es: "Todo lo que se hace con recursión se puede hacer con bucles, y al revés. El bucle gasta menos memoria. La recursión gana cuando el problema se parte en otros iguales."
+  en: "Everything done with recursion can be done with loops, and vice versa. The loop uses less memory. Recursion wins when the problem splits into others of the same kind."
+ejemplo:
+  es: "Para un factorial, un bucle. Para las torres de Hanói, recursión."
+  en: "For a factorial, a loop. For the towers of Hanoi, recursion."
+alias: { es: ["iterativo"], en: ["iterative"] }
+relacionados: [bucle-for, recursividad, pila-de-llamadas]
+errores:
+  - es: "Creer que la recursión es más rápida porque ocupa menos líneas."
+    en: "Believing that recursion is faster because it takes fewer lines."

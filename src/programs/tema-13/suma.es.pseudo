@@ -1,0 +1,18 @@
+function suma(v: vector of integer, n: integer): integer
+  if n = 0 then
+    return 0;
+  end if
+  return suma(v, n - 1) + v[n];
+end function
+
+algorithm total
+  var
+    v: vector [4] of integer;
+    i: integer;
+  end var
+  for i := 1 to 4 do
+    v[i] := readInteger();
+  end for
+  writeInteger(suma(v, 4));
+  writeString("\n");
+end algorithm

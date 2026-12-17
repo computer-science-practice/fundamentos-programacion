@@ -1,0 +1,15 @@
+action inBinary(n: integer)
+  if n > 1 then
+    inBinary(n div 2);
+  end if
+  writeInteger(n mod 2);
+end action
+
+algorithm conversion
+  var
+    n: integer;
+  end var
+  n := readInteger();
+  inBinary(n);
+  writeString("\n");
+end algorithm

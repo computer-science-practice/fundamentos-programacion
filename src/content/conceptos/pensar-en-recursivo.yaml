@@ -1,0 +1,13 @@
+nombre: { es: "Escribir una función recursiva", en: "Writing a recursive function" }
+tipo: metodo
+definicion:
+  es: "Tres pasos: cuál es el caso más sencillo, cómo se hace uno más pequeño y, suponiendo que la llamada pequeña ya funciona, cómo se llega al grande."
+  en: "Three steps: what the simplest case is, how to make a smaller one and, assuming that the small call already works, how to get to the large one."
+ejemplo:
+  es: "Para sumar `n` datos: con 0 es 0; si ya tengo la suma de los `n - 1` primeros, le añado el último."
+  en: "To add `n` items: with 0 it is 0; if I already have the sum of the first `n - 1`, I add the last one."
+alias: { es: ["diseño recursivo"], en: ["recursive design"] }
+relacionados: [caso-base, caso-recursivo, recursion-con-vectores]
+errores:
+  - es: "Intentar seguir todas las llamadas en la cabeza. Basta con comprobar un paso."
+    en: "Trying to follow every call in your head. Checking one step is enough."

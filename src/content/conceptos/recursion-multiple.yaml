@@ -1,0 +1,13 @@
+nombre: { es: "Varias llamadas recursivas", en: "Multiple recursive calls" }
+tipo: regla
+definicion:
+  es: "Una función puede llamarse dos veces o más. Si los casos se repiten, el trabajo crece muy deprisa."
+  en: "A function can call itself twice or more. If the cases repeat, the work grows very fast."
+ejemplo:
+  es: "`formas(n - 1) + formas(n - 2)`: para `n` igual a 30 hace más de dos millones de llamadas."
+  en: "`ways(n - 1) + ways(n - 2)`: for `n` equal to 30 it makes over two million calls."
+alias: { es: ["Fibonacci"], en: ["Fibonacci"] }
+relacionados: [recursividad, recursion-o-bucle]
+errores:
+  - es: "Usarla para números grandes sin mirar cuántas veces calcula lo mismo."
+    en: "Using it for large numbers without looking at how many times it calculates the same thing."

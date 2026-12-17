@@ -1,0 +1,14 @@
+action move(n: integer, source: char, target: char, other: char)
+  if n > 0 then
+    move(n - 1, source, other, target);
+    writeChar(source);
+    writeString(" -> ");
+    writeChar(target);
+    writeString("\n");
+    move(n - 1, other, target, source);
+  end if
+end action
+
+algorithm towers
+  move(3, 'A', 'C', 'B');
+end algorithm

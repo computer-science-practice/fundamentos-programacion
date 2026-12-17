@@ -1,0 +1,13 @@
+nombre: { es: "Recursividad", en: "Recursion" }
+tipo: definicion
+definicion:
+  es: "Resolver un problema con una función que se llama a sí misma para un caso más pequeño del mismo problema."
+  en: "Solving a problem with a function that calls itself for a smaller case of the same problem."
+ejemplo:
+  es: "El factorial de 4 es 4 por el factorial de 3."
+  en: "The factorial of 4 is 4 times the factorial of 3."
+alias: { es: ["recursivo", "recursión"], en: ["recursive", "recursion"] }
+relacionados: [caso-base, caso-recursivo, funcion, descomposicion]
+errores:
+  - es: "Llamarse con el mismo dato: el problema no se hace más pequeño."
+    en: "Calling itself with the same data: the problem does not get smaller."

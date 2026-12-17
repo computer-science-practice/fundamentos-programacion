@@ -1,0 +1,13 @@
+nombre: { es: "Antes o después de la llamada", en: "Before or after the call" }
+tipo: regla
+definicion:
+  es: "Lo que va antes de la llamada recursiva se hace a la ida, del caso grande al pequeño. Lo que va después, a la vuelta, en orden contrario."
+  en: "What goes before the recursive call is done on the way in, from the large case to the small one. What goes after, on the way back, in reverse order."
+ejemplo:
+  es: "Escribir `n` y llamar con `n - 1` da 3 2 1. Al revés, da 1 2 3."
+  en: "Writing `n` and calling with `n - 1` gives 3 2 1. The other way round, it gives 1 2 3."
+alias: { es: ["ida y vuelta"], en: ["way in", "way back"] }
+relacionados: [pila-de-llamadas, caso-recursivo]
+errores:
+  - es: "Olvidar que cada llamada sigue donde estaba cuando vuelve la otra."
+    en: "Forgetting that each call goes on from where it was when the other returns."

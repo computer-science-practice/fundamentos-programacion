@@ -1,0 +1,13 @@
+nombre: { es: "Caso recursivo", en: "Recursive case" }
+tipo: regla
+definicion:
+  es: "Parte en la que la función se llama a sí misma con un dato más cercano al caso base y usa lo que devuelve."
+  en: "Part in which the function calls itself with data closer to the base case and uses what it returns."
+ejemplo:
+  es: "`return n * factorial(n - 1);`"
+  en: "`return n * factorial(n - 1);`"
+alias: { es: ["paso recursivo"], en: ["recursive step"] }
+relacionados: [recursividad, caso-base, pensar-en-recursivo]
+errores:
+  - es: "Hacer la llamada y no usar el resultado: `factorial(n - 1); return n;`."
+    en: "Making the call and not using the result: `factorial(n - 1); return n;`."

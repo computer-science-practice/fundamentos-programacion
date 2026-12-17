@@ -1,0 +1,13 @@
+nombre: { es: "Recursión con vectores", en: "Recursion with arrays" }
+tipo: metodo
+definicion:
+  es: "El caso pequeño es el mismo vector con menos casillas: se cambia el tamaño o los límites que se pasan, sin copiar nada."
+  en: "The small case is the same array with fewer boxes: you change the size or the limits passed, without copying anything."
+ejemplo:
+  es: "`suma(v, n - 1)` suma todas menos la última."
+  en: "`sum(v, n - 1)` adds all but the last one."
+alias: { es: ["recorrer un vector"], en: ["traverse an array"] }
+relacionados: [vector-como-parametro, busqueda-binaria, pensar-en-recursivo]
+errores:
+  - es: "Usar `v[n]` en C: con `n` casillas, la última es `v[n - 1]`."
+    en: "Using `v[n]` in C: with `n` boxes, the last one is `v[n - 1]`."
