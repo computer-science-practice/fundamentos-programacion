@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- copiar-y-unir-textos
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char s[20] = \"lunes\";\n  strcpy(s,\
+    \ \"mar\");\n  strcat(s, \"tes\");\n  printf(\"%s\\n\", s);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char s[20] = \"Monday\";\n  strcpy(s,\
+    \ \"Tues\");\n  strcat(s, \"day\");\n  printf(\"%s\\n\", s);\n  return 0;\n}\n"
+pistas:
+- es: ¿Qué queda de lo que había antes de `strcpy`?
+  en: What is left of what was there before `strcpy`?
+explicacion:
+  es: '`strcpy` sustituye el texto que había, y `strcat` añade detrás.'
+  en: '`strcpy` replaces the text that was there, and `strcat` adds to the end.'

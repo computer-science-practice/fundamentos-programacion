@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- longitud-de-un-texto
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char s[30] = \"puente\";\n  int\
+    \ n = strlen(s);\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char s[30] = \"bridge\";\n  int\
+    \ n = strlen(s);\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+pistas:
+- es: No se pregunta por el tamaño del vector.
+  en: You are not asked for the size of the array.
+explicacion:
+  es: 'Cuenta las letras hasta el `\0`, sin contarlo: 6.'
+  en: 'It counts the letters up to the `\0`, without counting it: 6.'

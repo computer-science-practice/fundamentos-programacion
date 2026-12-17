@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- copiar-y-unir-textos
+enunciado:
+  es: ¿Qué hace `strcpy(a, b);`?
+  en: What does `strcpy(a, b);` do?
+opciones:
+- texto:
+    es: Añade `b` al final de `a`
+    en: It adds `b` to the end of `a`
+  porque:
+    es: Eso es `strcat`.
+    en: That is `strcat`.
+- texto:
+    es: Copia en `a` el texto de `b`
+    en: It copies the text of `b` into `a`
+  correcta: true
+  porque:
+    es: Como `a = b`.
+    en: Like `a = b`.
+- texto:
+    es: Copia en `b` el texto de `a`
+    en: It copies the text of `a` into `b`
+  porque:
+    es: El destino es el primero.
+    en: The target goes first.
+- texto:
+    es: Dice si son iguales
+    en: It says whether they are equal
+  porque:
+    es: Eso es `strcmp`.
+    en: That is `strcmp`.
+pistas:
+- es: Piensa en el orden de una asignación.
+  en: Think of the order of an assignment.
+explicacion:
+  es: Primero dónde se guarda y después de dónde sale.
+  en: First where it is stored and then where it comes from.

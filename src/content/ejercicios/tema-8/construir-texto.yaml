@@ -1,0 +1,28 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- marca-de-final
+enunciado:
+  es: Completa el programa para que construya un texto con las cinco primeras letras mayúsculas y lo escriba.
+  en: Complete the program so that it builds a string with the first five capital letters and writes it.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  char s[____];\n  int i;\n  for (i = 0; i < 5; i++) {\n\
+    \    s[i] = 'A' + ____;\n  }\n  s[5] = ____;\n  printf(\"%s\\n\", s);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  char s[____];\n  int i;\n  for (i = 0; i < 5; i++) {\n\
+    \    s[i] = 'A' + ____;\n  }\n  s[5] = ____;\n  printf(\"%s\\n\", s);\n  return 0;\n}\n"
+huecos:
+  es:
+  - '6'
+  - i
+  - '''\0'''
+  en:
+  - '6'
+  - i
+  - '''\0'''
+pistas:
+- es: 'Se monta letra a letra: ¿qué hay que poner al final?'
+  en: 'It is built letter by letter: what must be put at the end?'
+explicacion:
+  es: Cinco letras y la marca son seis casillas. La marca la tienes que poner tú.
+  en: Five letters and the null terminator make six boxes. You have to put the terminator there.

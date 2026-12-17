@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- comparar-textos
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  if \"Zamora\" < \"avila\" then\n    writeString(\"Zamora\");\n  else\n    writeString(\"\
+    avila\");\n  end if\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  if \"York\" < \"bath\" then\n    writeString(\"York\");\n  else\n    writeString(\"\
+    bath\");\n  end if\n  writeString(\"\\n\");\nend algorithm\n"
+pistas:
+- es: ¿Va la Z mayúscula antes o después de la a minúscula?
+  en: Does a capital letter go before or after a lower case one?
+explicacion:
+  es: Cuentan los códigos de los caracteres, y todas las mayúsculas van antes que las minúsculas.
+  en: The character codes are what counts, and all capital letters go before lower case ones.

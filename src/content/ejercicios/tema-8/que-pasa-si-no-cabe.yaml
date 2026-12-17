@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- texto-que-no-cabe
+enunciado:
+  es: '`char s[4];` y después `strcpy(s, "tomate");`. ¿Qué hace C?'
+  en: '`char s[4];` and then `strcpy(s, "tomato");`. What does C do?'
+opciones:
+- texto:
+    es: Copia solo las tres primeras letras y pone la marca
+    en: It copies only the first three letters and adds the terminator
+  porque:
+    es: Eso lo hace un `scanf` con límite, no `strcpy`.
+    en: A `scanf` with a limit does that, not `strcpy`.
+- texto:
+    es: Escribe fuera del vector, con un resultado imprevisible
+    en: It writes outside the array, with an unpredictable result
+  correcta: true
+  porque:
+    es: '`strcpy` no sabe cuánto mide `s`.'
+    en: '`strcpy` does not know the size of `s`.'
+- texto:
+    es: Hace crecer el vector hasta siete casillas
+    en: It makes the array grow to seven boxes
+  porque:
+    es: El tamaño es fijo.
+    en: The size is fixed.
+- texto:
+    es: Deja `s` como estaba y devuelve un error
+    en: It leaves `s` as it was and returns an error
+  porque:
+    es: No comprueba nada.
+    en: It checks nothing.
+pistas:
+- es: ¿Le hemos dicho a `strcpy` cuánto cabe?
+  en: Have we told `strcpy` how much fits?
+explicacion:
+  es: 'Es un fallo de seguridad clásico: los datos pisan otras variables.'
+  en: 'It is a classic security flaw: the data overwrite other variables.'

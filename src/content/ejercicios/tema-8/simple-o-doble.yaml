@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- caracter-o-texto
+enunciado:
+  es: En C, ¿qué diferencia hay entre `'x'` y `"x"`?
+  en: In C, what is the difference between `'x'` and `"x"`?
+opciones:
+- texto:
+    es: 'Ninguna: se puede usar cualquiera'
+    en: 'None: either can be used'
+  porque:
+    es: Los tipos son distintos.
+    en: The types are different.
+- texto:
+    es: El primero es una variable y el segundo, una constante
+    en: The first is a variable and the second, a constant
+  porque:
+    es: Los dos son valores fijos.
+    en: Both are fixed values.
+- texto:
+    es: El primero es un carácter y el segundo, un texto
+    en: The first is a character and the second, a string
+  correcta: true
+  porque:
+    es: El texto lleva además su `\0`.
+    en: The string also has its `\0`.
+- texto:
+    es: El primero está en minúscula y el segundo en mayúscula
+    en: The first is lower case and the second upper case
+  porque:
+    es: Las comillas no cambian la letra.
+    en: Quotes do not change the letter.
+pistas:
+- es: ¿Con qué formato se escribe cada uno?
+  en: Which format is used to write each one?
+explicacion:
+  es: '`%c` para el carácter y `%s` para el texto.'
+  en: '`%c` for the character and `%s` for the string.'

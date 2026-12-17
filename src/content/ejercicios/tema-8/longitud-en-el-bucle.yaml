@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- longitud-de-un-texto
+- recorrer-un-texto
+enunciado:
+  es: ¿Qué inconveniente tiene `for (i = 0; i < strlen(s); i++)` con un texto muy largo?
+  en: What is the drawback of `for (i = 0; i < strlen(s); i++)` with a very long string?
+opciones:
+- texto:
+    es: No compila, porque `strlen` no es un número
+    en: It does not compile, because `strlen` is not a number
+  porque:
+    es: Devuelve un entero.
+    en: It returns an integer.
+- texto:
+    es: Puede recorrer el texto entero en cada vuelta
+    en: It may go through the whole string in each iteration
+  correcta: true
+  porque:
+    es: '`strlen` cuenta desde el principio cada vez.'
+    en: '`strlen` counts from the beginning each time.'
+- texto:
+    es: Se salta los espacios del texto
+    en: It skips the spaces in the string
+  porque:
+    es: Los cuenta como cualquier carácter.
+    en: It counts them like any other character.
+- texto:
+    es: Da una vuelta de más y lee la marca
+    en: It does one iteration too many and reads the terminator
+  porque:
+    es: Con `<` se para a tiempo.
+    en: With `<` it stops in time.
+pistas:
+- es: ¿Cuándo se mira la condición de un `for`?
+  en: When is the condition of a `for` checked?
+explicacion:
+  es: Se guarda antes en una variable, o se mira directamente `s[i] != '\0'`.
+  en: It is stored in a variable first, or you check `s[i] != '\0'` directly.

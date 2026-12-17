@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- copiar-y-unir-textos
+enunciado:
+  es: ¿Qué está mal en `char s[20]; strcat(s, "hola");`?
+  en: What is wrong with `char s[20]; strcat(s, "hello");`?
+opciones:
+- texto:
+    es: Que falta el `&`
+    en: That the `&` is missing
+  porque:
+    es: Los vectores no lo llevan.
+    en: Arrays do not take it.
+- texto:
+    es: Que los datos están en el orden contrario
+    en: That the data are in the wrong order
+  porque:
+    es: Primero va dónde se añade.
+    en: Where it is added goes first.
+- texto:
+    es: Que `s` no tiene todavía ningún texto
+    en: That `s` has no text yet
+  correcta: true
+  porque:
+    es: '`strcat` busca una marca que no está.'
+    en: '`strcat` looks for a null terminator that is not there.'
+- texto:
+    es: Que "hola" no cabe en `s`
+    en: That "hello" does not fit in `s`
+  porque:
+    es: Sobra sitio.
+    en: There is plenty of room.
+pistas:
+- es: ¿Dónde empieza a escribir `strcat`?
+  en: Where does `strcat` start writing?
+explicacion:
+  es: Se arregla con `char s[20] = "";` o usando `strcpy` la primera vez.
+  en: It is fixed with `char s[20] = "";` or by using `strcpy` the first time.

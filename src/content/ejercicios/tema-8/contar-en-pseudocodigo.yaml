@@ -1,0 +1,33 @@
+tipo: completar
+dificultad: media
+conceptos:
+- recorrer-un-texto
+enunciado:
+  es: Completa el programa para que escriba cuántas veces sale la letra `e`.
+  en: Complete the program so that it writes how many times the letter `e` appears.
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    s: string;\n    i, n: integer;\n  end var\n  s := readString();\n\
+    \  n := 0;\n  for i := 1 to ____ do\n    if ____ then\n      n := n + 1;\n    end if\n  end for\n\
+    \  writeInteger(n);\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    s: string;\n    i, n: integer;\n  end var\n  s := readString();\n  n\
+    \ := 0;\n  for i := 1 to ____ do\n    if ____ then\n      n := n + 1;\n    end if\n  end for\n  writeInteger(n);\n\
+    \  writeString(\"\\n\");\nend algorithm\n"
+huecos:
+  es:
+  - length(s)
+  - s[i] = 'e'
+  en:
+  - length(s)
+  - s[i] = 'e'
+casos:
+- tele
+- sol
+- eeee
+- cafe
+pistas:
+- es: Una casilla de un texto es un `char`.
+  en: A box of a string is a `char`.
+explicacion:
+  es: Se recorre hasta `length(s)`. Se compara con un carácter, con comillas simples.
+  en: It is traversed up to `length(s)`. It is compared with a character, in single quotes.

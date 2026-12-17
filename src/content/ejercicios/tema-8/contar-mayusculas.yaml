@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: media
+conceptos:
+- recorrer-un-texto
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n  char s[] = \"El Rey Leon\";\n  int\
+    \ i, n = 0;\n  for (i = 0; s[i] != '\\0'; i++) {\n    if (isupper(s[i])) {\n      n++;\n    }\n  }\n\
+    \  printf(\"%d %d\\n\", n, i);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n  char s[] = \"El Rey Leon\";\n  int\
+    \ i, n = 0;\n  for (i = 0; s[i] != '\\0'; i++) {\n    if (isupper(s[i])) {\n      n++;\n    }\n  }\n\
+    \  printf(\"%d %d\\n\", n, i);\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuánto vale `i` al salir del bucle?
+  en: What is `i` on leaving the loop?
+explicacion:
+  es: 'Hay 3 mayúsculas. `i` acaba en la posición del `\0`, que es la longitud: 11, con los espacios.'
+  en: 'There are 3 capital letters. `i` ends at the position of the `\0`, which is the length: 11, with
+    the spaces.'

@@ -1,0 +1,38 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- comparar-textos
+- vector-de-textos
+enunciado:
+  es: Completa el programa para que escriba la palabra que va antes en orden alfabético.
+  en: Complete the program so that it writes the word that goes first in alphabetical order.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char v[4][20], primera[20];\n  int\
+    \ i;\n  for (i = 0; i < 4; i++) {\n    scanf(\"%19s\", ____);\n  }\n  strcpy(primera, v[0]);\n  for\
+    \ (i = 1; i < 4; i++) {\n    if (strcmp(v[i], primera) ____) {\n      strcpy(____);\n    }\n  }\n\
+    \  printf(\"%s\\n\", primera);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char v[4][20], first[20];\n  int\
+    \ i;\n  for (i = 0; i < 4; i++) {\n    scanf(\"%19s\", ____);\n  }\n  strcpy(first, v[0]);\n  for\
+    \ (i = 1; i < 4; i++) {\n    if (strcmp(v[i], first) ____) {\n      strcpy(____);\n    }\n  }\n  printf(\"\
+    %s\\n\", first);\n  return 0;\n}\n"
+huecos:
+  es:
+  - v[i]
+  - < 0
+  - primera, v[i]
+  en:
+  - v[i]
+  - < 0
+  - first, v[i]
+casos:
+- pan ajo sal col
+- a b c d
+- d c b a
+- sol sol so solar
+pistas:
+- es: En `strcpy`, primero va dónde se guarda.
+  en: In `strcpy`, where it is stored goes first.
+explicacion:
+  es: Es buscar el menor de un vector, con `strcmp` para comparar y `strcpy` para guardar.
+  en: It is finding the smallest of an array, with `strcmp` to compare and `strcpy` to store.

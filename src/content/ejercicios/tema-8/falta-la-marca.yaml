@@ -1,0 +1,35 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- marca-de-final
+- recorrer-un-texto
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que copie la palabra en `t` sin usar
+    `strcpy`.
+  en: This program has a mistake. Find it and fix it so that it copies the word into `t` without using
+    `strcpy`.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  char s[20], t[20];\n  int i;\n  scanf(\"%19s\", s);\n\
+    \  for (i = 0; s[i] != '\\0'; i++) {\n    t[i] = s[i];\n  }\n  printf(\"%s\\n\", t);\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  char s[20], t[20];\n  int i;\n  scanf(\"%19s\", s);\n\
+    \  for (i = 0; s[i] != '\\0'; i++) {\n    t[i] = s[i];\n  }\n  printf(\"%s\\n\", t);\n  return 0;\n\
+    }\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  char s[20], t[20];\n  int i;\n  scanf(\"%19s\", s);\n\
+    \  for (i = 0; s[i] != '\\0'; i++) {\n    t[i] = s[i];\n  }\n  t[i] = '\\0';\n  printf(\"%s\\n\",\
+    \ t);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  char s[20], t[20];\n  int i;\n  scanf(\"%19s\", s);\n\
+    \  for (i = 0; s[i] != '\\0'; i++) {\n    t[i] = s[i];\n  }\n  t[i] = '\\0';\n  printf(\"%s\\n\",\
+    \ t);\n  return 0;\n}\n"
+casos:
+- nube
+- x
+- tormenta
+pistas:
+- es: ¿Copia el bucle todo lo que necesita un texto?
+  en: Does the loop copy everything a string needs?
+explicacion:
+  es: 'El bucle se para antes de copiar el `\0`. Hay que ponerlo después: `t[i] = ''\0'';`.'
+  en: 'The loop stops before copying the `\0`. It has to be added afterwards: `t[i] = ''\0'';`.'

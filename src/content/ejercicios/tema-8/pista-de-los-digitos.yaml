@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- de-texto-a-numero
+enunciado:
+  es: ¿Para qué se mira cada carácter con `isdigit` antes de convertir un texto en número?
+  en: Why is each character checked with `isdigit` before turning a string into a number?
+opciones:
+- texto:
+    es: Para quitar los ceros de delante
+    en: To remove leading zeros
+  porque:
+    es: No cambian el resultado.
+    en: They do not change the result.
+- texto:
+    es: Para saber cuántas cifras hay
+    en: To know how many digits there are
+  porque:
+    es: Eso es `strlen`.
+    en: That is `strlen`.
+- texto:
+    es: Para poder leer el texto
+    en: To be able to read the string
+  porque:
+    es: Ya está leído.
+    en: It has already been read.
+- texto:
+    es: Para no calcular con letras
+    en: To avoid calculating with letters
+  correcta: true
+  porque:
+    es: '`''a'' - ''0''` da 49, que no es una cifra.'
+    en: '`''a'' - ''0''` gives 49, which is not a digit.'
+pistas:
+- es: ¿Y si el texto es "12a"?
+  en: What if the string is "12a"?
+explicacion:
+  es: 'C resta códigos sin preguntar: el control lo pones tú.'
+  en: 'C subtracts codes without asking: you do the checking.'

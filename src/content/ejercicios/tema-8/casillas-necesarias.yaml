@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- marca-de-final
+enunciado:
+  es: ¿Cuántas casillas necesita como mínimo un vector de C para guardar "reloj"?
+  en: How many boxes does a C array need at least to store "clock"?
+opciones:
+- texto:
+    es: Necesita 5
+    en: It needs 5
+  porque:
+    es: No cabría la marca de final.
+    en: The null terminator would not fit.
+- texto:
+    es: Necesita 6
+    en: It needs 6
+  correcta: true
+  porque:
+    es: Cinco letras y el `\0`.
+    en: Five letters and the `\0`.
+- texto:
+    es: Necesita 7
+    en: It needs 7
+  porque:
+    es: Las comillas no se guardan.
+    en: The quotes are not stored.
+- texto:
+    es: Necesita 1
+    en: It needs 1
+  porque:
+    es: En cada casilla cabe un carácter.
+    en: Each box holds one character.
+pistas:
+- es: Hay un carácter que no se ve.
+  en: There is a character you cannot see.
+explicacion:
+  es: Siempre una casilla más que letras.
+  en: Always one more box than letters.

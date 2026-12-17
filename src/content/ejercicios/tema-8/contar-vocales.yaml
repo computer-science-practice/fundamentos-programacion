@@ -1,0 +1,38 @@
+tipo: escribir
+dificultad: media
+conceptos:
+- recorrer-un-texto
+enunciado:
+  es: Escribe en C la función `vocales`, que cuenta las vocales de una palabra en minúsculas y sin tildes.
+    Con "murcielago" da 5. `main` ya está hecho.
+  en: Write in C the function `vowels`, which counts the vowels (a, e, i, o, u) in a lower case word.
+    With "education" it gives 5. `main` is already done.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint vocales(const char s[]) {\n  /* escribe aqui */\n}\n\nint main(void) {\n\
+    \  char s[30];\n  scanf(\"%29s\", s);\n  printf(\"%d\\n\", vocales(s));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint vowels(const char s[]) {\n  /* write here */\n}\n\nint main(void) {\n \
+    \ char s[30];\n  scanf(\"%29s\", s);\n  printf(\"%d\\n\", vowels(s));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint vocales(const char s[]) {\n  int i, n = 0;\n  for (i = 0; s[i] != '\\0';\
+    \ i++) {\n    if (s[i] == 'a' || s[i] == 'e' || s[i] == 'i' || s[i] == 'o' || s[i] == 'u') {\n   \
+    \   n++;\n    }\n  }\n  return n;\n}\n\nint main(void) {\n  char s[30];\n  scanf(\"%29s\", s);\n \
+    \ printf(\"%d\\n\", vocales(s));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint vowels(const char s[]) {\n  int i, n = 0;\n  for (i = 0; s[i] != '\\0';\
+    \ i++) {\n    if (s[i] == 'a' || s[i] == 'e' || s[i] == 'i' || s[i] == 'o' || s[i] == 'u') {\n   \
+    \   n++;\n    }\n  }\n  return n;\n}\n\nint main(void) {\n  char s[30];\n  scanf(\"%29s\", s);\n \
+    \ printf(\"%d\\n\", vowels(s));\n  return 0;\n}\n"
+casos:
+- murcielago
+- education
+- sol
+- xyz
+- aeiou
+pistas:
+- es: Recorre hasta el `\0`.
+  en: Go on until the `\0`.
+- es: La condición une cinco comparaciones con "o".
+  en: The condition joins five comparisons with "or".
+explicacion:
+  es: Un recorrido con un contador. La condición tiene que comparar `s[i]` con cada vocal por separado.
+  en: A traversal with a counter. The condition must compare `s[i]` with each vowel separately.

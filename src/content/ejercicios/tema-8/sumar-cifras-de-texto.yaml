@@ -1,0 +1,34 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- de-texto-a-numero
+- recorrer-un-texto
+enunciado:
+  es: Completa el programa para que sume las cifras que haya en la palabra y se salte lo demás.
+  en: Complete the program so that it adds up the digits in the word and skips the rest.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n  char s[20];\n  int i, suma = 0;\n\
+    \  scanf(\"%19s\", s);\n  for (i = 0; s[i] != '\\0'; i++) {\n    if (____(s[i])) {\n      suma = suma\
+    \ + ____;\n    }\n  }\n  printf(\"%d\\n\", suma);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n  char s[20];\n  int i, sum = 0;\n\
+    \  scanf(\"%19s\", s);\n  for (i = 0; s[i] != '\\0'; i++) {\n    if (____(s[i])) {\n      sum = sum\
+    \ + ____;\n    }\n  }\n  printf(\"%d\\n\", sum);\n  return 0;\n}\n"
+huecos:
+  es:
+  - isdigit
+  - s[i] - '0'
+  en:
+  - isdigit
+  - s[i] - '0'
+casos:
+- a7b5
+- '1111'
+- sol
+- 9x9
+pistas:
+- es: El carácter `'7'` no vale 7.
+  en: The character `'7'` is not worth 7.
+explicacion:
+  es: '`isdigit` dice si es una cifra, y restar `''0''` da su valor.'
+  en: '`isdigit` says whether it is a digit, and subtracting `''0''` gives its value.'

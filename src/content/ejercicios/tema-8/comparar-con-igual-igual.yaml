@@ -1,0 +1,32 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- comparar-textos
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que diga si las dos palabras son iguales.
+  en: This program has a mistake. Find it and fix it so that it says whether the two words are equal.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char a[20], b[20];\n  scanf(\"%19s\"\
+    , a);\n  scanf(\"%19s\", b);\n  if (a == b) {\n    printf(\"iguales\\n\");\n  } else {\n    printf(\"\
+    distintas\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char a[20], b[20];\n  scanf(\"%19s\"\
+    , a);\n  scanf(\"%19s\", b);\n  if (a == b) {\n    printf(\"equal\\n\");\n  } else {\n    printf(\"\
+    different\\n\");\n  }\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char a[20], b[20];\n  scanf(\"%19s\"\
+    , a);\n  scanf(\"%19s\", b);\n  if (strcmp(a, b) == 0) {\n    printf(\"iguales\\n\");\n  } else {\n\
+    \    printf(\"distintas\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char a[20], b[20];\n  scanf(\"%19s\"\
+    , a);\n  scanf(\"%19s\", b);\n  if (strcmp(a, b) == 0) {\n    printf(\"equal\\n\");\n  } else {\n\
+    \    printf(\"different\\n\");\n  }\n  return 0;\n}\n"
+casos:
+- flor flor
+- flor flora
+- Flor flor
+pistas:
+- es: ¿Qué compara `==` entre dos vectores?
+  en: What does `==` compare between two arrays?
+explicacion:
+  es: '`a == b` compara dónde están. Las letras se comparan con `strcmp(a, b) == 0`.'
+  en: '`a == b` compares where they are. The letters are compared with `strcmp(a, b) == 0`.'

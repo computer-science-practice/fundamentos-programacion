@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-y-escribir-textos
+enunciado:
+  es: Se lee `sol` con `fgets(s, 10, stdin)` y `strlen(s)` da 4. ¿Por qué?
+  en: '`sun` is read with `fgets(s, 10, stdin)` and `strlen(s)` gives 4. Why?'
+opciones:
+- texto:
+    es: Porque añade un espacio
+    en: Because it adds a space
+  porque:
+    es: No añade nada que no se haya escrito.
+    en: It adds nothing that was not typed.
+- texto:
+    es: Porque guarda también el salto de línea
+    en: Because it also stores the new line
+  correcta: true
+  porque:
+    es: Tres letras y el `\n`.
+    en: Three letters and the `\n`.
+- texto:
+    es: Porque cuenta la marca de final
+    en: Because it counts the null terminator
+  porque:
+    es: '`strlen` no la cuenta nunca.'
+    en: '`strlen` never counts it.'
+- texto:
+    es: Porque empieza a contar en 1
+    en: Because it starts counting at 1
+  porque:
+    es: '"sol" seguiría teniendo 3.'
+    en: '"sun" would still have 3.'
+pistas:
+- es: ¿Qué tecla se pulsa para terminar?
+  en: Which key is pressed to finish?
+explicacion:
+  es: Para compararlo con otro texto hay que quitar antes ese `\n`.
+  en: To compare it with another string that `\n` must be removed first.

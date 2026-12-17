@@ -1,0 +1,25 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- recorrer-un-texto
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  char s[] = \"aabccca\";\n  int i, n = 1;\n  for (i =\
+    \ 1; s[i] != '\\0'; i++) {\n    if (s[i] == s[i - 1]) {\n      n++;\n    } else {\n      printf(\"\
+    %c%d\", s[i - 1], n);\n      n = 1;\n    }\n  }\n  printf(\"%c%d\\n\", s[i - 1], n);\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  char s[] = \"aabccca\";\n  int i, n = 1;\n  for (i =\
+    \ 1; s[i] != '\\0'; i++) {\n    if (s[i] == s[i - 1]) {\n      n++;\n    } else {\n      printf(\"\
+    %c%d\", s[i - 1], n);\n      n = 1;\n    }\n  }\n  printf(\"%c%d\\n\", s[i - 1], n);\n  return 0;\n\
+    }\n"
+pistas:
+- es: Cuenta cuántas iguales hay seguidas.
+  en: It counts how many equal ones there are in a row.
+explicacion:
+  es: 'Escribe cada grupo cuando termina: dos a, una b, tres c y una a. El último grupo se escribe fuera
+    del bucle.'
+  en: 'It writes each group when it ends: two a, one b, three c and one a. The last group is written outside
+    the loop.'

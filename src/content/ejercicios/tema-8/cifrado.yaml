@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- recorrer-un-texto
+- operaciones-con-caracteres
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  char s[] = \"xyz abc\";\n  int i;\n  for (i = 0; s[i]\
+    \ != '\\0'; i++) {\n    if (s[i] >= 'a' && s[i] <= 'z') {\n      s[i] = 'a' + (s[i] - 'a' + 2) % 26;\n\
+    \    }\n  }\n  printf(\"%s\\n\", s);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  char s[] = \"xyz abc\";\n  int i;\n  for (i = 0; s[i]\
+    \ != '\\0'; i++) {\n    if (s[i] >= 'a' && s[i] <= 'z') {\n      s[i] = 'a' + (s[i] - 'a' + 2) % 26;\n\
+    \    }\n  }\n  printf(\"%s\\n\", s);\n  return 0;\n}\n"
+pistas:
+- es: Cada letra avanza dos puestos. ¿Y después de la z?
+  en: Each letter moves two places. What about after z?
+explicacion:
+  es: 'El resto entre 26 hace que detrás de la z venga la a: x pasa a z, y a a, z a b. El espacio no cambia.'
+  en: 'The remainder by 26 makes a come after z: x becomes z, y becomes a, z becomes b. The space does
+    not change.'

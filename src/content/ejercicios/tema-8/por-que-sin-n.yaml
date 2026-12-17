@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- recorrer-un-texto
+enunciado:
+  es: Una función de C que recibe un texto no suele pedir su tamaño. ¿Por qué?
+  en: A C function that receives a string does not usually ask for its size. Why?
+opciones:
+- texto:
+    es: Porque el final está marcado con `\0`
+    en: Because the end is marked with `\0`
+  correcta: true
+  porque:
+    es: Basta con seguir hasta encontrarlo.
+    en: It is enough to go on until you find it.
+- texto:
+    es: Porque los textos se copian al pasarlos
+    en: Because strings are copied when passed
+  porque:
+    es: 'Son vectores: no se copian.'
+    en: 'They are arrays: they are not copied.'
+- texto:
+    es: Porque todos los textos miden lo mismo
+    en: Because all strings are the same size
+  porque:
+    es: Cada uno tiene su longitud.
+    en: Each has its own length.
+- texto:
+    es: Porque C le pasa el tamaño por su cuenta
+    en: Because C passes it the size by itself
+  porque:
+    es: No pasa ningún tamaño.
+    en: It passes no size.
+pistas:
+- es: ¿Qué tiene un texto que no tiene un vector de enteros?
+  en: What does a string have that an array of integers does not?
+explicacion:
+  es: Si la función va a añadir letras, entonces sí necesita saber cuántas caben.
+  en: If the function is going to add letters, then it does need to know how many fit.

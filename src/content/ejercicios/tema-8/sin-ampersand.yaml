@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-y-escribir-textos
+enunciado:
+  es: ¿Por qué `scanf("%9s", s)` no lleva `&` delante de `s`?
+  en: Why does `scanf("%9s", s)` have no `&` before `s`?
+opciones:
+- texto:
+    es: Porque `s` es una constante
+    en: Because `s` is a constant
+  porque:
+    es: Justo se va a cambiar.
+    en: It is precisely about to change.
+- texto:
+    es: Porque `%9s` ya lo incluye
+    en: Because `%9s` already includes it
+  porque:
+    es: El formato solo dice el tipo.
+    en: The format only says the type.
+- texto:
+    es: Porque los textos no se guardan en memoria
+    en: Because strings are not stored in memory
+  porque:
+    es: Se guardan, como todo.
+    en: They are, like everything else.
+- texto:
+    es: Porque el nombre de un vector ya dice dónde está
+    en: Because the name of an array already says where it is
+  correcta: true
+  porque:
+    es: Es lo que necesita `scanf`.
+    en: That is what `scanf` needs.
+pistas:
+- es: Pasa lo mismo que al dar un vector a una función.
+  en: It is the same as when giving an array to a function.
+explicacion:
+  es: 'Con una casilla suelta sí haría falta: `scanf(" %c", &s[0])`.'
+  en: 'With a single box it would be needed: `scanf(" %c", &s[0])`.'

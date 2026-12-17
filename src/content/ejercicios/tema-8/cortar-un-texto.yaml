@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- marca-de-final
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char s[] = \"solucion\";\n  int\
+    \ n;\n  s[3] = '\\0';\n  n = strlen(s);\n  printf(\"%s %d\\n\", s, n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char s[] = \"sunlight\";\n  int\
+    \ n;\n  s[3] = '\\0';\n  n = strlen(s);\n  printf(\"%s %d\\n\", s, n);\n  return 0;\n}\n"
+pistas:
+- es: ¿Dónde deja de leer `printf`?
+  en: Where does `printf` stop reading?
+explicacion:
+  es: El texto acaba en el primer `\0`. Las demás letras siguen en el vector, pero ya no cuentan.
+  en: The text ends at the first `\0`. The other letters are still in the array, but they no longer count.

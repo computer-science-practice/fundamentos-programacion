@@ -1,0 +1,37 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- recorrer-un-texto
+- longitud-de-un-texto
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que diga 1 si la palabra se lee igual
+    al revés y 0 si no.
+  en: This program has a mistake. Find it and fix it so that it says 1 if the word reads the same backwards
+    and 0 if not.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char s[20];\n  int i, n, igual =\
+    \ 1;\n  scanf(\"%19s\", s);\n  n = strlen(s);\n  for (i = 0; i < n; i++) {\n    if (s[i] != s[n -\
+    \ i]) {\n      igual = 0;\n    }\n  }\n  printf(\"%d\\n\", igual);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char s[20];\n  int i, n, same =\
+    \ 1;\n  scanf(\"%19s\", s);\n  n = strlen(s);\n  for (i = 0; i < n; i++) {\n    if (s[i] != s[n -\
+    \ i]) {\n      same = 0;\n    }\n  }\n  printf(\"%d\\n\", same);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char s[20];\n  int i, n, igual =\
+    \ 1;\n  scanf(\"%19s\", s);\n  n = strlen(s);\n  for (i = 0; i < n; i++) {\n    if (s[i] != s[n -\
+    \ 1 - i]) {\n      igual = 0;\n    }\n  }\n  printf(\"%d\\n\", igual);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char s[20];\n  int i, n, same =\
+    \ 1;\n  scanf(\"%19s\", s);\n  n = strlen(s);\n  for (i = 0; i < n; i++) {\n    if (s[i] != s[n -\
+    \ 1 - i]) {\n      same = 0;\n    }\n  }\n  printf(\"%d\\n\", same);\n  return 0;\n}\n"
+casos:
+- radar
+- anna
+- sol
+- a
+- abca
+pistas:
+- es: ¿Con qué casilla se compara la primera letra?
+  en: Which box is the first letter compared with?
+explicacion:
+  es: Con `i` igual a 0 mira `s[n]`, que es el `\0`. La última letra está en `n - 1`.
+  en: When `i` is 0 it looks at `s[n]`, which is the `\0`. The last letter is at `n - 1`.

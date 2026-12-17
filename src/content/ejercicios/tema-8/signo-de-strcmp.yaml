@@ -1,0 +1,25 @@
+tipo: salida
+dificultad: media
+conceptos:
+- comparar-textos
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  if (strcmp(\"mesa\", \"mes\") >\
+    \ 0) {\n    printf(\"A\");\n  }\n  if (strcmp(\"sol\", \"sol\") == 0) {\n    printf(\"B\");\n  }\n\
+    \  if (strcmp(\"luz\", \"lana\") < 0) {\n    printf(\"C\");\n  }\n  printf(\"\\n\");\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  if (strcmp(\"mesa\", \"mes\") >\
+    \ 0) {\n    printf(\"A\");\n  }\n  if (strcmp(\"sol\", \"sol\") == 0) {\n    printf(\"B\");\n  }\n\
+    \  if (strcmp(\"luz\", \"lana\") < 0) {\n    printf(\"C\");\n  }\n  printf(\"\\n\");\n  return 0;\n\
+    }\n"
+pistas:
+- es: Ordena cada pareja como en el diccionario.
+  en: Sort each pair as in a dictionary.
+explicacion:
+  es: '"mesa" va después de "mes", así que es positivo. "sol" es igual a "sol". "luz" va después de "lana",
+    así que la C no sale.'
+  en: '"mesa" goes after "mes", so it is positive. "sol" equals "sol". "luz" goes after "lana", so the
+    C does not appear.'

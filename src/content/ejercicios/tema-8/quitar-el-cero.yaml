@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- de-texto-a-numero
+enunciado:
+  es: En `n = n * 10 + (s[i] - '0');`, ¿qué pasaría sin el `- '0'`?
+  en: In `n = n * 10 + (s[i] - '0');`, what would happen without the `- '0'`?
+opciones:
+- texto:
+    es: Daría lo mismo, porque son cifras
+    en: It would be the same, because they are digits
+  porque:
+    es: Un carácter no vale lo que se lee en él.
+    en: A character is not worth what it reads.
+- texto:
+    es: Se sumaría el código del carácter
+    en: The character code would be added
+  correcta: true
+  porque:
+    es: El de `'0'` es 48, no 0.
+    en: That of `'0'` is 48, not 0.
+- texto:
+    es: Se perdería la última cifra
+    en: The last digit would be lost
+  porque:
+    es: Se suman todas, pero mal.
+    en: They are all added, but wrongly.
+- texto:
+    es: Se leerían las cifras al revés
+    en: The digits would be read backwards
+  porque:
+    es: El orden lo pone el bucle.
+    en: The loop sets the order.
+pistas:
+- es: ¿Cuánto vale `'7'` si se mira como entero?
+  en: What is `'7'` worth seen as an integer?
+explicacion:
+  es: 'Los códigos de las cifras van seguidos: al restar el de `''0''` queda su valor.'
+  en: 'The codes of the digits are consecutive: subtracting that of `''0''` leaves their value.'

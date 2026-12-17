@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- recorrer-un-texto
+- marca-de-final
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  char s[] = \"cocodrilo\";\n  int i, j = 0;\n  for (i\
+    \ = 0; s[i] != '\\0'; i++) {\n    if (s[i] != 'o') {\n      s[j] = s[i];\n      j++;\n    }\n  }\n\
+    \  s[j] = '\\0';\n  printf(\"%s %d\\n\", s, j);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  char s[] = \"cocodrilo\";\n  int i, j = 0;\n  for (i\
+    \ = 0; s[i] != '\\0'; i++) {\n    if (s[i] != 'o') {\n      s[j] = s[i];\n      j++;\n    }\n  }\n\
+    \  s[j] = '\\0';\n  printf(\"%s %d\\n\", s, j);\n  return 0;\n}\n"
+pistas:
+- es: '`i` lee y `j` escribe. ¿Cuándo avanza cada uno?'
+  en: '`i` reads and `j` writes. When does each one advance?'
+explicacion:
+  es: Copia sobre el mismo texto las letras que no son "o", y cierra con la marca. Quedan 6.
+  en: It copies over the same text the letters that are not "o", and closes with the null terminator.
+    6 are left.

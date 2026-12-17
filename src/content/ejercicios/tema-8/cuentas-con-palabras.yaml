@@ -1,0 +1,26 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- comparar-textos
+- vector-de-textos
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char v[4][6] = {\"sol\", \"mar\"\
+    , \"sol\", \"luz\"};\n  int i, j, n = 0;\n  for (i = 0; i < 4; i++) {\n    for (j = i + 1; j < 4;\
+    \ j++) {\n      if (strcmp(v[i], v[j])) {\n        n++;\n      }\n    }\n  }\n  printf(\"%d\\n\",\
+    \ n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char v[4][6] = {\"sol\", \"mar\"\
+    , \"sol\", \"luz\"};\n  int i, j, n = 0;\n  for (i = 0; i < 4; i++) {\n    for (j = i + 1; j < 4;\
+    \ j++) {\n      if (strcmp(v[i], v[j])) {\n        n++;\n      }\n    }\n  }\n  printf(\"%d\\n\",\
+    \ n);\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuándo se cumple una condición que vale lo que da `strcmp`?
+  en: When does a condition that is whatever `strcmp` gives hold?
+explicacion:
+  es: 'Hay 6 parejas. `strcmp` da 0, que es falso, cuando son iguales: solo pasa con las dos "sol". Cuenta
+    las 5 distintas.'
+  en: 'There are 6 pairs. `strcmp` gives 0, which is false, when they are equal: only the two "sol". It
+    counts the 5 different ones.'

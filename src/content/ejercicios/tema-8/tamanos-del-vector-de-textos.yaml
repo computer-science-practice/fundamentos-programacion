@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- vector-de-textos
+enunciado:
+  es: Se quieren guardar 12 nombres de hasta 25 letras. ¿Cómo se declara en C?
+  en: You want to store 12 names of up to 25 letters. How is it declared in C?
+opciones:
+- texto:
+    es: Como `char v[12][26];`
+    en: As `char v[12][26];`
+  correcta: true
+  porque:
+    es: Doce filas, con sitio para la marca.
+    en: Twelve rows, with room for the null terminator.
+- texto:
+    es: Como `char v[12][25];`
+    en: As `char v[12][25];`
+  porque:
+    es: Un nombre de 25 letras no cabría.
+    en: A 25-letter name would not fit.
+- texto:
+    es: Como `char v[26][12];`
+    en: As `char v[26][12];`
+  porque:
+    es: Serían 26 nombres de 11 letras.
+    en: That would be 26 names of 11 letters.
+- texto:
+    es: Como `char v[12 * 25];`
+    en: As `char v[12 * 25];`
+  porque:
+    es: Eso es un solo texto muy largo.
+    en: That is a single very long string.
+pistas:
+- es: Primero, cuántos; después, cuánto ocupa cada uno.
+  en: First, how many; then, how much each one takes up.
+explicacion:
+  es: Cada fila es un texto completo, con su `\0`.
+  en: Each row is a complete string, with its `\0`.

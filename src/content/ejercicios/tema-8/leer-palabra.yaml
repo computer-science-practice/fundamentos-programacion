@@ -1,0 +1,30 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- leer-y-escribir-textos
+enunciado:
+  es: Completa el programa para que lea una palabra y la escriba.
+  en: Complete the program so that it reads a word and writes it.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  char s[15];\n  scanf(\"%14s\", ____);\n  printf(\"____\\\
+    n\", s);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  char s[15];\n  scanf(\"%14s\", ____);\n  printf(\"____\\\
+    n\", s);\n  return 0;\n}\n"
+huecos:
+  es:
+  - s
+  - '%s'
+  en:
+  - s
+  - '%s'
+casos:
+- hola
+- a
+- catorceletras1
+pistas:
+- es: ¿Hace falta `&` con un vector?
+  en: Is `&` needed with an array?
+explicacion:
+  es: El nombre del vector ya dice dónde está. El formato de un texto es `%s`.
+  en: The name of the array already says where it is. The format for a string is `%s`.

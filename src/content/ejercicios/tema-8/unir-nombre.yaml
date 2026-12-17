@@ -1,0 +1,37 @@
+tipo: completar
+dificultad: media
+conceptos:
+- copiar-y-unir-textos
+- texto-que-no-cabe
+enunciado:
+  es: Completa el programa para que escriba la carpeta, una barra y el archivo. La carpeta y el archivo
+    tienen como mucho 9 letras.
+  en: Complete the program so that it writes the folder, a slash and the file. The folder and the file
+    have at most 9 letters.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char carpeta[10], archivo[10], ruta[____];\n\
+    \  scanf(\"%9s\", carpeta);\n  scanf(\"%9s\", archivo);\n  ____(ruta, carpeta);\n  strcat(ruta, \"\
+    /\");\n  ____(ruta, archivo);\n  printf(\"%s\\n\", ruta);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char folder[10], file[10], path[____];\n\
+    \  scanf(\"%9s\", folder);\n  scanf(\"%9s\", file);\n  ____(path, folder);\n  strcat(path, \"/\");\n\
+    \  ____(path, file);\n  printf(\"%s\\n\", path);\n  return 0;\n}\n"
+huecos:
+  es:
+  - '20'
+  - strcpy
+  - strcat
+  en:
+  - '20'
+  - strcpy
+  - strcat
+casos:
+- fotos playa
+- a b
+- abcdefghi abcdefghi
+pistas:
+- es: Suma las letras de todo y no olvides la marca.
+  en: Add up the letters of everything and do not forget the terminator.
+explicacion:
+  es: 9 + 1 + 9 letras son 19, y con el `\0`, 20. Primero se copia y después se añade.
+  en: 9 + 1 + 9 letters make 19, and with the `\0`, 20. First you copy and then you add.

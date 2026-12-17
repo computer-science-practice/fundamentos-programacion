@@ -1,0 +1,40 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- leer-y-escribir-textos
+- recorrer-un-texto
+enunciado:
+  es: Escribe un algoritmo en pseudocódigo que lea una frase y escriba la primera letra de cada palabra,
+    todas seguidas. Entre dos palabras hay un solo espacio y la frase no empieza por un espacio. Con "tren
+    de alta velocidad" sale "tdav".
+  en: Write an algorithm in pseudocode that reads a sentence and writes the first letter of each word,
+    all in a row. There is a single space between two words and the sentence does not start with a space.
+    With "as soon as possible" you get "asap".
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm iniciales\n  var\n    s: string;\n    i: integer;\n  end var\n  s := readString();\n\
+    end algorithm\n"
+  en: "algorithm initials\n  var\n    s: string;\n    i: integer;\n  end var\n  s := readString();\nend\
+    \ algorithm\n"
+solucion:
+  es: "algorithm iniciales\n  var\n    s: string;\n    i: integer;\n  end var\n  s := readString();\n\
+    \  writeChar(s[1]);\n  for i := 2 to length(s) do\n    if s[i - 1] = ' ' then\n      writeChar(s[i]);\n\
+    \    end if\n  end for\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm initials\n  var\n    s: string;\n    i: integer;\n  end var\n  s := readString();\n \
+    \ writeChar(s[1]);\n  for i := 2 to length(s) do\n    if s[i - 1] = ' ' then\n      writeChar(s[i]);\n\
+    \    end if\n  end for\n  writeString(\"\\n\");\nend algorithm\n"
+casos:
+- tren de alta velocidad
+- as soon as possible
+- uno
+- a b c
+pistas:
+- es: ¿Qué hay siempre justo antes de la primera letra de una palabra?
+  en: What is always right before the first letter of a word?
+- es: 'La primera palabra es especial: no tiene nada delante.'
+  en: 'The first word is special: there is nothing before it.'
+explicacion:
+  es: Se escribe la primera letra y, después, cada una que tenga un espacio delante. Empezando en 2, `s[i
+    - 1]` siempre existe.
+  en: The first letter is written and, then, each one with a space before it. Starting at 2, `s[i - 1]`
+    always exists.

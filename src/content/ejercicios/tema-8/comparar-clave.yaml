@@ -1,0 +1,33 @@
+tipo: completar
+dificultad: media
+conceptos:
+- comparar-textos
+enunciado:
+  es: Completa el programa para que diga si la palabra leída es `sesamo`.
+  en: Complete the program so that it says whether the word read is `sesame`.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char s[20];\n  scanf(\"%19s\", s);\n\
+    \  if (____(s, \"sesamo\") ____) {\n    printf(\"Abierto\\n\");\n  } else {\n    printf(\"Cerrado\\\
+    n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char s[20];\n  scanf(\"%19s\", s);\n\
+    \  if (____(s, \"sesame\") ____) {\n    printf(\"Open\\n\");\n  } else {\n    printf(\"Closed\\n\"\
+    );\n  }\n  return 0;\n}\n"
+huecos:
+  es:
+  - strcmp
+  - == 0
+  en:
+  - strcmp
+  - == 0
+casos:
+- sesamo
+- sesame
+- Sesamo
+- x
+pistas:
+- es: ¿Qué número da `strcmp` cuando son iguales?
+  en: Which number does `strcmp` give when they are equal?
+explicacion:
+  es: '`strcmp` da 0 si son iguales. Hay que escribir la comparación entera.'
+  en: '`strcmp` gives 0 if they are equal. You have to write the whole comparison.'

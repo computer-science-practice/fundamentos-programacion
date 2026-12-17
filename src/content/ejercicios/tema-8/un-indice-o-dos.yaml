@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vector-de-textos
+enunciado:
+  es: Con `char dias[7][10];`, ¿qué es `dias[2]`?
+  en: With `char days[7][10];`, what is `days[2]`?
+opciones:
+- texto:
+    es: Los dos primeros textos
+    en: The first two strings
+  porque:
+    es: Un índice elige uno solo.
+    en: An index chooses only one.
+- texto:
+    es: La tercera letra del primer texto
+    en: The third letter of the first string
+  porque:
+    es: Eso es `dias[0][2]`.
+    en: That is `days[0][2]`.
+- texto:
+    es: El segundo texto, entero
+    en: The second string, whole
+  porque:
+    es: Se cuenta desde 0.
+    en: You count from 0.
+- texto:
+    es: El tercer texto, entero
+    en: The third string, whole
+  correcta: true
+  porque:
+    es: La fila 2, contando desde 0.
+    en: Row 2, counting from 0.
+pistas:
+- es: ¿Cuántos índices hacen falta para llegar a una letra?
+  en: How many indices do you need to reach a letter?
+explicacion:
+  es: Con un índice se tiene un texto; con dos, una letra.
+  en: With one index you have a string; with two, a letter.

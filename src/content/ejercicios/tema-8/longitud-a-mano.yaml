@@ -1,0 +1,33 @@
+tipo: completar
+dificultad: media
+conceptos:
+- recorrer-un-texto
+- marca-de-final
+enunciado:
+  es: Completa el programa para que escriba la longitud de la palabra, sin usar `strlen`.
+  en: Complete the program so that it writes the length of the word, without using `strlen`.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint largo(const char s[]) {\n  int n = 0;\n  while (____) {\n    ____;\n  }\n\
+    \  return n;\n}\n\nint main(void) {\n  char s[20];\n  scanf(\"%19s\", s);\n  printf(\"%d\\n\", largo(s));\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\nint size(const char s[]) {\n  int n = 0;\n  while (____) {\n    ____;\n  }\n\
+    \  return n;\n}\n\nint main(void) {\n  char s[20];\n  scanf(\"%19s\", s);\n  printf(\"%d\\n\", size(s));\n\
+    \  return 0;\n}\n"
+huecos:
+  es:
+  - s[n] != '\0'
+  - n++
+  en:
+  - s[n] != '\0'
+  - n++
+casos:
+- perro
+- a
+- ordenador
+pistas:
+- es: ¿Qué hay justo detrás de la última letra?
+  en: What is right after the last letter?
+explicacion:
+  es: '`n` avanza hasta la marca de final. Su posición es justo el número de letras.'
+  en: '`n` advances up to the null terminator. Its position is exactly the number of letters.'

@@ -1,0 +1,25 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- texto-que-no-cabe
+- marca-de-final
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba el nombre completo.
+  en: This program has a mistake. Find it and fix it so that it writes the full name.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char s[7];\n  strcpy(s, \"Ana\"\
+    );\n  strcat(s, \" Rio\");\n  printf(\"%s\\n\", s);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char s[7];\n  strcpy(s, \"Ana\"\
+    );\n  strcat(s, \" Rio\");\n  printf(\"%s\\n\", s);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char s[8];\n  strcpy(s, \"Ana\"\
+    );\n  strcat(s, \" Rio\");\n  printf(\"%s\\n\", s);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char s[8];\n  strcpy(s, \"Ana\"\
+    );\n  strcat(s, \" Rio\");\n  printf(\"%s\\n\", s);\n  return 0;\n}\n"
+pistas:
+- es: Cuenta las letras, el espacio y lo que no se ve.
+  en: Count the letters, the space and what cannot be seen.
+explicacion:
+  es: '"Ana Rio" son 7 caracteres, y con el `\0`, 8. El vector se queda corto por uno.'
+  en: '"Ana Rio" is 7 characters, and with the `\0`, 8. The array is one short.'

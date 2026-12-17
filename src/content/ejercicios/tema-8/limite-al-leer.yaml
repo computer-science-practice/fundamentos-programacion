@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- leer-y-escribir-textos
+- texto-que-no-cabe
+enunciado:
+  es: ¿Qué muestra este programa en C si se escribe `teclado`?
+  en: What does this C program show if `teclado` is typed?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  char s[5];\n  scanf(\"%4s\", s);\n  printf(\"%s\\n\"\
+    , s);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  char s[5];\n  scanf(\"%4s\", s);\n  printf(\"%s\\n\"\
+    , s);\n  return 0;\n}\n"
+entrada: teclado
+pistas:
+- es: El número de `%4s` es un máximo.
+  en: The number in `%4s` is a maximum.
+explicacion:
+  es: Lee como mucho 4 letras, y la quinta casilla es para el `\0`.
+  en: It reads at most 4 letters, and the fifth box is for the `\0`.

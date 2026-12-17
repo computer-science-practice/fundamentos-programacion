@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-y-escribir-textos
+enunciado:
+  es: Hay que leer en C una dirección completa, con espacios. ¿Qué se usa?
+  en: You have to read a full address in C, with spaces. What do you use?
+opciones:
+- texto:
+    es: '`scanf` con `%c`'
+    en: '`scanf` with `%c`'
+  porque:
+    es: Lee un solo carácter.
+    en: It reads a single character.
+- texto:
+    es: '`scanf` con `%s`'
+    en: '`scanf` with `%s`'
+  porque:
+    es: Se para en el primer espacio.
+    en: It stops at the first space.
+- texto:
+    es: La función `strcpy`
+    en: The function `strcpy`
+  porque:
+    es: Copia un texto, no lee.
+    en: It copies a string, it does not read.
+- texto:
+    es: La función `fgets`
+    en: The function `fgets`
+  correcta: true
+  porque:
+    es: Lee la línea entera.
+    en: It reads the whole line.
+pistas:
+- es: ¿Cuál no se para en los espacios?
+  en: Which one does not stop at spaces?
+explicacion:
+  es: '`scanf` con `%s` lee palabras; `fgets`, líneas.'
+  en: '`scanf` with `%s` reads words; `fgets`, lines.'

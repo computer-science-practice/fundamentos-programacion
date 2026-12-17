@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- comparar-textos
+enunciado:
+  es: '`strcmp(a, b)` da un número negativo. ¿Qué significa?'
+  en: '`strcmp(a, b)` gives a negative number. What does it mean?'
+opciones:
+- texto:
+    es: Que no se han podido comparar
+    en: That they could not be compared
+  porque:
+    es: Siempre se pueden.
+    en: They always can.
+- texto:
+    es: Que `a` va antes que `b`
+    en: That `a` goes before `b`
+  correcta: true
+  porque:
+    es: Como en una resta en la que `a` es menor.
+    en: As in a subtraction where `a` is smaller.
+- texto:
+    es: Que `a` va después que `b`
+    en: That `a` goes after `b`
+  porque:
+    es: Entonces sería positivo.
+    en: Then it would be positive.
+- texto:
+    es: Que `a` es más corto que `b`
+    en: That `a` is shorter than `b`
+  porque:
+    es: '"zoo" es más corto que "abeja" y va después.'
+    en: '"zoo" is shorter than "apple" and goes after.'
+pistas:
+- es: Piensa en `a - b`.
+  en: Think of `a - b`.
+explicacion:
+  es: Negativo, antes; 0, iguales; positivo, después.
+  en: Negative, before; 0, equal; positive, after.

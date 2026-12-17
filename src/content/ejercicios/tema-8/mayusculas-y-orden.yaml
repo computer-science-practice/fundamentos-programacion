@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- comparar-textos
+enunciado:
+  es: ¿Cuál de estas palabras va antes según `strcmp`?
+  en: Which of these words goes first according to `strcmp`?
+opciones:
+- texto:
+    es: La palabra "gato"
+    en: The word "goat"
+  porque:
+    es: Empieza por minúscula.
+    en: It starts with a lower case letter.
+- texto:
+    es: La palabra "abejorro"
+    en: The word "antelope"
+  porque:
+    es: Va incluso detrás de la más corta que empieza igual.
+    en: It even goes after the shorter one that starts the same.
+- texto:
+    es: La palabra "Zorro"
+    en: The word "Zebra"
+  correcta: true
+  porque:
+    es: Las mayúsculas tienen códigos menores.
+    en: Capital letters have smaller codes.
+- texto:
+    es: La palabra "abeja"
+    en: The word "ant"
+  porque:
+    es: Su a es minúscula.
+    en: Its a is lower case.
+pistas:
+- es: No es el orden del diccionario.
+  en: It is not dictionary order.
+explicacion:
+  es: Para ordenar como un diccionario, antes se pasa todo a minúsculas.
+  en: To sort like a dictionary, everything is turned to lower case first.

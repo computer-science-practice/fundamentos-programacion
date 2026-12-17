@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- marca-de-final
+enunciado:
+  es: Un programa hace `s[0] = '\0';` sobre "camino". ¿Qué texto queda?
+  en: A program does `s[0] = '\0';` on "camino". Which string is left?
+opciones:
+- texto:
+    es: El texto "0amino"
+    en: The string "0amino"
+  porque:
+    es: '`''\0''` no es la cifra `''0''`.'
+    en: '`''\0''` is not the digit `''0''`.'
+- texto:
+    es: 'Ninguno: el vector deja de existir'
+    en: 'None: the array stops existing'
+  porque:
+    es: El vector sigue ahí, con sus casillas.
+    en: The array is still there, with its boxes.
+- texto:
+    es: El texto "amino"
+    en: The string "amino"
+  porque:
+    es: Las letras no se mueven.
+    en: The letters do not move.
+- texto:
+    es: El texto vacío, de longitud 0
+    en: The empty string, of length 0
+  correcta: true
+  porque:
+    es: La marca está en la primera casilla.
+    en: The terminator is in the first box.
+pistas:
+- es: El texto acaba en la primera marca.
+  en: The string ends at the first null terminator.
+explicacion:
+  es: Es una forma rápida de vaciar un texto. Las demás letras siguen en el vector, pero no cuentan.
+  en: It is a quick way to empty a string. The other letters are still in the array, but they do not count.

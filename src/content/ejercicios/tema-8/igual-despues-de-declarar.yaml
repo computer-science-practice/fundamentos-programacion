@@ -1,0 +1,25 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- cadena-de-texto
+- copiar-y-unir-textos
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que guarde el texto y lo escriba.
+  en: This program has a mistake. Find it and fix it so that it stores the text and writes it.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char mes[15];\n  mes = \"enero\"\
+    ;\n  printf(\"%s\\n\", mes);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char month[15];\n  month = \"January\"\
+    ;\n  printf(\"%s\\n\", month);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char mes[15];\n  strcpy(mes, \"\
+    enero\");\n  printf(\"%s\\n\", mes);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  char month[15];\n  strcpy(month,\
+    \ \"January\");\n  printf(\"%s\\n\", month);\n  return 0;\n}\n"
+pistas:
+- es: Un vector no se asigna entero.
+  en: An array is not assigned as a whole.
+explicacion:
+  es: Después de declarar, un texto se copia con `strcpy`.
+  en: After declaring, a string is copied with `strcpy`.

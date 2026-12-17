@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- comparar-textos
+enunciado:
+  es: ¿Cuándo se cumple `if (strcmp(clave, "oro"))`?
+  en: When does `if (strcmp(key, "gold"))` hold?
+opciones:
+- texto:
+    es: Cuando la clave es esa palabra
+    en: When the key is that word
+  porque:
+    es: Da 0, y el 0 es falso.
+    en: It gives 0, and 0 is false.
+- texto:
+    es: Cuando la clave no es esa palabra
+    en: When the key is not that word
+  correcta: true
+  porque:
+    es: Da algo distinto de 0, que es verdadero.
+    en: It gives something other than 0, which is true.
+- texto:
+    es: Nunca
+    en: Never
+  porque:
+    es: Con casi cualquier palabra, sí.
+    en: With almost any word, yes.
+- texto:
+    es: Siempre
+    en: Always
+  porque:
+    es: Con esa palabra justa, no.
+    en: Not with that exact word.
+pistas:
+- es: ¿Qué da si son iguales? ¿Es verdadero o falso?
+  en: What does it give if they are equal? Is that true or false?
+explicacion:
+  es: Para saber si son iguales se escribe `== 0`.
+  en: To find out whether they are equal you write `== 0`.

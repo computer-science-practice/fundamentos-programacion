@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: media
+conceptos:
+- recorrer-un-texto
+- longitud-de-un-texto
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    s: string;\n    i: integer;\n  end var\n  s := \"roma\";\n  for i\
+    \ := length(s) to 1 step -1 do\n    writeChar(s[i]);\n  end for\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    s: string;\n    i: integer;\n  end var\n  s := \"roma\";\n  for i :=\
+    \ length(s) to 1 step -1 do\n    writeChar(s[i]);\n  end for\n  writeString(\"\\n\");\nend algorithm\n"
+pistas:
+- es: La última letra está en la posición `length(s)`.
+  en: The last letter is at position `length(s)`.
+explicacion:
+  es: Va de la posición 4 a la 1.
+  en: It goes from position 4 to 1.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- longitud-de-un-texto
+enunciado:
+  es: Con `char s[50] = "tren";`, ¿qué da `strlen(s)`?
+  en: With `char s[50] = "tren";`, what does `strlen(s)` give?
+opciones:
+- texto:
+    es: Da 50
+    en: It gives 50
+  porque:
+    es: Ese es el tamaño del vector.
+    en: That is the size of the array.
+- texto:
+    es: Da 49
+    en: It gives 49
+  porque:
+    es: Esas son las letras que cabrían.
+    en: Those are the letters that would fit.
+- texto:
+    es: Da 4
+    en: It gives 4
+  correcta: true
+  porque:
+    es: Las letras que hay.
+    en: The letters there are.
+- texto:
+    es: Da 5
+    en: It gives 5
+  porque:
+    es: La marca no se cuenta.
+    en: The null terminator is not counted.
+pistas:
+- es: Cuenta hasta la marca, sin incluirla.
+  en: It counts up to the null terminator, without including it.
+explicacion:
+  es: El tamaño es lo que cabe; la longitud, lo que hay.
+  en: The size is what fits; the length, what there is.

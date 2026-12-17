@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- copiar-y-unir-textos
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    s: string;\n  end var\n  s := \"para\";\n  s := concat(s, \"guas\"\
+    );\n  writeString(s);\n  writeInteger(length(s));\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    s: string;\n  end var\n  s := \"sun\";\n  s := concat(s, \"flower\"\
+    );\n  writeString(s);\n  writeInteger(length(s));\n  writeString(\"\\n\");\nend algorithm\n"
+pistas:
+- es: '`concat` pone el segundo detrás del primero.'
+  en: '`concat` puts the second one after the first.'
+explicacion:
+  es: Los dos textos seguidos y, detrás, cuántas letras suman.
+  en: The two texts in a row and, after them, how many letters they add up to.
