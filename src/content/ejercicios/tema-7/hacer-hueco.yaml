@@ -1,0 +1,30 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- desplazar-elementos
+enunciado:
+  es: Completa el programa para que ponga un 0 al principio sin perder ningún valor.
+  en: Complete the program so that it puts a 0 at the beginning without losing any value.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[6] = {4, 8, 6};\n  int i, n = 3;\n  for (i = ____;\
+    \ i > 0; ____) {\n    v[i] = ____;\n  }\n  v[0] = 0;\n  n++;\n  for (i = 0; i < n; i++) {\n    printf(\"\
+    %d\\n\", v[i]);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[6] = {4, 8, 6};\n  int i, n = 3;\n  for (i = ____;\
+    \ i > 0; ____) {\n    v[i] = ____;\n  }\n  v[0] = 0;\n  n++;\n  for (i = 0; i < n; i++) {\n    printf(\"\
+    %d\\n\", v[i]);\n  }\n  return 0;\n}\n"
+huecos:
+  es:
+  - n
+  - i--
+  - v[i - 1]
+  en:
+  - n
+  - i--
+  - v[i - 1]
+pistas:
+- es: Cada uno da un paso atrás. ¿Quién tiene que moverse primero?
+  en: Each one takes a step back. Who must move first?
+explicacion:
+  es: Empieza el último, que tiene sitio libre detrás. Después, el anterior, y así hasta el primero.
+  en: The last one starts, as it has free space behind it. Then the one before, and so on until the first.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- declarar-un-vector
+enunciado:
+  es: ¿Qué se gana con `int v[MAX];` en lugar de `int v[50];`?
+  en: What do you gain with `int v[MAX];` instead of `int v[50];`?
+opciones:
+- texto:
+    es: Cambiar el tamaño en una sola línea
+    en: Changing the size in a single line
+  correcta: true
+  porque:
+    es: También cambian los bucles que usan `MAX`.
+    en: The loops that use `MAX` change too.
+- texto:
+    es: Que las casillas empiecen a 0
+    en: That the boxes start at 0
+  porque:
+    es: Para eso hace falta `= {0}`.
+    en: For that you need `= {0}`.
+- texto:
+    es: Que el vector crezca cuando se llena
+    en: That the array grows when it fills up
+  porque:
+    es: El tamaño sigue siendo fijo.
+    en: The size is still fixed.
+- texto:
+    es: Que C avise si el índice se sale
+    en: That C warns you if the index goes out
+  porque:
+    es: No lo comprueba nunca.
+    en: It never checks it.
+pistas:
+- es: ¿En cuántos sitios aparece el 50 en un programa largo?
+  en: In how many places does the 50 appear in a long program?
+explicacion:
+  es: Con una constante, el número está escrito una vez y tiene nombre.
+  en: With a constant, the number is written once and has a name.

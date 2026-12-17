@@ -1,0 +1,40 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- capacidad-y-ocupacion
+- recorrer-un-vector
+enunciado:
+  es: Escribe un programa en C que lea `n`, de 1 a 20, y después `n` enteros, y escriba, uno por línea,
+    los que son mayores que la media. Con 1, 2 y 9 la media es 4 y sale solo el 9.
+  en: Write a C program that reads `n`, from 1 to 20, and then `n` integers, and writes, one per line,
+    those greater than the average. With 1, 2 and 9 the average is 4 and only the 9 appears.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#define MAX 20\n\nint main(void) {\n  int v[MAX], n;\n  scanf(\"%d\", &n);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#define MAX 20\n\nint main(void) {\n  int v[MAX], n;\n  scanf(\"%d\", &n);\n\
+    \  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#define MAX 20\n\nint main(void) {\n  int v[MAX], n, i, suma = 0;\n  scanf(\"\
+    %d\", &n);\n  for (i = 0; i < n; i++) {\n    scanf(\"%d\", &v[i]);\n    suma = suma + v[i];\n  }\n\
+    \  for (i = 0; i < n; i++) {\n    if (v[i] * n > suma) {\n      printf(\"%d\\n\", v[i]);\n    }\n\
+    \  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#define MAX 20\n\nint main(void) {\n  int v[MAX], n, i, sum = 0;\n  scanf(\"\
+    %d\", &n);\n  for (i = 0; i < n; i++) {\n    scanf(\"%d\", &v[i]);\n    sum = sum + v[i];\n  }\n \
+    \ for (i = 0; i < n; i++) {\n    if (v[i] * n > sum) {\n      printf(\"%d\\n\", v[i]);\n    }\n  }\n\
+    \  return 0;\n}\n"
+casos:
+- 3 1 2 9
+- 4 2 3 3 3
+- 1 5
+- 5 10 20 30 40 50
+pistas:
+- es: 'Hay que pasar dos veces: no se conoce la media hasta haberlos leído todos.'
+  en: 'You have to go through them twice: the average is not known until all have been read.'
+- es: 'Cuidado con la división entera: `v * n > suma` evita dividir.'
+  en: 'Mind the integer division: `v * n > sum` avoids dividing.'
+explicacion:
+  es: En la primera pasada se guardan y se suman; en la segunda se comparan. Los recorridos llegan hasta
+    `n`, no hasta `MAX`.
+  en: In the first pass they are stored and added; in the second they are compared. The traversals go
+    up to `n`, not up to `MAX`.

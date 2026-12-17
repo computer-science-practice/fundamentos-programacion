@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- desplazar-elementos
+enunciado:
+  es: Un vector ordenado tiene 2, 5, 9 y 12. Se añade el 7 en su sitio. ¿Cuántos valores se mueven?
+  en: A sorted array holds 2, 5, 9 and 12. The 7 is added in its place. How many values move?
+opciones:
+- texto:
+    es: Ninguno, va al final
+    en: None, it goes at the end
+  porque:
+    es: Dejaría de estar ordenado.
+    en: It would no longer be sorted.
+- texto:
+    es: Se mueve uno
+    en: One of them moves
+  porque:
+    es: El 9 pisaría al 12.
+    en: 9 would overwrite 12.
+- texto:
+    es: Se mueven los cuatro
+    en: All four move
+  porque:
+    es: El 2 y el 5 ya están bien.
+    en: 2 and 5 are already right.
+- texto:
+    es: Se mueven dos
+    en: Two of them move
+  correcta: true
+  porque:
+    es: El 12 y el 9 dan un paso atrás.
+    en: 12 and 9 take a step back.
+pistas:
+- es: ¿Cuáles van detrás del 7?
+  en: Which ones go after the 7?
+explicacion:
+  es: Se mueven los mayores que él, empezando por el último.
+  en: Those larger than it move, starting with the last.

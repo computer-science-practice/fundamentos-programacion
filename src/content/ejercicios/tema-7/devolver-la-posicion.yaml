@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- buscar-el-mayor
+enunciado:
+  es: ¿Por qué es más útil una función que devuelve la posición del mayor que una que devuelve su valor?
+  en: Why is a function that returns the position of the largest more useful than one that returns its
+    value?
+opciones:
+- texto:
+    es: Porque el valor puede cambiar al devolverlo
+    en: Because the value may change on being returned
+  porque:
+    es: Se devuelve una copia igual.
+    en: An identical copy is returned.
+- texto:
+    es: Porque así no hace falta recorrer el vector
+    en: Because that way there is no need to traverse the array
+  porque:
+    es: Hay que recorrerlo igual.
+    en: It has to be traversed all the same.
+- texto:
+    es: Porque con la posición se tiene también el valor
+    en: Because with the position you also have the value
+  correcta: true
+  porque:
+    es: Es `v[pos]`.
+    en: It is `v[pos]`.
+- texto:
+    es: Porque la posición siempre es más pequeña
+    en: Because the position is always smaller
+  porque:
+    es: No tiene por qué.
+    en: Not necessarily.
+pistas:
+- es: ¿Se puede pasar de una cosa a la otra? ¿Y al revés?
+  en: Can you go from one to the other? And the other way round?
+explicacion:
+  es: Del valor no se puede saber en qué casilla estaba sin volver a buscar.
+  en: From the value you cannot tell which box it was in without searching again.

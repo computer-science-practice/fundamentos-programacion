@@ -1,0 +1,38 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- fuera-de-rango
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que diga cuántas veces un valor es mayor
+    que el siguiente.
+  en: This program has a mistake. Find it and fix it so that it says how many times a value is greater
+    than the next one.
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    v: vector [5] of integer;\n    i, n: integer;\n  end var\n  for i\
+    \ := 1 to 5 do\n    v[i] := readInteger();\n  end for\n  n := 0;\n  for i := 1 to 5 do\n    if v[i]\
+    \ > v[i + 1] then\n      n := n + 1;\n    end if\n  end for\n  writeInteger(n);\n  writeString(\"\\\
+    n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    v: vector [5] of integer;\n    i, n: integer;\n  end var\n  for i :=\
+    \ 1 to 5 do\n    v[i] := readInteger();\n  end for\n  n := 0;\n  for i := 1 to 5 do\n    if v[i] >\
+    \ v[i + 1] then\n      n := n + 1;\n    end if\n  end for\n  writeInteger(n);\n  writeString(\"\\\
+    n\");\nend algorithm\n"
+solucion:
+  es: "algorithm prueba\n  var\n    v: vector [5] of integer;\n    i, n: integer;\n  end var\n  for i\
+    \ := 1 to 5 do\n    v[i] := readInteger();\n  end for\n  n := 0;\n  for i := 1 to 4 do\n    if v[i]\
+    \ > v[i + 1] then\n      n := n + 1;\n    end if\n  end for\n  writeInteger(n);\n  writeString(\"\\\
+    n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    v: vector [5] of integer;\n    i, n: integer;\n  end var\n  for i :=\
+    \ 1 to 5 do\n    v[i] := readInteger();\n  end for\n  n := 0;\n  for i := 1 to 4 do\n    if v[i] >\
+    \ v[i + 1] then\n      n := n + 1;\n    end if\n  end for\n  writeInteger(n);\n  writeString(\"\\\
+    n\");\nend algorithm\n"
+casos:
+- 3 1 4 2 5
+- 1 2 3 4 5
+- 5 4 3 2 1
+pistas:
+- es: ¿Con quién se compara el último?
+  en: Which one is the last compared with?
+explicacion:
+  es: Con `i` igual a 5 se mira `v[6]`, que no existe. Cinco valores forman cuatro parejas.
+  en: When `i` is 5 it looks at `v[6]`, which does not exist. Five values make four pairs.

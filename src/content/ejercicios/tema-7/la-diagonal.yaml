@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- recorrer-una-matriz
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int m[3][3] = {{2, 9, 4}, {7, 5, 3}, {6, 1, 8}};\n  int\
+    \ i, a = 0, b = 0;\n  for (i = 0; i < 3; i++) {\n    a = a + m[i][i];\n    b = b + m[i][2 - i];\n\
+    \  }\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int m[3][3] = {{2, 9, 4}, {7, 5, 3}, {6, 1, 8}};\n  int\
+    \ i, a = 0, b = 0;\n  for (i = 0; i < 3; i++) {\n    a = a + m[i][i];\n    b = b + m[i][2 - i];\n\
+    \  }\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n}\n"
+pistas:
+- es: Apunta la fila y la columna de cada vuelta.
+  en: Write down the row and column in each iteration.
+explicacion:
+  es: Una diagonal es 2 + 5 + 8 = 15, y la otra, 4 + 5 + 6 = 15.
+  en: One diagonal is 2 + 5 + 8 = 15, and the other, 4 + 5 + 6 = 15.

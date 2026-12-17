@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vector
+enunciado:
+  es: ¿Qué se puede guardar en `float v[3];`?
+  en: What can be stored in `float v[3];`?
+opciones:
+- texto:
+    es: Los números que quepan en tres líneas
+    en: As many numbers as fit on three lines
+  porque:
+    es: Ni uno más de tres.
+    en: Not one more than three.
+- texto:
+    es: Tres números con decimales
+    en: Three numbers with decimals
+  correcta: true
+  porque:
+    es: Todas las casillas son del mismo tipo.
+    en: All the boxes are of the same type.
+- texto:
+    es: Un nombre, una edad y un peso
+    en: A name, an age and a weight
+  porque:
+    es: 'Son de tipos distintos: para eso están las estructuras.'
+    en: 'They are of different types: structures are for that.'
+- texto:
+    es: Hasta tres decimales en un número
+    en: Up to three decimals in a number
+  porque:
+    es: El 3 es el número de casillas.
+    en: The 3 is the number of boxes.
+pistas:
+- es: El tipo va delante y vale para todas.
+  en: The type goes first and applies to all of them.
+explicacion:
+  es: Un vector es una fila de casillas iguales.
+  en: An array is a row of identical boxes.

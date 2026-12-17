@@ -1,0 +1,31 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- recorrer-un-vector
+enunciado:
+  es: Completa el programa para que lea cinco enteros y los escriba al revés.
+  en: Complete the program so that it reads five integers and writes them backwards.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[5];\n  int i;\n  for (i = 0; ____; i++) {\n   \
+    \ scanf(\"%d\", ____);\n  }\n  for (i = 4; i >= 0; i--) {\n    printf(\"%d\\n\", v[i]);\n  }\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[5];\n  int i;\n  for (i = 0; ____; i++) {\n   \
+    \ scanf(\"%d\", ____);\n  }\n  for (i = 4; i >= 0; i--) {\n    printf(\"%d\\n\", v[i]);\n  }\n  return\
+    \ 0;\n}\n"
+huecos:
+  es:
+  - i < 5
+  - '&v[i]'
+  en:
+  - i < 5
+  - '&v[i]'
+casos:
+- 1 2 3 4 5
+- 9 0 -1 7 7
+pistas:
+- es: ¿Cuál es la última casilla de un vector de cinco?
+  en: Which is the last box of an array of five?
+explicacion:
+  es: Va de 0 a 4. `scanf` necesita el `&`, como con cualquier variable entera.
+  en: It goes from 0 to 4. `scanf` needs the `&`, as with any integer variable.

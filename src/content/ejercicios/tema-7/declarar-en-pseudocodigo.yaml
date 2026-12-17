@@ -1,0 +1,30 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- declarar-un-vector
+enunciado:
+  es: Completa el programa para que escriba los dobles del 1 al 3.
+  en: Complete the program so that it writes the doubles of 1 to 3.
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    v: ____ [3] ____ integer;\n    i: integer;\n  end var\n  for i :=\
+    \ 1 to 3 do\n    v[i] := 2 * i;\n  end for\n  for i := 1 to ____ do\n    writeInteger(v[i]);\n   \
+    \ writeString(\"\\n\");\n  end for\nend algorithm\n"
+  en: "algorithm test\n  var\n    v: ____ [3] ____ integer;\n    i: integer;\n  end var\n  for i := 1\
+    \ to 3 do\n    v[i] := 2 * i;\n  end for\n  for i := 1 to ____ do\n    writeInteger(v[i]);\n    writeString(\"\
+    \\n\");\n  end for\nend algorithm\n"
+huecos:
+  es:
+  - vector
+  - of
+  - '3'
+  en:
+  - vector
+  - of
+  - '3'
+pistas:
+- es: 'Se lee casi como una frase: "un vector de enteros".'
+  en: 'It reads almost like a sentence: "a vector of integers".'
+explicacion:
+  es: Se declara con `vector [3] of integer` y la última posición es la 3.
+  en: It is declared with `vector [3] of integer` and the last position is 3.

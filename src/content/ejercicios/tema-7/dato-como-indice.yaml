@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- vector-de-contadores
+- fuera-de-rango
+enunciado:
+  es: Un programa hace `cuenta[edad]++;` con `int cuenta[121] = {0};`. ¿Qué falta para que sea seguro?
+  en: A program does `count[age]++;` with `int count[121] = {0};`. What is missing to make it safe?
+opciones:
+- texto:
+    es: Usar `cuenta[edad - 1]`
+    en: Using `count[age - 1]`
+  porque:
+    es: La edad 0 daría la casilla −1.
+    en: Age 0 would give box −1.
+- texto:
+    es: Comprobar antes que la edad va de 0 a 120
+    en: Checking first that the age goes from 0 to 120
+  correcta: true
+  porque:
+    es: Si no, un dato mal escrito se sale del vector.
+    en: Otherwise a mistyped item goes off the array.
+- texto:
+    es: 'Nada: C comprueba el índice'
+    en: 'Nothing: C checks the index'
+  porque:
+    es: No lo comprueba.
+    en: It does not check it.
+- texto:
+    es: Poner a 0 la casilla antes de sumar
+    en: Setting the box to 0 before adding
+  porque:
+    es: Se perdería la cuenta.
+    en: The count would be lost.
+pistas:
+- es: ¿Y si alguien escribe 450?
+  en: What if someone types 450?
+explicacion:
+  es: Todo dato de fuera que se use como índice hay que comprobarlo.
+  en: Any outside data used as an index must be checked.

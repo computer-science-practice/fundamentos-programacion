@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: media
+conceptos:
+- buscar-el-mayor
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[6] = {5, 2, 8, 2, 9, 4};\n  int i, p = 0;\n  for\
+    \ (i = 1; i < 6; i++) {\n    if (v[i] < v[p]) {\n      p = i;\n    }\n  }\n  printf(\"%d\\n\", p);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[6] = {5, 2, 8, 2, 9, 4};\n  int i, p = 0;\n  for\
+    \ (i = 1; i < 6; i++) {\n    if (v[i] < v[p]) {\n      p = i;\n    }\n  }\n  printf(\"%d\\n\", p);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: ¿Cambia `p` con el segundo 2?
+  en: Does `p` change with the second 2?
+explicacion:
+  es: Busca el menor y se queda con su posición. El segundo 2 no es menor que el primero, así que `p`
+    sigue en 1.
+  en: It looks for the smallest and keeps its position. The second 2 is not smaller than the first, so
+    `p` is still 1.

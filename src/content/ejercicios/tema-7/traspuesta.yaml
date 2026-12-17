@@ -1,0 +1,31 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- recorrer-una-matriz
+enunciado:
+  es: Completa el programa para que escriba la matriz con las filas cambiadas por columnas.
+  en: Complete the program so that it writes the matrix with its rows turned into columns.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\n  int i, j;\n\
+    \  for (i = 0; i < ____; i++) {\n    for (j = 0; j < ____; j++) {\n      printf(\"%d\", ____);\n \
+    \   }\n    printf(\"\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\n  int i, j;\n\
+    \  for (i = 0; i < ____; i++) {\n    for (j = 0; j < ____; j++) {\n      printf(\"%d\", ____);\n \
+    \   }\n    printf(\"\\n\");\n  }\n  return 0;\n}\n"
+huecos:
+  es:
+  - '3'
+  - '2'
+  - m[j][i]
+  en:
+  - '3'
+  - '2'
+  - m[j][i]
+pistas:
+- es: El resultado tiene tres filas de dos números.
+  en: The result has three rows of two numbers.
+explicacion:
+  es: 'El bucle de fuera va por las columnas de `m`, que son 3. Por eso los índices se cambian: `m[j][i]`.'
+  en: 'The outer loop goes through the columns of `m`, which are 3. That is why the indices are swapped:
+    `m[j][i]`.'

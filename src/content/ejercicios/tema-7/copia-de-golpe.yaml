@@ -1,0 +1,26 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- copiar-y-comparar-vectores
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que copie `v` en `w` y lo escriba.
+  en: This program has a mistake. Find it and fix it so that it copies `v` into `w` and writes it.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[3] = {4, 5, 6}, w[3];\n  int i;\n  w = v;\n  for\
+    \ (i = 0; i < 3; i++) {\n    printf(\"%d\\n\", w[i]);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[3] = {4, 5, 6}, w[3];\n  int i;\n  w = v;\n  for\
+    \ (i = 0; i < 3; i++) {\n    printf(\"%d\\n\", w[i]);\n  }\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[3] = {4, 5, 6}, w[3];\n  int i;\n  for (i = 0;\
+    \ i < 3; i++) {\n    w[i] = v[i];\n  }\n  for (i = 0; i < 3; i++) {\n    printf(\"%d\\n\", w[i]);\n\
+    \  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[3] = {4, 5, 6}, w[3];\n  int i;\n  for (i = 0;\
+    \ i < 3; i++) {\n    w[i] = v[i];\n  }\n  for (i = 0; i < 3; i++) {\n    printf(\"%d\\n\", w[i]);\n\
+    \  }\n  return 0;\n}\n"
+pistas:
+- es: Un vector no se asigna entero.
+  en: An array is not assigned as a whole.
+explicacion:
+  es: Hay que copiar casilla a casilla, con un bucle.
+  en: It has to be copied box by box, with a loop.

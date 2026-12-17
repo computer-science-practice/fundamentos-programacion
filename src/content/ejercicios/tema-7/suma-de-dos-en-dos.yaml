@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- recorrer-un-vector
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[6] = {3, 10, 4, 20, 5, 30};\n  int i, s = 0;\n\
+    \  for (i = 1; i < 6; i += 2) {\n    s = s + v[i];\n  }\n  printf(\"%d\\n\", s);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[6] = {3, 10, 4, 20, 5, 30};\n  int i, s = 0;\n\
+    \  for (i = 1; i < 6; i += 2) {\n    s = s + v[i];\n  }\n  printf(\"%d\\n\", s);\n  return 0;\n}\n"
+pistas:
+- es: ¿Qué valores toma `i`?
+  en: Which values does `i` take?
+explicacion:
+  es: '`i` vale 1, 3 y 5: se suman 10, 20 y 30.'
+  en: '`i` is 1, 3 and 5: 10, 20 and 30 are added.'

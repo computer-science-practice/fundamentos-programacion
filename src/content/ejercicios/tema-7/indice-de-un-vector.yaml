@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- indice
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[4] = {3, 0, 1, 2};\n  printf(\"%d %d\\n\", v[v[0]],\
+    \ v[v[v[1]]]);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[4] = {3, 0, 1, 2};\n  printf(\"%d %d\\n\", v[v[0]],\
+    \ v[v[v[1]]]);\n  return 0;\n}\n"
+pistas:
+- es: Empieza por los corchetes de dentro.
+  en: Start with the innermost brackets.
+explicacion:
+  es: '`v[0]` es 3, y `v[3]` es 2. `v[1]` es 0, `v[0]` es 3 y `v[3]` es 2.'
+  en: '`v[0]` is 3, and `v[3]` is 2. `v[1]` is 0, `v[0]` is 3 and `v[3]` is 2.'

@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- declarar-un-vector
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {7, 1};\n  int i;\n  for (i = 0; i < 5; i++)\
+    \ {\n    printf(\"%d\", v[i]);\n  }\n  printf(\"\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {7, 1};\n  int i;\n  for (i = 0; i < 5; i++)\
+    \ {\n    printf(\"%d\", v[i]);\n  }\n  printf(\"\\n\");\n  return 0;\n}\n"
+pistas:
+- es: Se dan menos valores que casillas.
+  en: Fewer values than boxes are given.
+explicacion:
+  es: Las dos primeras tienen 7 y 1. Las demás se ponen a 0.
+  en: The first two have 7 and 1. The rest are set to 0.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- desplazar-elementos
+enunciado:
+  es: En un vector de `n` datos, el orden no importa. ¿Cuál es la forma más rápida de quitar el de `pos`?
+  en: In an array of `n` items, the order does not matter. What is the fastest way to remove the one at
+    `pos`?
+opciones:
+- texto:
+    es: Restar 1 a `n` y ya está
+    en: Subtract 1 from `n` and that is it
+  porque:
+    es: Se perdería el último, no el de `pos`.
+    en: The last one would be lost, not the one at `pos`.
+- texto:
+    es: Dejarlo a 0 y no tocar `n`
+    en: Set it to 0 and leave `n` alone
+  porque:
+    es: Quedaría un 0 como si fuera un dato.
+    en: A 0 would be left as if it were an item.
+- texto:
+    es: Poner en su sitio el último y restar 1 a `n`
+    en: Put the last one in its place and subtract 1 from `n`
+  correcta: true
+  porque:
+    es: Un solo movimiento.
+    en: A single move.
+- texto:
+    es: Mover todos los de delante un paso
+    en: Move all the ones in front one step
+  porque:
+    es: Son muchos movimientos.
+    en: That is a lot of moves.
+pistas:
+- es: Hay que tapar un hueco, y da igual con quién.
+  en: A gap has to be filled, and it does not matter with what.
+explicacion:
+  es: Si el orden importa, entonces sí hay que desplazar los de detrás.
+  en: If the order does matter, then those behind do have to be shifted.

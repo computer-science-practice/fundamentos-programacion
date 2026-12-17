@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- fuera-de-rango
+enunciado:
+  es: ¿Qué hace C al ejecutar `v[7] = 1;` si el vector tiene 5 casillas?
+  en: What does C do on running `v[7] = 1;` if the array has 5 boxes?
+opciones:
+- texto:
+    es: Da un error y siempre se detiene
+    en: It gives an error and always stops
+  porque:
+    es: A veces se interrumpe, pero no es seguro.
+    en: Sometimes it stops, but there is no guarantee.
+- texto:
+    es: 'No se sabe: puede pasar cualquier cosa'
+    en: 'Nobody knows: anything can happen'
+  correcta: true
+  porque:
+    es: El lenguaje no promete nada en ese caso.
+    en: The language promises nothing in that case.
+- texto:
+    es: Alarga el vector hasta 8 casillas
+    en: It extends the array to 8 boxes
+  porque:
+    es: El tamaño no cambia nunca.
+    en: The size never changes.
+- texto:
+    es: No hace nada, porque no hay casilla
+    en: It does nothing, because there is no box
+  porque:
+    es: Escribe en la memoria que haya ahí.
+    en: It writes in whatever memory is there.
+pistas:
+- es: ¿Comprueba C los índices?
+  en: Does C check the indices?
+explicacion:
+  es: Puede estropear otra variable y que el fallo se vea mucho más tarde.
+  en: It may spoil another variable and the failure may show up much later.

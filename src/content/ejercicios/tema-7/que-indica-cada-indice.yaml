@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- matriz
+enunciado:
+  es: En C, `m[3][0]` es…
+  en: In C, `m[3][0]` is…
+opciones:
+- texto:
+    es: La tercera casilla de la columna 1
+    en: The third box of column 1
+  porque:
+    es: Se cuenta desde 0.
+    en: You count from 0.
+- texto:
+    es: La cuarta casilla de la primera fila
+    en: The fourth box of the first row
+  porque:
+    es: Eso es `m[0][3]`.
+    en: That is `m[0][3]`.
+- texto:
+    es: La primera casilla de la cuarta fila
+    en: The first box of the fourth row
+  correcta: true
+  porque:
+    es: Fila 3 contando desde 0, columna 0.
+    en: Row 3 counting from 0, column 0.
+- texto:
+    es: Una casilla que no existe
+    en: A box that does not exist
+  porque:
+    es: El 0 es la primera columna.
+    en: 0 is the first column.
+pistas:
+- es: Primero la fila, y se empieza en 0.
+  en: The row first, and you start at 0.
+explicacion:
+  es: '`m[fila][columna]`, las dos desde 0.'
+  en: '`m[row][column]`, both from 0.'

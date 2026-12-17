@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- vector-de-contadores
+- recorrer-un-vector
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[11] = {0};\n  int i, j;\n  for (i = 1; i <= 10;\
+    \ i++) {\n    for (j = i; j <= 10; j += i) {\n      v[j]++;\n    }\n  }\n  printf(\"%d %d %d\\n\"\
+    , v[6], v[7], v[10]);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[11] = {0};\n  int i, j;\n  for (i = 1; i <= 10;\
+    \ i++) {\n    for (j = i; j <= 10; j += i) {\n      v[j]++;\n    }\n  }\n  printf(\"%d %d %d\\n\"\
+    , v[6], v[7], v[10]);\n  return 0;\n}\n"
+pistas:
+- es: ¿Con qué valores de `i` se pasa por la casilla 6?
+  en: With which values of `i` is box 6 visited?
+explicacion:
+  es: Cada casilla se cuenta una vez por divisor. El 6 tiene 4 (1, 2, 3 y 6), el 7 tiene 2 y el 10 tiene
+    4.
+  en: Each box is counted once per divisor. 6 has 4 (1, 2, 3 and 6), 7 has 2 and 10 has 4.

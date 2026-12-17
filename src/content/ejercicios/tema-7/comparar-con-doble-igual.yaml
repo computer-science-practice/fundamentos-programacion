@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- copiar-y-comparar-vectores
+enunciado:
+  es: '`v` y `w` tienen los mismos valores. ¿Qué da `v == w` en C?'
+  en: '`v` and `w` hold the same values. What does `v == w` give in C?'
+opciones:
+- texto:
+    es: Verdadero si la primera casilla coincide
+    en: True if the first box matches
+  porque:
+    es: No mira ningún valor.
+    en: It does not look at any value.
+- texto:
+    es: Verdadero, porque compara casilla a casilla
+    en: True, because it compares box by box
+  porque:
+    es: Eso hay que escribirlo con un bucle.
+    en: You have to write that with a loop.
+- texto:
+    es: Falso, porque compara dónde están
+    en: False, because it compares where they are
+  correcta: true
+  porque:
+    es: Son dos vectores distintos, en sitios distintos.
+    en: They are two different arrays, in different places.
+- texto:
+    es: Un vector con las comparaciones
+    en: An array with the comparisons
+  porque:
+    es: Una comparación da un solo valor.
+    en: A comparison gives a single value.
+pistas:
+- es: El nombre de un vector dice dónde empieza.
+  en: The name of an array says where it starts.
+explicacion:
+  es: Para comparar lo que tienen hace falta una función con un bucle.
+  en: To compare what they hold you need a function with a loop.

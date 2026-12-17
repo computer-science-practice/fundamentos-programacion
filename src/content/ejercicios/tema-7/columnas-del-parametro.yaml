@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- matriz
+- vector-como-parametro
+enunciado:
+  es: ¿Por qué en C hay que escribir las columnas en `int total(int m[][4], int filas)`?
+  en: Why do you have to write the columns in `int total(int m[][4], int rows)` in C?
+opciones:
+- texto:
+    es: Para saber dónde empieza cada fila
+    en: To know where each row starts
+  correcta: true
+  porque:
+    es: 'Las filas están seguidas: la fila `i` empieza 4 · i casillas después.'
+    en: 'Rows are stored one after another: row `i` starts 4 · i boxes later.'
+- texto:
+    es: Para que la función copie la matriz
+    en: So that the function copies the matrix
+  porque:
+    es: Tampoco se copia.
+    en: It is not copied either.
+- texto:
+    es: Para poder cambiar los valores
+    en: To be able to change the values
+  porque:
+    es: Se puede igual.
+    en: That is possible anyway.
+- texto:
+    es: Para que todas las filas sean iguales
+    en: So that all rows are equal
+  porque:
+    es: Nada obliga a eso.
+    en: Nothing requires that.
+pistas:
+- es: En la memoria, una matriz es una fila muy larga.
+  en: In memory, a matrix is one very long row.
+explicacion:
+  es: Sin el número de columnas, C no puede calcular en qué sitio está `m[i][j]`.
+  en: Without the number of columns, C cannot work out where `m[i][j]` is.

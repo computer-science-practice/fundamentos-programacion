@@ -1,0 +1,36 @@
+tipo: completar
+dificultad: media
+conceptos:
+- buscar-el-mayor
+enunciado:
+  es: Las temperaturas pueden ser negativas. Completa el algoritmo para que escriba la mayor.
+  en: Temperatures can be negative. Complete the algorithm so that it writes the highest.
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    t: vector [4] of integer;\n    i, mayor: integer;\n  end var\n  for\
+    \ i := 1 to 4 do\n    t[i] := readInteger();\n  end for\n  mayor := ____;\n  for i := 2 to 4 do\n\
+    \    if ____ then\n      mayor := ____;\n    end if\n  end for\n  writeInteger(mayor);\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    t: vector [4] of integer;\n    i, highest: integer;\n  end var\n  for\
+    \ i := 1 to 4 do\n    t[i] := readInteger();\n  end for\n  highest := ____;\n  for i := 2 to 4 do\n\
+    \    if ____ then\n      highest := ____;\n    end if\n  end for\n  writeInteger(highest);\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+huecos:
+  es:
+  - t[1]
+  - t[i] > mayor
+  - t[i]
+  en:
+  - t[1]
+  - t[i] > highest
+  - t[i]
+casos:
+- -5 -2 -9 -3
+- 1 2 3 4
+- 8 1 1 1
+pistas:
+- es: ¿Qué valor es seguro que está en el vector?
+  en: Which value is certain to be in the array?
+explicacion:
+  es: Se empieza con el primero, no con 0.
+  en: You start with the first one, not with 0.

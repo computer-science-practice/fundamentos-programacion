@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- indice
+enunciado:
+  es: ¿Cuál es la última casilla de `int v[12];`?
+  en: Which is the last box of `int v[12];`?
+opciones:
+- texto:
+    es: La casilla `v[11]`
+    en: The box `v[11]`
+  correcta: true
+  porque:
+    es: De 0 a 11 hay 12.
+    en: From 0 to 11 there are 12.
+- texto:
+    es: La casilla `v[-1]`
+    en: The box `v[-1]`
+  porque:
+    es: En C no hay casillas negativas.
+    en: There are no negative boxes in C.
+- texto:
+    es: La casilla `v[10]`
+    en: The box `v[10]`
+  porque:
+    es: Queda otra detrás.
+    en: There is another one after it.
+- texto:
+    es: La casilla `v[12]`
+    en: The box `v[12]`
+  porque:
+    es: Está fuera del vector.
+    en: It is outside the array.
+pistas:
+- es: La primera es `v[0]`.
+  en: The first one is `v[0]`.
+explicacion:
+  es: En C la última es siempre el tamaño menos 1.
+  en: In C the last one is always the size minus 1.

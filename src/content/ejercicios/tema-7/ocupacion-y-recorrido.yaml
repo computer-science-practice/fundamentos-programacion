@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- capacidad-y-ocupacion
+enunciado:
+  es: Un vector tiene `MAX` casillas y hay `n` datos. ¿Cómo se recorren los datos en C?
+  en: An array has `MAX` boxes and there are `n` items. How are the items traversed in C?
+opciones:
+- texto:
+    es: Con `for (i = 0; i <= n; i++)`
+    en: With `for (i = 0; i <= n; i++)`
+  porque:
+    es: '`v[n]` es la primera libre.'
+    en: '`v[n]` is the first free one.'
+- texto:
+    es: Con `for (i = 0; i < MAX; i++)`
+    en: With `for (i = 0; i < MAX; i++)`
+  porque:
+    es: Pasa por casillas sin datos.
+    en: It goes through boxes without data.
+- texto:
+    es: Con `for (i = n; i < MAX; i++)`
+    en: With `for (i = n; i < MAX; i++)`
+  porque:
+    es: Pasa justo por las que están libres.
+    en: It goes exactly through the free ones.
+- texto:
+    es: Con `for (i = 0; i < n; i++)`
+    en: With `for (i = 0; i < n; i++)`
+  correcta: true
+  porque:
+    es: Los datos están en las `n` primeras.
+    en: The items are in the first `n`.
+pistas:
+- es: ¿Qué hay a partir de la posición `n`?
+  en: What is there from position `n` on?
+explicacion:
+  es: Capacidad es lo que cabe; ocupación, lo que hay.
+  en: Capacity is what fits; occupancy, what there is.

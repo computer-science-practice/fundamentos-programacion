@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vector
+enunciado:
+  es: ¿Para cuál de estos problemas hace falta guardar todos los datos en un vector?
+  en: For which of these problems do you need to store all the data in an array?
+opciones:
+- texto:
+    es: Contar cuántos números son pares
+    en: Counting how many numbers are even
+  porque:
+    es: Cada uno se mira al llegar y se olvida.
+    en: Each is checked on arrival and forgotten.
+- texto:
+    es: Sumar una lista de números
+    en: Adding up a list of numbers
+  porque:
+    es: Basta con un acumulador.
+    en: An accumulator is enough.
+- texto:
+    es: Saber cuál es el mayor
+    en: Knowing which is the largest
+  porque:
+    es: Basta con guardar el mayor hasta ahora.
+    en: It is enough to keep the largest so far.
+- texto:
+    es: Escribir una lista de números al revés
+    en: Writing a list of numbers backwards
+  correcta: true
+  porque:
+    es: El primero que se escribe es el último que llega.
+    en: The first one written is the last one to arrive.
+pistas:
+- es: ¿En cuál no se puede contestar sin volver atrás?
+  en: In which one can you not answer without going back?
+explicacion:
+  es: Si cada dato se usa una vez y en orden, no hace falta guardarlos todos.
+  en: If each item is used once and in order, there is no need to store them all.

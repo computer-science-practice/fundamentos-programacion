@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- recorrer-un-vector
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {1, 2, 3, 4, 5};\n  int i, t;\n  for (i =\
+    \ 0; i < 5; i++) {\n    t = v[i];\n    v[i] = v[4 - i];\n    v[4 - i] = t;\n  }\n  for (i = 0; i <\
+    \ 5; i++) {\n    printf(\"%d\", v[i]);\n  }\n  printf(\"\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {1, 2, 3, 4, 5};\n  int i, t;\n  for (i =\
+    \ 0; i < 5; i++) {\n    t = v[i];\n    v[i] = v[4 - i];\n    v[4 - i] = t;\n  }\n  for (i = 0; i <\
+    \ 5; i++) {\n    printf(\"%d\", v[i]);\n  }\n  printf(\"\\n\");\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuántas veces se intercambia cada pareja?
+  en: How many times is each pair swapped?
+explicacion:
+  es: Da la vuelta en las dos primeras vueltas y la deshace en las dos últimas. Habría que parar a la
+    mitad, en `i < 2`.
+  en: It reverses it in the first two iterations and undoes it in the last two. It should stop halfway,
+    at `i < 2`.

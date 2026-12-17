@@ -1,0 +1,28 @@
+tipo: completar
+dificultad: media
+conceptos:
+- vector-como-parametro
+enunciado:
+  es: Completa el programa para que escriba la suma del vector.
+  en: Complete the program so that it writes the sum of the array.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint suma(____, int n) {\n  int i, s = 0;\n  for (i = 0; i < n; i++) {\n   \
+    \ s = s + v[i];\n  }\n  return s;\n}\n\nint main(void) {\n  int v[4] = {5, 1, 7, 2};\n  printf(\"\
+    %d\\n\", suma(____));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint sum(____, int n) {\n  int i, s = 0;\n  for (i = 0; i < n; i++) {\n    s\
+    \ = s + v[i];\n  }\n  return s;\n}\n\nint main(void) {\n  int v[4] = {5, 1, 7, 2};\n  printf(\"%d\\\
+    n\", sum(____));\n  return 0;\n}\n"
+huecos:
+  es:
+  - int v[]
+  - v, 4
+  en:
+  - int v[]
+  - v, 4
+pistas:
+- es: En la llamada no van corchetes. Y la función no sabe cuántos hay.
+  en: No brackets go in the call. And the function does not know how many there are.
+explicacion:
+  es: El parámetro es `int v[]`. En la llamada van el nombre del vector y su tamaño.
+  en: The parameter is `int v[]`. The call takes the name of the array and its size.

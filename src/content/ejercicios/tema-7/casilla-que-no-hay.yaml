@@ -1,0 +1,26 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- fuera-de-rango
+- recorrer-un-vector
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba los cuatro valores.
+  en: This program has a mistake. Find it and fix it so that it writes the four values.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[4] = {6, 2, 9, 4};\n  int i;\n  for (i = 1; i <=\
+    \ 4; i++) {\n    printf(\"%d\\n\", v[i]);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[4] = {6, 2, 9, 4};\n  int i;\n  for (i = 1; i <=\
+    \ 4; i++) {\n    printf(\"%d\\n\", v[i]);\n  }\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[4] = {6, 2, 9, 4};\n  int i;\n  for (i = 0; i <\
+    \ 4; i++) {\n    printf(\"%d\\n\", v[i]);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[4] = {6, 2, 9, 4};\n  int i;\n  for (i = 0; i <\
+    \ 4; i++) {\n    printf(\"%d\\n\", v[i]);\n  }\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuál es la primera casilla en C? ¿Y la última?
+  en: Which is the first box in C? And the last?
+explicacion:
+  es: En C las casillas son la 0, la 1, la 2 y la 3. El bucle se salta la primera y acaba en una que no
+    existe.
+  en: In C the boxes are 0, 1, 2 and 3. The loop skips the first one and ends on one that does not exist.

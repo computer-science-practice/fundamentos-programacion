@@ -1,0 +1,28 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- buscar-el-mayor
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba la **posición** del mayor.
+  en: This program has a mistake. Find it and fix it so that it writes the **position** of the largest.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {3, 8, 2, 9, 5};\n  int i, p = 0;\n  for (i\
+    \ = 1; i < 5; i++) {\n    if (v[i] > p) {\n      p = i;\n    }\n  }\n  printf(\"%d\\n\", p);\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {3, 8, 2, 9, 5};\n  int i, p = 0;\n  for (i\
+    \ = 1; i < 5; i++) {\n    if (v[i] > p) {\n      p = i;\n    }\n  }\n  printf(\"%d\\n\", p);\n  return\
+    \ 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {3, 8, 2, 9, 5};\n  int i, p = 0;\n  for (i\
+    \ = 1; i < 5; i++) {\n    if (v[i] > v[p]) {\n      p = i;\n    }\n  }\n  printf(\"%d\\n\", p);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {3, 8, 2, 9, 5};\n  int i, p = 0;\n  for (i\
+    \ = 1; i < 5; i++) {\n    if (v[i] > v[p]) {\n      p = i;\n    }\n  }\n  printf(\"%d\\n\", p);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: ¿Qué se está comparando con qué?
+  en: What is being compared with what?
+explicacion:
+  es: 'Compara un valor con una posición. Tiene que comparar dos valores: `v[i] > v[p]`.'
+  en: 'It compares a value with a position. It must compare two values: `v[i] > v[p]`.'

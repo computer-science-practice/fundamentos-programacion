@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- matriz
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\n  printf(\"%d\
+    \ %d\\n\", m[1][0], m[0][2]);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\n  printf(\"%d\
+    \ %d\\n\", m[1][0], m[0][2]);\n  return 0;\n}\n"
+pistas:
+- es: Primero la fila y después la columna, desde 0.
+  en: First the row and then the column, from 0.
+explicacion:
+  es: 'Fila 1, columna 0: el 4. Fila 0, columna 2: el 3.'
+  en: 'Row 1, column 0: 4. Row 0, column 2: 3.'

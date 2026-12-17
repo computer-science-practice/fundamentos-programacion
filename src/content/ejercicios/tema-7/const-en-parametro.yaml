@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- vector-como-parametro
+enunciado:
+  es: ¿Para qué sirve `const` en `int media(const int v[], int n)`?
+  en: What is `const` for in `int average(const int v[], int n)`?
+opciones:
+- texto:
+    es: Para que `n` sea siempre igual
+    en: So that `n` is always the same
+  porque:
+    es: '`const` está delante de `v`.'
+    en: '`const` is before `v`.'
+- texto:
+    es: Para que el vector no se copie
+    en: So that the array is not copied
+  porque:
+    es: No se copia en ningún caso.
+    en: It is not copied in any case.
+- texto:
+    es: Para que solo admita constantes
+    en: So that it only accepts constants
+  porque:
+    es: Admite cualquier vector de enteros.
+    en: It accepts any array of integers.
+- texto:
+    es: Para no poder cambiar el vector
+    en: So that the array cannot be changed
+  correcta: true
+  porque:
+    es: Intentarlo no compila.
+    en: Trying to does not compile.
+pistas:
+- es: La función trabaja con el vector original.
+  en: The function works with the original array.
+explicacion:
+  es: Quien la use sabe, con leer la cabecera, que su vector no va a cambiar.
+  en: Whoever uses it knows, just by reading the header, that their array will not change.

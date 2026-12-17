@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vector-como-parametro
+enunciado:
+  es: '`int suma(int v[], int n)` suma un vector. ¿Cómo se llama con `int precios[8];`?'
+  en: '`int sum(int v[], int n)` adds up an array. How is it called with `int prices[8];`?'
+opciones:
+- texto:
+    es: Con `suma(int precios, 8)`
+    en: With `sum(int prices, 8)`
+  porque:
+    es: En la llamada no van tipos.
+    en: No types go in the call.
+- texto:
+    es: Con `suma(precios[8], 8)`
+    en: With `sum(prices[8], 8)`
+  porque:
+    es: Eso es una casilla, y no existe.
+    en: That is one box, and it does not exist.
+- texto:
+    es: Con `suma(precios, 8)`
+    en: With `sum(prices, 8)`
+  correcta: true
+  porque:
+    es: El nombre solo es el vector entero.
+    en: The name on its own is the whole array.
+- texto:
+    es: Con `suma(precios[], 8)`
+    en: With `sum(prices[], 8)`
+  porque:
+    es: Los corchetes vacíos van en la cabecera.
+    en: Empty brackets go in the header.
+pistas:
+- es: ¿Los corchetes eligen una casilla o el vector entero?
+  en: Do the brackets choose one box or the whole array?
+explicacion:
+  es: En la llamada, el nombre sin corchetes y el tamaño.
+  en: In the call, the name without brackets and the size.

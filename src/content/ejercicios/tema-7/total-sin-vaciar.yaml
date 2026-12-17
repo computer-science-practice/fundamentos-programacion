@@ -1,0 +1,31 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- recorrer-una-matriz
+- contador-y-acumulador
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba la suma de cada fila.
+  en: This program has a mistake. Find it and fix it so that it writes the sum of each row.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int m[3][2] = {{1, 2}, {3, 4}, {5, 6}};\n  int i, j,\
+    \ s = 0;\n  for (i = 0; i < 3; i++) {\n    for (j = 0; j < 2; j++) {\n      s = s + m[i][j];\n   \
+    \ }\n    printf(\"%d\\n\", s);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int m[3][2] = {{1, 2}, {3, 4}, {5, 6}};\n  int i, j,\
+    \ s = 0;\n  for (i = 0; i < 3; i++) {\n    for (j = 0; j < 2; j++) {\n      s = s + m[i][j];\n   \
+    \ }\n    printf(\"%d\\n\", s);\n  }\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int m[3][2] = {{1, 2}, {3, 4}, {5, 6}};\n  int i, j,\
+    \ s;\n  for (i = 0; i < 3; i++) {\n    s = 0;\n    for (j = 0; j < 2; j++) {\n      s = s + m[i][j];\n\
+    \    }\n    printf(\"%d\\n\", s);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int m[3][2] = {{1, 2}, {3, 4}, {5, 6}};\n  int i, j,\
+    \ s;\n  for (i = 0; i < 3; i++) {\n    s = 0;\n    for (j = 0; j < 2; j++) {\n      s = s + m[i][j];\n\
+    \    }\n    printf(\"%d\\n\", s);\n  }\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuánto vale `s` al empezar la segunda fila?
+  en: What is `s` at the start of the second row?
+explicacion:
+  es: '`s` arrastra la suma de las filas anteriores. Hay que ponerla a 0 al empezar cada una, entre los
+    dos `for`.'
+  en: '`s` carries the sum of the previous rows. It must be set to 0 at the start of each one, between
+    the two `for` loops.'

@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- indice
+- recorrer-un-vector
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    v: vector [4] of integer;\n    i: integer;\n  end var\n  for i :=\
+    \ 1 to 4 do\n    v[i] := i * i;\n  end for\n  writeInteger(v[1]);\n  writeString(\" \");\n  writeInteger(v[4]);\n\
+    \  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    v: vector [4] of integer;\n    i: integer;\n  end var\n  for i := 1\
+    \ to 4 do\n    v[i] := i * i;\n  end for\n  writeInteger(v[1]);\n  writeString(\" \");\n  writeInteger(v[4]);\n\
+    \  writeString(\"\\n\");\nend algorithm\n"
+pistas:
+- es: En pseudocódigo, las posiciones van de 1 a 4.
+  en: In pseudocode, the positions go from 1 to 4.
+explicacion:
+  es: 'Cada casilla guarda el cuadrado de su posición: 1 y 16.'
+  en: 'Each box holds the square of its position: 1 and 16.'

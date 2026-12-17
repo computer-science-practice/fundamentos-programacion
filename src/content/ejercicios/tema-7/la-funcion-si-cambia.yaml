@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: media
+conceptos:
+- vector-como-parametro
+- paso-por-valor
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid pon(int v[], int n) {\n  v[0] = 9;\n  n = 9;\n}\n\nint main(void) {\n\
+    \  int v[2] = {1, 1}, n = 1;\n  pon(v, n);\n  printf(\"%d %d\\n\", v[0], n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid set(int v[], int n) {\n  v[0] = 9;\n  n = 9;\n}\n\nint main(void) {\n\
+    \  int v[2] = {1, 1}, n = 1;\n  set(v, n);\n  printf(\"%d %d\\n\", v[0], n);\n  return 0;\n}\n"
+pistas:
+- es: Uno llega entero y del otro llega una copia.
+  en: One arrives as is and the other arrives as a copy.
+explicacion:
+  es: El vector es el mismo que el de `main`, así que cambia. `n` es una copia.
+  en: The array is the same as the one in `main`, so it changes. `n` is a copy.

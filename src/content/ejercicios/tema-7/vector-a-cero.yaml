@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- declarar-un-vector
+enunciado:
+  es: ¿Qué tiene `int v[100];` nada más declararlo dentro de una función?
+  en: What does `int v[100];` hold right after being declared inside a function?
+opciones:
+- texto:
+    es: Valores que no se pueden saber
+    en: Values that cannot be known
+  correcta: true
+  porque:
+    es: Lo que hubiera antes en esa memoria.
+    en: Whatever was in that memory before.
+- texto:
+    es: 'Nada: no ocupa memoria todavía'
+    en: 'Nothing: it takes up no memory yet'
+  porque:
+    es: Las casillas ya existen.
+    en: The boxes already exist.
+- texto:
+    es: Los números del 0 al 99
+    en: The numbers from 0 to 99
+  porque:
+    es: Esos son los índices.
+    en: Those are the indices.
+- texto:
+    es: Cien ceros
+    en: A hundred zeros
+  porque:
+    es: Solo con `= {0}`.
+    en: Only with `= {0}`.
+pistas:
+- es: Pasa lo mismo que con una variable sin valor.
+  en: The same happens as with a variable without a value.
+explicacion:
+  es: Hay que darles un valor antes de usarlas.
+  en: They must be given a value before being used.

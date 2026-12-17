@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- recorrer-una-matriz
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\n  int i, j, s;\n\
+    \  for (j = 0; j < 3; j++) {\n    s = 0;\n    for (i = 0; i < 2; i++) {\n      s = s + m[i][j];\n\
+    \    }\n    printf(\"%d \", s);\n  }\n  printf(\"fin\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\n  int i, j, s;\n\
+    \  for (j = 0; j < 3; j++) {\n    s = 0;\n    for (i = 0; i < 2; i++) {\n      s = s + m[i][j];\n\
+    \    }\n    printf(\"%d \", s);\n  }\n  printf(\"end\\n\");\n  return 0;\n}\n"
+pistas:
+- es: ¿Qué índice se queda quieto en el bucle de dentro?
+  en: Which index stays still in the inner loop?
+explicacion:
+  es: 'La columna está fija: 1 + 4, 2 + 5 y 3 + 6.'
+  en: 'The column is fixed: 1 + 4, 2 + 5 and 3 + 6.'

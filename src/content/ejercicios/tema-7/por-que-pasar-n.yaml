@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- vector-como-parametro
+enunciado:
+  es: ¿Por qué una función de C que recibe `int v[]` necesita también `n`?
+  en: Why does a C function that receives `int v[]` also need `n`?
+opciones:
+- texto:
+    es: Porque `n` es la posición del mayor
+    en: Because `n` is the position of the largest
+  porque:
+    es: Eso lo calcularía la función.
+    en: The function would calculate that.
+- texto:
+    es: Porque no puede saber cuántas casillas hay
+    en: Because it cannot know how many boxes there are
+  correcta: true
+  porque:
+    es: Solo sabe dónde empieza el vector.
+    en: It only knows where the array starts.
+- texto:
+    es: Porque `n` dice de qué tipo son
+    en: Because `n` says what type they are
+  porque:
+    es: El tipo está delante de `v`.
+    en: The type is before `v`.
+- texto:
+    es: Porque así se copian solo `n` casillas
+    en: Because that way only `n` boxes are copied
+  porque:
+    es: No se copia ninguna.
+    en: None is copied.
+pistas:
+- es: ¿Qué recibe en realidad la función?
+  en: What does the function really receive?
+explicacion:
+  es: Recibe el principio del vector; el final se lo tiene que decir quien la llama.
+  en: It receives the start of the array; the caller has to tell it the end.

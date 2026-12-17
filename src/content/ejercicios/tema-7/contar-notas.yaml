@@ -1,0 +1,24 @@
+tipo: salida
+dificultad: media
+conceptos:
+- vector-de-contadores
+enunciado:
+  es: ¿Qué muestra este algoritmo si se leen 3, 1, 3 y 3?
+  en: What does this algorithm show if 3, 1, 3 and 3 are read?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    cuenta: vector [3] of integer;\n    i, n: integer;\n  end var\n  for\
+    \ i := 1 to 3 do\n    cuenta[i] := 0;\n  end for\n  for i := 1 to 4 do\n    n := readInteger();\n\
+    \    cuenta[n] := cuenta[n] + 1;\n  end for\n  for i := 1 to 3 do\n    writeInteger(cuenta[i]);\n\
+    \  end for\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    count: vector [3] of integer;\n    i, n: integer;\n  end var\n  for\
+    \ i := 1 to 3 do\n    count[i] := 0;\n  end for\n  for i := 1 to 4 do\n    n := readInteger();\n \
+    \   count[n] := count[n] + 1;\n  end for\n  for i := 1 to 3 do\n    writeInteger(count[i]);\n  end\
+    \ for\n  writeString(\"\\n\");\nend algorithm\n"
+entrada: 3 1 3 3
+pistas:
+- es: Cada número leído elige un contador.
+  en: Each number read chooses a counter.
+explicacion:
+  es: El 1 sale una vez, el 2 ninguna y el 3 tres veces.
+  en: 1 appears once, 2 never and 3 three times.

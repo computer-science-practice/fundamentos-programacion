@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recorrer-un-vector
+enunciado:
+  es: Se quiere comparar cada uno de los `n` valores de un vector con todos los que van detrás. ¿Qué bucles
+    sirven?
+  en: You want to compare each of the `n` values of an array with all those after it. Which loops work?
+opciones:
+- texto:
+    es: '`i` desde 0 y, dentro, `j` desde `i + 1`'
+    en: '`i` from 0 and, inside, `j` from `i + 1`'
+  correcta: true
+  porque:
+    es: Cada pareja sale una sola vez.
+    en: Each pair appears only once.
+- texto:
+    es: Un solo bucle que compara `v[i]` y `v[i + 1]`
+    en: A single loop comparing `v[i]` and `v[i + 1]`
+  porque:
+    es: Solo compara con el siguiente.
+    en: It only compares with the next one.
+- texto:
+    es: '`i` desde 0 y, dentro, `j` desde `i`'
+    en: '`i` from 0 and, inside, `j` from `i`'
+  porque:
+    es: Compara cada uno consigo mismo.
+    en: It compares each one with itself.
+- texto:
+    es: '`i` desde 0 y, dentro, `j` desde 0'
+    en: '`i` from 0 and, inside, `j` from 0'
+  porque:
+    es: Cada pareja sale dos veces, y cada uno consigo mismo.
+    en: Each pair appears twice, and each one with itself.
+pistas:
+- es: Con tres valores, A, B y C, tienen que salir AB, AC y BC.
+  en: With three values, A, B and C, you must get AB, AC and BC.
+explicacion:
+  es: Los que van delante ya se han comparado antes.
+  en: Those in front have already been compared.

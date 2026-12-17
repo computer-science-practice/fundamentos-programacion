@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- desplazar-elementos
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {1, 2, 3, 4, 5};\n  int i;\n  for (i = 1;\
+    \ i < 5; i++) {\n    v[i] = v[i - 1];\n  }\n  for (i = 0; i < 5; i++) {\n    printf(\"%d\", v[i]);\n\
+    \  }\n  printf(\"\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {1, 2, 3, 4, 5};\n  int i;\n  for (i = 1;\
+    \ i < 5; i++) {\n    v[i] = v[i - 1];\n  }\n  for (i = 0; i < 5; i++) {\n    printf(\"%d\", v[i]);\n\
+    \  }\n  printf(\"\\n\");\n  return 0;\n}\n"
+pistas:
+- es: 'Sigue las casillas en orden: ¿qué hay en `v[1]` cuando se copia en `v[2]`?'
+  en: 'Follow the boxes in order: what is in `v[1]` when it is copied into `v[2]`?'
+explicacion:
+  es: 'Quería hacer hueco, pero va desde el principio: el 1 pisa al 2, después al 3… Hay que empezar por
+    el final.'
+  en: 'It meant to make room, but it goes from the beginning: the 1 overwrites the 2, then the 3… You
+    must start at the end.'

@@ -1,0 +1,39 @@
+tipo: completar
+dificultad: media
+conceptos:
+- copiar-y-comparar-vectores
+enunciado:
+  es: Completa el programa para que escriba 1 si los dos vectores son iguales y 0 si no.
+  en: Complete the program so that it writes 1 if both arrays are equal and 0 if not.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool iguales(const int v[], const int w[], int n) {\n\
+    \  int i;\n  for (i = 0; i < n; i++) {\n    if (____) {\n      return ____;\n    }\n  }\n  return\
+    \ ____;\n}\n\nint main(void) {\n  int v[3], w[3], i;\n  for (i = 0; i < 3; i++) {\n    scanf(\"%d\"\
+    , &v[i]);\n  }\n  for (i = 0; i < 3; i++) {\n    scanf(\"%d\", &w[i]);\n  }\n  printf(\"%d\\n\", iguales(v,\
+    \ w, 3));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool equal(const int v[], const int w[], int n) {\n\
+    \  int i;\n  for (i = 0; i < n; i++) {\n    if (____) {\n      return ____;\n    }\n  }\n  return\
+    \ ____;\n}\n\nint main(void) {\n  int v[3], w[3], i;\n  for (i = 0; i < 3; i++) {\n    scanf(\"%d\"\
+    , &v[i]);\n  }\n  for (i = 0; i < 3; i++) {\n    scanf(\"%d\", &w[i]);\n  }\n  printf(\"%d\\n\", equal(v,\
+    \ w, 3));\n  return 0;\n}\n"
+huecos:
+  es:
+  - v[i] != w[i]
+  - 'false'
+  - 'true'
+  en:
+  - v[i] != w[i]
+  - 'false'
+  - 'true'
+casos:
+- 1 2 3 1 2 3
+- 1 2 3 1 2 4
+- 1 2 3 9 8 7
+- 5 2 3 4 2 3
+pistas:
+- es: Dentro del bucle solo se puede estar seguro de una de las dos respuestas.
+  en: Inside the loop you can only be sure of one of the two answers.
+explicacion:
+  es: Una diferencia basta para decir que no. El sí va después de mirarlas todas.
+  en: One difference is enough to say no. The yes comes after checking them all.
