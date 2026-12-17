@@ -32,3 +32,4 @@ dices qué muestra un programa o rellenas sus huecos, y se ejecuta para corregir
 ## Algoritmos y estructuras de datos
 
 12. [Buscar y ordenar](tema-12/) · [examen](tema-12/examen/)
+13. [Recursividad](tema-13/) · [examen](tema-13/examen/)
