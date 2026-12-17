@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipo-abstracto
+enunciado:
+  es: ¿Cómo se usa bien una pila hecha por otra persona?
+  en: What is the right way to use a stack made by someone else?
+opciones:
+- texto:
+    es: Solo con sus operaciones
+    en: Only through its operations
+  correcta: true
+  porque:
+    es: Así da igual cómo esté hecha.
+    en: That way it does not matter how it is made.
+- texto:
+    es: Copiando su código en tu programa
+    en: By copying its code into your program
+  porque:
+    es: No hace falta verlo.
+    en: There is no need to see it.
+- texto:
+    es: Cambiando directamente su contador
+    en: By changing its counter directly
+  porque:
+    es: Se podría dejar mal.
+    en: It could be left in a bad state.
+- texto:
+    es: Leyendo su vector casilla a casilla
+    en: By reading its array box by box
+  porque:
+    es: Quizá ni tenga un vector.
+    en: It may not even have an array.
+pistas:
+- es: ¿Qué hay que saber para conducir?
+  en: What do you need to know to drive?
+explicacion:
+  es: Si cambia por dentro, tu programa sigue funcionando.
+  en: If the inside changes, your program still works.

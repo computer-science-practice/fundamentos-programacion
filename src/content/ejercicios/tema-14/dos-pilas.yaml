@@ -1,0 +1,30 @@
+tipo: salida
+dificultad: media
+conceptos:
+- pila
+- operaciones-de-pila
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tPila;\n\nvoid crear(tPila *p) {\n  p->n = 0;\n}\n\nbool vacia(const tPila *p) {\n  return\
+    \ p->n == 0;\n}\n\nvoid apilar(tPila *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\nvoid desapilar(tPila\
+    \ *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tPila a, b;\n  int i, x;\n\
+    \  crear(&a);\n  crear(&b);\n  for (i = 1; i <= 4; i++) {\n    apilar(&a, i);\n  }\n  while (!vacia(&a))\
+    \ {\n    desapilar(&a, &x);\n    apilar(&b, x);\n  }\n  while (!vacia(&b)) {\n    desapilar(&b, &x);\n\
+    \    printf(\"%d \", x);\n  }\n  printf(\"fin\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tStack;\n\nvoid create(tStack *p) {\n  p->n = 0;\n}\n\nbool isEmpty(const tStack *p)\
+    \ {\n  return p->n == 0;\n}\n\nvoid push(tStack *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\n\
+    void pop(tStack *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tStack a, b;\n\
+    \  int i, x;\n  create(&a);\n  create(&b);\n  for (i = 1; i <= 4; i++) {\n    push(&a, i);\n  }\n\
+    \  while (!isEmpty(&a)) {\n    pop(&a, &x);\n    push(&b, x);\n  }\n  while (!isEmpty(&b)) {\n   \
+    \ pop(&b, &x);\n    printf(\"%d \", x);\n  }\n  printf(\"end\\n\");\n  return 0;\n}\n"
+pistas:
+- es: Cada pila da la vuelta al orden.
+  en: Each stack reverses the order.
+explicacion:
+  es: Dar la vuelta dos veces deja el orden del principio.
+  en: Reversing twice leaves the original order.

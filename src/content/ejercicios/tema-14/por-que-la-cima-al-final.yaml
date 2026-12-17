@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- pila-con-vector
+enunciado:
+  es: ¿Por qué la cima de una pila con vector se pone al final de los datos, y no en la casilla 0?
+  en: Why is the top of an array stack placed at the end of the data, and not in box 0?
+opciones:
+- texto:
+    es: Porque la casilla 0 no se puede usar
+    en: Because box 0 cannot be used
+  porque:
+    es: Es la del primer dato.
+    en: It is that of the first item.
+- texto:
+    es: Para que salgan en el orden en que entraron
+    en: So that they come out in the order they went in
+  porque:
+    es: Salen al revés.
+    en: They come out backwards.
+- texto:
+    es: Para no mover a los demás al meter o sacar
+    en: So that the others do not move on putting in or taking out
+  correcta: true
+  porque:
+    es: Solo cambia el último.
+    en: Only the last one changes.
+- texto:
+    es: Porque así caben más
+    en: Because that way more fit
+  porque:
+    es: Caben los mismos.
+    en: The same number fit.
+pistas:
+- es: ¿Qué habría que hacer al meter uno en la casilla 0?
+  en: What would have to be done on putting one in box 0?
+explicacion:
+  es: Con la cima al final, meter y sacar cuesta lo mismo con 10 datos que con 10 000.
+  en: With the top at the end, putting in and taking out costs the same with 10 items as with 10,000.

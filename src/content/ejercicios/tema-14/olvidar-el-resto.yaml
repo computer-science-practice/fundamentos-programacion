@@ -1,0 +1,40 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- cola-circular
+- fuera-de-rango
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba los números del 1 al 6 en
+    orden.
+  en: This program has a mistake. Find it and fix it so that it writes the numbers from 1 to 6 in order.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#define MAX 4\n\ntypedef struct {\n  int v[MAX];\n  int primero;\n  int n;\n\
+    } tCola;\n\nvoid encolar(tCola *c, int x) {\n  c->v[(c->primero + c->n) % MAX] = x;\n  c->n++;\n}\n\
+    \nvoid desencolar(tCola *c, int *x) {\n  *x = c->v[c->primero];\n  c->primero++;\n  c->n--;\n}\n\n\
+    int main(void) {\n  tCola c;\n  int i, x;\n  c.primero = 0;\n  c.n = 0;\n  for (i = 1; i <= 6; i++)\
+    \ {\n    encolar(&c, i);\n    desencolar(&c, &x);\n    printf(\"%d\\n\", x);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#define MAX 4\n\ntypedef struct {\n  int v[MAX];\n  int front;\n  int n;\n\
+    } tQueue;\n\nvoid enqueue(tQueue *c, int x) {\n  c->v[(c->front + c->n) % MAX] = x;\n  c->n++;\n}\n\
+    \nvoid dequeue(tQueue *c, int *x) {\n  *x = c->v[c->front];\n  c->front++;\n  c->n--;\n}\n\nint main(void)\
+    \ {\n  tQueue c;\n  int i, x;\n  c.front = 0;\n  c.n = 0;\n  for (i = 1; i <= 6; i++) {\n    enqueue(&c,\
+    \ i);\n    dequeue(&c, &x);\n    printf(\"%d\\n\", x);\n  }\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#define MAX 4\n\ntypedef struct {\n  int v[MAX];\n  int primero;\n  int n;\n\
+    } tCola;\n\nvoid encolar(tCola *c, int x) {\n  c->v[(c->primero + c->n) % MAX] = x;\n  c->n++;\n}\n\
+    \nvoid desencolar(tCola *c, int *x) {\n  *x = c->v[c->primero];\n  c->primero = (c->primero + 1) %\
+    \ MAX;\n  c->n--;\n}\n\nint main(void) {\n  tCola c;\n  int i, x;\n  c.primero = 0;\n  c.n = 0;\n\
+    \  for (i = 1; i <= 6; i++) {\n    encolar(&c, i);\n    desencolar(&c, &x);\n    printf(\"%d\\n\"\
+    , x);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#define MAX 4\n\ntypedef struct {\n  int v[MAX];\n  int front;\n  int n;\n\
+    } tQueue;\n\nvoid enqueue(tQueue *c, int x) {\n  c->v[(c->front + c->n) % MAX] = x;\n  c->n++;\n}\n\
+    \nvoid dequeue(tQueue *c, int *x) {\n  *x = c->v[c->front];\n  c->front = (c->front + 1) % MAX;\n\
+    \  c->n--;\n}\n\nint main(void) {\n  tQueue c;\n  int i, x;\n  c.front = 0;\n  c.n = 0;\n  for (i\
+    \ = 1; i <= 6; i++) {\n    enqueue(&c, i);\n    dequeue(&c, &x);\n    printf(\"%d\\n\", x);\n  }\n\
+    \  return 0;\n}\n"
+pistas:
+- es: ¿Cuánto vale `primero` después de sacar cuatro?
+  en: What is `front` after taking out four?
+explicacion:
+  es: '`primero` llega a 4 y se sale del vector. Tiene que volver a 0 con el resto.'
+  en: '`front` reaches 4 and goes off the array. It must go back to 0 with the remainder.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cola
+enunciado:
+  es: En una cola entran A, B y C, en ese orden. ¿Cuál sale primero?
+  en: A, B and C go into a queue, in that order. Which comes out first?
+opciones:
+- texto:
+    es: La B, que está en medio
+    en: B, which is in the middle
+  porque:
+    es: Solo sale la del principio.
+    en: Only the one at the front leaves.
+- texto:
+    es: La C, que llegó la última
+    en: C, which arrived last
+  porque:
+    es: Eso sería una pila.
+    en: That would be a stack.
+- texto:
+    es: La menor en orden alfabético
+    en: The lowest in alphabetical order
+  porque:
+    es: El orden es el de llegada.
+    en: The order is that of arrival.
+- texto:
+    es: La A, que llegó la primera
+    en: A, which arrived first
+  correcta: true
+  porque:
+    es: Como en la fila de una tienda.
+    en: As in the line at a shop.
+pistas:
+- es: ¿A quién se atiende antes en una tienda?
+  en: Who is served first in a shop?
+explicacion:
+  es: El primero en entrar es el primero en salir.
+  en: The first one in is the first one out.

@@ -1,0 +1,48 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- expresion-postfija
+enunciado:
+  es: Completa el programa para que calcule la expresión postfija leída, con cifras, sumas y restas.
+  en: Complete the program so that it calculates the postfix expression read, with digits, additions and
+    subtractions.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tPila;\n\nvoid crear(tPila *p) {\n  p->n = 0;\n}\n\nbool vacia(const tPila *p) {\n  return\
+    \ p->n == 0;\n}\n\nvoid apilar(tPila *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\nvoid desapilar(tPila\
+    \ *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  char s[40];\n  tPila p;\n\
+    \  int i, a, b;\n  scanf(\"%39s\", s);\n  crear(&p);\n  for (i = 0; s[i] != '\\0'; i++) {\n    if\
+    \ (s[i] >= '0' && s[i] <= '9') {\n      apilar(&p, ____);\n    } else {\n      desapilar(&p, ____);\n\
+    \      desapilar(&p, ____);\n      if (s[i] == '+') {\n        apilar(&p, a + b);\n      } else {\n\
+    \        apilar(&p, a - b);\n      }\n    }\n  }\n  desapilar(&p, &a);\n  printf(\"%d\\n\", a);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tStack;\n\nvoid create(tStack *p) {\n  p->n = 0;\n}\n\nbool isEmpty(const tStack *p)\
+    \ {\n  return p->n == 0;\n}\n\nvoid push(tStack *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\n\
+    void pop(tStack *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  char s[40];\n\
+    \  tStack p;\n  int i, a, b;\n  scanf(\"%39s\", s);\n  create(&p);\n  for (i = 0; s[i] != '\\0'; i++)\
+    \ {\n    if (s[i] >= '0' && s[i] <= '9') {\n      push(&p, ____);\n    } else {\n      pop(&p, ____);\n\
+    \      pop(&p, ____);\n      if (s[i] == '+') {\n        push(&p, a + b);\n      } else {\n      \
+    \  push(&p, a - b);\n      }\n    }\n  }\n  pop(&p, &a);\n  printf(\"%d\\n\", a);\n  return 0;\n}\n"
+huecos:
+  es:
+  - s[i] - '0'
+  - '&b'
+  - '&a'
+  en:
+  - s[i] - '0'
+  - '&b'
+  - '&a'
+casos:
+- 92-
+- 34+5+
+- 95-2-
+- 952--
+- '8'
+pistas:
+- es: En `92-` hay que hacer 9 − 2. ¿Cuál sale antes de la pila?
+  en: In `92-` you have to do 9 − 2. Which one comes off the stack first?
+explicacion:
+  es: El primero que sale es el segundo de la cuenta, así que va en `b`.
+  en: The first one out is the second in the calculation, so it goes into `b`.

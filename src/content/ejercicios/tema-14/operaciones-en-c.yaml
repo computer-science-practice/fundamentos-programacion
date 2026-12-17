@@ -1,0 +1,35 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- pila-con-vector
+- operaciones-de-pila
+enunciado:
+  es: Completa el programa para que escriba 9 y después 6.
+  en: Complete the program so that it writes 9 and then 6.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tPila;\n\nvoid crear(tPila *p) {\n  p->n = 0;\n}\n\nbool vacia(const tPila *p) {\n  return\
+    \ p->n == 0;\n}\n\nvoid apilar(tPila *p, int x) {\n  p->v[____] = x;\n  p->n++;\n}\n\nvoid desapilar(tPila\
+    \ *p, int *x) {\n  ____;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tPila p;\n  int x;\n  crear(&p);\n\
+    \  apilar(&p, 6);\n  apilar(&p, 9);\n  desapilar(&p, &x);\n  printf(\"%d\\n\", x);\n  desapilar(&p,\
+    \ &x);\n  printf(\"%d\\n\", x);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tStack;\n\nvoid create(tStack *p) {\n  p->n = 0;\n}\n\nbool isEmpty(const tStack *p)\
+    \ {\n  return p->n == 0;\n}\n\nvoid push(tStack *p, int x) {\n  p->v[____] = x;\n  p->n++;\n}\n\n\
+    void pop(tStack *p, int *x) {\n  ____;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tStack p;\n \
+    \ int x;\n  create(&p);\n  push(&p, 6);\n  push(&p, 9);\n  pop(&p, &x);\n  printf(\"%d\\n\", x);\n\
+    \  pop(&p, &x);\n  printf(\"%d\\n\", x);\n  return 0;\n}\n"
+huecos:
+  es:
+  - p->n
+  - p->n--
+  en:
+  - p->n
+  - p->n--
+pistas:
+- es: Con `n` datos, ¿cuál es la primera casilla libre?
+  en: With `n` items, which is the first free box?
+explicacion:
+  es: Se guarda en la casilla `n`. Para sacar, primero baja `n`, y así señala al último.
+  en: It is stored in box `n`. To take out, `n` goes down first, so it points at the last one.

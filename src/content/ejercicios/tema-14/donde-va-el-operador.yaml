@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- expresion-postfija
+enunciado:
+  es: ¿Dónde va el operador en una expresión postfija?
+  en: Where does the operator go in a postfix expression?
+opciones:
+- texto:
+    es: Delante de sus dos datos
+    en: Before its two items
+  porque:
+    es: Eso es la notación prefija.
+    en: That is prefix notation.
+- texto:
+    es: Al final de toda la expresión
+    en: At the end of the whole expression
+  porque:
+    es: Cada uno va con los suyos.
+    en: Each goes with its own.
+- texto:
+    es: Entre sus dos datos
+    en: Between its two items
+  porque:
+    es: Así se escribe normalmente.
+    en: That is the usual way of writing.
+- texto:
+    es: Detrás de sus dos datos
+    en: After its two items
+  correcta: true
+  porque:
+    es: Como en `3 4 +`.
+    en: As in `3 4 +`.
+pistas:
+- es: '"Post" quiere decir "después".'
+  en: '"Post" means "after".'
+explicacion:
+  es: Cuando llega el operador, sus datos ya están en la pila.
+  en: When the operator arrives, its items are already on the stack.

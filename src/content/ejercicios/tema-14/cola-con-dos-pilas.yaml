@@ -1,0 +1,41 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- cola
+- pila
+enunciado:
+  es: Completa el programa para que saque los datos en el orden en que entraron, usando solo pilas.
+  en: Complete the program so that it takes the items out in the order they went in, using only stacks.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tPila;\n\nvoid crear(tPila *p) {\n  p->n = 0;\n}\n\nbool vacia(const tPila *p) {\n  return\
+    \ p->n == 0;\n}\n\nvoid apilar(tPila *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\nvoid desapilar(tPila\
+    \ *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tPila a, b;\n  int i, x;\n\
+    \  crear(&a);\n  crear(&b);\n  for (i = 1; i <= 3; i++) {\n    apilar(&a, i * 10);\n  }\n  while (____)\
+    \ {\n    desapilar(&a, &x);\n    ____(&b, x);\n  }\n  while (!vacia(&b)) {\n    desapilar(____, &x);\n\
+    \    printf(\"%d\\n\", x);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tStack;\n\nvoid create(tStack *p) {\n  p->n = 0;\n}\n\nbool isEmpty(const tStack *p)\
+    \ {\n  return p->n == 0;\n}\n\nvoid push(tStack *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\n\
+    void pop(tStack *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tStack a, b;\n\
+    \  int i, x;\n  create(&a);\n  create(&b);\n  for (i = 1; i <= 3; i++) {\n    push(&a, i * 10);\n\
+    \  }\n  while (____) {\n    pop(&a, &x);\n    ____(&b, x);\n  }\n  while (!isEmpty(&b)) {\n    pop(____,\
+    \ &x);\n    printf(\"%d\\n\", x);\n  }\n  return 0;\n}\n"
+huecos:
+  es:
+  - '!vacia(&a)'
+  - apilar
+  - '&b'
+  en:
+  - '!isEmpty(&a)'
+  - push
+  - '&b'
+pistas:
+- es: Una pila da la vuelta al orden. ¿Y dos seguidas?
+  en: A stack reverses the order. What about two in a row?
+explicacion:
+  es: 'Al pasar los datos de una pila a otra se da la vuelta al orden, y al sacarlos, otra vez: quedan
+    como entraron.'
+  en: 'Moving the items from one stack to another reverses the order, and taking them out reverses it
+    again: they end up as they went in.'

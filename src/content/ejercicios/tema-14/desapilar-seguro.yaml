@@ -1,0 +1,51 @@
+tipo: escribir
+dificultad: media
+conceptos:
+- vacia-o-llena
+- operaciones-de-pila
+enunciado:
+  es: Escribe en C la función `desapilar`, que esta vez comprueba ella misma si hay algo. Si la pila está
+    vacía, devuelve `false` y no cambia nada. Si no, quita la cima, la deja en `*x` y devuelve `true`.
+    `main` ya está hecho.
+  en: Write in C the function `pop`, which this time checks by itself whether there is anything. If the
+    stack is empty, it returns `false` and changes nothing. Otherwise, it removes the top, leaves it in
+    `*x` and returns `true`. `main` is already done.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\ntypedef struct {\n  int v[10];\n  int n;\n} tPila;\n\
+    \nbool desapilar(tPila *p, int *x) {\n  /* escribe aquí */\n}\n\nint main(void) {\n  tPila p;\n  int\
+    \ n, i, x;\n  p.n = 0;\n  scanf(\"%d\", &n);\n  for (i = 1; i <= n; i++) {\n    p.v[p.n] = i;\n  \
+    \  p.n++;\n  }\n  for (i = 0; i < 3; i++) {\n    if (desapilar(&p, &x)) {\n      printf(\"%d\\n\"\
+    , x);\n    } else {\n      printf(\"-\\n\");\n    }\n  }\n  printf(\"%d\\n\", p.n);\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\ntypedef struct {\n  int v[10];\n  int n;\n} tStack;\n\
+    \nbool pop(tStack *p, int *x) {\n  /* write here */\n}\n\nint main(void) {\n  tStack p;\n  int n,\
+    \ i, x;\n  p.n = 0;\n  scanf(\"%d\", &n);\n  for (i = 1; i <= n; i++) {\n    p.v[p.n] = i;\n    p.n++;\n\
+    \  }\n  for (i = 0; i < 3; i++) {\n    if (pop(&p, &x)) {\n      printf(\"%d\\n\", x);\n    } else\
+    \ {\n      printf(\"-\\n\");\n    }\n  }\n  printf(\"%d\\n\", p.n);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\ntypedef struct {\n  int v[10];\n  int n;\n} tPila;\n\
+    \nbool desapilar(tPila *p, int *x) {\n  if (p->n == 0) {\n    return false;\n  }\n  p->n--;\n  *x\
+    \ = p->v[p->n];\n  return true;\n}\n\nint main(void) {\n  tPila p;\n  int n, i, x;\n  p.n = 0;\n \
+    \ scanf(\"%d\", &n);\n  for (i = 1; i <= n; i++) {\n    p.v[p.n] = i;\n    p.n++;\n  }\n  for (i =\
+    \ 0; i < 3; i++) {\n    if (desapilar(&p, &x)) {\n      printf(\"%d\\n\", x);\n    } else {\n    \
+    \  printf(\"-\\n\");\n    }\n  }\n  printf(\"%d\\n\", p.n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\ntypedef struct {\n  int v[10];\n  int n;\n} tStack;\n\
+    \nbool pop(tStack *p, int *x) {\n  if (p->n == 0) {\n    return false;\n  }\n  p->n--;\n  *x = p->v[p->n];\n\
+    \  return true;\n}\n\nint main(void) {\n  tStack p;\n  int n, i, x;\n  p.n = 0;\n  scanf(\"%d\", &n);\n\
+    \  for (i = 1; i <= n; i++) {\n    p.v[p.n] = i;\n    p.n++;\n  }\n  for (i = 0; i < 3; i++) {\n \
+    \   if (pop(&p, &x)) {\n      printf(\"%d\\n\", x);\n    } else {\n      printf(\"-\\n\");\n    }\n\
+    \  }\n  printf(\"%d\\n\", p.n);\n  return 0;\n}\n"
+casos:
+- '2'
+- '5'
+- '0'
+- '3'
+pistas:
+- es: 'Lo primero, la pregunta: ¿está vacía?'
+  en: 'First of all, the question: is it empty?'
+- es: Baja `n` antes de leer.
+  en: Lower `n` before reading.
+explicacion:
+  es: El caso de la pila vacía se resuelve con un `return` al principio. Después es lo de siempre.
+  en: The empty stack case is solved with a `return` at the start. After that, it is the usual thing.

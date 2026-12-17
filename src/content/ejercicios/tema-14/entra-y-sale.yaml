@@ -1,0 +1,28 @@
+tipo: salida
+dificultad: media
+conceptos:
+- operaciones-de-pila
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tPila;\n\nvoid crear(tPila *p) {\n  p->n = 0;\n}\n\nbool vacia(const tPila *p) {\n  return\
+    \ p->n == 0;\n}\n\nvoid apilar(tPila *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\nvoid desapilar(tPila\
+    \ *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tPila p;\n  int i, x;\n \
+    \ crear(&p);\n  for (i = 1; i <= 6; i++) {\n    apilar(&p, i);\n    if (i % 2 == 0) {\n      desapilar(&p,\
+    \ &x);\n      printf(\"%d \", x);\n    }\n  }\n  printf(\"= %d\\n\", p.n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tStack;\n\nvoid create(tStack *p) {\n  p->n = 0;\n}\n\nbool isEmpty(const tStack *p)\
+    \ {\n  return p->n == 0;\n}\n\nvoid push(tStack *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\n\
+    void pop(tStack *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tStack p;\n\
+    \  int i, x;\n  create(&p);\n  for (i = 1; i <= 6; i++) {\n    push(&p, i);\n    if (i % 2 == 0) {\n\
+    \      pop(&p, &x);\n      printf(\"%d \", x);\n    }\n  }\n  printf(\"= %d\\n\", p.n);\n  return\
+    \ 0;\n}\n"
+pistas:
+- es: Dibuja la pila después de cada número.
+  en: Draw the stack after each number.
+explicacion:
+  es: 'Salen los pares, recién apilados: 2, 4 y 6. Quedan 1, 3 y 5.'
+  en: 'The even ones, just pushed, come out: 2, 4 and 6. 1, 3 and 5 are left.'

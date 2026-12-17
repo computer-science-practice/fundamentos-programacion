@@ -1,0 +1,40 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- vacia-o-llena
+enunciado:
+  es: Completa el programa para que escriba los números leídos, hasta el 0, en orden contrario.
+  en: Complete the program so that it writes the numbers read, up to the 0, in reverse order.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tPila;\n\nvoid crear(tPila *p) {\n  p->n = 0;\n}\n\nbool vacia(const tPila *p) {\n  return\
+    \ p->n == 0;\n}\n\nvoid apilar(tPila *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\nvoid desapilar(tPila\
+    \ *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tPila p;\n  int x;\n  crear(&p);\n\
+    \  scanf(\"%d\", &x);\n  while (x != 0) {\n    apilar(____);\n    scanf(\"%d\", &x);\n  }\n  while\
+    \ (____) {\n    desapilar(&p, &x);\n    printf(\"%d\\n\", x);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tStack;\n\nvoid create(tStack *p) {\n  p->n = 0;\n}\n\nbool isEmpty(const tStack *p)\
+    \ {\n  return p->n == 0;\n}\n\nvoid push(tStack *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\n\
+    void pop(tStack *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tStack p;\n\
+    \  int x;\n  create(&p);\n  scanf(\"%d\", &x);\n  while (x != 0) {\n    push(____);\n    scanf(\"\
+    %d\", &x);\n  }\n  while (____) {\n    pop(&p, &x);\n    printf(\"%d\\n\", x);\n  }\n  return 0;\n\
+    }\n"
+huecos:
+  es:
+  - '&p, x'
+  - '!vacia(&p)'
+  en:
+  - '&p, x'
+  - '!isEmpty(&p)'
+casos:
+- 1 2 3 0
+- 7 0
+- '0'
+pistas:
+- es: Antes de sacar hay que preguntar.
+  en: You have to ask before taking out.
+explicacion:
+  es: Se saca mientras no esté vacía. A `apilar` le llegan la dirección de la pila y el dato.
+  en: You take out while it is not empty. The push operation receives the address of the stack and the
+    item.

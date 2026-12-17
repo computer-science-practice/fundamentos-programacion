@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- parentesis-equilibrados
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  char s[] = \"(()(()))()\";\n  int i, n = 0, mayor = 0;\n\
+    \  for (i = 0; s[i] != '\\0'; i++) {\n    if (s[i] == '(') {\n      n++;\n    } else {\n      n--;\n\
+    \    }\n    if (n > mayor) {\n      mayor = n;\n    }\n  }\n  printf(\"%d %d\\n\", mayor, n);\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  char s[] = \"(()(()))()\";\n  int i, n = 0, highest =\
+    \ 0;\n  for (i = 0; s[i] != '\\0'; i++) {\n    if (s[i] == '(') {\n      n++;\n    } else {\n    \
+    \  n--;\n    }\n    if (n > highest) {\n      highest = n;\n    }\n  }\n  printf(\"%d %d\\n\", highest,\
+    \ n);\n  return 0;\n}\n"
+pistas:
+- es: '`n` es cuántos hay abiertos en cada momento.'
+  en: '`n` is how many are open at each moment.'
+explicacion:
+  es: Llega a haber 3 abiertos a la vez, y al final no queda ninguno.
+  en: Up to 3 are open at once, and at the end none is left.

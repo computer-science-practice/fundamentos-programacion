@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pila
+enunciado:
+  es: En una pila entran A, B y C, en ese orden. ¿Cuál sale primero?
+  en: A, B and C go into a stack, in that order. Which comes out first?
+opciones:
+- texto:
+    es: La A, que entró la primera
+    en: A, which went in first
+  porque:
+    es: Eso sería una cola.
+    en: That would be a queue.
+- texto:
+    es: La que se elija
+    en: Whichever you choose
+  porque:
+    es: No se puede elegir.
+    en: You cannot choose.
+- texto:
+    es: La B, que está en medio
+    en: B, which is in the middle
+  porque:
+    es: Solo se llega a la cima.
+    en: Only the top can be reached.
+- texto:
+    es: La C, que entró la última
+    en: C, which went in last
+  correcta: true
+  porque:
+    es: Está en la cima.
+    en: It is at the top.
+pistas:
+- es: Piensa en una pila de platos.
+  en: Think of a stack of plates.
+explicacion:
+  es: El último en entrar es el primero en salir.
+  en: The last one in is the first one out.

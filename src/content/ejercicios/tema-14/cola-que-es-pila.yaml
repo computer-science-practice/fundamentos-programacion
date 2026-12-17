@@ -1,0 +1,39 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- operaciones-de-cola
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que atienda por orden de llegada.
+  en: This program has a mistake. Find it and fix it so that it serves in order of arrival.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int v[10];\n  int n;\n} tCola;\n\nvoid encolar(tCola *c,\
+    \ int x) {\n  c->v[c->n] = x;\n  c->n++;\n}\n\nvoid desencolar(tCola *c, int *x) {\n  c->n--;\n  *x\
+    \ = c->v[c->n];\n}\n\nint main(void) {\n  tCola c;\n  int x;\n  c.n = 0;\n  encolar(&c, 1);\n  encolar(&c,\
+    \ 2);\n  encolar(&c, 3);\n  while (c.n > 0) {\n    desencolar(&c, &x);\n    printf(\"%d\\n\", x);\n\
+    \  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int v[10];\n  int n;\n} tQueue;\n\nvoid enqueue(tQueue\
+    \ *c, int x) {\n  c->v[c->n] = x;\n  c->n++;\n}\n\nvoid dequeue(tQueue *c, int *x) {\n  c->n--;\n\
+    \  *x = c->v[c->n];\n}\n\nint main(void) {\n  tQueue c;\n  int x;\n  c.n = 0;\n  enqueue(&c, 1);\n\
+    \  enqueue(&c, 2);\n  enqueue(&c, 3);\n  while (c.n > 0) {\n    dequeue(&c, &x);\n    printf(\"%d\\\
+    n\", x);\n  }\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\ntypedef struct {\n  int v[10];\n  int n;\n} tCola;\n\nvoid encolar(tCola *c,\
+    \ int x) {\n  c->v[c->n] = x;\n  c->n++;\n}\n\nvoid desencolar(tCola *c, int *x) {\n  int i;\n  *x\
+    \ = c->v[0];\n  c->n--;\n  for (i = 0; i < c->n; i++) {\n    c->v[i] = c->v[i + 1];\n  }\n}\n\nint\
+    \ main(void) {\n  tCola c;\n  int x;\n  c.n = 0;\n  encolar(&c, 1);\n  encolar(&c, 2);\n  encolar(&c,\
+    \ 3);\n  while (c.n > 0) {\n    desencolar(&c, &x);\n    printf(\"%d\\n\", x);\n  }\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int v[10];\n  int n;\n} tQueue;\n\nvoid enqueue(tQueue\
+    \ *c, int x) {\n  c->v[c->n] = x;\n  c->n++;\n}\n\nvoid dequeue(tQueue *c, int *x) {\n  int i;\n \
+    \ *x = c->v[0];\n  c->n--;\n  for (i = 0; i < c->n; i++) {\n    c->v[i] = c->v[i + 1];\n  }\n}\n\n\
+    int main(void) {\n  tQueue c;\n  int x;\n  c.n = 0;\n  enqueue(&c, 1);\n  enqueue(&c, 2);\n  enqueue(&c,\
+    \ 3);\n  while (c.n > 0) {\n    dequeue(&c, &x);\n    printf(\"%d\\n\", x);\n  }\n  return 0;\n}\n"
+pistas:
+- es: '¿Cuál saca: el primero o el último?'
+  en: 'Which one does it take out: the first or the last?'
+explicacion:
+  es: Saca el último, como una pila. Hay que dar el de la casilla 0 y adelantar a los demás un sitio,
+    o hacerla circular.
+  en: It takes out the last one, like a stack. It must give the one in box 0 and move the others forward
+    one place, or be made circular.

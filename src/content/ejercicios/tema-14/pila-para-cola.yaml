@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- pila
+- cola
+enunciado:
+  es: ¿Qué pasa con el orden si los datos pasan por dos pilas, una detrás de otra?
+  en: What happens to the order if the items go through two stacks, one after the other?
+opciones:
+- texto:
+    es: Salen ordenados de menor a mayor
+    en: They come out from smallest to largest
+  porque:
+    es: Las pilas no comparan.
+    en: Stacks do not compare.
+- texto:
+    es: Salen en un orden cualquiera
+    en: They come out in any order
+  porque:
+    es: El orden está determinado.
+    en: The order is determined.
+- texto:
+    es: Salen al revés
+    en: They come out backwards
+  porque:
+    es: Eso pasa con una.
+    en: That happens with one.
+- texto:
+    es: Salen en el orden en que entraron
+    en: They come out in the order they went in
+  correcta: true
+  porque:
+    es: Se da la vuelta dos veces.
+    en: It is reversed twice.
+pistas:
+- es: ¿Qué hace una pila con el orden?
+  en: What does a stack do to the order?
+explicacion:
+  es: Con dos pilas se puede hacer una cola.
+  en: With two stacks you can make a queue.

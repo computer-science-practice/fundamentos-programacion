@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- vacia-o-llena
+- especificacion
+enunciado:
+  es: 'El comentario de `desapilar` dice "Pre: la pila no está vacía". ¿Quién tiene que comprobarlo?'
+  en: 'The comment on `pop` says "Pre: the stack is not empty". Who has to check it?'
+opciones:
+- texto:
+    es: La propia función, siempre
+    en: The function itself, always
+  porque:
+    es: Entonces no haría falta pedirlo.
+    en: Then there would be no need to ask for it.
+- texto:
+    es: Quien llama a la función
+    en: Whoever calls the function
+  correcta: true
+  porque:
+    es: La precondición es su parte del trato.
+    en: The precondition is their side of the deal.
+- texto:
+    es: El compilador
+    en: The compiler
+  porque:
+    es: No lee los comentarios.
+    en: It does not read comments.
+- texto:
+    es: 'Nadie: es solo una explicación'
+    en: 'Nobody: it is just an explanation'
+  porque:
+    es: Si no se cumple, el programa falla.
+    en: If it is not met, the program fails.
+pistas:
+- es: ¿Qué es una precondición?
+  en: What is a precondition?
+explicacion:
+  es: Lo que tiene que cumplirse antes de la llamada es cosa de quien llama.
+  en: What must hold before the call is up to the caller.

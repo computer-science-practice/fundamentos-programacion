@@ -1,0 +1,32 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- cola
+- operaciones-de-cola
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 6\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int primero;\n  int n;\n} tCola;\n\nvoid crear(tCola *c) {\n  c->primero = 0;\n  c->n = 0;\n}\n\
+    \nbool vacia(const tCola *c) {\n  return c->n == 0;\n}\n\nvoid encolar(tCola *c, int x) {\n  c->v[(c->primero\
+    \ + c->n) % MAX] = x;\n  c->n++;\n}\n\nvoid desencolar(tCola *c, int *x) {\n  *x = c->v[c->primero];\n\
+    \  c->primero = (c->primero + 1) % MAX;\n  c->n--;\n}\n\nint main(void) {\n  tCola c;\n  int i, x;\n\
+    \  crear(&c);\n  for (i = 1; i <= 5; i++) {\n    encolar(&c, i);\n  }\n  while (c.n > 1) {\n    desencolar(&c,\
+    \ &x);\n    encolar(&c, x);\n    desencolar(&c, &x);\n    printf(\"%d \", x);\n  }\n  desencolar(&c,\
+    \ &x);\n  printf(\"= %d\\n\", x);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 6\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int front;\n  int n;\n} tQueue;\n\nvoid create(tQueue *c) {\n  c->front = 0;\n  c->n = 0;\n}\n\n\
+    bool isEmpty(const tQueue *c) {\n  return c->n == 0;\n}\n\nvoid enqueue(tQueue *c, int x) {\n  c->v[(c->front\
+    \ + c->n) % MAX] = x;\n  c->n++;\n}\n\nvoid dequeue(tQueue *c, int *x) {\n  *x = c->v[c->front];\n\
+    \  c->front = (c->front + 1) % MAX;\n  c->n--;\n}\n\nint main(void) {\n  tQueue c;\n  int i, x;\n\
+    \  create(&c);\n  for (i = 1; i <= 5; i++) {\n    enqueue(&c, i);\n  }\n  while (c.n > 1) {\n    dequeue(&c,\
+    \ &x);\n    enqueue(&c, x);\n    dequeue(&c, &x);\n    printf(\"%d \", x);\n  }\n  dequeue(&c, &x);\n\
+    \  printf(\"= %d\\n\", x);\n  return 0;\n}\n"
+pistas:
+- es: Uno se salva y pasa al final; el siguiente sale.
+  en: One is spared and goes to the back; the next one leaves.
+explicacion:
+  es: Salen 2, 4, 1 y 5. Queda el 3.
+  en: 2, 4, 1 and 5 leave. 3 is left.

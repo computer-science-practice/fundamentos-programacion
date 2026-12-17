@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- expresion-postfija
+enunciado:
+  es: ¿Cómo se escribe 5 · (2 + 6) en notación postfija?
+  en: How is 5 · (2 + 6) written in postfix notation?
+opciones:
+- texto:
+    es: Como `5 2 6 + *`
+    en: As `5 2 6 + *`
+  correcta: true
+  porque:
+    es: Primero se suman 2 y 6; después se multiplica.
+    en: First 2 and 6 are added; then it is multiplied.
+- texto:
+    es: Como `+ 2 6 * 5`
+    en: As `+ 2 6 * 5`
+  porque:
+    es: Ahí van delante.
+    en: There they go in front.
+- texto:
+    es: Como `5 * 2 + 6`
+    en: As `5 * 2 + 6`
+  porque:
+    es: Los operadores van detrás de los datos.
+    en: Operators go after the data.
+- texto:
+    es: Como `5 2 * 6 +`
+    en: As `5 2 * 6 +`
+  porque:
+    es: Eso es 5 · 2 + 6.
+    en: That is 5 · 2 + 6.
+pistas:
+- es: ¿Qué operación se hace primero?
+  en: Which operation is done first?
+explicacion:
+  es: La que se hace antes se escribe antes.
+  en: The one done first is written first.

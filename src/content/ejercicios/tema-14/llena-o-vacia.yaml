@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cola-circular
+- vacia-o-llena
+enunciado:
+  es: Una cola circular guarda solo `primero` y `ultimo`, sin contar cuántos hay. ¿Qué problema aparece?
+  en: A circular queue keeps only `front` and `back`, without counting how many there are. What problem
+    arises?
+opciones:
+- texto:
+    es: Llena y vacía pueden verse igual
+    en: Full and empty may look the same
+  correcta: true
+  porque:
+    es: En los dos casos las posiciones coinciden.
+    en: In both cases the positions coincide.
+- texto:
+    es: No se puede dar la vuelta al vector
+    en: It is not possible to go round the array
+  porque:
+    es: Se puede, con el resto.
+    en: It is, with the remainder.
+- texto:
+    es: Los datos salen al revés
+    en: The items come out backwards
+  porque:
+    es: El orden no depende de eso.
+    en: The order does not depend on that.
+- texto:
+    es: Solo caben la mitad
+    en: Only half of them fit
+  porque:
+    es: Caben todos o todos menos uno.
+    en: All fit, or all but one.
+pistas:
+- es: ¿Dónde queda el siguiente hueco si está llena?
+  en: Where is the next free place if it is full?
+explicacion:
+  es: Guardar `n` lo resuelve. Otra opción es dejar siempre una casilla libre.
+  en: Keeping `n` solves it. Another option is to always leave one box free.

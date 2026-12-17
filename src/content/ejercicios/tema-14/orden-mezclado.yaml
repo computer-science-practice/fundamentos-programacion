@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- pila
+- operaciones-de-pila
+enunciado:
+  es: Se apilan 1, 2 y 3, se desapila uno, se apila el 4 y se desapila todo. ¿Qué sale en total?
+  en: 1, 2 and 3 are pushed, one is popped, 4 is pushed and everything is popped. What comes out in total?
+opciones:
+- texto:
+    es: Salen 4, 3, 2 y 1
+    en: 4, 3, 2 and 1 come out
+  porque:
+    es: El 3 ya había salido.
+    en: 3 had already left.
+- texto:
+    es: Salen 1, 2, 3 y 4
+    en: 1, 2, 3 and 4 come out
+  porque:
+    es: Ese es el orden de una cola.
+    en: That is the order of a queue.
+- texto:
+    es: Salen 3, 4, 2 y 1
+    en: 3, 4, 2 and 1 come out
+  correcta: true
+  porque:
+    es: El 3 sale antes de que llegue el 4.
+    en: 3 leaves before 4 arrives.
+- texto:
+    es: Salen 3, 2, 4 y 1
+    en: 3, 2, 4 and 1 come out
+  porque:
+    es: El 4 está encima del 2.
+    en: 4 is on top of 2.
+pistas:
+- es: Dibuja la pila paso a paso.
+  en: Draw the stack step by step.
+explicacion:
+  es: Lo que sale depende de lo que haya encima en cada momento.
+  en: What comes out depends on what is on top at each moment.

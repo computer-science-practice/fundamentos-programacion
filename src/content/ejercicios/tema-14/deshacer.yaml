@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pila
+enunciado:
+  es: ¿Qué estructura usa el botón de deshacer de un editor?
+  en: Which structure does the undo button of an editor use?
+opciones:
+- texto:
+    es: Un vector ordenado
+    en: A sorted array
+  porque:
+    es: El orden que cuenta es el del tiempo.
+    en: The order that matters is that of time.
+- texto:
+    es: Una cola de cambios
+    en: A queue of changes
+  porque:
+    es: Desharía lo primero que se hizo.
+    en: It would undo the first thing that was done.
+- texto:
+    es: Una matriz
+    en: A matrix
+  porque:
+    es: No hay filas ni columnas.
+    en: There are no rows or columns.
+- texto:
+    es: Una pila de cambios
+    en: A stack of changes
+  correcta: true
+  porque:
+    es: Se deshace primero lo último.
+    en: The last thing is undone first.
+pistas:
+- es: ¿Qué se deshace primero?
+  en: What is undone first?
+explicacion:
+  es: Cada cambio se apila y, al deshacer, se saca el de encima.
+  en: Each change is pushed and, on undoing, the top one is taken out.

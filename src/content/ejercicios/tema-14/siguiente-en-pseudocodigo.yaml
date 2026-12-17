@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cola-circular
+enunciado:
+  es: En pseudocódigo, con casillas de 1 a `MAX`, ¿cuál va detrás de la casilla `i` en una cola circular?
+  en: In pseudocode, with boxes from 1 to `MAX`, which one comes after box `i` in a circular queue?
+opciones:
+- texto:
+    es: La `(i + 1) mod MAX`
+    en: Box `(i + 1) mod MAX`
+  porque:
+    es: Con `i` igual a `MAX - 1` daría 0.
+    en: With `i` equal to `MAX - 1` it would give 0.
+- texto:
+    es: La `i mod MAX + 1`
+    en: Box `i mod MAX + 1`
+  correcta: true
+  porque:
+    es: Si `i` es `MAX`, da 1.
+    en: If `i` is `MAX`, it gives 1.
+- texto:
+    es: La `i + 1`
+    en: Box `i + 1`
+  porque:
+    es: Se sale detrás de la última.
+    en: It goes off after the last one.
+- texto:
+    es: La `i mod MAX`
+    en: Box `i mod MAX`
+  porque:
+    es: Da la misma, salvo en la última.
+    en: It gives the same one, except for the last.
+pistas:
+- es: Prueba con `i` igual a `MAX`.
+  en: Try with `i` equal to `MAX`.
+explicacion:
+  es: En C, que empieza en 0, es `(i + 1) % MAX`.
+  en: In C, which starts at 0, it is `(i + 1) % MAX`.

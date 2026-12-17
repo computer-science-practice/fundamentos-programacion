@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- cola-circular
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int primero = 4, n = 3, total = 6, i;\n  for (i = 0;\
+    \ i < n; i++) {\n    printf(\"%d \", (primero + i) % total);\n  }\n  printf(\"-> %d\\n\", (primero\
+    \ + n) % total);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int front = 4, n = 3, total = 6, i;\n  for (i = 0; i\
+    \ < n; i++) {\n    printf(\"%d \", (front + i) % total);\n  }\n  printf(\"-> %d\\n\", (front + n)\
+    \ % total);\n  return 0;\n}\n"
+pistas:
+- es: Detrás de la casilla 5 viene la 0.
+  en: After box 5 comes box 0.
+explicacion:
+  es: Los tres datos están en las casillas 4, 5 y 0. El siguiente iría en la 1.
+  en: The three items are in boxes 4, 5 and 0. The next would go in 1.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cola-circular
+enunciado:
+  es: ¿Qué evita una cola circular?
+  en: What does a circular queue avoid?
+opciones:
+- texto:
+    es: Que la cola se llene
+    en: The queue filling up
+  porque:
+    es: Se llena igual al llegar a `MAX`.
+    en: It still fills up on reaching `MAX`.
+- texto:
+    es: Mover todos los datos al sacar el primero
+    en: Moving all the items on taking out the first
+  correcta: true
+  porque:
+    es: Solo cambia dónde empieza.
+    en: Only where it starts changes.
+- texto:
+    es: Preguntar si está vacía
+    en: Asking whether it is empty
+  porque:
+    es: Hay que preguntarlo igual.
+    en: You still have to ask.
+- texto:
+    es: Tener que guardar dónde está el primero
+    en: Having to keep where the first one is
+  porque:
+    es: Justo eso hay que guardar.
+    en: That is exactly what has to be kept.
+pistas:
+- es: ¿Qué habría que hacer si el primero estuviera siempre en la 0?
+  en: What would have to be done if the first were always in box 0?
+explicacion:
+  es: Además reutiliza las casillas que quedan libres delante.
+  en: It also reuses the boxes left free at the front.

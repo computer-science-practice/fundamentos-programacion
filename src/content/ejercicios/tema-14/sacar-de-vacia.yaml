@@ -1,0 +1,40 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- vacia-o-llena
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba los datos de la pila y termine.
+  en: This program has a mistake. Find it and fix it so that it writes the items of the stack and ends.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tPila;\n\nvoid crear(tPila *p) {\n  p->n = 0;\n}\n\nbool vacia(const tPila *p) {\n  return\
+    \ p->n == 0;\n}\n\nvoid apilar(tPila *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\nvoid desapilar(tPila\
+    \ *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tPila p;\n  int i, x;\n \
+    \ crear(&p);\n  apilar(&p, 3);\n  apilar(&p, 6);\n  for (i = 0; i < 3; i++) {\n    desapilar(&p, &x);\n\
+    \    printf(\"%d\\n\", x);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tStack;\n\nvoid create(tStack *p) {\n  p->n = 0;\n}\n\nbool isEmpty(const tStack *p)\
+    \ {\n  return p->n == 0;\n}\n\nvoid push(tStack *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\n\
+    void pop(tStack *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tStack p;\n\
+    \  int i, x;\n  create(&p);\n  push(&p, 3);\n  push(&p, 6);\n  for (i = 0; i < 3; i++) {\n    pop(&p,\
+    \ &x);\n    printf(\"%d\\n\", x);\n  }\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tPila;\n\nvoid crear(tPila *p) {\n  p->n = 0;\n}\n\nbool vacia(const tPila *p) {\n  return\
+    \ p->n == 0;\n}\n\nvoid apilar(tPila *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\nvoid desapilar(tPila\
+    \ *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tPila p;\n  int x;\n  crear(&p);\n\
+    \  apilar(&p, 3);\n  apilar(&p, 6);\n  while (!vacia(&p)) {\n    desapilar(&p, &x);\n    printf(\"\
+    %d\\n\", x);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tStack;\n\nvoid create(tStack *p) {\n  p->n = 0;\n}\n\nbool isEmpty(const tStack *p)\
+    \ {\n  return p->n == 0;\n}\n\nvoid push(tStack *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\n\
+    void pop(tStack *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tStack p;\n\
+    \  int x;\n  create(&p);\n  push(&p, 3);\n  push(&p, 6);\n  while (!isEmpty(&p)) {\n    pop(&p, &x);\n\
+    \    printf(\"%d\\n\", x);\n  }\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuántos datos hay y cuántos se sacan?
+  en: How many items are there and how many are taken out?
+explicacion:
+  es: 'Saca tres y solo hay dos. Lo seguro es preguntar: `while (!vacia(&p))`.'
+  en: 'It takes out three and there are only two. The safe way is to ask: `while (!isEmpty(&p))`.'

@@ -1,0 +1,34 @@
+tipo: completar
+dificultad: media
+conceptos:
+- cola-circular
+enunciado:
+  es: Completa el programa para que escriba 1, 2, 3, 4 y 5, aunque solo quepan tres a la vez.
+  en: Complete the program so that it writes 1, 2, 3, 4 and 5, even though only three fit at a time.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#define MAX 3\n\ntypedef struct {\n  int v[MAX];\n  int primero;\n  int n;\n\
+    } tCola;\n\nvoid encolar(tCola *c, int x) {\n  c->v[____] = x;\n  c->n++;\n}\n\nvoid desencolar(tCola\
+    \ *c, int *x) {\n  *x = c->v[c->primero];\n  c->primero = ____;\n  c->n--;\n}\n\nint main(void) {\n\
+    \  tCola c;\n  int i, x;\n  c.primero = 0;\n  c.n = 0;\n  encolar(&c, 1);\n  encolar(&c, 2);\n  for\
+    \ (i = 3; i <= 7; i++) {\n    desencolar(&c, &x);\n    printf(\"%d\\n\", x);\n    encolar(&c, i);\n\
+    \  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#define MAX 3\n\ntypedef struct {\n  int v[MAX];\n  int front;\n  int n;\n\
+    } tQueue;\n\nvoid enqueue(tQueue *c, int x) {\n  c->v[____] = x;\n  c->n++;\n}\n\nvoid dequeue(tQueue\
+    \ *c, int *x) {\n  *x = c->v[c->front];\n  c->front = ____;\n  c->n--;\n}\n\nint main(void) {\n  tQueue\
+    \ c;\n  int i, x;\n  c.front = 0;\n  c.n = 0;\n  enqueue(&c, 1);\n  enqueue(&c, 2);\n  for (i = 3;\
+    \ i <= 7; i++) {\n    dequeue(&c, &x);\n    printf(\"%d\\n\", x);\n    enqueue(&c, i);\n  }\n  return\
+    \ 0;\n}\n"
+huecos:
+  es:
+  - (c->primero + c->n) % MAX
+  - (c->primero + 1) % MAX
+  en:
+  - (c->front + c->n) % MAX
+  - (c->front + 1) % MAX
+pistas:
+- es: 'Detrás de la última casilla viene la primera: eso lo hace el resto.'
+  en: 'After the last box comes the first: the remainder does that.'
+explicacion:
+  es: El sitio libre está `n` casillas después del primero. Las dos cuentas necesitan `% MAX`.
+  en: The free place is `n` boxes after the first one. Both sums need `% MAX`.

@@ -1,0 +1,29 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- expresion-postfija
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tPila;\n\nvoid crear(tPila *p) {\n  p->n = 0;\n}\n\nbool vacia(const tPila *p) {\n  return\
+    \ p->n == 0;\n}\n\nvoid apilar(tPila *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\nvoid desapilar(tPila\
+    \ *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tPila p;\n  int a, b;\n \
+    \ crear(&p);\n  apilar(&p, 8);\n  apilar(&p, 5);\n  apilar(&p, 2);\n  desapilar(&p, &b);\n  desapilar(&p,\
+    \ &a);\n  apilar(&p, a - b);\n  desapilar(&p, &b);\n  desapilar(&p, &a);\n  printf(\"%d\\n\", a *\
+    \ b);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tStack;\n\nvoid create(tStack *p) {\n  p->n = 0;\n}\n\nbool isEmpty(const tStack *p)\
+    \ {\n  return p->n == 0;\n}\n\nvoid push(tStack *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\n\
+    void pop(tStack *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tStack p;\n\
+    \  int a, b;\n  create(&p);\n  push(&p, 8);\n  push(&p, 5);\n  push(&p, 2);\n  pop(&p, &b);\n  pop(&p,\
+    \ &a);\n  push(&p, a - b);\n  pop(&p, &b);\n  pop(&p, &a);\n  printf(\"%d\\n\", a * b);\n  return\
+    \ 0;\n}\n"
+pistas:
+- es: Es `8 5 2 - *`.
+  en: It is `8 5 2 - *`.
+explicacion:
+  es: 5 − 2 = 3 se apila sobre el 8, y 8 · 3 = 24.
+  en: 5 − 2 = 3 is pushed on top of the 8, and 8 · 3 = 24.

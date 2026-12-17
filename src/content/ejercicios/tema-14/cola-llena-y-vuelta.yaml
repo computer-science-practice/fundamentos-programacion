@@ -1,0 +1,31 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- cola-circular
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 6\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int primero;\n  int n;\n} tCola;\n\nvoid crear(tCola *c) {\n  c->primero = 0;\n  c->n = 0;\n}\n\
+    \nbool vacia(const tCola *c) {\n  return c->n == 0;\n}\n\nvoid encolar(tCola *c, int x) {\n  c->v[(c->primero\
+    \ + c->n) % MAX] = x;\n  c->n++;\n}\n\nvoid desencolar(tCola *c, int *x) {\n  *x = c->v[c->primero];\n\
+    \  c->primero = (c->primero + 1) % MAX;\n  c->n--;\n}\n\nint main(void) {\n  tCola c;\n  int i, x;\n\
+    \  crear(&c);\n  for (i = 1; i <= 6; i++) {\n    encolar(&c, i);\n  }\n  for (i = 0; i < 3; i++) {\n\
+    \    desencolar(&c, &x);\n  }\n  encolar(&c, 7);\n  encolar(&c, 8);\n  printf(\"%d %d %d %d\\n\",\
+    \ c.v[0], c.v[2], c.primero, c.n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 6\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int front;\n  int n;\n} tQueue;\n\nvoid create(tQueue *c) {\n  c->front = 0;\n  c->n = 0;\n}\n\n\
+    bool isEmpty(const tQueue *c) {\n  return c->n == 0;\n}\n\nvoid enqueue(tQueue *c, int x) {\n  c->v[(c->front\
+    \ + c->n) % MAX] = x;\n  c->n++;\n}\n\nvoid dequeue(tQueue *c, int *x) {\n  *x = c->v[c->front];\n\
+    \  c->front = (c->front + 1) % MAX;\n  c->n--;\n}\n\nint main(void) {\n  tQueue c;\n  int i, x;\n\
+    \  create(&c);\n  for (i = 1; i <= 6; i++) {\n    enqueue(&c, i);\n  }\n  for (i = 0; i < 3; i++)\
+    \ {\n    dequeue(&c, &x);\n  }\n  enqueue(&c, 7);\n  enqueue(&c, 8);\n  printf(\"%d %d %d %d\\n\"\
+    , c.v[0], c.v[2], c.front, c.n);\n  return 0;\n}\n"
+pistas:
+- es: Caben 6. Al llenarse, el siguiente va a la casilla 0, si está libre.
+  en: 6 fit. When it is full, the next one goes to box 0, if it is free.
+explicacion:
+  es: Salen 1, 2 y 3. El 7 entra en la 0 y el 8, en la 1. La 2 conserva el 3, que ya no cuenta.
+  en: 1, 2 and 3 leave. 7 goes into 0 and 8, into 1. Box 2 keeps the 3, which no longer counts.

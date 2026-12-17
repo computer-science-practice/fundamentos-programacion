@@ -1,0 +1,42 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- parentesis-equilibrados
+enunciado:
+  es: Completa el programa para que diga 1 si los paréntesis están bien puestos y 0 si no. Como solo hay
+    de un tipo, basta con contar los abiertos.
+  en: Complete the program so that it says 1 if the parentheses are right and 0 if not. As there is only
+    one kind, it is enough to count the open ones.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool bien(const char s[]) {\n  int i, n = 0;\n  for\
+    \ (i = 0; s[i] != '\\0'; i++) {\n    if (s[i] == '(') {\n      n++;\n    } else if (s[i] == ')') {\n\
+    \      if (____) {\n        return false;\n      }\n      ____;\n    }\n  }\n  return ____;\n}\n\n\
+    int main(void) {\n  char s[40];\n  scanf(\"%39s\", s);\n  printf(\"%d\\n\", bien(s));\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool right(const char s[]) {\n  int i, n = 0;\n  for\
+    \ (i = 0; s[i] != '\\0'; i++) {\n    if (s[i] == '(') {\n      n++;\n    } else if (s[i] == ')') {\n\
+    \      if (____) {\n        return false;\n      }\n      ____;\n    }\n  }\n  return ____;\n}\n\n\
+    int main(void) {\n  char s[40];\n  scanf(\"%39s\", s);\n  printf(\"%d\\n\", right(s));\n  return 0;\n\
+    }\n"
+huecos:
+  es:
+  - n == 0
+  - n--
+  - n == 0
+  en:
+  - n == 0
+  - n--
+  - n == 0
+casos:
+- (a+b)*(c)
+- ((a)
+- a)(b
+- )
+- ()()
+pistas:
+- es: ¿Qué pasa si se cierra uno y no hay ninguno abierto?
+  en: What happens if one is closed and none is open?
+explicacion:
+  es: No se puede cerrar sin nada abierto, y al final no puede quedar ninguno sin cerrar.
+  en: You cannot close with nothing open, and none can be left unclosed at the end.

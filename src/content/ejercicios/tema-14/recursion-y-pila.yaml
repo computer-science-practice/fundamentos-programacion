@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- pila
+- pila-de-llamadas
+enunciado:
+  es: Una función recursiva escribe un número en binario sin usar ninguna pila. ¿Dónde se guardan las
+    cifras hasta que se escriben?
+  en: A recursive function writes a number in binary without using any stack. Where are the digits kept
+    until they are written?
+opciones:
+- texto:
+    es: En la pila de llamadas
+    en: On the call stack
+  correcta: true
+  porque:
+    es: Cada llamada en espera guarda su `n`.
+    en: Each waiting call keeps its `n`.
+- texto:
+    es: 'En ningún sitio: se calculan otra vez'
+    en: 'Nowhere: they are calculated again'
+  porque:
+    es: Se calculan una sola vez.
+    en: They are calculated only once.
+- texto:
+    es: En una variable global
+    en: In a global variable
+  porque:
+    es: No hay ninguna.
+    en: There is none.
+- texto:
+    es: En la pantalla
+    en: On the screen
+  porque:
+    es: Aún no se han escrito.
+    en: They have not been written yet.
+pistas:
+- es: ¿Qué está esperando mientras hay llamadas sin terminar?
+  en: What is waiting while there are unfinished calls?
+explicacion:
+  es: La recursión usa una pila aunque no se vea. Con una pila propia se puede hacer con un bucle.
+  en: Recursion uses a stack even if you do not see it. With a stack of your own it can be done with a
+    loop.

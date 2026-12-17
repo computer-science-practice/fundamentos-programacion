@@ -1,0 +1,39 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- parentesis-equilibrados
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que diga 1 solo si todos los paréntesis
+    están bien puestos.
+  en: This program has a mistake. Find it and fix it so that it says 1 only if all the parentheses are
+    right.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool bien(const char s[]) {\n  int i, n = 0;\n  for\
+    \ (i = 0; s[i] != '\\0'; i++) {\n    if (s[i] == '(') {\n      n++;\n    } else {\n      if (n ==\
+    \ 0) {\n        return false;\n      }\n      n--;\n    }\n  }\n  return true;\n}\n\nint main(void)\
+    \ {\n  char s[40];\n  scanf(\"%39s\", s);\n  printf(\"%d\\n\", bien(s));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool right(const char s[]) {\n  int i, n = 0;\n  for\
+    \ (i = 0; s[i] != '\\0'; i++) {\n    if (s[i] == '(') {\n      n++;\n    } else {\n      if (n ==\
+    \ 0) {\n        return false;\n      }\n      n--;\n    }\n  }\n  return true;\n}\n\nint main(void)\
+    \ {\n  char s[40];\n  scanf(\"%39s\", s);\n  printf(\"%d\\n\", right(s));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool bien(const char s[]) {\n  int i, n = 0;\n  for\
+    \ (i = 0; s[i] != '\\0'; i++) {\n    if (s[i] == '(') {\n      n++;\n    } else {\n      if (n ==\
+    \ 0) {\n        return false;\n      }\n      n--;\n    }\n  }\n  return n == 0;\n}\n\nint main(void)\
+    \ {\n  char s[40];\n  scanf(\"%39s\", s);\n  printf(\"%d\\n\", bien(s));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool right(const char s[]) {\n  int i, n = 0;\n  for\
+    \ (i = 0; s[i] != '\\0'; i++) {\n    if (s[i] == '(') {\n      n++;\n    } else {\n      if (n ==\
+    \ 0) {\n        return false;\n      }\n      n--;\n    }\n  }\n  return n == 0;\n}\n\nint main(void)\
+    \ {\n  char s[40];\n  scanf(\"%39s\", s);\n  printf(\"%d\\n\", right(s));\n  return 0;\n}\n"
+casos:
+- (()
+- ()
+- (())()
+- (
+pistas:
+- es: Prueba con uno que se abre y no se cierra.
+  en: Try with one that opens and does not close.
+explicacion:
+  es: Al acabar puede quedar alguno abierto. La respuesta es `n == 0`.
+  en: Some may still be open at the end. The answer is `n == 0`.

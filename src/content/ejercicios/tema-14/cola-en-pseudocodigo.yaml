@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- cola-circular
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    primero, n, k: integer;\n  end var\n  primero := 3;\n  n := 2;\n \
+    \ for k := 1 to 4 do\n    writeInteger(primero);\n    primero := primero mod 4 + 1;\n  end for\n \
+    \ writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    front, n, k: integer;\n  end var\n  front := 3;\n  n := 2;\n  for k\
+    \ := 1 to 4 do\n    writeInteger(front);\n    front := front mod 4 + 1;\n  end for\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+pistas:
+- es: Con 4 casillas, detrás de la 4 va la 1.
+  en: With 4 boxes, after 4 comes 1.
+explicacion:
+  es: '3, 4, 1 y 2: en pseudocódigo, la siguiente es `i mod MAX + 1`.'
+  en: '3, 4, 1 and 2: in pseudocode, the next one is `i mod MAX + 1`.'

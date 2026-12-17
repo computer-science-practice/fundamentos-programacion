@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- parentesis-equilibrados
+enunciado:
+  es: Al comprobar `((x+1)*(y-2)`, ¿qué queda en la pila al terminar?
+  en: On checking `((x+1)*(y-2)`, what is left on the stack at the end?
+opciones:
+- texto:
+    es: 'Nada: está bien'
+    en: 'Nothing: it is right'
+  porque:
+    es: Se abren tres y se cierran dos.
+    en: Three open and two close.
+- texto:
+    es: Un paréntesis abierto
+    en: One open parenthesis
+  correcta: true
+  porque:
+    es: El primero no se ha cerrado.
+    en: The first one has not been closed.
+- texto:
+    es: Dos paréntesis abiertos
+    en: Two open parentheses
+  porque:
+    es: Uno de ellos sí se cierra.
+    en: One of them is closed.
+- texto:
+    es: Un paréntesis cerrado
+    en: One closed parenthesis
+  porque:
+    es: Los que cierran no se apilan.
+    en: Closing ones are not pushed.
+pistas:
+- es: Cuenta los que se abren y los que se cierran.
+  en: Count those that open and those that close.
+explicacion:
+  es: Si queda algo en la pila, falta cerrar.
+  en: If anything is left on the stack, something is missing a close.

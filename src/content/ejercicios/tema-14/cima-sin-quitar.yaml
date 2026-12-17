@@ -1,0 +1,33 @@
+tipo: completar
+dificultad: media
+conceptos:
+- operaciones-de-pila
+- pila-con-vector
+enunciado:
+  es: Completa el programa para que escriba la cima y cuántos datos hay, sin quitar ninguno.
+  en: Complete the program so that it writes the top and how many items there are, without removing any.
+lenguaje: pseudocodigo
+programa:
+  es: "type\n  tPila = record\n    v: vector [10] of integer;\n    n: integer;\n  end record\nend type\n\
+    \nfunction cima(p: tPila): ____\n  return ____;\nend function\n\nalgorithm prueba\n  var\n    p: tPila;\n\
+    \  end var\n  p.n := 0;\n  p.n := p.n + 1;\n  p.v[p.n] := 14;\n  p.n := p.n + 1;\n  p.v[p.n] := 25;\n\
+    \  writeInteger(cima(p));\n  writeString(\" \");\n  writeInteger(p.n);\n  writeString(\"\\n\");\n\
+    end algorithm\n"
+  en: "type\n  tStack = record\n    v: vector [10] of integer;\n    n: integer;\n  end record\nend type\n\
+    \nfunction top(p: tStack): ____\n  return ____;\nend function\n\nalgorithm test\n  var\n    p: tStack;\n\
+    \  end var\n  p.n := 0;\n  p.n := p.n + 1;\n  p.v[p.n] := 14;\n  p.n := p.n + 1;\n  p.v[p.n] := 25;\n\
+    \  writeInteger(top(p));\n  writeString(\" \");\n  writeInteger(p.n);\n  writeString(\"\\n\");\nend\
+    \ algorithm\n"
+huecos:
+  es:
+  - integer
+  - p.v[p.n]
+  en:
+  - integer
+  - p.v[p.n]
+pistas:
+- es: En pseudocódigo, el último dato está en la casilla `n`.
+  en: In pseudocode, the last item is in box `n`.
+explicacion:
+  es: La cima es el último. Se devuelve su valor y `n` no cambia.
+  en: The top is the last one. Its value is returned and `n` does not change.

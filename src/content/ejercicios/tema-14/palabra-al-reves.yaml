@@ -1,0 +1,51 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- pila
+enunciado:
+  es: 'Escribe un programa en C que lea una palabra y diga 1 si se lee igual al revés y 0 si no. Usa la
+    pila, que ya está hecha: apila las letras y compáralas al sacarlas.'
+  en: 'Write a C program that reads a word and says 1 if it reads the same backwards and 0 if not. Use
+    the stack, which is already done: push the letters and compare them as you take them out.'
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tPila;\n\nvoid crear(tPila *p) {\n  p->n = 0;\n}\n\nbool vacia(const tPila *p) {\n  return\
+    \ p->n == 0;\n}\n\nvoid apilar(tPila *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\nvoid desapilar(tPila\
+    \ *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  char s[20];\n  tPila p;\n\
+    \  scanf(\"%19s\", s);\n  crear(&p);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tStack;\n\nvoid create(tStack *p) {\n  p->n = 0;\n}\n\nbool isEmpty(const tStack *p)\
+    \ {\n  return p->n == 0;\n}\n\nvoid push(tStack *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\n\
+    void pop(tStack *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  char s[20];\n\
+    \  tStack p;\n  scanf(\"%19s\", s);\n  create(&p);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tPila;\n\nvoid crear(tPila *p) {\n  p->n = 0;\n}\n\nbool vacia(const tPila *p) {\n  return\
+    \ p->n == 0;\n}\n\nvoid apilar(tPila *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\nvoid desapilar(tPila\
+    \ *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  char s[20];\n  tPila p;\n\
+    \  int i, x, igual = 1;\n  scanf(\"%19s\", s);\n  crear(&p);\n  for (i = 0; s[i] != '\\0'; i++) {\n\
+    \    apilar(&p, s[i]);\n  }\n  for (i = 0; s[i] != '\\0'; i++) {\n    desapilar(&p, &x);\n    if (x\
+    \ != s[i]) {\n      igual = 0;\n    }\n  }\n  printf(\"%d\\n\", igual);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tStack;\n\nvoid create(tStack *p) {\n  p->n = 0;\n}\n\nbool isEmpty(const tStack *p)\
+    \ {\n  return p->n == 0;\n}\n\nvoid push(tStack *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\n\
+    void pop(tStack *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  char s[20];\n\
+    \  tStack p;\n  int i, x, same = 1;\n  scanf(\"%19s\", s);\n  create(&p);\n  for (i = 0; s[i] != '\\\
+    0'; i++) {\n    push(&p, s[i]);\n  }\n  for (i = 0; s[i] != '\\0'; i++) {\n    pop(&p, &x);\n    if\
+    \ (x != s[i]) {\n      same = 0;\n    }\n  }\n  printf(\"%d\\n\", same);\n  return 0;\n}\n"
+casos:
+- radar
+- anna
+- sol
+- a
+- abcda
+pistas:
+- es: Las letras salen de la pila empezando por la última.
+  en: The letters come off the stack starting with the last.
+- es: 'Un carácter cabe en un entero: guarda su código.'
+  en: 'A character fits in an integer: it stores its code.'
+explicacion:
+  es: En la primera pasada se apilan todas; en la segunda salen al revés y se comparan con la palabra.
+  en: In the first pass all are pushed; in the second they come out backwards and are compared with the
+    word.

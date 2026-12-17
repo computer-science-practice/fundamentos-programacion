@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cola
+enunciado:
+  es: Varias personas mandan documentos a la misma impresora. ¿Qué estructura los guarda mejor?
+  en: Several people send documents to the same printer. Which structure stores them best?
+opciones:
+- texto:
+    es: Un vector ordenado por tamaño
+    en: An array sorted by size
+  porque:
+    es: Un documento largo podría no salir nunca.
+    en: A long document might never come out.
+- texto:
+    es: Una pila
+    en: A stack
+  porque:
+    es: El primero podría esperar para siempre.
+    en: The first one could wait for ever.
+- texto:
+    es: Una sola variable
+    en: A single variable
+  porque:
+    es: Solo cabría un documento.
+    en: Only one document would fit.
+- texto:
+    es: Una cola
+    en: A queue
+  correcta: true
+  porque:
+    es: Se imprimen por orden de llegada.
+    en: They are printed in order of arrival.
+pistas:
+- es: ¿Qué orden es justo?
+  en: Which order is fair?
+explicacion:
+  es: Cuando hay que esperar turno, una cola.
+  en: When you have to wait your turn, a queue.

@@ -1,0 +1,30 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- cola
+- operaciones-de-cola
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 6\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int primero;\n  int n;\n} tCola;\n\nvoid crear(tCola *c) {\n  c->primero = 0;\n  c->n = 0;\n}\n\
+    \nbool vacia(const tCola *c) {\n  return c->n == 0;\n}\n\nvoid encolar(tCola *c, int x) {\n  c->v[(c->primero\
+    \ + c->n) % MAX] = x;\n  c->n++;\n}\n\nvoid desencolar(tCola *c, int *x) {\n  *x = c->v[c->primero];\n\
+    \  c->primero = (c->primero + 1) % MAX;\n  c->n--;\n}\n\nint main(void) {\n  tCola c;\n  int x;\n\
+    \  crear(&c);\n  encolar(&c, 5);\n  encolar(&c, 8);\n  encolar(&c, 2);\n  desencolar(&c, &x);\n  printf(\"\
+    %d \", x);\n  desencolar(&c, &x);\n  printf(\"%d\\n\", x);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 6\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int front;\n  int n;\n} tQueue;\n\nvoid create(tQueue *c) {\n  c->front = 0;\n  c->n = 0;\n}\n\n\
+    bool isEmpty(const tQueue *c) {\n  return c->n == 0;\n}\n\nvoid enqueue(tQueue *c, int x) {\n  c->v[(c->front\
+    \ + c->n) % MAX] = x;\n  c->n++;\n}\n\nvoid dequeue(tQueue *c, int *x) {\n  *x = c->v[c->front];\n\
+    \  c->front = (c->front + 1) % MAX;\n  c->n--;\n}\n\nint main(void) {\n  tQueue c;\n  int x;\n  create(&c);\n\
+    \  enqueue(&c, 5);\n  enqueue(&c, 8);\n  enqueue(&c, 2);\n  dequeue(&c, &x);\n  printf(\"%d \", x);\n\
+    \  dequeue(&c, &x);\n  printf(\"%d\\n\", x);\n  return 0;\n}\n"
+pistas:
+- es: Sale primero el que llegó antes.
+  en: Whoever arrived first comes out first.
+explicacion:
+  es: El 5 llegó el primero y el 8, el segundo.
+  en: 5 arrived first and 8, second.

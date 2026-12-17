@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- operaciones-de-pila
+enunciado:
+  es: ¿Cómo se llama quitar el dato de encima de una pila?
+  en: What is removing the item on top of a stack called?
+opciones:
+- texto:
+    es: Encolar
+    en: To enqueue
+  porque:
+    es: Es de las colas.
+    en: That belongs to queues.
+- texto:
+    es: Apilar
+    en: To push
+  porque:
+    es: Eso es poner uno encima.
+    en: That is putting one on top.
+- texto:
+    es: Desapilar
+    en: To pop
+  correcta: true
+  porque:
+    es: En inglés, *pop*.
+    en: It gives the item at the top.
+- texto:
+    es: Ordenar
+    en: To sort
+  porque:
+    es: Una pila no se ordena.
+    en: A stack is not sorted.
+pistas:
+- es: Es lo contrario de poner uno encima.
+  en: It is the opposite of putting one on top.
+explicacion:
+  es: En las colas, las palabras son encolar y desencolar.
+  en: In queues, the words are enqueue and dequeue.

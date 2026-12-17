@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cola-circular
+enunciado:
+  es: Una cola circular de C tiene 8 casillas, `primero` vale 6 y hay 5 datos. ¿En qué casilla entra el
+    siguiente?
+  en: A circular queue in C has 8 boxes, `front` is 6 and there are 5 items. Which box does the next one
+    go into?
+opciones:
+- texto:
+    es: En la casilla 7
+    en: In box 7
+  porque:
+    es: Ahí está el segundo dato.
+    en: The second item is there.
+- texto:
+    es: En la casilla 11
+    en: In box 11
+  porque:
+    es: 'No existe: hay que dar la vuelta.'
+    en: 'It does not exist: you have to go round.'
+- texto:
+    es: En la casilla 3
+    en: In box 3
+  correcta: true
+  porque:
+    es: (6 + 5) % 8 = 3.
+    en: (6 + 5) % 8 = 3.
+- texto:
+    es: En la casilla 5
+    en: In box 5
+  porque:
+    es: '`n` no es una posición.'
+    en: '`n` is not a position.'
+pistas:
+- es: 'Cuenta: 6, 7, 0, 1, 2…'
+  en: 'Count: 6, 7, 0, 1, 2…'
+explicacion:
+  es: Los datos ocupan 6, 7, 0, 1 y 2.
+  en: The items take up 6, 7, 0, 1 and 2.

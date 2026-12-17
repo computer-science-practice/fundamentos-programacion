@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- parentesis-equilibrados
+enunciado:
+  es: Con paréntesis y corchetes mezclados, ¿por qué no basta con un contador para cada tipo?
+  en: With parentheses and brackets mixed, why is one counter for each kind not enough?
+opciones:
+- texto:
+    es: Porque hay que leer el texto dos veces
+    en: Because the text has to be read twice
+  porque:
+    es: Basta con una.
+    en: Once is enough.
+- texto:
+    es: Porque `([)]` saldría bien y está mal
+    en: Because `([)]` would pass and it is wrong
+  correcta: true
+  porque:
+    es: Importa cuál se abrió el último.
+    en: It matters which was opened last.
+- texto:
+    es: Porque los contadores no pueden ser negativos
+    en: Because counters cannot be negative
+  porque:
+    es: Pueden, y es una señal de error.
+    en: They can, and it is a sign of an error.
+- texto:
+    es: Porque `()[]` saldría mal
+    en: Because `()[]` would fail
+  porque:
+    es: Sale bien, y es correcto.
+    en: It passes, and it is right.
+pistas:
+- es: Busca un texto con los mismos de cada tipo y mal cerrado.
+  en: Look for a text with the same number of each kind, wrongly closed.
+explicacion:
+  es: La pila recuerda el orden; los contadores, no.
+  en: The stack remembers the order; the counters do not.

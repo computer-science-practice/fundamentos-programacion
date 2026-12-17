@@ -1,0 +1,37 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- operaciones-de-pila
+- tabla
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba 4.
+  en: This program has a mistake. Find it and fix it so that it writes 4.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tPila;\n\nvoid crear(tPila *p) {\n  p->n = 0;\n}\n\nbool vacia(const tPila *p) {\n  return\
+    \ p->n == 0;\n}\n\nvoid apilar(tPila *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\nvoid desapilar(tPila\
+    \ *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tPila p;\n  int x;\n  apilar(&p,\
+    \ 4);\n  desapilar(&p, &x);\n  printf(\"%d\\n\", x);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tStack;\n\nvoid create(tStack *p) {\n  p->n = 0;\n}\n\nbool isEmpty(const tStack *p)\
+    \ {\n  return p->n == 0;\n}\n\nvoid push(tStack *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\n\
+    void pop(tStack *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tStack p;\n\
+    \  int x;\n  push(&p, 4);\n  pop(&p, &x);\n  printf(\"%d\\n\", x);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tPila;\n\nvoid crear(tPila *p) {\n  p->n = 0;\n}\n\nbool vacia(const tPila *p) {\n  return\
+    \ p->n == 0;\n}\n\nvoid apilar(tPila *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\nvoid desapilar(tPila\
+    \ *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tPila p;\n  int x;\n  crear(&p);\n\
+    \  apilar(&p, 4);\n  desapilar(&p, &x);\n  printf(\"%d\\n\", x);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\n#define MAX 20\n\ntypedef struct {\n  int v[MAX];\n\
+    \  int n;\n} tStack;\n\nvoid create(tStack *p) {\n  p->n = 0;\n}\n\nbool isEmpty(const tStack *p)\
+    \ {\n  return p->n == 0;\n}\n\nvoid push(tStack *p, int x) {\n  p->v[p->n] = x;\n  p->n++;\n}\n\n\
+    void pop(tStack *p, int *x) {\n  p->n--;\n  *x = p->v[p->n];\n}\n\nint main(void) {\n  tStack p;\n\
+    \  int x;\n  create(&p);\n  push(&p, 4);\n  pop(&p, &x);\n  printf(\"%d\\n\", x);\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuánto vale `p.n` antes de apilar?
+  en: What is `p.n` before pushing?
+explicacion:
+  es: 'Falta crear la pila: sin eso, `n` no tiene valor.'
+  en: 'Creating the stack is missing: without it, `n` has no value.'
