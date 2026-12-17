@@ -19,7 +19,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican por b
 ## Organizar el código y los datos
 
 6. [Funciones](tema-6/)
-7. Vectores y matrices
+7. [Vectores y matrices](tema-7/)
 8. Cadenas de texto
 9. Estructuras y tablas
 

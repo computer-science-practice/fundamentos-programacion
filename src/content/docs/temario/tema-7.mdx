@@ -1,0 +1,277 @@
+---
+title: 'Tema 7. Vectores y matrices'
+description: Cómo guardar muchos datos con un solo nombre. Declarar, recorrer y pasar vectores a funciones, buscar el mayor, contar, añadir y quitar, y matrices.
+sidebar:
+  label: '7. Vectores y matrices'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '../../../components/Memoria.astro';
+import Paralelo from '../../../components/Paralelo.astro';
+import Programa from '../../../components/Programa.astro';
+
+¿Cuántos días de la semana ha llovido más que la media? Para saberlo hay que pasar dos veces por los datos: una para calcular la media y otra para comparar. Con lo
+visto hasta ahora, cada dato se pierde al leer el siguiente. Harían falta siete variables. Y para un año, 365.
+
+Un **vector** guarda todos con un solo nombre.
+
+## Muchos valores, un nombre
+
+<Explica concepto="vector">
+
+Un vector es una fila de casillas del mismo tipo. Aquí, los litros de lluvia de cinco días:
+
+<Paralelo nombre="tema-7/lluvia" grupos="0:2 1:0 1:1 1:0 1:1 1:1 1:0 1:1 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 2:1 1:2" />
+
+El programa pasa dos veces por el vector. En la primera guarda y suma. En la segunda ya sabe el total y puede comparar. Así queda la memoria después de leer:
+
+<Memoria nombre="tema-7/lluvia" lenguaje="c" linea={13} pie="Cinco casillas seguidas, numeradas desde 0." />
+
+Todas las casillas son del mismo tipo: cinco enteros, o cinco reales, pero no una mezcla.
+
+</Explica>
+
+## Elegir una casilla
+
+<Explica concepto="indice">
+
+El **índice** es el número entre corchetes. Dice de qué casilla se habla:
+
+| | Primera | Última, si hay 5 |
+|---|---|---|
+| C | `litros[0]` | `litros[4]` |
+| Pseudocódigo | `litros[1]` | `litros[5]` |
+
+En C se empieza en 0. El índice dice cuántas casillas hay **antes**: delante de la primera no hay ninguna.
+
+Una casilla se usa como cualquier variable: `litros[2] = 8;`, `total = total + litros[2];`, `scanf("%d", &litros[2]);`.
+
+El índice puede ser una cuenta, y ahí está la gracia: `litros[i]` es una casilla distinta en cada vuelta de un bucle. No confundas la posición con el valor. `litros[i + 1]` es la casilla siguiente; `litros[i] + 1`, el valor de esta más 1.
+
+</Explica>
+
+## Crear un vector
+
+<Explica concepto="declarar-un-vector">
+
+Se dice cuántas casillas tiene, y eso no cambia mientras funciona el programa:
+
+```c
+#define DIAS 5
+
+int litros[DIAS];               /* sin valores */
+int notas[4] = {7, 5, 9, 6};    /* con los cuatro */
+int cuenta[6] = {0};            /* todo a 0 */
+int pares[] = {2, 4, 6};        /* tres casillas: las cuenta C */
+```
+
+Tres detalles:
+
+- Sin valores iniciales, las casillas tienen **cualquier cosa**, igual que una variable.
+- Si se dan menos valores que casillas, **el resto se pone a 0**. Por eso `{0}` las deja todas a 0.
+- Las llaves solo sirven al declarar. Después hay que ir casilla a casilla.
+
+Pon el tamaño en una constante. Si un día son siete días, se cambia una línea. En pseudocódigo no hay valores iniciales: se dan con un bucle.
+
+</Explica>
+
+## Pasar por todos
+
+<Explica concepto="recorrer-un-vector">
+
+Casi todo lo que se hace con un vector es un **recorrido**: un `for` cuyo contador es el índice.
+
+| | Recorrido de `n` casillas |
+|---|---|
+| C | `for (i = 0; i < n; i++)` |
+| Pseudocódigo | `for i := 1 to n do` |
+
+Dentro va lo que haya que hacer con `v[i]`: leerlo, escribirlo, sumarlo. No siempre hace falta empezar por el principio ni ir de uno en uno. Para escribirlo al revés: `for (i = n - 1; i >= 0; i--)`.
+
+Si se busca algo, conviene parar al encontrarlo, con una bandera o con un `return` dentro de una función.
+
+</Explica>
+
+## Salirse del vector
+
+<Explica concepto="fuera-de-rango">
+
+`int v[5];` no tiene `v[5]`. Va de 0 a 4. Escribir `i <= 5` en el bucle es el fallo más corriente de este tema.
+
+Lo peor es que **C no avisa**. Usa el trozo de memoria que venga después, sea lo que sea. Puede que salga un número raro, que cambie otra variable o que el programa se interrumpa. Y puede que parezca que funciona, hasta que un día no.
+
+En esta web el programa se para y dice qué posición ha fallado. Pruébalo: cambia `<` por `<=` en el primer bucle y ejecuta.
+
+<Programa nombre="tema-7/lluvia" solo="c" />
+
+</Explica>
+
+## Vectores y funciones
+
+<Explica concepto="vector-como-parametro">
+
+En C, un vector se pasa con su nombre, sin corchetes. Y aquí cambia lo que se vio en el tema 6: **no se copia**. La función trabaja con el vector de quien la llama.
+
+<Programa nombre="tema-7/subir" />
+
+<Memoria nombre="tema-7/subir" lenguaje="c" linea={6} vez={3} pie="v no tiene los precios: lleva hasta el vector de main." />
+
+Por eso los precios de `main` sí cambian. Copiar un vector de un millón de casillas en cada llamada sería muy lento.
+
+La función no sabe dónde acaba el vector. Hay que darle también **cuántas casillas** tiene, `n`.
+
+Si la función solo tiene que mirar, se pone `const`: `int suma(const int v[], int n)`. Así, cambiar una casilla por error no compila.
+
+El pseudocódigo lo dice en la cabecera. Sin nada, o con `in`, el vector no se puede cambiar. Con **`inout`**, entra y sale cambiado, y solo se permite en una acción: `action subir(inout v: vector of integer, n: integer)`.
+
+</Explica>
+
+## Copiar y comparar
+
+<Explica concepto="copiar-y-comparar-vectores">
+
+`w = v;` no copia un vector, ni `v == w` los compara. Se hace casilla a casilla:
+
+```c
+for (i = 0; i < n; i++) {
+  w[i] = v[i];
+}
+```
+
+Para comparar, una función booleana. Con **una** casilla distinta ya se sabe que no son iguales; para decir que sí hay que mirarlas todas:
+
+```c
+bool iguales(const int v[], const int w[], int n) {
+  int i;
+  for (i = 0; i < n; i++) {
+    if (v[i] != w[i]) {
+      return false;
+    }
+  }
+  return true;
+}
+```
+
+El `=` no compila. El `==` sí suele compilar, pero compara dónde están los vectores, no lo que tienen: da falso aunque sean idénticos.
+
+</Explica>
+
+## El mayor de todos
+
+<Explica concepto="buscar-el-mayor">
+
+Se empieza suponiendo que el mayor es **el primero**, y se cambia de idea cada vez que aparece otro más grande:
+
+<Programa nombre="tema-7/mayor" />
+
+La función devuelve la **posición**, no el valor. Con la posición se tiene el valor, `saltos[pos]`, y se sabe además en qué intento fue. Al revés no se puede.
+
+Si hay empate, se queda con el primero, porque `>` no cambia con uno igual. Con `>=` se quedaría con el último.
+
+</Explica>
+
+## Contar cuántas veces sale cada uno
+
+<Explica concepto="vector-de-contadores">
+
+¿Cuántas veces ha salido cada cara de un dado? Harían falta seis contadores. Un vector los tiene todos, y **la cara dice cuál toca**:
+
+<Programa nombre="tema-7/dado" />
+
+No hace falta ningún `if`. En C, la cara 1 va en la casilla 0, y por eso el índice es `cara - 1`.
+
+Sirve cuando los datos son enteros en un margen pequeño, o se pueden convertir en uno. Con letras: `cuenta[letra - 'a']++;`.
+
+Antes de usar un dato como índice, comprueba que está en el margen. Un 9 en la entrada se saldría del vector.
+
+</Explica>
+
+## No se sabe cuántos hay
+
+<Explica concepto="capacidad-y-ocupacion">
+
+El tamaño de un vector es fijo, pero los datos no siempre lo son. La solución es reservar de más y llevar la cuenta:
+
+- `MAX` es la **capacidad**: las casillas que hay.
+- `n` es la **ocupación**: las que tienen datos. Están en las primeras `n`.
+
+Para añadir uno al final en C: `v[n] = dato; n++;`. Antes hay que mirar si cabe, `n < MAX`. Y todos los recorridos llegan hasta `n`, no hasta `MAX`.
+
+</Explica>
+
+## Añadir y quitar de en medio
+
+<Explica concepto="desplazar-elementos">
+
+En un vector no puede quedar un hueco. Para **quitar** uno, los de detrás dan un paso hacia delante:
+
+<Programa nombre="tema-7/quitar" />
+
+El bucle para en `n - 1`, porque usa `v[i + 1]`. La última casilla conserva su valor viejo, pero ya no cuenta, porque `n` baja.
+
+Para **hacer hueco** en `pos`, los de detrás dan un paso hacia atrás, **empezando por el último**:
+
+```c
+for (i = n; i > pos; i--) {
+  v[i] = v[i - 1];
+}
+v[pos] = dato;
+n++;
+```
+
+Si se empezara por el principio, cada valor pisaría al siguiente y todos los de detrás quedarían iguales.
+
+Si el orden da igual, quitar es mucho más rápido: se pone el último en el hueco, `v[pos] = v[n - 1];`.
+
+</Explica>
+
+## Filas y columnas
+
+<Explica concepto="matriz">
+
+Una **matriz** es un vector de dos dimensiones. Necesita dos índices: primero la fila y después la columna. Este programa guarda lo que han vendido dos tiendas en tres meses y suma cada tienda:
+
+<Paralelo nombre="tema-7/ventas" grupos="0:2 1:0 2:2 1:0 1:1 1:1 1:0 1:1 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 2:1 1:1 1:2" />
+
+En C cada índice va en sus corchetes, `m[i][j]`. En pseudocódigo van juntos, `m[i, j]`.
+
+<Memoria nombre="tema-7/ventas" lenguaje="c" linea={14} pie="Dos filas de tres columnas, seguidas en la memoria." />
+
+Al declararla se le pueden dar los valores por filas: `int m[2][3] = {{4, 0, 7}, {2, 5, 1}};`.
+
+Para pasarla a una función de C hay que decir cuántas columnas tiene: `int total(int m[][COLS], int filas)`. Sin ese dato, C no sabe dónde empieza cada fila.
+
+</Explica>
+
+<Explica concepto="recorrer-una-matriz">
+
+Para pasar por todas las casillas hacen falta **dos bucles anidados**. El de fuera fija la fila; el de dentro recorre sus columnas.
+
+Fíjate en dónde está `suma = 0;`: entre los dos `for`. Se pone a 0 al empezar **cada fila**. Antes de los dos, saldría el total acumulado.
+
+Si se cambia el orden de los bucles, se va por columnas, y la suma es la de cada mes:
+
+```c
+for (j = 0; j < COLS; j++) {
+  suma = 0;
+  for (i = 0; i < FILAS; i++) {
+    suma = suma + m[i][j];
+  }
+  printf("%d\n", suma);
+}
+```
+
+Lo que cambia es qué índice se queda quieto. Los corchetes siguen igual: fila y columna.
+
+En una matriz cuadrada, la diagonal son las casillas `m[i][i]`, y para recorrerla basta un bucle.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe un programa que lea 10 enteros y los escriba del último al primero.
+2. Cambia el programa del dado para que, si llega un número que no es del 0 al 6, lo ignore.
+3. Escribe una función booleana que diga si un vector está ordenado de menor a mayor. Basta con comparar cada uno con el siguiente. ¿Hasta dónde llega el bucle?
+4. Escribe la acción que hace hueco en una posición y pruébala al principio, en medio y al final.
+5. Con la matriz de ventas, averigua qué mes se vendió más.

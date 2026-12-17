@@ -1,0 +1,279 @@
+---
+title: 'Topic 7. Arrays and matrices'
+description: How to store a lot of data under a single name. Declaring, traversing and passing arrays to functions, finding the maximum, counting, adding and removing, and matrices.
+sidebar:
+  label: '7. Arrays and matrices'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '../../../../components/Memoria.astro';
+import Paralelo from '../../../../components/Paralelo.astro';
+import Programa from '../../../../components/Programa.astro';
+
+On how many days of the week did it rain more than the average? To find out you have to go through the data twice: once to calculate the average and again to compare. With what we have
+seen so far, each item is lost when the next one is read. Seven variables would be needed. And for a year, 365.
+
+An **array** stores them all under a single name.
+
+## Many values, one name
+
+<Explica concepto="vector">
+
+An array is a row of boxes of the same type. Here, the litres of rain on five days:
+
+<Paralelo nombre="tema-7/lluvia" grupos="0:2 1:0 1:1 1:0 1:1 1:1 1:0 1:1 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 2:1 1:2" />
+
+The program goes through the array twice. The first time it stores and adds. The second time it already knows the total and can compare. This is the memory after reading:
+
+<Memoria nombre="tema-7/lluvia" lenguaje="c" linea={13} pie="Five boxes in a row, numbered from 0." />
+
+All the boxes are of the same type: five integers, or five reals, but not a mixture.
+
+In our pseudocode the keyword is `vector`, which is another name for the same thing.
+
+</Explica>
+
+## Choosing a box
+
+<Explica concepto="indice">
+
+The **index** is the number in square brackets. It says which box we mean:
+
+| | First | Last, if there are 5 |
+|---|---|---|
+| C | `litres[0]` | `litres[4]` |
+| Pseudocode | `litres[1]` | `litres[5]` |
+
+In C you start at 0. The index says how many boxes there are **before**: there are none in front of the first one.
+
+A box is used like any other variable: `litres[2] = 8;`, `total = total + litres[2];`, `scanf("%d", &litres[2]);`.
+
+The index can be a calculation, and that is the whole point: `litres[i]` is a different box in each iteration of a loop. Do not confuse the position with the value. `litres[i + 1]` is the next box; `litres[i] + 1`, the value of this one plus 1.
+
+</Explica>
+
+## Creating an array
+
+<Explica concepto="declarar-un-vector">
+
+You say how many boxes it has, and that does not change while the program is running:
+
+```c
+#define DAYS 5
+
+int litres[DAYS];               /* no values */
+int marks[4] = {7, 5, 9, 6};    /* with all four */
+int count[6] = {0};             /* all at 0 */
+int evens[] = {2, 4, 6};        /* three boxes: C counts them */
+```
+
+Three details:
+
+- Without initial values, the boxes hold **anything at all**, just like a variable.
+- If fewer values than boxes are given, **the rest are set to 0**. That is why `{0}` leaves them all at 0.
+- The braces only work when declaring. Afterwards you have to go box by box.
+
+Put the size in a constant. If one day there are seven days, one line changes. In pseudocode there are no initial values: they are given with a loop.
+
+</Explica>
+
+## Going through all of them
+
+<Explica concepto="recorrer-un-vector">
+
+Almost everything done with an array is a **traversal**: a `for` whose counter is the index.
+
+| | Traversal of `n` boxes |
+|---|---|
+| C | `for (i = 0; i < n; i++)` |
+| Pseudocode | `for i := 1 to n do` |
+
+Inside goes whatever has to be done with `v[i]`: read it, write it, add it. You do not always have to start at the beginning or go one by one. To write it backwards: `for (i = n - 1; i >= 0; i--)`.
+
+If you are looking for something, it is best to stop on finding it, with a flag or with a `return` inside a function.
+
+</Explica>
+
+## Going off the end
+
+<Explica concepto="fuera-de-rango">
+
+`int v[5];` has no `v[5]`. It goes from 0 to 4. Writing `i <= 5` in the loop is the most common mistake in this topic.
+
+The worst part is that **C does not warn you**. It uses the piece of memory that comes next, whatever it is. You may get a strange number, another variable may change or the program may stop. And it may seem to work, until one day it does not.
+
+On this site the program stops and says which position has failed. Try it: change `<` to `<=` in the first loop and run it.
+
+<Programa nombre="tema-7/lluvia" solo="c" />
+
+</Explica>
+
+## Arrays and functions
+
+<Explica concepto="vector-como-parametro">
+
+In C, an array is passed by its name, without brackets. And here something from topic 6 changes: **it is not copied**. The function works with the caller's array.
+
+<Programa nombre="tema-7/subir" />
+
+<Memoria nombre="tema-7/subir" lenguaje="c" linea={6} vez={3} pie="v does not hold the prices: it leads to the array in main." />
+
+That is why the prices in `main` do change. Copying an array of a million boxes in each call would be very slow.
+
+The function does not know where the array ends. You also have to give it **how many boxes** there are, `n`.
+
+If the function only has to look, you add `const`: `int sum(const int v[], int n)`. That way, changing a box by mistake does not compile.
+
+Pseudocode says it in the header. With nothing, or with `in`, the array cannot be changed. With **`inout`**, it goes in and comes out changed, and this is only allowed in an action: `action raise(inout v: vector of integer, n: integer)`.
+
+</Explica>
+
+## Copying and comparing
+
+<Explica concepto="copiar-y-comparar-vectores">
+
+`w = v;` does not copy an array, nor does `v == w` compare them. It is done box by box:
+
+```c
+for (i = 0; i < n; i++) {
+  w[i] = v[i];
+}
+```
+
+To compare, a Boolean function. With **one** different box you already know they are not equal; to say yes you have to look at all of them:
+
+```c
+bool equal(const int v[], const int w[], int n) {
+  int i;
+  for (i = 0; i < n; i++) {
+    if (v[i] != w[i]) {
+      return false;
+    }
+  }
+  return true;
+}
+```
+
+The `=` does not compile. The `==` usually does, but it compares where the arrays are, not what they hold: it gives false even if they are identical.
+
+</Explica>
+
+## The largest of all
+
+<Explica concepto="buscar-el-mayor">
+
+You start by assuming that the largest is **the first one**, and change your mind each time a larger one appears:
+
+<Programa nombre="tema-7/mayor" />
+
+The function returns the **position**, not the value. With the position you have the value, `jumps[pos]`, and you also know which attempt it was. The other way round is not possible.
+
+If there is a tie, it keeps the first one, because `>` does not change with an equal one. With `>=` it would keep the last.
+
+</Explica>
+
+## Counting how often each one appears
+
+<Explica concepto="vector-de-contadores">
+
+How many times has each face of a dice come up? Six counters would be needed. An array holds them all, and **the face says which one it is**:
+
+<Programa nombre="tema-7/dado" />
+
+No `if` is needed. In C, face 1 goes in box 0, and that is why the index is `face - 1`.
+
+It works when the data are integers in a small range, or can be turned into one. With letters: `count[letter - 'a']++;`.
+
+Before using an item as an index, check that it is in range. A 9 in the input would go off the array.
+
+</Explica>
+
+## Not knowing how many there are
+
+<Explica concepto="capacidad-y-ocupacion">
+
+The size of an array is fixed, but the data are not always so. The solution is to reserve more than needed and keep count:
+
+- `MAX` is the **capacity**: the boxes there are.
+- `n` is the **occupancy**: the ones holding data. They are the first `n`.
+
+To add one at the end in C: `v[n] = item; n++;`. First you have to check that it fits, `n < MAX`. And every traversal goes up to `n`, not up to `MAX`.
+
+</Explica>
+
+## Adding and removing in the middle
+
+<Explica concepto="desplazar-elementos">
+
+There can be no gaps in an array. To **remove** one, those behind it take a step forward:
+
+<Programa nombre="tema-7/quitar" />
+
+The loop stops at `n - 1`, because it uses `v[i + 1]`. The last box keeps its old value, but it no longer counts, because `n` goes down.
+
+To **make room** at `pos`, those behind it take a step back, **starting with the last one**:
+
+```c
+for (i = n; i > pos; i--) {
+  v[i] = v[i - 1];
+}
+v[pos] = item;
+n++;
+```
+
+If you started at the beginning, each value would overwrite the next and all those behind would end up equal.
+
+If the order does not matter, removing is much faster: the last one goes into the gap, `v[pos] = v[n - 1];`.
+
+</Explica>
+
+## Rows and columns
+
+<Explica concepto="matriz">
+
+A **matrix** is a two-dimensional array. It needs two indices: first the row and then the column. This program stores what two shops have sold in three months and adds up each shop:
+
+<Paralelo nombre="tema-7/ventas" grupos="0:2 1:0 2:2 1:0 1:1 1:1 1:0 1:1 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 2:1 1:1 1:2" />
+
+In C each index goes in its own brackets, `m[i][j]`. In pseudocode they go together, `m[i, j]`.
+
+<Memoria nombre="tema-7/ventas" lenguaje="c" linea={14} pie="Two rows of three columns, one after the other in memory." />
+
+When declaring it you can give the values by rows: `int m[2][3] = {{4, 0, 7}, {2, 5, 1}};`.
+
+To pass it to a C function you have to say how many columns it has: `int total(int m[][COLS], int rows)`. Without that, C does not know where each row starts.
+
+</Explica>
+
+<Explica concepto="recorrer-una-matriz">
+
+To go through all the boxes you need **two nested loops**. The outer one fixes the row; the inner one goes through its columns.
+
+Notice where `sum = 0;` is: between the two `for` loops. It is set to 0 at the start of **each row**. Before both, you would get a running total.
+
+If the order of the loops is swapped, you go by columns, and the sum is that of each month:
+
+```c
+for (j = 0; j < COLS; j++) {
+  sum = 0;
+  for (i = 0; i < ROWS; i++) {
+    sum = sum + m[i][j];
+  }
+  printf("%d\n", sum);
+}
+```
+
+What changes is which index stays still. The brackets are the same: row and column.
+
+In a square matrix, the diagonal is the boxes `m[i][i]`, and a single loop is enough to go through it.
+
+</Explica>
+
+## Practice
+
+1. Write a program that reads 10 integers and writes them from last to first.
+2. Change the dice program so that, if a number that is not from 0 to 6 arrives, it ignores it.
+3. Write a Boolean function that says whether an array is sorted from smallest to largest. It is enough to compare each one with the next. How far does the loop go?
+4. Write the action that makes room at a position and test it at the beginning, in the middle and at the end.
+5. With the sales matrix, find out which month sold the most.

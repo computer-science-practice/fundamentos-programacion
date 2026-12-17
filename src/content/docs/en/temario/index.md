@@ -19,7 +19,7 @@ A full explanation of each topic of the subject. Topics are published block by b
 ## Organizing code and data
 
 6. [Functions](tema-6/)
-7. Arrays and matrices
+7. [Arrays and matrices](tema-7/)
 8. Strings
 9. Structures and tables
 
