@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- paso-por-valor
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid quitar(int n) {\n  n = n - 1;\n}\n\nint main(void) {\n  int vidas = 3;\n\
+    \  quitar(vidas);\n  quitar(vidas);\n  printf(\"%d\\n\", vidas);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid takeAway(int n) {\n  n = n - 1;\n}\n\nint main(void) {\n  int lives =\
+    \ 3;\n  takeAway(lives);\n  takeAway(lives);\n  printf(\"%d\\n\", lives);\n  return 0;\n}\n"
+pistas:
+- es: '¿Qué recibe la función: la variable o su valor?'
+  en: 'What does the function receive: the variable or its value?'
+explicacion:
+  es: Cada llamada resta 1 a su copia, que desaparece al terminar. `vidas` no cambia.
+  en: Each call takes 1 from its copy, which disappears at the end. `lives` does not change.

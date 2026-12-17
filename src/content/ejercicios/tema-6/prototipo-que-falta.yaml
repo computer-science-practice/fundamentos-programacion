@@ -1,0 +1,24 @@
+tipo: completar
+dificultad: media
+conceptos:
+- prototipo
+enunciado:
+  es: Completa el programa para que compile y escriba la media.
+  en: Complete the program so that it compiles and writes the average.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\n____\n\nint main(void) {\n  printf(\"%.1f\\n\", media(7, 8));\n  return 0;\n\
+    }\n\nfloat media(int a, int b) {\n  return (a + b) / 2.0;\n}\n"
+  en: "#include <stdio.h>\n\n____\n\nint main(void) {\n  printf(\"%.1f\\n\", average(7, 8));\n  return\
+    \ 0;\n}\n\nfloat average(int a, int b) {\n  return (a + b) / 2.0;\n}\n"
+huecos:
+  es:
+  - float media(int a, int b);
+  en:
+  - float average(int a, int b);
+pistas:
+- es: Es la cabecera, con algo al final.
+  en: It is the header, with something at the end.
+explicacion:
+  es: El prototipo es la cabecera terminada en `;`. Sin él, `main` no conoce la función.
+  en: The prototype is the header ending in `;`. Without it, `main` does not know the function.

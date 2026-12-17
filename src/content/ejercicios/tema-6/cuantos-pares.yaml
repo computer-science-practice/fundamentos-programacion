@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: media
+conceptos:
+- funcion-booleana
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "function multiplo(a: integer, b: integer): boolean\n  return a mod b = 0;\nend function\n\nalgorithm\
+    \ prueba\n  var\n    i, cuenta: integer;\n  end var\n  cuenta := 0;\n  for i := 1 to 9 do\n    if\
+    \ multiplo(i, 4) then\n      cuenta := cuenta + 1;\n    end if\n  end for\n  writeInteger(cuenta);\n\
+    \  writeString(\"\\n\");\nend algorithm\n"
+  en: "function isMultiple(a: integer, b: integer): boolean\n  return a mod b = 0;\nend function\n\nalgorithm\
+    \ test\n  var\n    i, count: integer;\n  end var\n  count := 0;\n  for i := 1 to 9 do\n    if isMultiple(i,\
+    \ 4) then\n      count := count + 1;\n    end if\n  end for\n  writeInteger(count);\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+pistas:
+- es: ¿Qué números del 1 al 9 dan resto 0?
+  en: Which numbers from 1 to 9 give a remainder of 0?
+explicacion:
+  es: Son múltiplos de 4 el 4 y el 8.
+  en: The multiples of 4 are 4 and 8.

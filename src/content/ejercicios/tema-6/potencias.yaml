@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- llamada
+- descomposicion
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint potencia(int b, int e) {\n  int i, p = 1;\n  for (i = 0; i < e; i++) {\n\
+    \    p = p * b;\n  }\n  return p;\n}\n\nint main(void) {\n  printf(\"%d\\n\", potencia(2, potencia(3,\
+    \ 2)) / potencia(2, 5));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint power(int b, int e) {\n  int i, p = 1;\n  for (i = 0; i < e; i++) {\n \
+    \   p = p * b;\n  }\n  return p;\n}\n\nint main(void) {\n  printf(\"%d\\n\", power(2, power(3, 2))\
+    \ / power(2, 5));\n  return 0;\n}\n"
+pistas:
+- es: Empieza por la llamada que está dentro de otra.
+  en: Start with the call that is inside another one.
+explicacion:
+  es: 3² = 9, 2⁹ = 512 y 2⁵ = 32. 512 entre 32 son 16.
+  en: 3² = 9, 2⁹ = 512 and 2⁵ = 32. 512 divided by 32 is 16.

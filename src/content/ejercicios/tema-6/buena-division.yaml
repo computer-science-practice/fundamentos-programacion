@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- descomposicion
+enunciado:
+  es: Un programa lee las notas de una clase, calcula la media y escribe un informe. ¿Qué reparto es mejor?
+  en: A program reads the marks of a class, calculates the average and writes a report. Which division
+    is best?
+opciones:
+- texto:
+    es: Una función que calcula la media y escribe el informe
+    en: A function that calculates the average and writes the report
+  porque:
+    es: 'Hace dos cosas: no sirve para quien solo quiera la media.'
+    en: 'It does two things: it is no use to someone who only wants the average.'
+- texto:
+    es: Una función para cada línea del programa
+    en: A function for each line of the program
+  porque:
+    es: Serían muchas y no dirían nada.
+    en: There would be many and they would say nothing.
+- texto:
+    es: Todo en `main`, que así se ve junto
+    en: Everything in `main`, so that it is seen together
+  porque:
+    es: No se puede probar ni usar por partes.
+    en: It cannot be tested or used in parts.
+- texto:
+    es: Una función para la media y una acción para el informe
+    en: A function for the average and an action for the report
+  correcta: true
+  porque:
+    es: Cada una hace una cosa y la media sirve para más sitios.
+    en: Each does one thing and the average can be used elsewhere.
+pistas:
+- es: ¿Qué parte se podría aprovechar en otro programa?
+  en: Which part could be reused in another program?
+explicacion:
+  es: Separar el cálculo de la pantalla permite probar el cálculo y usarlo otra vez.
+  en: Separating the calculation from the screen lets you test the calculation and use it again.

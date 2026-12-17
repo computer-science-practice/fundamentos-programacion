@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- funcion
+enunciado:
+  es: Un cálculo aparece en cinco sitios de un programa. ¿Qué se gana al ponerlo en una función?
+  en: A calculation appears in five places in a program. What do you gain by putting it in a function?
+opciones:
+- texto:
+    es: El resultado sale con más decimales
+    en: The result comes out with more decimals
+  porque:
+    es: La precisión depende del tipo.
+    en: Precision depends on the type.
+- texto:
+    es: Un fallo se corrige en un solo sitio
+    en: A mistake is corrected in one place
+  correcta: true
+  porque:
+    es: Las cinco llamadas usan la versión corregida.
+    en: The five calls use the corrected version.
+- texto:
+    es: El cálculo solo se hace una vez
+    en: The calculation is only done once
+  porque:
+    es: Se hace en cada llamada.
+    en: It is done in each call.
+- texto:
+    es: El programa ya no necesita variables
+    en: The program no longer needs variables
+  porque:
+    es: Las sigue necesitando.
+    en: It still needs them.
+pistas:
+- es: Piensa en qué pasa si la fórmula está mal.
+  en: Think about what happens if the formula is wrong.
+explicacion:
+  es: Una función se escribe una vez y se usa muchas.
+  en: A function is written once and used many times.

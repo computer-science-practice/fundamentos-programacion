@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- parametros-y-argumentos
+enunciado:
+  es: Se llama a `int dias(int semanas, int sueltos)` con `dias(3, 2)` y debería ser `dias(2, 3)`. ¿Qué
+    hace C?
+  en: '`int days(int weeks, int extra)` is called with `days(3, 2)` and it should be `days(2, 3)`. What
+    does C do?'
+opciones:
+- texto:
+    es: Se para al ejecutarse
+    en: It stops while running
+  porque:
+    es: Es una cuenta normal, con otros datos.
+    en: It is a normal calculation, with other data.
+- texto:
+    es: Los ordena por el nombre del parámetro
+    en: It sorts them by the name of the parameter
+  porque:
+    es: Los nombres no cuentan en la llamada.
+    en: Names do not count in the call.
+- texto:
+    es: Calcula con los datos cambiados, sin avisar
+    en: It calculates with the data swapped, without warning
+  correcta: true
+  porque:
+    es: Los dos son enteros, así que encaja.
+    en: Both are integers, so it fits.
+- texto:
+    es: Da un error al compilar
+    en: It gives a compile error
+  porque:
+    es: Los tipos son correctos.
+    en: The types are right.
+pistas:
+- es: El compilador solo mira cuántos son y de qué tipo.
+  en: The compiler only looks at how many there are and their type.
+explicacion:
+  es: 'Es un error lógico: solo se descubre probando.'
+  en: 'It is a logic error: it is only found by testing.'

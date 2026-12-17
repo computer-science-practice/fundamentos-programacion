@@ -1,0 +1,37 @@
+tipo: completar
+dificultad: media
+conceptos:
+- funcion
+- valor-de-retorno
+enunciado:
+  es: Completa el programa para que escriba el mayor de los dos enteros que lee.
+  en: Complete the program so that it writes the larger of the two integers it reads.
+lenguaje: pseudocodigo
+programa:
+  es: "function mayor(a: integer, b: integer): ____\n  if a > b then\n    return a;\n  end if\n  ____\n\
+    end function\n\nalgorithm prueba\n  var\n    x, y: integer;\n  end var\n  x := readInteger();\n  y\
+    \ := readInteger();\n  writeInteger(mayor(____));\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "function larger(a: integer, b: integer): ____\n  if a > b then\n    return a;\n  end if\n  ____\n\
+    end function\n\nalgorithm test\n  var\n    x, y: integer;\n  end var\n  x := readInteger();\n  y :=\
+    \ readInteger();\n  writeInteger(larger(____));\n  writeString(\"\\n\");\nend algorithm\n"
+huecos:
+  es:
+  - integer
+  - return b;
+  - x, y
+  en:
+  - integer
+  - return b;
+  - x, y
+casos:
+- 4 9
+- 9 4
+- -3 -8
+- 5 5
+pistas:
+- es: Si `a` no es mayor, ¿qué hay que devolver?
+  en: If `a` is not larger, what must be returned?
+explicacion:
+  es: Al segundo `return` solo se llega si `a` no es mayor. En la llamada van los argumentos, sin tipos.
+  en: The second `return` is only reached if `a` is not larger. The call takes the arguments, without
+    types.

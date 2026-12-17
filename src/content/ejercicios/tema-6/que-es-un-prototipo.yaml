@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- prototipo
+enunciado:
+  es: ¿Para qué sirve `int area(int a, int b);` al principio de un archivo?
+  en: What is `int area(int a, int b);` at the start of a file for?
+opciones:
+- texto:
+    es: Para guardar el sitio de las variables `a` y `b`
+    en: To reserve space for the variables `a` and `b`
+  porque:
+    es: Se crean en cada llamada.
+    en: They are created in each call.
+- texto:
+    es: Para que `area` devuelva siempre un entero positivo
+    en: So that `area` always returns a positive integer
+  porque:
+    es: El tipo no dice nada del signo.
+    en: The type says nothing about the sign.
+- texto:
+    es: Para que se pueda llamar a `area` antes de su definición
+    en: So that `area` can be called before its definition
+  correcta: true
+  porque:
+    es: Dice cómo es, sin el cuerpo.
+    en: It says what it is like, without the body.
+- texto:
+    es: Para ejecutar `area` nada más empezar
+    en: To run `area` right at the start
+  porque:
+    es: Eso sería una llamada.
+    en: That would be a call.
+pistas:
+- es: C lee el archivo de arriba abajo.
+  en: C reads the file from top to bottom.
+explicacion:
+  es: Con el prototipo, la función entera puede ir debajo de `main`.
+  en: With the prototype, the whole function can go below `main`.

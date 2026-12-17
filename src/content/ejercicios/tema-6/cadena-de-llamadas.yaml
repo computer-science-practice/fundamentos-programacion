@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- llamada
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid b(int n) {\n  printf(\"[b%d]\", n);\n}\n\nvoid a(int n) {\n  printf(\"\
+    [a%d]\", n);\n  b(n + 1);\n  printf(\"[a%d]\", n);\n}\n\nint main(void) {\n  a(2);\n  printf(\"\\\
+    n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid b(int n) {\n  printf(\"[b%d]\", n);\n}\n\nvoid a(int n) {\n  printf(\"\
+    [a%d]\", n);\n  b(n + 1);\n  printf(\"[a%d]\", n);\n}\n\nint main(void) {\n  a(2);\n  printf(\"\\\
+    n\");\n  return 0;\n}\n"
+pistas:
+- es: Cuando `b` termina, ¿a qué línea se vuelve?
+  en: When `b` ends, which line do we go back to?
+explicacion:
+  es: '`a` escribe a2, llama a `b` con 3 y, al volver, sigue donde estaba, con su `n` sin cambiar.'
+  en: '`a` writes a2, calls `b` with 3 and, on returning, goes on from where it was, with its `n` unchanged.'

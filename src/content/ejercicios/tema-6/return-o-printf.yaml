@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- valor-de-retorno
+enunciado:
+  es: Una función calcula una nota y otra parte del programa tiene que sumarla. ¿Qué hace la función con
+    la nota?
+  en: A function calculates a mark and another part of the program has to add it up. What does the function
+    do with the mark?
+opciones:
+- texto:
+    es: La devuelve con `return`
+    en: It returns it with `return`
+  correcta: true
+  porque:
+    es: Así se puede sumar.
+    en: That way it can be added.
+- texto:
+    es: La escribe con `printf`
+    en: It writes it with `printf`
+  porque:
+    es: La ve la persona, pero no el programa.
+    en: The person sees it, but the program does not.
+- texto:
+    es: La vuelve a leer con `scanf`
+    en: It reads it again with `scanf`
+  porque:
+    es: El dato ya está calculado.
+    en: The value has already been calculated.
+- texto:
+    es: La guarda en una variable local
+    en: It stores it in a local variable
+  porque:
+    es: Desaparece al terminar.
+    en: It disappears at the end.
+pistas:
+- es: La pantalla no forma parte de la suma.
+  en: The screen is not part of the sum.
+explicacion:
+  es: Devolver entrega el valor al programa; escribir lo enseña a quien mira.
+  en: Returning hands the value to the program; writing shows it to whoever is looking.

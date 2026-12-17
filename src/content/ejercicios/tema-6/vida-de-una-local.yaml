@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ambito
+enunciado:
+  es: ¿Cuándo existe una variable declarada dentro de una función?
+  en: When does a variable declared inside a function exist?
+opciones:
+- texto:
+    es: Desde la primera llamada hasta el final
+    en: From the first call until the end
+  porque:
+    es: No pasa de una llamada a otra.
+    en: It does not last from one call to the next.
+- texto:
+    es: Desde que empieza el programa
+    en: From the start of the program
+  porque:
+    es: Eso les pasa a las globales.
+    en: That is what happens to global ones.
+- texto:
+    es: Solo si `main` tiene otra igual
+    en: Only if `main` has an identical one
+  porque:
+    es: No tienen nada que ver.
+    en: They have nothing to do with each other.
+- texto:
+    es: Mientras se ejecuta la llamada
+    en: While the call is running
+  correcta: true
+  porque:
+    es: Nace al entrar y desaparece al salir.
+    en: It is created on entering and disappears on leaving.
+pistas:
+- es: ¿Recuerda la función algo de la vez anterior?
+  en: Does the function remember anything from the previous time?
+explicacion:
+  es: Las variables locales son nuevas en cada llamada.
+  en: Local variables are new in each call.

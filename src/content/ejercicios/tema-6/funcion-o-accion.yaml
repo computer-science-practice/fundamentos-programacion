@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- accion
+- funcion
+enunciado:
+  es: ¿Cuál de estos trozos de programa es mejor como acción que como función?
+  en: Which of these pieces of a program is better as an action than as a function?
+opciones:
+- texto:
+    es: Calcular los puntos de una partida
+    en: Calculating the points of a game
+  porque:
+    es: Da un número.
+    en: It gives a number.
+- texto:
+    es: Decir si una jugada está permitida
+    en: Saying whether a move is allowed
+  porque:
+    es: Da un sí o un no.
+    en: It gives a yes or a no.
+- texto:
+    es: Dibujar el tablero de un juego
+    en: Drawing the board of a game
+  correcta: true
+  porque:
+    es: Hace algo y no da ningún valor.
+    en: It does something and gives no value.
+- texto:
+    es: Buscar la puntuación más alta
+    en: Finding the highest score
+  porque:
+    es: Da un valor.
+    en: It gives a value.
+pistas:
+- es: ¿Cuál no tiene un resultado que guardar?
+  en: Which one has no result to store?
+explicacion:
+  es: Si hay un resultado, función; si solo hace algo, acción.
+  en: If there is a result, a function; if it only does something, an action.

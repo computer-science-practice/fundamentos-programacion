@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- llamada
+enunciado:
+  es: En un archivo de C hay tres funciones encima de `main`. ¿Qué se ejecuta primero?
+  en: A C file has three functions above `main`. What is run first?
+opciones:
+- texto:
+    es: Las tres, una detrás de otra
+    en: All three, one after another
+  porque:
+    es: Solo si `main` las llama.
+    en: Only if `main` calls them.
+- texto:
+    es: La primera línea de `main`
+    en: The first line of `main`
+  correcta: true
+  porque:
+    es: Las demás esperan a que alguien las llame.
+    en: The others wait for someone to call them.
+- texto:
+    es: La función que está más arriba
+    en: The function that is highest up
+  porque:
+    es: El orden en el archivo no las ejecuta.
+    en: The order in the file does not run them.
+- texto:
+    es: La función que está más cerca de `main`
+    en: The function closest to `main`
+  porque:
+    es: Escribirla no la ejecuta.
+    en: Writing it does not run it.
+pistas:
+- es: ¿Qué función es especial?
+  en: Which function is special?
+explicacion:
+  es: El programa empieza siempre en `main`.
+  en: The program always starts in `main`.

@@ -1,0 +1,31 @@
+tipo: completar
+dificultad: media
+conceptos:
+- funciones-de-biblioteca
+enunciado:
+  es: Completa el programa para que escriba cuántos números separan a los dos que lee.
+  en: Complete the program so that it writes how far apart the two numbers it reads are.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <____>\n\nint main(void) {\n  int a, b;\n  scanf(\"%d %d\", &a, &b);\n\
+    \  printf(\"%d\\n\", ____(a - b));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <____>\n\nint main(void) {\n  int a, b;\n  scanf(\"%d %d\", &a, &b);\n\
+    \  printf(\"%d\\n\", ____(a - b));\n  return 0;\n}\n"
+huecos:
+  es:
+  - stdlib.h
+  - abs
+  en:
+  - stdlib.h
+  - abs
+casos:
+- 3 8
+- 8 3
+- -2 2
+- 4 4
+pistas:
+- es: Hay una función que quita el signo.
+  en: There is a function that removes the sign.
+explicacion:
+  es: '`abs` está en `stdlib.h`. Con ella da igual cuál de los dos sea mayor.'
+  en: '`abs` is in `stdlib.h`. With it, it does not matter which of the two is larger.'

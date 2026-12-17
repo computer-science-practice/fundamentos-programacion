@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- ambito
+enunciado:
+  es: '`main` tiene una variable `saldo`. Otra función de C necesita su valor. ¿Cómo lo consigue?'
+  en: '`main` has a variable `balance`. Another C function needs its value. How does it get it?'
+opciones:
+- texto:
+    es: La llama con `main.saldo`
+    en: It calls it with `main.balance`
+  porque:
+    es: Eso no existe en C.
+    en: That does not exist in C.
+- texto:
+    es: Lo recibe como parámetro
+    en: It receives it as a parameter
+  correcta: true
+  porque:
+    es: Es la manera de pasarle datos.
+    en: That is the way to pass it data.
+- texto:
+    es: Escribe `saldo`, porque `main` es la principal
+    en: It writes `balance`, because `main` is the main one
+  porque:
+    es: Las de `main` también son locales.
+    en: Those in `main` are local too.
+- texto:
+    es: Declara otra variable `saldo`
+    en: It declares another variable `balance`
+  porque:
+    es: Sería nueva y sin valor.
+    en: It would be new and without a value.
+pistas:
+- es: ¿Ve una función las variables de otra?
+  en: Does a function see the variables of another?
+explicacion:
+  es: Las variables de `main` son tan locales como las demás.
+  en: The variables of `main` are as local as the rest.

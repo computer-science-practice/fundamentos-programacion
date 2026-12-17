@@ -1,0 +1,41 @@
+tipo: escribir
+dificultad: media
+conceptos:
+- funcion
+- valor-de-retorno
+enunciado:
+  es: Escribe en C la función `menor`, que recibe tres enteros y devuelve el más pequeño. `main` ya está
+    hecho.
+  en: Write in C the function `smallest`, which receives three integers and returns the smallest one.
+    `main` is already done.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint menor(int a, int b, int c) {\n  /* escribe aqui */\n}\n\nint main(void)\
+    \ {\n  int x, y, z;\n  scanf(\"%d %d %d\", &x, &y, &z);\n  printf(\"%d\\n\", menor(x, y, z));\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\nint smallest(int a, int b, int c) {\n  /* write here */\n}\n\nint main(void)\
+    \ {\n  int x, y, z;\n  scanf(\"%d %d %d\", &x, &y, &z);\n  printf(\"%d\\n\", smallest(x, y, z));\n\
+    \  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint menor(int a, int b, int c) {\n  int m = a;\n  if (b < m) {\n    m = b;\n\
+    \  }\n  if (c < m) {\n    m = c;\n  }\n  return m;\n}\n\nint main(void) {\n  int x, y, z;\n  scanf(\"\
+    %d %d %d\", &x, &y, &z);\n  printf(\"%d\\n\", menor(x, y, z));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint smallest(int a, int b, int c) {\n  int m = a;\n  if (b < m) {\n    m =\
+    \ b;\n  }\n  if (c < m) {\n    m = c;\n  }\n  return m;\n}\n\nint main(void) {\n  int x, y, z;\n \
+    \ scanf(\"%d %d %d\", &x, &y, &z);\n  printf(\"%d\\n\", smallest(x, y, z));\n  return 0;\n}\n"
+casos:
+- 5 2 9
+- 1 2 3
+- 7 6 5
+- 4 4 4
+- -1 0 -3
+pistas:
+- es: Guarda en una variable el menor visto hasta ahora.
+  en: Keep in a variable the smallest one seen so far.
+- es: Empieza con `a` y compara con los otros dos.
+  en: Start with `a` and compare with the other two.
+explicacion:
+  es: Se empieza suponiendo que es `a` y se cambia si aparece otro más pequeño. Funciona también si hay
+    repetidos.
+  en: You start by assuming it is `a` and change it if a smaller one appears. It also works if some are
+    repeated.

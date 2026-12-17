@@ -1,0 +1,34 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- paso-por-valor
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba el precio con 10 euros de
+    descuento.
+  en: This program has a mistake. Find it and fix it so that it writes the price with 10 euros off.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint rebaja(int p) {\n  p = p - 10;\n  return p;\n}\n\nint main(void) {\n  int\
+    \ precio;\n  scanf(\"%d\", &precio);\n  rebaja(precio);\n  printf(\"%d\\n\", precio);\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\nint discount(int p) {\n  p = p - 10;\n  return p;\n}\n\nint main(void) {\n\
+    \  int price;\n  scanf(\"%d\", &price);\n  discount(price);\n  printf(\"%d\\n\", price);\n  return\
+    \ 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint rebaja(int p) {\n  p = p - 10;\n  return p;\n}\n\nint main(void) {\n  int\
+    \ precio;\n  scanf(\"%d\", &precio);\n  precio = rebaja(precio);\n  printf(\"%d\\n\", precio);\n \
+    \ return 0;\n}\n"
+  en: "#include <stdio.h>\nint discount(int p) {\n  p = p - 10;\n  return p;\n}\n\nint main(void) {\n\
+    \  int price;\n  scanf(\"%d\", &price);\n  price = discount(price);\n  printf(\"%d\\n\", price);\n\
+    \  return 0;\n}\n"
+casos:
+- '45'
+- '10'
+- '100'
+pistas:
+- es: ¿Qué se hace con lo que devuelve la función?
+  en: What is done with what the function returns?
+explicacion:
+  es: La función cambia su copia y la devuelve, pero nadie la guarda. Falta `precio = rebaja(precio);`.
+  en: The function changes its copy and returns it, but nobody stores it. `price = discount(price);` is
+    missing.

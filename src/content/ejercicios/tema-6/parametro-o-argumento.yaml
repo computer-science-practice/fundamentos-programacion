@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- parametros-y-argumentos
+enunciado:
+  es: En la llamada `area(5, lado)`, ¿qué es `lado`?
+  en: In the call `area(5, side)`, what is `side`?
+opciones:
+- texto:
+    es: Un parámetro
+    en: A parameter
+  porque:
+    es: Los parámetros están en la cabecera.
+    en: Parameters are in the header.
+- texto:
+    es: Un argumento
+    en: An argument
+  correcta: true
+  porque:
+    es: Es el valor que se da en la llamada.
+    en: It is the value given in the call.
+- texto:
+    es: Un prototipo
+    en: A prototype
+  porque:
+    es: Un prototipo es una cabecera con `;`.
+    en: A prototype is a header with `;`.
+- texto:
+    es: Un tipo de dato
+    en: A data type
+  porque:
+    es: Sería `int` o `float`.
+    en: That would be `int` or `float`.
+pistas:
+- es: ¿Es la llamada o la cabecera?
+  en: Is it the call or the header?
+explicacion:
+  es: Parámetros en la cabecera; argumentos en la llamada.
+  en: Parameters in the header; arguments in the call.

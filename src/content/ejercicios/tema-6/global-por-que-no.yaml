@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ambito
+enunciado:
+  es: ¿Cuál es el problema principal de una variable global?
+  en: What is the main problem with a global variable?
+opciones:
+- texto:
+    es: No puede guardar números reales
+    en: It cannot hold real numbers
+  porque:
+    es: Puede ser de cualquier tipo.
+    en: It can be of any type.
+- texto:
+    es: Cualquier función puede cambiarla sin que se note
+    en: Any function can change it without it being noticed
+  correcta: true
+  porque:
+    es: Para entender una función hay que mirarlas todas.
+    en: To understand one function you have to look at all of them.
+- texto:
+    es: Solo la puede usar `main`
+    en: Only `main` can use it
+  porque:
+    es: La ven todas.
+    en: All of them see it.
+- texto:
+    es: Se borra cada vez que termina una función
+    en: It is wiped each time a function ends
+  porque:
+    es: 'Al revés: dura todo el programa.'
+    en: 'On the contrary: it lasts the whole program.'
+pistas:
+- es: ¿Quién puede haber puesto un valor incorrecto?
+  en: Who may have set a wrong value?
+explicacion:
+  es: Con parámetros y `return`, la cabecera dice todo lo que entra y lo que sale.
+  en: With parameters and `return`, the header says everything that goes in and comes out.

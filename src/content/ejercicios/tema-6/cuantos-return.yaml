@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- valor-de-retorno
+enunciado:
+  es: Una función de C tiene tres `return`. ¿Cuántos se ejecutan en cada llamada?
+  en: A C function has three `return` statements. How many are run in each call?
+opciones:
+- texto:
+    es: Depende de cuántos argumentos haya
+    en: It depends on how many arguments there are
+  porque:
+    es: Depende del camino que siga, y solo se llega a uno.
+    en: It depends on the path taken, and only one is reached.
+- texto:
+    es: Ninguno, si no se guarda el resultado
+    en: None, if the result is not stored
+  porque:
+    es: Se devuelve igual, aunque se pierda.
+    en: It is returned all the same, even if it is lost.
+- texto:
+    es: Uno, porque termina la función
+    en: One, because it ends the function
+  correcta: true
+  porque:
+    es: Después ya no se ejecuta nada más.
+    en: After it nothing else is run.
+- texto:
+    es: Los tres, en orden
+    en: All three, in order
+  porque:
+    es: El primero ya termina la función.
+    en: The first one already ends the function.
+pistas:
+- es: ¿Qué más hace `return`, además de dar un valor?
+  en: What else does `return` do, besides giving a value?
+explicacion:
+  es: Puede haber varios `return`, uno por camino, pero cada llamada termina en el primero que encuentra.
+  en: There may be several, one per path, but each call ends at the first one it finds.

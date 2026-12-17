@@ -1,0 +1,26 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- valor-de-retorno
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba la suma de los dos cuadrados,
+    y nada más.
+  en: This program has a mistake. Find it and fix it so that it writes the sum of the two squares, and
+    nothing else.
+lenguaje: pseudocodigo
+programa:
+  es: "function cuadrado(n: integer): integer\n  writeInteger(n * n);\nend function\n\nalgorithm prueba\n\
+    \  writeInteger(cuadrado(3) + cuadrado(4));\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "function square(n: integer): integer\n  writeInteger(n * n);\nend function\n\nalgorithm test\n\
+    \  writeInteger(square(3) + square(4));\n  writeString(\"\\n\");\nend algorithm\n"
+solucion:
+  es: "function cuadrado(n: integer): integer\n  return n * n;\nend function\n\nalgorithm prueba\n  writeInteger(cuadrado(3)\
+    \ + cuadrado(4));\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "function square(n: integer): integer\n  return n * n;\nend function\n\nalgorithm test\n  writeInteger(square(3)\
+    \ + square(4));\n  writeString(\"\\n\");\nend algorithm\n"
+pistas:
+- es: ¿Cómo le llega el resultado a la suma?
+  en: How does the result reach the sum?
+explicacion:
+  es: La función escribe el cuadrado, pero la suma necesita que lo devuelva.
+  en: The function writes the square, but the sum needs it to be returned.

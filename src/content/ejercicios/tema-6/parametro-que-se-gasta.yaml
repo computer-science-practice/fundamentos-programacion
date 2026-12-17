@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- paso-por-valor
+- llamada
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint cifras(int n) {\n  int suma = 0;\n  while (n > 0) {\n    suma = suma +\
+    \ n % 10;\n    n = n / 10;\n  }\n  return suma;\n}\n\nint main(void) {\n  int n = 407;\n  printf(\"\
+    %d \", cifras(n));\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint digits(int n) {\n  int sum = 0;\n  while (n > 0) {\n    sum = sum + n %\
+    \ 10;\n    n = n / 10;\n  }\n  return sum;\n}\n\nint main(void) {\n  int n = 407;\n  printf(\"%d \"\
+    , digits(n));\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+pistas:
+- es: La función deja su `n` en 0. ¿Y la de `main`?
+  en: The function leaves its `n` at 0. What about the one in `main`?
+explicacion:
+  es: 'Suma las cifras: 7 + 0 + 4 = 11. Gasta su copia, así que la `n` de `main` sigue en 407.'
+  en: 'It adds the digits: 7 + 0 + 4 = 11. It uses up its copy, so the `n` in `main` is still 407.'

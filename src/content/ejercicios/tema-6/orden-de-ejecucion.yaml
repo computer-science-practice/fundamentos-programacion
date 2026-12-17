@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- llamada
+- accion
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid paso(void) {\n  printf(\"B\");\n}\n\nint main(void) {\n  printf(\"A\"\
+    );\n  paso();\n  printf(\"C\");\n  paso();\n  printf(\"\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid step(void) {\n  printf(\"B\");\n}\n\nint main(void) {\n  printf(\"A\"\
+    );\n  step();\n  printf(\"C\");\n  step();\n  printf(\"\\n\");\n  return 0;\n}\n"
+pistas:
+- es: Empieza en `main`, no en la primera línea del archivo.
+  en: Start in `main`, not on the first line of the file.
+explicacion:
+  es: 'Se empieza en `main`. Cada llamada ejecuta `paso` y vuelve: A, B, C, B.'
+  en: 'It starts in `main`. Each call runs `step` and comes back: A, B, C, B.'

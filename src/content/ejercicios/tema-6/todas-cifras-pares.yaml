@@ -1,0 +1,39 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- funcion-booleana
+- valor-de-retorno
+enunciado:
+  es: Completa el programa para que escriba 1 si todas las cifras del número son pares y 0 si alguna no
+    lo es.
+  en: Complete the program so that it writes 1 if all the digits of the number are even and 0 if any is
+    not.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool todasPares(int n) {\n  while (n > 0) {\n    if\
+    \ (n % 2 != 0) {\n      return ____;\n    }\n    n = ____;\n  }\n  return ____;\n}\n\nint main(void)\
+    \ {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", todasPares(n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool allEven(int n) {\n  while (n > 0) {\n    if (n\
+    \ % 2 != 0) {\n      return ____;\n    }\n    n = ____;\n  }\n  return ____;\n}\n\nint main(void)\
+    \ {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", allEven(n));\n  return 0;\n}\n"
+huecos:
+  es:
+  - 'false'
+  - n / 10
+  - 'true'
+  en:
+  - 'false'
+  - n / 10
+  - 'true'
+casos:
+- '2468'
+- '2461'
+- '1'
+- '1222'
+- '80'
+pistas:
+- es: ¿Cuándo se sabe seguro que no? ¿Y que sí?
+  en: When do you know for sure that it is not? And that it is?
+explicacion:
+  es: Una cifra impar basta para decir que no. Para decir que sí hay que haberlas mirado todas.
+  en: One odd digit is enough to say no. To say yes all of them must have been checked.

@@ -1,0 +1,26 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- funcion
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba el área de un cuadrado de
+    lado 6.
+  en: This program has a mistake. Find it and fix it so that it writes the area of a square with side
+    6.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint cuadrado(int lado);\n{\n  return lado * lado;\n}\n\nint main(void) {\n\
+    \  printf(\"%d\\n\", cuadrado(6));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint square(int side);\n{\n  return side * side;\n}\n\nint main(void) {\n  printf(\"\
+    %d\\n\", square(6));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint cuadrado(int lado)\n{\n  return lado * lado;\n}\n\nint main(void) {\n \
+    \ printf(\"%d\\n\", cuadrado(6));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint square(int side)\n{\n  return side * side;\n}\n\nint main(void) {\n  printf(\"\
+    %d\\n\", square(6));\n  return 0;\n}\n"
+pistas:
+- es: Mira el final de la cabecera.
+  en: Look at the end of the header.
+explicacion:
+  es: Con `;`, la cabecera es un prototipo y el bloque que sigue se queda suelto.
+  en: With `;`, the header is a prototype and the block after it is left on its own.

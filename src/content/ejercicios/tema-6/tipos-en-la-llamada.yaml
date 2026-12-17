@@ -1,0 +1,25 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- llamada
+- parametros-y-argumentos
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba el triple de 7.
+  en: This program has a mistake. Find it and fix it so that it writes three times 7.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint triple(int n) {\n  return 3 * n;\n}\n\nint main(void) {\n  int x = 7;\n\
+    \  printf(\"%d\\n\", triple(int x));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint triple(int n) {\n  return 3 * n;\n}\n\nint main(void) {\n  int x = 7;\n\
+    \  printf(\"%d\\n\", triple(int x));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint triple(int n) {\n  return 3 * n;\n}\n\nint main(void) {\n  int x = 7;\n\
+    \  printf(\"%d\\n\", triple(x));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint triple(int n) {\n  return 3 * n;\n}\n\nint main(void) {\n  int x = 7;\n\
+    \  printf(\"%d\\n\", triple(x));\n  return 0;\n}\n"
+pistas:
+- es: Los tipos van en un solo sitio.
+  en: Types go in only one place.
+explicacion:
+  es: 'El tipo se pone en la cabecera. En la llamada va solo el valor: `triple(x)`.'
+  en: 'The type goes in the header. The call takes only the value: `triple(x)`.'

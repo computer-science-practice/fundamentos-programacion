@@ -1,0 +1,26 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- funcion
+enunciado:
+  es: Completa el programa para que escriba el perímetro de un rectángulo.
+  en: Complete the program so that it writes the perimeter of a rectangle.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n____ perimetro(int a, int b) {\n  ____ 2 * (a + b);\n}\n\nint main(void) {\n\
+    \  printf(\"%d\\n\", perimetro(5, 3));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n____ perimeter(int a, int b) {\n  ____ 2 * (a + b);\n}\n\nint main(void) {\n\
+    \  printf(\"%d\\n\", perimeter(5, 3));\n  return 0;\n}\n"
+huecos:
+  es:
+  - int
+  - return
+  en:
+  - int
+  - return
+pistas:
+- es: ¿De qué tipo es el resultado?
+  en: What type is the result?
+explicacion:
+  es: La cabecera empieza por el tipo del resultado, y `return` lo devuelve.
+  en: The header starts with the type of the result, and `return` gives it back.

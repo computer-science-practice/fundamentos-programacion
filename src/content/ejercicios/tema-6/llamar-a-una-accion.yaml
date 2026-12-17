@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- accion
+- llamada
+enunciado:
+  es: '`void menu(void)` escribe un menú. ¿Cómo se llama?'
+  en: '`void menu(void)` writes a menu. How is it called?'
+opciones:
+- texto:
+    es: Con `menu();`
+    en: With `menu();`
+  correcta: true
+  porque:
+    es: Sola y con los paréntesis vacíos.
+    en: On its own and with empty parentheses.
+- texto:
+    es: Con `menu(void);`
+    en: With `menu(void);`
+  porque:
+    es: '`void` va en la cabecera.'
+    en: '`void` goes in the header.'
+- texto:
+    es: Con `menu;`
+    en: With `menu;`
+  porque:
+    es: Sin paréntesis no hay llamada.
+    en: Without parentheses there is no call.
+- texto:
+    es: Con `x = menu();`
+    en: With `x = menu();`
+  porque:
+    es: No devuelve nada que guardar.
+    en: It returns nothing to store.
+pistas:
+- es: No hay datos que dar ni resultado que guardar.
+  en: There is no data to give and no result to store.
+explicacion:
+  es: Los paréntesis son los que hacen la llamada, aunque no haya datos.
+  en: The parentheses are what makes the call, even if there is no data.

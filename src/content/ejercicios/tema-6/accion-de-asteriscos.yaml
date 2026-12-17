@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- accion
+- parametros-y-argumentos
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "action barra(n: integer)\n  var\n    i: integer;\n  end var\n  for i := 1 to n do\n    writeString(\"\
+    *\");\n  end for\n  writeString(\"\\n\");\nend action\n\nalgorithm prueba\n  barra(3);\n  barra(1);\n\
+    end algorithm\n"
+  en: "action bar(n: integer)\n  var\n    i: integer;\n  end var\n  for i := 1 to n do\n    writeString(\"\
+    *\");\n  end for\n  writeString(\"\\n\");\nend action\n\nalgorithm test\n  bar(3);\n  bar(1);\nend\
+    \ algorithm\n"
+pistas:
+- es: '`n` es el número de vueltas.'
+  en: '`n` is the number of iterations.'
+explicacion:
+  es: Cada llamada dibuja una barra de `n` asteriscos y cambia de línea.
+  en: Each call draws a bar of `n` asterisks and starts a new line.

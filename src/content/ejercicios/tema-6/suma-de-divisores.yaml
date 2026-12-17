@@ -1,0 +1,35 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- descomposicion
+- llamada
+enunciado:
+  es: Un número es **perfecto** si es igual a la suma de sus divisores menores que él. Completa el programa
+    para que escriba los que hay del 2 al 100.
+  en: A number is **perfect** if it equals the sum of its divisors smaller than itself. Complete the program
+    so that it writes the ones from 2 to 100.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint divisores(int n) {\n  int d, suma = 0;\n  for (d = 1; ____; d++) {\n  \
+    \  if (n % d == 0) {\n      suma = suma + d;\n    }\n  }\n  ____\n}\n\nint main(void) {\n  int i;\n\
+    \  for (i = 2; i <= 100; i++) {\n    if (____) {\n      printf(\"%d\\n\", i);\n    }\n  }\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\nint divisors(int n) {\n  int d, sum = 0;\n  for (d = 1; ____; d++) {\n    if\
+    \ (n % d == 0) {\n      sum = sum + d;\n    }\n  }\n  ____\n}\n\nint main(void) {\n  int i;\n  for\
+    \ (i = 2; i <= 100; i++) {\n    if (____) {\n      printf(\"%d\\n\", i);\n    }\n  }\n  return 0;\n\
+    }\n"
+huecos:
+  es:
+  - d < n
+  - return suma;
+  - divisores(i) == i
+  en:
+  - d < n
+  - return sum;
+  - divisors(i) == i
+pistas:
+- es: El propio número no cuenta como divisor.
+  en: The number itself does not count as a divisor.
+explicacion:
+  es: '`divisores` suma y devuelve; `main` compara ese resultado con el número. Son el 6 y el 28.'
+  en: '`divisors` adds up and returns; `main` compares that result with the number. They are 6 and 28.'

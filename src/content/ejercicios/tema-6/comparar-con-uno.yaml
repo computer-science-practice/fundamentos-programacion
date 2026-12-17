@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- funciones-de-biblioteca
+enunciado:
+  es: ¿Por qué es peor `if (isdigit(c) == 1)` que `if (isdigit(c))`?
+  en: Why is `if (isdigit(c) == 1)` worse than `if (isdigit(c))`?
+opciones:
+- texto:
+    es: Porque `isdigit` no devuelve nada
+    en: Because `isdigit` returns nothing
+  porque:
+    es: Devuelve un entero.
+    en: It returns an integer.
+- texto:
+    es: Porque un sí puede no ser el 1
+    en: Because a yes may not be 1
+  correcta: true
+  porque:
+    es: C solo garantiza que no es 0.
+    en: C only guarantees that it is not 0.
+- texto:
+    es: Porque para un sí da siempre 0
+    en: Because for a yes it always gives 0
+  porque:
+    es: El 0 es el no.
+    en: 0 is the no.
+- texto:
+    es: Porque con `==` cambia el valor de `c`
+    en: Because `==` changes the value of `c`
+  porque:
+    es: Comparar no cambia nada.
+    en: Comparing changes nothing.
+pistas:
+- es: ¿Qué números cuentan como verdadero en C?
+  en: Which numbers count as true in C?
+explicacion:
+  es: Todo lo que no es 0 es verdadero. Se usa la llamada como condición, sin comparar.
+  en: Anything other than 0 is true. The call is used as the condition, without comparing.

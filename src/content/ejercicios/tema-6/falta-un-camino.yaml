@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- valor-de-retorno
+enunciado:
+  es: ¿Qué le falta a `int signo(int n) { if (n > 0) { return 1; } if (n < 0) { return -1; } }`?
+  en: What is missing from `int sign(int n) { if (n > 0) { return 1; } if (n < 0) { return -1; } }`?
+opciones:
+- texto:
+    es: Un `return` para cuando `n` es 0
+    en: A `return` for when `n` is 0
+  correcta: true
+  porque:
+    es: Ese camino acaba sin devolver nada.
+    en: That path ends without returning anything.
+- texto:
+    es: Un `else` entre los dos condicionales
+    en: An `else` between the two conditionals
+  porque:
+    es: 'No cambiaría nada: el 0 seguiría fuera.'
+    en: 'It would change nothing: 0 would still be left out.'
+- texto:
+    es: Un `printf` con el resultado
+    en: A `printf` with the result
+  porque:
+    es: Escribir no es cosa de esta función.
+    en: Writing is not this function's job.
+- texto:
+    es: Nada, porque sin `return` devuelve 0
+    en: Nothing, because without `return` it returns 0
+  porque:
+    es: Eso solo lo hace `main`.
+    en: Only `main` does that.
+pistas:
+- es: Prueba con un positivo, un negativo y…
+  en: Try a positive, a negative and…
+explicacion:
+  es: Si una función acaba sin `return`, su resultado es cualquier cosa.
+  en: If a function ends without `return`, its result can be anything.

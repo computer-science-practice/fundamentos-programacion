@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- valor-de-retorno
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint f(int n) {\n  if (n > 3) {\n    return n + 1;\n  }\n  printf(\"pequeño\
+    \ \");\n  return n;\n}\n\nint main(void) {\n  printf(\"%d\\n\", f(5));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint f(int n) {\n  if (n > 3) {\n    return n + 1;\n  }\n  printf(\"small \"\
+    );\n  return n;\n}\n\nint main(void) {\n  printf(\"%d\\n\", f(5));\n  return 0;\n}\n"
+pistas:
+- es: ¿Se ejecuta algo después del primer `return`?
+  en: Is anything run after the first `return`?
+explicacion:
+  es: 'Con 5 se cumple la condición, y `return` termina la función: ni el `printf` ni el segundo `return`
+    se ejecutan.'
+  en: 'With 5 the condition holds, and `return` ends the function: neither the `printf` nor the second
+    `return` is run.'

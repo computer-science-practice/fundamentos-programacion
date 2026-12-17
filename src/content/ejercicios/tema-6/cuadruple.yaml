@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- funcion
+- llamada
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint cuadruple(int n) {\n  return 4 * n;\n}\n\nint main(void) {\n  printf(\"\
+    %d\\n\", cuadruple(3));\n  printf(\"%d\\n\", cuadruple(10));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint fourTimes(int n) {\n  return 4 * n;\n}\n\nint main(void) {\n  printf(\"\
+    %d\\n\", fourTimes(3));\n  printf(\"%d\\n\", fourTimes(10));\n  return 0;\n}\n"
+pistas:
+- es: Cambia `n` por el dato de cada llamada.
+  en: Replace `n` with the data of each call.
+explicacion:
+  es: 'La misma función, con 3 y con 10: 12 y 40.'
+  en: 'The same function, with 3 and with 10: 12 and 40.'

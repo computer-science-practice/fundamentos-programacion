@@ -1,0 +1,38 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- funcion-booleana
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba 1 si `n`, que es 2 o más,
+    es primo, y 0 si no lo es.
+  en: This program has a mistake. Find it and fix it so that it writes 1 if `n`, which is 2 or more, is
+    prime, and 0 if it is not.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool esPrimo(int n) {\n  int d;\n  for (d = 2; d <\
+    \ n; d++) {\n    if (n % d == 0) {\n      return false;\n    } else {\n      return true;\n    }\n\
+    \  }\n  return true;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", esPrimo(n));\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool isPrime(int n) {\n  int d;\n  for (d = 2; d <\
+    \ n; d++) {\n    if (n % d == 0) {\n      return false;\n    } else {\n      return true;\n    }\n\
+    \  }\n  return true;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", isPrime(n));\n\
+    \  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool esPrimo(int n) {\n  int d;\n  for (d = 2; d <\
+    \ n; d++) {\n    if (n % d == 0) {\n      return false;\n    }\n  }\n  return true;\n}\n\nint main(void)\
+    \ {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", esPrimo(n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool isPrime(int n) {\n  int d;\n  for (d = 2; d <\
+    \ n; d++) {\n    if (n % d == 0) {\n      return false;\n    }\n  }\n  return true;\n}\n\nint main(void)\
+    \ {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", isPrime(n));\n  return 0;\n}\n"
+casos:
+- '9'
+- '7'
+- '2'
+- '15'
+- '4'
+pistas:
+- es: ¿Cuántos divisores prueba con el 9?
+  en: How many divisors does it try with 9?
+explicacion:
+  es: 'El `else` contesta que sí después de probar solo el 2. Hay que quitarlo: el sí va fuera del bucle.'
+  en: 'The `else` answers yes after trying only 2. It has to go: the yes goes outside the loop.'

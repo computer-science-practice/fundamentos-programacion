@@ -1,0 +1,24 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- paso-por-valor
+- ambito
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid cambia(int a, int b) {\n  int t = a;\n  a = b;\n  b = t;\n  printf(\"\
+    %d %d\\n\", a, b);\n}\n\nint main(void) {\n  int a = 1, b = 2;\n  cambia(a, b);\n  printf(\"%d %d\\\
+    n\", a, b);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid swap(int a, int b) {\n  int t = a;\n  a = b;\n  b = t;\n  printf(\"%d\
+    \ %d\\n\", a, b);\n}\n\nint main(void) {\n  int a = 1, b = 2;\n  swap(a, b);\n  printf(\"%d %d\\n\"\
+    , a, b);\n  return 0;\n}\n"
+pistas:
+- es: Dibuja las cajas de `main` y, aparte, las de la función.
+  en: Draw the boxes of `main` and, separately, those of the function.
+explicacion:
+  es: Dentro se intercambian las copias, 2 y 1. Las de `main` son otras variables con el mismo nombre,
+    y siguen en 1 y 2.
+  en: Inside, the copies are swapped, 2 and 1. Those in `main` are other variables with the same name,
+    and they are still 1 and 2.

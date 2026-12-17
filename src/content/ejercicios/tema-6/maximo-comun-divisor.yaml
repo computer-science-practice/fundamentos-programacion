@@ -1,0 +1,43 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- funcion
+- descomposicion
+enunciado:
+  es: 'Escribe en pseudocódigo la función `mcd`, que recibe dos enteros positivos y devuelve su máximo
+    común divisor: el mayor número que divide a los dos. Con 12 y 18 es 6.'
+  en: 'Write in pseudocode the function `gcd`, which receives two positive integers and returns their
+    greatest common divisor: the largest number that divides both. With 12 and 18 it is 6.'
+lenguaje: pseudocodigo
+programa:
+  es: "function mcd(a: integer, b: integer): integer\n  { escribe aqui }\nend function\n\nalgorithm prueba\n\
+    \  var\n    x, y: integer;\n  end var\n  x := readInteger();\n  y := readInteger();\n  writeInteger(mcd(x,\
+    \ y));\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "function gcd(a: integer, b: integer): integer\n  { write here }\nend function\n\nalgorithm test\n\
+    \  var\n    x, y: integer;\n  end var\n  x := readInteger();\n  y := readInteger();\n  writeInteger(gcd(x,\
+    \ y));\n  writeString(\"\\n\");\nend algorithm\n"
+solucion:
+  es: "function mcd(a: integer, b: integer): integer\n  var\n    d: integer;\n  end var\n  d := a;\n \
+    \ while a mod d ≠ 0 or b mod d ≠ 0 do\n    d := d - 1;\n  end while\n  return d;\nend function\n\n\
+    algorithm prueba\n  var\n    x, y: integer;\n  end var\n  x := readInteger();\n  y := readInteger();\n\
+    \  writeInteger(mcd(x, y));\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "function gcd(a: integer, b: integer): integer\n  var\n    d: integer;\n  end var\n  d := a;\n \
+    \ while a mod d ≠ 0 or b mod d ≠ 0 do\n    d := d - 1;\n  end while\n  return d;\nend function\n\n\
+    algorithm test\n  var\n    x, y: integer;\n  end var\n  x := readInteger();\n  y := readInteger();\n\
+    \  writeInteger(gcd(x, y));\n  writeString(\"\\n\");\nend algorithm\n"
+casos:
+- 12 18
+- 7 5
+- 8 8
+- 100 75
+- 1 9
+pistas:
+- es: Un divisor de los dos no puede ser mayor que `a`.
+  en: A divisor of both cannot be greater than `a`.
+- es: Empieza en `a` y baja hasta encontrar uno que divida a los dos.
+  en: Start at `a` and go down until you find one that divides both.
+explicacion:
+  es: Se prueba desde `a` hacia abajo. El primero que divide a los dos es el mayor, y siempre se para,
+    porque el 1 vale.
+  en: You try from `a` downwards. The first one that divides both is the greatest, and it always stops,
+    because 1 works.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- funcion-booleana
+- operadores-de-comparacion
+enunciado:
+  es: ¿Qué función de C hace lo mismo que `bool caro(int p) { if (p > 50) { return true; } return false;
+    }`?
+  en: Which C function does the same as `bool dear(int p) { if (p > 50) { return true; } return false;
+    }`?
+opciones:
+- texto:
+    es: La que solo tiene `return p;`
+    en: The one that only has `return p;`
+  porque:
+    es: Diría que sí con cualquier precio que no fuera 0.
+    en: It would say yes for any price other than 0.
+- texto:
+    es: La que solo tiene `return true;`
+    en: The one that only has `return true;`
+  porque:
+    es: Diría que sí siempre.
+    en: It would always say yes.
+- texto:
+    es: La que solo tiene `return p > 50;`
+    en: The one that only has `return p > 50;`
+  correcta: true
+  porque:
+    es: La comparación ya es verdadera o falsa.
+    en: The comparison is already true or false.
+- texto:
+    es: La que solo tiene `return p <= 50;`
+    en: The one that only has `return p <= 50;`
+  porque:
+    es: Da justo lo contrario.
+    en: It gives exactly the opposite.
+pistas:
+- es: ¿Qué vale `p > 50` si `p` es 80? ¿Y si es 20?
+  en: What is `p > 50` if `p` is 80? And if it is 20?
+explicacion:
+  es: Una condición se puede devolver sin pasar por un `if`.
+  en: A condition can be returned without going through an `if`.

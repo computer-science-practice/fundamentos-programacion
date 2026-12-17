@@ -1,0 +1,26 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- parametros-y-argumentos
+enunciado:
+  es: Completa el programa para que escriba el precio de tres entradas de 8 euros.
+  en: Complete the program so that it writes the price of three tickets at 8 euros.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint total(____, ____) {\n  return cantidad * precio;\n}\n\nint main(void) {\n\
+    \  printf(\"%d\\n\", total(3, 8));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint total(____, ____) {\n  return amount * price;\n}\n\nint main(void) {\n\
+    \  printf(\"%d\\n\", total(3, 8));\n  return 0;\n}\n"
+huecos:
+  es:
+  - int cantidad
+  - int precio
+  en:
+  - int amount
+  - int price
+pistas:
+- es: Cada parámetro lleva su tipo delante.
+  en: Each parameter has its type before it.
+explicacion:
+  es: Los nombres tienen que ser los que usa el cuerpo, y cada uno necesita su `int`.
+  en: The names must be the ones the body uses, and each needs its own `int`.

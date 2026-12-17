@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: media
+conceptos:
+- descomposicion
+- llamada
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint area(int a, int b) {\n  return a * b;\n}\n\nint caja(int a, int b, int\
+    \ c) {\n  return 2 * (area(a, b) + area(b, c) + area(a, c));\n}\n\nint main(void) {\n  printf(\"%d\\\
+    n\", caja(2, 3, 4));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint area(int a, int b) {\n  return a * b;\n}\n\nint box(int a, int b, int c)\
+    \ {\n  return 2 * (area(a, b) + area(b, c) + area(a, c));\n}\n\nint main(void) {\n  printf(\"%d\\\
+    n\", box(2, 3, 4));\n  return 0;\n}\n"
+pistas:
+- es: Calcula las tres áreas por separado.
+  en: Calculate the three areas separately.
+explicacion:
+  es: 2 · (6 + 12 + 8) = 52. `caja` deja el cálculo de cada cara a `area`.
+  en: 2 · (6 + 12 + 8) = 52. `box` leaves the calculation of each face to `area`.

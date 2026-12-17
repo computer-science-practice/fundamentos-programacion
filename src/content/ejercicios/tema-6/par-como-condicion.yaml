@@ -1,0 +1,28 @@
+tipo: completar
+dificultad: media
+conceptos:
+- funcion-booleana
+enunciado:
+  es: Completa el programa para que escriba los pares del 1 al 10.
+  en: Complete the program so that it writes the even numbers from 1 to 10.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool esPar(int n) {\n  return ____;\n}\n\nint main(void)\
+    \ {\n  int i;\n  for (i = 1; i <= 10; i++) {\n    if (____) {\n      printf(\"%d \", i);\n    }\n\
+    \  }\n  printf(\"\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool isEven(int n) {\n  return ____;\n}\n\nint main(void)\
+    \ {\n  int i;\n  for (i = 1; i <= 10; i++) {\n    if (____) {\n      printf(\"%d \", i);\n    }\n\
+    \  }\n  printf(\"\\n\");\n  return 0;\n}\n"
+huecos:
+  es:
+  - n % 2 == 0
+  - esPar(i)
+  en:
+  - n % 2 == 0
+  - isEven(i)
+pistas:
+- es: Una comparación ya es verdadera o falsa.
+  en: A comparison is already true or false.
+explicacion:
+  es: La función devuelve la condición directamente, y la llamada se usa sin compararla con nada.
+  en: The function returns the condition directly, and the call is used without comparing it with anything.

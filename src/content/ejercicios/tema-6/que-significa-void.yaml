@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- accion
+enunciado:
+  es: ¿Qué quiere decir `void` en `void saludo(int n)`?
+  en: What does `void` mean in `void greet(int n)`?
+opciones:
+- texto:
+    es: Que la función no recibe datos
+    en: That the function receives no data
+  porque:
+    es: Recibe `n`. Sería `void` entre los paréntesis.
+    en: It receives `n`. That would be `void` in the parentheses.
+- texto:
+    es: Que la función no hace nada
+    en: That the function does nothing
+  porque:
+    es: Puede escribir, llamar a otras…
+    en: It can write, call others…
+- texto:
+    es: Que la función devuelve un 0
+    en: That the function returns a 0
+  porque:
+    es: Un 0 ya sería un valor.
+    en: A 0 would already be a value.
+- texto:
+    es: Que la función no devuelve ningún valor
+    en: That the function returns no value
+  correcta: true
+  porque:
+    es: Hace algo y termina.
+    en: It does something and ends.
+pistas:
+- es: Es lo que va en el sitio del tipo del resultado.
+  en: It is what goes in the place of the type of the result.
+explicacion:
+  es: Delante del nombre, `void` dice que no hay resultado.
+  en: Before the name, `void` says there is no result.

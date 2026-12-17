@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- ambito
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint suma(int n) {\n  int i, total = 0;\n  for (i = 1; i <= n; i++) {\n    total\
+    \ = total + i;\n  }\n  return total;\n}\n\nint main(void) {\n  int total = 1;\n  printf(\"%d \", suma(3));\n\
+    \  printf(\"%d\\n\", total);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint sum(int n) {\n  int i, total = 0;\n  for (i = 1; i <= n; i++) {\n    total\
+    \ = total + i;\n  }\n  return total;\n}\n\nint main(void) {\n  int total = 1;\n  printf(\"%d \", sum(3));\n\
+    \  printf(\"%d\\n\", total);\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuántas variables `total` hay?
+  en: How many `total` variables are there?
+explicacion:
+  es: Hay dos. La de `suma` llega a 6 y desaparece; la de `main` sigue en 1.
+  en: There are two. The one in `sum` reaches 6 and disappears; the one in `main` is still 1.

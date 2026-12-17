@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- descomposicion
+- especificacion
+enunciado:
+  es: ¿Qué comentario es más útil encima de una función que otra persona va a usar?
+  en: Which comment is most useful above a function that someone else is going to use?
+opciones:
+- texto:
+    es: Cuántas líneas ocupa su cuerpo
+    en: How many lines its body takes
+  porque:
+    es: No dice nada de lo que hace.
+    en: It says nothing about what it does.
+- texto:
+    es: Desde qué líneas se la llama
+    en: From which lines it is called
+  porque:
+    es: Cambia con cada programa.
+    en: It changes with each program.
+- texto:
+    es: Qué variables locales tiene y de qué tipo
+    en: Which local variables it has and of what type
+  porque:
+    es: Son un detalle de dentro.
+    en: They are an internal detail.
+- texto:
+    es: Qué necesita de los datos y qué devuelve
+    en: What it needs from the data and what it returns
+  correcta: true
+  porque:
+    es: Basta para usarla sin leer el cuerpo.
+    en: It is enough to use it without reading the body.
+pistas:
+- es: Piensa en lo que querrías saber tú de `abs`.
+  en: Think about what you would want to know about `abs`.
+explicacion:
+  es: 'Lo de antes de la llamada y lo de después: su especificación.'
+  en: 'What holds before the call and after it: its specification.'

@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- descomposicion
+- paso-por-valor
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "function mitad(n: integer): integer\n  return n div 2;\nend function\n\nalgorithm prueba\n  var\n\
+    \    x: integer;\n  end var\n  x := 4;\n  x := mitad(x + 1) + mitad(x);\n  writeInteger(x);\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+  en: "function half(n: integer): integer\n  return n div 2;\nend function\n\nalgorithm test\n  var\n\
+    \    x: integer;\n  end var\n  x := 4;\n  x := half(x + 1) + half(x);\n  writeInteger(x);\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+pistas:
+- es: Las dos llamadas usan la `x` de antes de la asignación.
+  en: Both calls use the `x` from before the assignment.
+explicacion:
+  es: 5 div 2 = 2 y 4 div 2 = 2. La suma, 4, se guarda al final.
+  en: 5 div 2 = 2 and 4 div 2 = 2. The sum, 4, is stored at the end.

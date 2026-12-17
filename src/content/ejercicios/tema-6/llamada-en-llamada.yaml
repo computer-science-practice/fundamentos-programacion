@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- llamada
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint menor(int a, int b) {\n  if (a < b) {\n    return a;\n  }\n  return b;\n\
+    }\n\nint main(void) {\n  printf(\"%d\\n\", menor(menor(8, 4), 6));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint smaller(int a, int b) {\n  if (a < b) {\n    return a;\n  }\n  return b;\n\
+    }\n\nint main(void) {\n  printf(\"%d\\n\", smaller(smaller(8, 4), 6));\n  return 0;\n}\n"
+pistas:
+- es: Primero se calcula la llamada de dentro.
+  en: The inner call is calculated first.
+explicacion:
+  es: '`menor(8, 4)` da 4, y `menor(4, 6)`, también 4. Así se saca el menor de tres.'
+  en: '`smaller(8, 4)` gives 4, and `smaller(4, 6)`, 4 as well. This is how you get the smallest of three.'
