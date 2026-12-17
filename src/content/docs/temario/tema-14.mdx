@@ -1,0 +1,181 @@
+---
+title: 'Tema 14. Pilas y colas'
+description: Dos formas de guardar datos según el orden en que salen. Tipos abstractos, pilas, paréntesis, expresiones postfijas, colas y colas circulares.
+sidebar:
+  label: '14. Pilas y colas'
+  order: 14
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '../../../components/Memoria.astro';
+import Programa from '../../../components/Programa.astro';
+
+Un vector deja tocar cualquier casilla en cualquier momento. A veces conviene tener **menos** libertad. En una pila de platos solo se coge el de arriba. En la cola del cine se atiende al que llegó antes.
+
+Al limitar lo que se puede hacer, el programa se entiende mejor y hay menos sitios en los que equivocarse.
+
+## Qué hace, no cómo es
+
+<Explica concepto="tipo-abstracto">
+
+Para conducir hay que saber qué hacen el volante y los pedales, no cómo es el motor. Con los datos pasa igual. Un **tipo abstracto** se describe por sus **operaciones**: qué se puede hacer con él y qué da cada una.
+
+Por dentro puede estar hecho con un vector, o de otra manera, como se ve en el tema 15. A quien lo usa no le importa. Si un día cambia por dentro, los programas que lo usan siguen igual.
+
+La norma es sencilla: desde fuera, **solo se usan las operaciones**. Nada de tocar los campos a mano.
+
+</Explica>
+
+## El último que llega
+
+<Explica concepto="pila">
+
+Una **pila** tiene un solo extremo por el que se entra y se sale, la **cima**. El último en entrar es el primero en salir.
+
+Ya conoces varias:
+
+- El botón de **deshacer**: lo primero que se deshace es lo último que hiciste.
+- El botón de **volver** del navegador.
+- La **pila de llamadas** del tema 13: termina antes la última función que ha empezado.
+
+Una pila **da la vuelta al orden**: si entran 4, 8 y 15, salen 15, 8 y 4.
+
+</Explica>
+
+<Explica concepto="operaciones-de-pila">
+
+| Operación | Qué hace |
+|---|---|
+| Crear | Deja la pila vacía |
+| Apilar (*push*) | Pone un dato encima |
+| Desapilar (*pop*) | Quita el de encima y lo da |
+| Cima (*top*) | Dice cuál está encima, sin quitarlo |
+| ¿Vacía? ¿Llena? | Sí o no |
+
+No hay más. No se puede buscar, ni mirar el tercero. Para llegar a él hay que quitar los de encima.
+
+</Explica>
+
+<Explica concepto="pila-con-vector">
+
+Por dentro, una pila es la tabla del tema 9: un vector y un contador. La cima es **el último dato**, porque ahí se pone y se quita sin mover a nadie:
+
+<Programa nombre="tema-14/pila" />
+
+<Memoria nombre="tema-14/pila" lenguaje="c" linea={42} vez={3} pie="Con tres datos, n vale 3 y la cima está en la casilla 2." />
+
+En C, para apilar se guarda en `v[n]` y después sube `n`. Para desapilar es al revés: primero baja `n` y después se lee.
+
+Al desapilar no se borra nada. El valor sigue en su casilla, pero ya no cuenta, porque está fuera de los `n` primeros.
+
+Mira `main`: no sabe que hay un vector. Solo usa las operaciones.
+
+</Explica>
+
+<Explica concepto="vacia-o-llena">
+
+De una pila vacía no se puede sacar nada. Si se intenta, `n` pasa a −1 y el programa mira una casilla que no existe. Y en una llena no cabe otro.
+
+Alguien tiene que comprobarlo. Aquí lo hace **quien llama**, y las operaciones lo avisan con su precondición: "Pre: la pila no está vacía". También se puede comprobar dentro y devolver si ha ido bien. Las dos maneras valen. Lo que no vale es que no lo haga nadie.
+
+</Explica>
+
+## Dos usos clásicos
+
+<Explica concepto="parentesis-equilibrados">
+
+¿Están bien puestos los paréntesis y los corchetes de `(a[i]+b)*2`? Al cerrar uno, tiene que hacer pareja con **el último que se abrió**. "El último" es una pila:
+
+<Programa nombre="tema-14/parentesis" />
+
+Puede estar mal de tres formas, y el programa mira las tres:
+
+- Se cierra uno y no había ninguno abierto: la pila está vacía.
+- Se cierra uno que no hace pareja con el último: `(a[i)]`.
+- Al acabar, queda alguno abierto: la pila no está vacía.
+
+Los editores de código lo hacen así para marcarte la llave que falta.
+
+</Explica>
+
+<Explica concepto="expresion-postfija">
+
+En `3 4 + 2 *`, cada operador va **detrás** de sus datos. Quiere decir (3 + 4) · 2. Se llama notación **postfija**, y no necesita paréntesis ni prioridades. Con una pila se calcula en una pasada:
+
+1. Un número se apila.
+2. Un operador desapila dos, hace la cuenta y apila el resultado.
+
+<Programa nombre="tema-14/postfija" />
+
+| Se lee | Pila después |
+|---|---|
+| `3` | 3 |
+| `4` | 3 4 |
+| `+` | 7 |
+| `2` | 7 2 |
+| `*` | 14 |
+
+Cuidado con la resta. El **primero que sale es el segundo** de la cuenta: en `9 2 -` sale antes el 2, y hay que hacer 9 − 2.
+
+Para que sea corto, este programa usa el vector directamente y solo admite números de una cifra y expresiones bien escritas.
+
+</Explica>
+
+## El primero que llega
+
+<Explica concepto="cola">
+
+En una **cola** se entra por un lado y se sale por el otro. El primero en entrar es el primero en salir. Es lo justo cuando hay que **esperar turno**: los documentos de una impresora, los mensajes por enviar, las llamadas a un teléfono de atención.
+
+Una cola **conserva el orden**. Si entran 4, 8 y 15, salen 4, 8 y 15.
+
+</Explica>
+
+<Explica concepto="operaciones-de-cola">
+
+| Operación | Qué hace |
+|---|---|
+| Crear | Deja la cola vacía |
+| Encolar | Pone un dato al final |
+| Desencolar | Quita el primero y lo da |
+| Primero | Dice cuál es, sin quitarlo |
+| ¿Vacía? ¿Llena? | Sí o no |
+
+Las reglas son las de la pila: no se saca de una vacía ni se mete en una llena. Lo único que cambia es **por dónde se saca**.
+
+</Explica>
+
+<Explica concepto="cola-circular">
+
+Hacerla con un vector tiene un problema. Si el primero está siempre en la casilla 0, al salir hay que mover a todos los demás. Si no se mueven, el principio avanza, queda sitio libre delante y el final se sale del vector.
+
+La solución es imaginar el vector **en círculo**: detrás de la última casilla viene la primera. Se guardan dos datos, dónde está el primero y cuántos hay:
+
+<Programa nombre="tema-14/cola" />
+
+<Memoria nombre="tema-14/cola" lenguaje="c" linea={39} pie="El 50 ha entrado en la casilla 0, que estaba libre. El primero es el 30, en la 2." />
+
+El truco es el **resto** de la división. Con 4 casillas, detrás de la 3 va la `(3 + 1) % 4`, que es la 0. El sitio libre es `(primero + n) % MAX`.
+
+En pseudocódigo se empieza en 1 y la cuenta es algo distinta: la siguiente de `i` es `i mod MAX + 1`.
+
+El 10 y el 20 siguen escritos hasta que otro los pisa. No importa: `primero` y `n` dicen cuáles cuentan.
+
+</Explica>
+
+## Pila o cola
+
+| Si hay que… | Conviene |
+|---|---|
+| Volver atrás, deshacer, dar la vuelta | Pila |
+| Cerrar lo último que se abrió | Pila |
+| Atender por orden de llegada | Cola |
+| Repartir turnos | Cola |
+
+## Para practicar
+
+1. Se apilan 1, 2 y 3, se desapilan dos, se apilan 4 y 5 y se desapila todo. ¿En qué orden salen?
+2. Repite la pregunta con una cola.
+3. Escribe la operación `cima` de la pila en C, sin quitar el dato.
+4. Calcula con una pila, en un papel, `5 1 2 + 4 * + 3 -`.
+5. Escribe una función que diga si una palabra se lee igual al revés, usando una pila. ¿Cuántas letras hay que apilar?

@@ -32,5 +32,5 @@ Explicación completa de cada tema de la asignatura. Los temas se publican por b
 
 12. [Buscar y ordenar](tema-12/)
 13. [Recursividad](tema-13/)
-14. Pilas y colas
+14. [Pilas y colas](tema-14/)
 15. Listas

@@ -32,5 +32,5 @@ A full explanation of each topic of the subject. Topics are published block by b
 
 12. [Searching and sorting](tema-12/)
 13. [Recursion](tema-13/)
-14. Stacks and queues
+14. [Stacks and queues](tema-14/)
 15. Lists
