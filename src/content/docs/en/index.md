@@ -34,7 +34,7 @@ are starting from scratch it is best to follow the order.
 ### Organizing code and data
 
 6. [Functions](temario/tema-6/) · [summary](resumen/tema-6/) · [exercises](ejercicios/tema-6/) · [exam](ejercicios/tema-6/examen/)
-7. Arrays and matrices
+7. [Arrays and matrices](temario/tema-7/) · [summary](resumen/tema-7/) · [exercises](ejercicios/tema-7/) · [exam](ejercicios/tema-7/examen/)
 8. Strings
 9. Structures and tables
 

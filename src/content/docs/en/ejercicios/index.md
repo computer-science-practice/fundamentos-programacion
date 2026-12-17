@@ -20,3 +20,4 @@ you say what a program shows or fill in its gaps, and it is run to check your an
 ## Organizing code and data
 
 6. [Functions](tema-6/) · [exam](tema-6/examen/)
+7. [Arrays and matrices](tema-7/) · [exam](tema-7/examen/)

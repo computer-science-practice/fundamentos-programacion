@@ -20,3 +20,4 @@ dices qué muestra un programa o rellenas sus huecos, y se ejecuta para corregir
 ## Organizar el código y los datos
 
 6. [Funciones](tema-6/) · [examen](tema-6/examen/)
+7. [Vectores y matrices](tema-7/) · [examen](tema-7/examen/)
