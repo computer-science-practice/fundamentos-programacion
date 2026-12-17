@@ -1,0 +1,189 @@
+---
+title: 'Tema 11. Memoria dinámica'
+description: Cómo pedir memoria mientras el programa funciona. malloc, free y realloc, vectores del tamaño justo, estructuras dinámicas y los errores que hay que evitar.
+sidebar:
+  label: '11. Memoria dinámica'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '../../../components/Memoria.astro';
+import Paralelo from '../../../components/Paralelo.astro';
+import Programa from '../../../components/Programa.astro';
+
+Hasta ahora, el tamaño de un vector se decidía al escribir el programa. Si se ponían 100 casillas y llegaban 101 datos, mala suerte. Si llegaban 3, sobraban 97.
+
+La otra opción es pedir la memoria **cuando ya se sabe** cuánta hace falta, con el programa en marcha.
+
+## Dos clases de memoria
+
+<Explica concepto="memoria-dinamica">
+
+Las variables de una función aparecen al entrar y desaparecen al salir. De eso se encarga C, y su tamaño está fijado.
+
+La **memoria dinámica** la pides y la devuelves tú:
+
+| | Variables locales | Memoria dinámica |
+|---|---|---|
+| Tamaño | Fijo, se sabe al compilar | El que se pida al ejecutar |
+| Aparece | Al entrar en la función | Al reservarla |
+| Desaparece | Al salir de la función | **Cuando la liberas** |
+| Se usa | Por su nombre | Con un puntero |
+
+Que dure más que la función es una ventaja: se puede devolver. Y es una responsabilidad: si no la liberas, nadie lo hace.
+
+</Explica>
+
+## Pedir memoria
+
+<Explica concepto="reservar-memoria">
+
+En C se pide con `malloc`, de `stdlib.h`. Da la **dirección** del sitio reservado, y se guarda en un puntero:
+
+<Paralelo nombre="tema-11/uno" grupos="0:3 1:1 1:0 1:1 1:0 1:1 0:3 1:1 2:1 1:1 1:2" />
+
+<Memoria nombre="tema-11/uno" lenguaje="c" linea={11} pie="El 25 no está en ninguna variable de main: solo se llega a él desde p." />
+
+La memoria reservada no tiene nombre. Solo se llega a ella con el puntero, así que **no pierdas la dirección**. Y, como cualquier variable, al principio tiene cualquier cosa.
+
+En pseudocódigo, `alloc(p)` reserva sitio para un valor del tipo de `p`, y `alloc(p, n)` para `n` seguidos.
+
+</Explica>
+
+<Explica concepto="tamano-en-bytes">
+
+`malloc` no entiende de tipos: hay que decirle **cuántos bytes**. `sizeof` da lo que ocupa cada tipo, y así no hay que saberlo de memoria:
+
+- `sizeof(int)`: normalmente, 4.
+- `n * sizeof(int)`: sitio para `n` enteros.
+- `sizeof(tPlanta)`: una estructura entera. Puede ocupar algo más que la suma de sus campos, y por eso nunca se calcula a mano.
+
+`sizeof` no sirve para saber cuántas casillas tiene un vector dinámico: con un puntero da lo que ocupa la dirección. El tamaño lo guardas tú.
+
+</Explica>
+
+<Explica concepto="comprobar-la-reserva">
+
+Si no queda memoria, `malloc` da `NULL`. Hay que mirarlo **antes** de usar el puntero.
+
+En `main`, `return 1;` termina el programa y dice que algo ha ido mal. El 0 es "todo bien". En otra función, lo normal es devolver `NULL` y que decida quien llama.
+
+En un ordenador de hoy casi nunca falla. Pero cuando falla, la diferencia entre un mensaje y un desastre es este `if`.
+
+</Explica>
+
+## El tamaño justo
+
+<Explica concepto="vector-dinamico">
+
+Un vector dinámico se reserva con las casillas que hagan falta. Después se usa **con corchetes, como todos**, porque el nombre de un vector y un puntero a su primera casilla funcionan igual:
+
+<Paralelo nombre="tema-11/lista" grupos="0:3 1:1 1:0 1:1 1:1 1:0 1:1 1:1 0:3 1:1 1:1 1:1 1:1 2:1 1:1 1:1 1:1 1:2" />
+
+<Memoria nombre="tema-11/lista" lenguaje="c" linea={15} pie="v es una variable de main; las casillas están en la memoria reservada." />
+
+Las reglas no cambian: `n` casillas, de 0 a `n - 1` en C, y nadie avisa si te sales.
+
+</Explica>
+
+## Devolverla
+
+<Explica concepto="liberar-memoria">
+
+`free(p)` devuelve la memoria. Es sencillo, con tres normas:
+
+- **Una vez por cada `malloc`.** Ni cero ni dos.
+- **Con la dirección que dio `malloc`.** Ni un puntero que se ha movido ni `&n`, que no viene de `malloc`.
+- **Cuando ya no se vaya a usar.** Después no hay vuelta atrás.
+
+`free(NULL)` no hace nada, así que no hace falta comprobarlo antes.
+
+</Explica>
+
+<Explica concepto="fuga-de-memoria">
+
+Si se pierde la dirección antes de liberar, esa memoria se queda ocupada y sin dueño. Es una **fuga**:
+
+```c
+for (i = 0; i < 1000; i++) {
+  v = malloc(100 * sizeof(int));   /* la de la vuelta anterior se pierde */
+}
+free(v);                           /* solo libera la última */
+```
+
+El programa funciona, y por eso cuesta verlas. Al terminar el programa, el sistema recupera la memoria. Pero un servidor o un juego pueden pasar semanas sin terminar.
+
+En esta web, un programa con una fuga da un aviso con la línea de la reserva. En los ejercicios cuenta como fallo.
+
+</Explica>
+
+<Explica concepto="usar-tras-liberar">
+
+Después de `free(p)`, el puntero **no cambia**: sigue guardando la misma dirección. Pero esa memoria ya no es tuya. Puede que siga teniendo el valor viejo, y parece que todo va bien. Puede que ya la use otra parte del programa.
+
+Dos costumbres que ayudan:
+
+- Poner `p = NULL;` justo después de liberar.
+- Pensar si hay **otro** puntero a lo mismo. Ese sigue sin enterarse.
+
+Con un texto o una estructura pasa igual: si se necesita un dato de dentro, se lee antes de liberar.
+
+</Explica>
+
+## Memoria que sale de una función
+
+<Explica concepto="quien-libera">
+
+En el tema 10 no se podía devolver la dirección de un vector local, porque desaparecía. Uno dinámico, sí:
+
+<Programa nombre="tema-11/pares" />
+
+La función reserva y **`main` libera**. ¿Cómo lo sabe quien la usa? Porque lo dice el comentario. Con cada `malloc`, decide quién tendrá la responsabilidad y escríbelo.
+
+</Explica>
+
+## Cuando se queda pequeño
+
+<Explica concepto="cambiar-el-tamano">
+
+Si no se sabe cuántos datos van a llegar, se empieza con poco y se pide más al llenarse. `realloc` da un bloque del nuevo tamaño **con los datos de antes**:
+
+<Programa nombre="tema-11/crecer" />
+
+Fíjate en la variable `mas`. Si `realloc` no encuentra sitio, da `NULL` y **el bloque viejo sigue reservado**. Con `v = realloc(v, …)` se perdería su dirección.
+
+Si sale bien, el viejo ya no existe: `realloc` lo ha liberado, y puede que los datos estén en otro sitio. A partir de ahí, solo vale la dirección nueva.
+
+Se pide **el doble**, no una casilla más. Copiar todos los datos cada vez que llega uno sería muy lento.
+
+El pseudocódigo no tiene nada parecido. Se hace en tres pasos: reservar otro más grande, copiar los datos y liberar el viejo.
+
+</Explica>
+
+## Estructuras con partes dinámicas
+
+<Explica concepto="estructuras-dinamicas">
+
+Un nombre de hasta 100 letras en un `char nombre[101]` desperdicia casi todo. Con un puntero, cada nombre ocupa lo justo:
+
+<Programa nombre="tema-11/mascota" />
+
+<Memoria nombre="tema-11/mascota" lenguaje="c" linea={37} pie="Dos reservas: la estructura y, aparte, su texto." />
+
+Son **dos reservas**, y por tanto dos `free`. El orden importa: primero lo de dentro, `m->nombre`, y después `m`. Al revés, para liberar el nombre habría que mirar dentro de una estructura que ya no está.
+
+En la reserva del texto hay un `+ 1` para la marca de final. Y si la segunda reserva falla, hay que liberar la primera antes de salir.
+
+Una función para crear y otra para borrar. Así las reservas y las liberaciones están emparejadas, y quien las usa no tiene que saber cuántas hay.
+
+Cuidado al copiar: `b = a;` copia **la dirección** del nombre, no el nombre. Las dos estructuras comparten el texto, y al liberar una se estropea la otra.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe un programa que pida cuántas notas hay, las guarde en un vector dinámico y diga cuántas están por encima de la media.
+2. ¿Qué falla en `int *v = malloc(5 * sizeof(int)); v++; free(v);`?
+3. Escribe una función que reciba un texto y devuelva una copia nueva. Pista: cuántas casillas y quién la libera.
+4. Escribe una función que reciba dos vectores y devuelva uno nuevo con los datos de los dos, seguidos.
+5. Usa el paso a paso con el programa de `realloc` y mira cuándo cambia de sitio el vector.

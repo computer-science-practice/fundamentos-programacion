@@ -26,7 +26,7 @@ A full explanation of each topic of the subject. Topics are published block by b
 ## Memory
 
 10. [Pointers](tema-10/)
-11. Dynamic memory
+11. [Dynamic memory](tema-11/)
 
 ## Algorithms and data structures
 

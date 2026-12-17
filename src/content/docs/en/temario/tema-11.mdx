@@ -1,0 +1,189 @@
+---
+title: 'Topic 11. Dynamic memory'
+description: How to ask for memory while the program is running. malloc, free and realloc, arrays of exactly the right size, dynamic structures and the mistakes to avoid.
+sidebar:
+  label: '11. Dynamic memory'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '../../../../components/Memoria.astro';
+import Paralelo from '../../../../components/Paralelo.astro';
+import Programa from '../../../../components/Programa.astro';
+
+Until now, the size of an array was decided when writing the program. If there were 100 boxes and 101 items arrived, bad luck. If 3 arrived, 97 were wasted.
+
+The other option is to ask for memory **once you know** how much is needed, with the program running.
+
+## Two kinds of memory
+
+<Explica concepto="memoria-dinamica">
+
+The variables of a function appear on entering and disappear on leaving. C takes care of that, and their size is fixed.
+
+**Dynamic memory** is asked for and given back by you:
+
+| | Local variables | Dynamic memory |
+|---|---|---|
+| Size | Fixed, known when compiling | Whatever is asked for when running |
+| It appears | On entering the function | On reserving it |
+| It disappears | On leaving the function | **When you free it** |
+| It is used | By its name | With a pointer |
+
+Lasting longer than the function is an advantage: it can be returned. And it is a responsibility: if you do not free it, nobody does.
+
+</Explica>
+
+## Asking for memory
+
+<Explica concepto="reservar-memoria">
+
+In C you ask for it with `malloc`, from `stdlib.h`. It gives the **address** of the reserved place, which is stored in a pointer:
+
+<Paralelo nombre="tema-11/uno" grupos="0:3 1:1 1:0 1:1 1:0 1:1 0:3 1:1 2:1 1:1 1:2" />
+
+<Memoria nombre="tema-11/uno" lenguaje="c" linea={11} pie="The 25 is not in any variable of main: it can only be reached from p." />
+
+Reserved memory has no name. It can only be reached with the pointer, so **do not lose the address**. And, like any variable, at first it holds anything at all.
+
+In pseudocode, `alloc(p)` reserves room for one value of the type of `p`, and `alloc(p, n)` for `n` in a row.
+
+</Explica>
+
+<Explica concepto="tamano-en-bytes">
+
+`malloc` knows nothing about types: you have to tell it **how many bytes**. `sizeof` gives what each type takes up, so you do not have to know it by heart:
+
+- `sizeof(int)`: usually 4.
+- `n * sizeof(int)`: room for `n` integers.
+- `sizeof(tPlant)`: a whole structure. It may take up a little more than the sum of its fields, which is why it is never worked out by hand.
+
+`sizeof` is no use for finding out how many boxes a dynamic array has: with a pointer it gives the size of the address. You keep the size yourself.
+
+</Explica>
+
+<Explica concepto="comprobar-la-reserva">
+
+If there is no memory left, `malloc` gives `NULL`. This must be checked **before** using the pointer.
+
+In `main`, `return 1;` ends the program and says that something has gone wrong. 0 is "all fine". In another function, the usual thing is to return `NULL` and let the caller decide.
+
+On today's computers it hardly ever fails. But when it does, the difference between a message and a disaster is this `if`.
+
+</Explica>
+
+## Exactly the right size
+
+<Explica concepto="vector-dinamico">
+
+A dynamic array is reserved with as many boxes as needed. Then it is used **with brackets, like any other**, because the name of an array and a pointer to its first box work the same way:
+
+<Paralelo nombre="tema-11/lista" grupos="0:3 1:1 1:0 1:1 1:1 1:0 1:1 1:1 0:3 1:1 1:1 1:1 1:1 2:1 1:1 1:1 1:1 1:2" />
+
+<Memoria nombre="tema-11/lista" lenguaje="c" linea={15} pie="v is a variable of main; the boxes are in the reserved memory." />
+
+The rules do not change: `n` boxes, from 0 to `n - 1` in C, and nobody warns you if you go off the end.
+
+</Explica>
+
+## Giving it back
+
+<Explica concepto="liberar-memoria">
+
+`free(p)` gives the memory back. It is simple, with three rules:
+
+- **Once for each `malloc`.** Not zero times, not twice.
+- **With the address `malloc` gave.** Not a pointer that has moved, nor `&n`, which does not come from `malloc`.
+- **When it is not going to be used any more.** After that there is no way back.
+
+`free(NULL)` does nothing, so there is no need to check it first.
+
+</Explica>
+
+<Explica concepto="fuga-de-memoria">
+
+If the address is lost before freeing, that memory stays in use with no owner. It is a **leak**:
+
+```c
+for (i = 0; i < 1000; i++) {
+  v = malloc(100 * sizeof(int));   /* the one from the previous iteration is lost */
+}
+free(v);                           /* it only frees the last one */
+```
+
+The program works, and that is why leaks are hard to spot. When the program ends, the system gets the memory back. But a server or a game may go for weeks without ending.
+
+On this site, a program with a leak gives a warning with the line of the allocation. In the exercises it counts as a mistake.
+
+</Explica>
+
+<Explica concepto="usar-tras-liberar">
+
+After `free(p)`, the pointer **does not change**: it still holds the same address. But that memory is no longer yours. It may still hold the old value, and everything seems fine. Another part of the program may already be using it.
+
+Two habits that help:
+
+- Writing `p = NULL;` right after freeing.
+- Thinking whether there is **another** pointer to the same thing. That one still does not know.
+
+The same goes for a string or a structure: if you need something inside it, read it before freeing.
+
+</Explica>
+
+## Memory that leaves a function
+
+<Explica concepto="quien-libera">
+
+In topic 10 the address of a local array could not be returned, because it disappeared. That of a dynamic one can:
+
+<Programa nombre="tema-11/pares" />
+
+The function reserves and **`main` frees**. How does whoever uses it know? Because the comment says so. With each `malloc`, decide who will be responsible and write it down.
+
+</Explica>
+
+## When it gets too small
+
+<Explica concepto="cambiar-el-tamano">
+
+If you do not know how many items are going to arrive, you start small and ask for more on filling up. `realloc` gives a block of the new size **with the earlier data**:
+
+<Programa nombre="tema-11/crecer" />
+
+Notice the variable `bigger`. If `realloc` finds no room, it gives `NULL` and **the old block is still reserved**. With `v = realloc(v, …)` its address would be lost.
+
+If it goes well, the old one no longer exists: `realloc` has freed it, and the data may be somewhere else. From then on, only the new address is valid.
+
+You ask for **twice as much**, not for one more box. Copying all the data every time one arrives would be very slow.
+
+Pseudocode has nothing like it. It is done in three steps: reserve a bigger one, copy the data and free the old one.
+
+</Explica>
+
+## Structures with dynamic parts
+
+<Explica concepto="estructuras-dinamicas">
+
+A name of up to 100 letters in a `char name[101]` wastes almost all of it. With a pointer, each name takes up just what it needs:
+
+<Programa nombre="tema-11/mascota" />
+
+<Memoria nombre="tema-11/mascota" lenguaje="c" linea={37} pie="Two allocations: the structure and, separately, its text." />
+
+There are **two allocations**, and therefore two `free`. The order matters: first what is inside, `m->name`, and then `m`. The other way round, freeing the name would mean looking inside a structure that is no longer there.
+
+In the allocation of the text there is a `+ 1` for the null terminator. And if the second allocation fails, the first must be freed before leaving.
+
+One function to create and another to destroy. That way allocations and frees come in pairs, and whoever uses them does not need to know how many there are.
+
+Take care when copying: `b = a;` copies **the address** of the name, not the name. Both structures share the text, and freeing one spoils the other.
+
+</Explica>
+
+## Practice
+
+1. Write a program that asks how many marks there are, stores them in a dynamic array and says how many are above the average.
+2. What is wrong with `int *v = malloc(5 * sizeof(int)); v++; free(v);`?
+3. Write a function that receives a string and returns a new copy. Hint: how many boxes, and who frees it.
+4. Write a function that receives two arrays and returns a new one with the data of both, one after the other.
+5. Use the step-by-step mode with the `realloc` program and watch when the array moves.
