@@ -18,7 +18,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## Organizar el código y los datos
 
-6. Funciones
+6. [Funciones](tema-6/)
 7. Vectores y matrices
 8. Cadenas de texto
 9. Estructuras y tablas

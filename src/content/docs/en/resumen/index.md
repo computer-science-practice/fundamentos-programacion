@@ -18,7 +18,7 @@ A condensed version of each topic, meant for revision.
 
 ## Organizing code and data
 
-6. Functions
+6. [Functions](tema-6/)
 7. Arrays and matrices
 8. Strings
 9. Structures and tables
