@@ -33,4 +33,4 @@ A condensed version of each topic, meant for revision.
 12. [Searching and sorting](tema-12/)
 13. [Recursion](tema-13/)
 14. [Stacks and queues](tema-14/)
-15. Lists
+15. [Lists](tema-15/)
