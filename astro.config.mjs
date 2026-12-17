@@ -3,14 +3,7 @@ import { defineSubject } from '@computer-science-practice/toolkit';
 
 export default defineSubject({
 	slug: 'fundamentos-programacion',
-	exerciseTypes: {
-		salida: './src/components/exercises/Output.astro',
-		completar: './src/components/exercises/Gaps.astro',
-		corregir: './src/components/exercises/Program.astro',
-		escribir: './src/components/exercises/Program.astro',
-	},
-	notInExams: ['escribir'],
-	figures: './src/figures/index.js',
+	programming: true,
 	parts: [
 		{ label: { es: 'Primeros programas', en: 'First programs' }, topics: [1, 2, 3, 4, 5] },
 		{ label: { es: 'Organizar el código y los datos', en: 'Organizing code and data' }, topics: [6, 7, 8, 9] },

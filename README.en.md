@@ -59,15 +59,13 @@ src/content/docs/        ← pages in Spanish
 src/content/docs/en/     ← the same pages in English
 src/content/conceptos/   ← concept cards (one YAML file each, in both languages)
 src/content/ejercicios/  ← exercises (one per YAML file, in a folder per topic)
-src/exercises/           ← exercise types with programs: "What does it show?", gap filling, fixing and writing
-src/figures/             ← flowcharts, side-by-side code, trace tables and memory drawings
-src/language/            ← pseudocode and C interpreter, with its messages in src/content/i18n/
 src/programs/            ← programs on the pages, which can be edited and run
-test/                    ← tests: the interpreter is compared with a C compiler
+test/                    ← tests: every program is compared with a C compiler
 astro.config.mjs         ← subject configuration
 ```
 
-The shared configuration, header, footer, formulas and deployment come from the shared
+The shared configuration, header, footer, formulas, pseudocode and C interpreter (with its
+figures and exercise types) and deployment come from the shared
 [toolkit](https://github.com/computer-science-practice/toolkit) repository.
 
 ## Deployment
