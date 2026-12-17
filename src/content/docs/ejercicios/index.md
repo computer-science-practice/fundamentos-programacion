@@ -33,3 +33,4 @@ dices qué muestra un programa o rellenas sus huecos, y se ejecuta para corregir
 
 12. [Buscar y ordenar](tema-12/) · [examen](tema-12/examen/)
 13. [Recursividad](tema-13/) · [examen](tema-13/examen/)
+14. [Pilas y colas](tema-14/) · [examen](tema-14/examen/)

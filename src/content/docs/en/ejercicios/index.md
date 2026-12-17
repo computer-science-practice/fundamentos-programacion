@@ -33,3 +33,4 @@ you say what a program shows or fill in its gaps, and it is run to check your an
 
 12. [Searching and sorting](tema-12/) · [exam](tema-12/examen/)
 13. [Recursion](tema-13/) · [exam](tema-13/examen/)
+14. [Stacks and queues](tema-14/) · [exam](tema-14/examen/)
