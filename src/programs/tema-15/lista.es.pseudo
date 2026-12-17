@@ -1,0 +1,58 @@
+type
+  tNodo = record
+    dato: integer;
+    sig: pointer to tNodo;
+  end record
+  tLista = record
+    primero: pointer to tNodo;
+  end record
+end type
+
+action insertarPrimero(inout l: tLista, x: integer)
+  var
+    n: pointer to tNodo;
+  end var
+  alloc(n);
+  n^.dato := x;
+  n^.sig := l.primero;
+  l.primero := n;
+end action
+
+action escribir(l: tLista)
+  var
+    p: pointer to tNodo;
+  end var
+  p := l.primero;
+  while p ≠ null do
+    writeInteger(p^.dato);
+    writeString(" ");
+    p := p^.sig;
+  end while
+  writeString("\n");
+end action
+
+action vaciar(inout l: tLista)
+  var
+    p: pointer to tNodo;
+  end var
+  while l.primero ≠ null do
+    p := l.primero;
+    l.primero := p^.sig;
+    free(p);
+  end while
+end action
+
+algorithm numeros
+  var
+    l: tLista;
+    x: integer;
+  end var
+  l.primero := null;
+  x := readInteger();
+  while x ≠ 0 do
+    insertarPrimero(l, x);
+    x := readInteger();
+  end while
+  escribir(l);
+  vaciar(l);
+end algorithm

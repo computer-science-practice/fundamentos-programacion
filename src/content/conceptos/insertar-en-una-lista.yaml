@@ -1,0 +1,13 @@
+nombre: { es: "Añadir en medio", en: "Inserting in the middle" }
+tipo: metodo
+definicion:
+  es: "Hace falta el nodo anterior: el nuevo apunta al siguiente y el anterior, al nuevo. Ningún otro nodo se mueve."
+  en: "The previous node is needed: the new one points to the next and the previous one, to the new. No other node moves."
+ejemplo:
+  es: "`nuevo->sig = ant->sig; ant->sig = nuevo;`"
+  en: "`added->next = prev->next; prev->next = added;`"
+alias: { es: ["insertar en orden"], en: ["insert in order"] }
+relacionados: [insertar-al-principio, borrar-un-nodo, vector-ordenado]
+errores:
+  - es: "Olvidar el caso en el que no hay anterior, porque va el primero."
+    en: "Forgetting the case in which there is no previous one, because it goes first."

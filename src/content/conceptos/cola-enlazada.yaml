@@ -1,0 +1,13 @@
+nombre: { es: "Pila y cola con nodos", en: "Stack and queue with nodes" }
+tipo: metodo
+definicion:
+  es: "Una pila se hace añadiendo y quitando por el principio. Una cola necesita otro puntero al último, para añadir por el final. No hay tamaño máximo."
+  en: "A stack is made by adding and removing at the front. A queue needs another pointer to the last one, to add at the back. There is no maximum size."
+ejemplo:
+  es: "Encolar: `c->ultimo->sig = n; c->ultimo = n;`."
+  en: "Enqueue: `c->last->next = n; c->last = n;`."
+alias: { es: ["puntero al último"], en: ["pointer to the last"] }
+relacionados: [pila, cola, tipo-abstracto, insertar-al-principio]
+errores:
+  - es: "Olvidar que, al quedar vacía, el puntero al último también cambia."
+    en: "Forgetting that, when it becomes empty, the pointer to the last one changes too."

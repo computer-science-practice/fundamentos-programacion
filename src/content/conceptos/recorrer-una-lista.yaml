@@ -1,0 +1,15 @@
+nombre: { es: "Recorrer una lista", en: "Traversing a list" }
+tipo: metodo
+definicion:
+  es: "Un puntero empieza en el primer nodo y salta al siguiente hasta llegar a `NULL`."
+  en: "A pointer starts at the first node and jumps to the next until it reaches `NULL`."
+ejemplo:
+  es: "`for (p = l->primero; p != NULL; p = p->sig) { … }`"
+  en: "`for (p = l->first; p != NULL; p = p->next) { … }`"
+alias: { es: ["recorrido"], en: ["traversal"] }
+relacionados: [lista-enlazada, recorrer-un-vector, buscar-en-una-lista]
+errores:
+  - es: "Avanzar con `p++`: los nodos no están seguidos."
+    en: "Moving on with `p++`: the nodes are not next to each other."
+  - es: "Mover `l->primero` en lugar de un puntero aparte: se pierde la lista."
+    en: "Moving `l->first` instead of a separate pointer: the list is lost."

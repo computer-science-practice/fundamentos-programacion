@@ -1,0 +1,13 @@
+nombre: { es: "Buscar en una lista", en: "Searching a list" }
+tipo: metodo
+definicion:
+  es: "Se recorre desde el principio hasta encontrar el dato. Se devuelve un puntero a su nodo, o `NULL` si no está."
+  en: "You go through it from the start until the item is found. A pointer to its node is returned, or `NULL` if it is not there."
+ejemplo:
+  es: "`while (p != NULL && p->dato != x) { p = p->sig; }`"
+  en: "`while (p != NULL && p->item != x) { p = p->next; }`"
+alias: { es: ["búsqueda"], en: ["search"] }
+relacionados: [recorrer-una-lista, busqueda-lineal]
+errores:
+  - es: "Mirar `p->dato` antes de comprobar que `p` no es `NULL`."
+    en: "Looking at `p->item` before checking that `p` is not `NULL`."

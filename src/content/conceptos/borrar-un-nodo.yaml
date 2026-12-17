@@ -1,0 +1,13 @@
+nombre: { es: "Quitar un nodo", en: "Removing a node" }
+tipo: metodo
+definicion:
+  es: "El anterior pasa a apuntar al siguiente, y después se libera el nodo. Si es el primero, lo que cambia es el principio de la lista."
+  en: "The previous one now points to the next, and then the node is freed. If it is the first, what changes is the start of the list."
+ejemplo:
+  es: "`ant->sig = p->sig; free(p);`"
+  en: "`prev->next = p->next; free(p);`"
+alias: { es: ["eliminar", "borrar"], en: ["delete", "remove"] }
+relacionados: [insertar-en-una-lista, liberar-memoria, usar-tras-liberar]
+errores:
+  - es: "Liberar el nodo antes de leer su `sig`."
+    en: "Freeing the node before reading its `next`."

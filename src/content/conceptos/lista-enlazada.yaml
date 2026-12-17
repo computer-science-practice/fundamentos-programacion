@@ -1,0 +1,13 @@
+nombre: { es: "Lista enlazada", en: "Linked list" }
+tipo: definicion
+definicion:
+  es: "Nodos unidos por punteros: cada uno dice dónde está el siguiente y el último no apunta a nada. Crece y mengua sin mover los datos."
+  en: "Nodes joined by pointers: each says where the next one is and the last points to nothing. It grows and shrinks without moving the data."
+ejemplo:
+  es: "Con 7, 2 y 9: `primero` lleva al 7, el 7 al 2, el 2 al 9 y el 9 a `NULL`."
+  en: "With 7, 2 and 9: `first` leads to 7, 7 to 2, 2 to 9 and 9 to `NULL`."
+alias: { es: ["lista", "lista vacía"], en: ["list", "empty list"] }
+relacionados: [nodo, puntero-nulo, lista-o-vector]
+errores:
+  - es: "Perder el primer puntero: sin él no se llega a ningún nodo."
+    en: "Losing the first pointer: without it no node can be reached."

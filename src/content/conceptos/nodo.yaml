@@ -1,0 +1,13 @@
+nombre: { es: "Nodo", en: "Node" }
+tipo: definicion
+definicion:
+  es: "Estructura que guarda un dato y un puntero a otro nodo. Es la pieza con la que se hacen las listas."
+  en: "Structure that stores an item and a pointer to another node. It is the piece lists are made of."
+ejemplo:
+  es: "En C, `typedef struct nodo { int dato; struct nodo *sig; } tNodo;`."
+  en: "In C, `typedef struct node { int item; struct node *next; } tNode;`."
+alias: { es: ["siguiente", "enlace"], en: ["next", "link"] }
+relacionados: [lista-enlazada, puntero-a-estructura, estructuras-dinamicas]
+errores:
+  - es: "Escribir `tNodo *sig;` dentro: ese nombre todavía no existe. Se pone `struct nodo *sig;`."
+    en: "Writing `tNode *next;` inside: that name does not exist yet. You write `struct node *next;`."

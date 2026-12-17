@@ -1,0 +1,58 @@
+type
+  tNode = record
+    item: integer;
+    next: pointer to tNode;
+  end record
+  tList = record
+    first: pointer to tNode;
+  end record
+end type
+
+action insertFirst(inout l: tList, x: integer)
+  var
+    n: pointer to tNode;
+  end var
+  alloc(n);
+  n^.item := x;
+  n^.next := l.first;
+  l.first := n;
+end action
+
+action show(l: tList)
+  var
+    p: pointer to tNode;
+  end var
+  p := l.first;
+  while p ≠ null do
+    writeInteger(p^.item);
+    writeString(" ");
+    p := p^.next;
+  end while
+  writeString("\n");
+end action
+
+action clear(inout l: tList)
+  var
+    p: pointer to tNode;
+  end var
+  while l.first ≠ null do
+    p := l.first;
+    l.first := p^.next;
+    free(p);
+  end while
+end action
+
+algorithm numbers
+  var
+    l: tList;
+    x: integer;
+  end var
+  l.first := null;
+  x := readInteger();
+  while x ≠ 0 do
+    insertFirst(l, x);
+    x := readInteger();
+  end while
+  show(l);
+  clear(l);
+end algorithm

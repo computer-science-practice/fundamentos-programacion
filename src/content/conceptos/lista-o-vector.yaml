@@ -1,0 +1,13 @@
+nombre: { es: "Lista o vector", en: "List or array" }
+tipo: metodo
+definicion:
+  es: "El vector llega a cualquier posición de una vez, pero añadir en medio obliga a mover. La lista añade y quita sin mover, pero hay que recorrerla para llegar."
+  en: "The array reaches any position at once, but inserting in the middle means moving. The list adds and removes without moving, but you have to go through it to get there."
+ejemplo:
+  es: "Para el dato 500: en el vector, `v[499]`; en la lista, 499 saltos."
+  en: "For item 500: in the array, `v[499]`; in the list, 499 jumps."
+alias: { es: ["ventajas", "inconvenientes"], en: ["advantages", "drawbacks"] }
+relacionados: [vector, lista-enlazada, desplazar-elementos, busqueda-binaria]
+errores:
+  - es: "Querer hacer una búsqueda binaria en una lista: no se puede ir al centro de un salto."
+    en: "Trying to do a binary search in a list: you cannot jump to the middle."

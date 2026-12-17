@@ -1,0 +1,13 @@
+nombre: { es: "Vaciar una lista", en: "Clearing a list" }
+tipo: metodo
+definicion:
+  es: "Cada nodo se ha reservado por separado, así que hay que liberarlos uno a uno, guardando antes dónde está el siguiente."
+  en: "Each node was reserved separately, so they have to be freed one by one, first keeping where the next one is."
+ejemplo:
+  es: "`p = l->primero; l->primero = p->sig; free(p);`, mientras quede alguno."
+  en: "`p = l->first; l->first = p->next; free(p);`, while there are any left."
+alias: { es: ["liberar una lista"], en: ["free a list"] }
+relacionados: [borrar-un-nodo, fuga-de-memoria]
+errores:
+  - es: "Liberar solo el primero: los demás se pierden."
+    en: "Freeing only the first: the others are lost."

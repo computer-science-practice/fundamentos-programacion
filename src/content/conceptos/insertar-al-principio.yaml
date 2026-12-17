@@ -1,0 +1,13 @@
+nombre: { es: "Añadir al principio", en: "Inserting at the front" }
+tipo: metodo
+definicion:
+  es: "Se crea un nodo, se hace que apunte al que era el primero y se guarda como primero. En ese orden."
+  en: "A node is created, made to point to what was the first one, and stored as first. In that order."
+ejemplo:
+  es: "`n->sig = l->primero; l->primero = n;`"
+  en: "`n->next = l->first; l->first = n;`"
+alias: { es: ["insertar", "cabeza"], en: ["insert", "head"] }
+relacionados: [nodo, lista-enlazada, reservar-memoria]
+errores:
+  - es: "Cambiar primero `l->primero`: se pierde el resto de la lista."
+    en: "Changing `l->first` first: the rest of the list is lost."
