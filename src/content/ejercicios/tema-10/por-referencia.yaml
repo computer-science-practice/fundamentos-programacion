@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- paso-por-referencia
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid doblar(int *x) {\n  *x = *x * 2;\n}\n\nint main(void) {\n  int n = 5;\n\
+    \  doblar(&n);\n  doblar(&n);\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid twice(int *x) {\n  *x = *x * 2;\n}\n\nint main(void) {\n  int n = 5;\n\
+    \  twice(&n);\n  twice(&n);\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+pistas:
+- es: La función recibe dónde está `n`.
+  en: The function receives where `n` is.
+explicacion:
+  es: 'Cambia la variable original: 10 y después 20.'
+  en: 'It changes the original variable: 10 and then 20.'

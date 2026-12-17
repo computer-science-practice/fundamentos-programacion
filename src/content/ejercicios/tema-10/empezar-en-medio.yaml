@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- punteros-y-vectores
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint suma(const int *v, int n) {\n  int i, s = 0;\n  for (i = 0; i < n; i++)\
+    \ {\n    s = s + v[i];\n  }\n  return s;\n}\n\nint main(void) {\n  int v[6] = {1, 2, 3, 4, 5, 6};\n\
+    \  printf(\"%d %d\\n\", suma(v, 3), suma(&v[2], 3));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint sum(const int *v, int n) {\n  int i, s = 0;\n  for (i = 0; i < n; i++)\
+    \ {\n    s = s + v[i];\n  }\n  return s;\n}\n\nint main(void) {\n  int v[6] = {1, 2, 3, 4, 5, 6};\n\
+    \  printf(\"%d %d\\n\", sum(v, 3), sum(&v[2], 3));\n  return 0;\n}\n"
+pistas:
+- es: Para la función, la primera casilla es la que le den.
+  en: For the function, the first box is the one it is given.
+explicacion:
+  es: 'Con `v` suma 1, 2 y 3. Con `&v[2]` empieza en el 3: 3 + 4 + 5.'
+  en: 'With `v` it adds 1, 2 and 3. With `&v[2]` it starts at the 3: 3 + 4 + 5.'

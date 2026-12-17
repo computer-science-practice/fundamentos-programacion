@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- puntero-no-valido
+- puntero-nulo
+enunciado:
+  es: '¿Qué es más peligroso: un puntero nulo o uno sin valor?'
+  en: 'Which is more dangerous: a null pointer or one without a value?'
+opciones:
+- texto:
+    es: 'Ninguno: C los comprueba'
+    en: 'Neither: C checks them'
+  porque:
+    es: C no comprueba nada.
+    en: C checks nothing.
+- texto:
+    es: El nulo, porque apunta a 0
+    en: The null one, because it points to 0
+  porque:
+    es: Se puede comprobar antes de usarlo.
+    en: It can be checked before being used.
+- texto:
+    es: El que no tiene valor
+    en: The one without a value
+  correcta: true
+  porque:
+    es: No hay manera de comprobar si es bueno.
+    en: There is no way to check whether it is good.
+- texto:
+    es: Los dos igual
+    en: Both the same
+  porque:
+    es: Solo uno se puede detectar.
+    en: Only one can be detected.
+pistas:
+- es: ¿Cuál se puede detectar con un `if`?
+  en: Which one can be detected with an `if`?
+explicacion:
+  es: El que no tiene valor parece una dirección correcta y puede estropear otra variable.
+  en: The one without a value looks like a valid address and may spoil another variable.

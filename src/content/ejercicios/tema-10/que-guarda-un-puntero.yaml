@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- puntero
+enunciado:
+  es: ¿Qué guarda un puntero?
+  en: What does a pointer store?
+opciones:
+- texto:
+    es: La dirección de otra variable
+    en: The address of another variable
+  correcta: true
+  porque:
+    es: Dice dónde está.
+    en: It says where it is.
+- texto:
+    es: El nombre de otra variable
+    en: The name of another variable
+  porque:
+    es: Los nombres no existen al ejecutar.
+    en: Names do not exist when running.
+- texto:
+    es: Una copia del valor de otra variable
+    en: A copy of the value of another variable
+  porque:
+    es: Eso lo haría una variable normal.
+    en: An ordinary variable would do that.
+- texto:
+    es: Varios valores del mismo tipo
+    en: Several values of the same type
+  porque:
+    es: Eso es un vector.
+    en: That is an array.
+pistas:
+- es: Piensa en la flecha del dibujo.
+  en: Think of the arrow in the drawing.
+explicacion:
+  es: Con la dirección se puede leer y cambiar la variable.
+  en: With the address the variable can be read and changed.

@@ -1,0 +1,41 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- puntero-a-estructura
+- insertar-en-una-tabla
+enunciado:
+  es: Completa el programa para que guarde los números hasta el 0 y escriba cuántos hay y su suma. Caben
+    5.
+  en: Complete the program so that it stores the numbers up to the 0 and writes how many there are and
+    their sum. 5 fit.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#define MAX 5\n\ntypedef struct {\n  int v[MAX];\n  int n;\n} tLista;\n\nvoid\
+    \ poner(tLista *t, int x) {\n  if (____ < MAX) {\n    t->v[____] = x;\n    t->n++;\n  }\n}\n\nint\
+    \ main(void) {\n  tLista t;\n  int x, i, s = 0;\n  t.n = 0;\n  scanf(\"%d\", &x);\n  while (x != 0)\
+    \ {\n    poner(____, x);\n    scanf(\"%d\", &x);\n  }\n  for (i = 0; i < t.n; i++) {\n    s = s +\
+    \ t.v[i];\n  }\n  printf(\"%d %d\\n\", t.n, s);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#define MAX 5\n\ntypedef struct {\n  int v[MAX];\n  int n;\n} tList;\n\nvoid\
+    \ put(tList *t, int x) {\n  if (____ < MAX) {\n    t->v[____] = x;\n    t->n++;\n  }\n}\n\nint main(void)\
+    \ {\n  tList t;\n  int x, i, s = 0;\n  t.n = 0;\n  scanf(\"%d\", &x);\n  while (x != 0) {\n    put(____,\
+    \ x);\n    scanf(\"%d\", &x);\n  }\n  for (i = 0; i < t.n; i++) {\n    s = s + t.v[i];\n  }\n  printf(\"\
+    %d %d\\n\", t.n, s);\n  return 0;\n}\n"
+huecos:
+  es:
+  - t->n
+  - t->n
+  - '&t'
+  en:
+  - t->n
+  - t->n
+  - '&t'
+casos:
+- 4 1 7 0
+- '0'
+- 1 2 3 4 5 6 7 0
+pistas:
+- es: En la función `t` es un puntero; en `main`, una estructura.
+  en: In the function `t` is a pointer; in `main`, a structure.
+explicacion:
+  es: Con el puntero, la flecha. La primera casilla libre es `t->n`.
+  en: With the pointer, the arrow. The first free box is `t->n`.

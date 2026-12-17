@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- punteros-y-vectores
+enunciado:
+  es: '`int v[5]; int *p = v;`. ¿Cuál de estas instrucciones no compila?'
+  en: '`int v[5]; int *p = v;`. Which of these statements does not compile?'
+opciones:
+- texto:
+    es: La instrucción `*v = 4;`
+    en: The statement `*v = 4;`
+  porque:
+    es: Es la primera casilla.
+    en: It is the first box.
+- texto:
+    es: La instrucción `v = p;`
+    en: The statement `v = p;`
+  correcta: true
+  porque:
+    es: Un vector no se puede llevar a otro sitio.
+    en: An array cannot be moved elsewhere.
+- texto:
+    es: La instrucción `p = v + 2;`
+    en: The statement `p = v + 2;`
+  porque:
+    es: '`p` pasa a la tercera casilla.'
+    en: '`p` moves to the third box.'
+- texto:
+    es: La instrucción `p[2] = 4;`
+    en: The statement `p[2] = 4;`
+  porque:
+    es: Los corchetes valen también con un puntero.
+    en: Brackets work with a pointer too.
+pistas:
+- es: ¿Cuál es una variable y cuál, un sitio fijo?
+  en: Which is a variable and which is a fixed place?
+explicacion:
+  es: '`p` se puede cambiar; `v` es siempre el mismo vector.'
+  en: '`p` can change; `v` is always the same array.'

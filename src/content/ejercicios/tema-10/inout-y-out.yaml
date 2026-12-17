@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: media
+conceptos:
+- parametros-de-salida
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "action mezclar(inout x: integer, in y: integer, out z: integer)\n  z := x - y;\n  x := z * 2;\n\
+    end action\n\nalgorithm prueba\n  var\n    a, b, c: integer;\n  end var\n  a := 10;\n  b := 3;\n \
+    \ mezclar(a, b, c);\n  writeInteger(a);\n  writeString(\" \");\n  writeInteger(b);\n  writeString(\"\
+    \ \");\n  writeInteger(c);\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "action mix(inout x: integer, in y: integer, out z: integer)\n  z := x - y;\n  x := z * 2;\nend\
+    \ action\n\nalgorithm test\n  var\n    a, b, c: integer;\n  end var\n  a := 10;\n  b := 3;\n  mix(a,\
+    \ b, c);\n  writeInteger(a);\n  writeString(\" \");\n  writeInteger(b);\n  writeString(\" \");\n \
+    \ writeInteger(c);\n  writeString(\"\\n\");\nend algorithm\n"
+pistas:
+- es: ¿Qué parámetros pueden cambiar la variable de fuera?
+  en: Which parameters can change the outside variable?
+explicacion:
+  es: '`z` sale con 10 − 3 = 7 y `x`, con 14. `y` es de entrada, y `b` no cambia.'
+  en: '`z` comes out as 10 − 3 = 7 and `x`, as 14. `y` is an input, and `b` does not change.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- parametros-de-salida
+enunciado:
+  es: 'Una acción es `leer(out n: integer)`. ¿Qué llamada está mal?'
+  en: 'An action is `read(out n: integer)`. Which call is wrong?'
+opciones:
+- texto:
+    es: La llamada con una casilla de un vector
+    en: The call with a box of an array
+  porque:
+    es: Una casilla es una variable.
+    en: A box is a variable.
+- texto:
+    es: La llamada con un 5
+    en: The call with a 5
+  correcta: true
+  porque:
+    es: Un 5 no puede recibir otro valor.
+    en: A 5 cannot receive another value.
+- texto:
+    es: La llamada con un campo de una estructura
+    en: The call with a field of a structure
+  porque:
+    es: También sirve para guardar.
+    en: It can also be used to store.
+- texto:
+    es: La llamada con una variable entera
+    en: The call with an integer variable
+  porque:
+    es: Ahí se guarda lo que sale.
+    en: What comes out is stored there.
+pistas:
+- es: ¿Dónde se guardaría el resultado?
+  en: Where would the result be stored?
+explicacion:
+  es: Lo que sale necesita una variable que lo reciba.
+  en: What comes out needs a variable to receive it.

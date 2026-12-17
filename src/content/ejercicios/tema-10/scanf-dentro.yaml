@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- paso-por-referencia
+- leer-datos
+enunciado:
+  es: Una función de C es `void pedir(int *n)`. ¿Cómo se lee dentro el número?
+  en: A C function is `void ask(int *n)`. How is the number read inside it?
+opciones:
+- texto:
+    es: Con `scanf("%d", n);`
+    en: With `scanf("%d", n);`
+  correcta: true
+  porque:
+    es: '`n` ya es la dirección.'
+    en: '`n` is already the address.'
+- texto:
+    es: Con `scanf("%d", &n);`
+    en: With `scanf("%d", &n);`
+  porque:
+    es: Sería la dirección del puntero.
+    en: That would be the address of the pointer.
+- texto:
+    es: Con `scanf("%d", *n);`
+    en: With `scanf("%d", *n);`
+  porque:
+    es: Sería el valor que había.
+    en: That would be the value that was there.
+- texto:
+    es: Con `n = scanf("%d");`
+    en: With `n = scanf("%d");`
+  porque:
+    es: '`scanf` no devuelve el dato leído.'
+    en: '`scanf` does not return the item read.'
+pistas:
+- es: '`scanf` necesita una dirección. ¿Qué es `n`?'
+  en: '`scanf` needs an address. What is `n`?'
+explicacion:
+  es: El `&` hace falta cuando se tiene la variable, no cuando se tiene ya un puntero.
+  en: The `&` is needed when you have the variable, not when you already have a pointer.

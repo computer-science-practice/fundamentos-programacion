@@ -1,0 +1,24 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- puntero-no-valido
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba la suma.
+  en: This program has a mistake. Find it and fix it so that it writes the sum.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint *suma(int a, int b) {\n  int s = a + b;\n  return &s;\n}\n\nint main(void)\
+    \ {\n  int *r = suma(4, 5);\n  printf(\"%d\\n\", *r);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint *sum(int a, int b) {\n  int s = a + b;\n  return &s;\n}\n\nint main(void)\
+    \ {\n  int *r = sum(4, 5);\n  printf(\"%d\\n\", *r);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint suma(int a, int b) {\n  int s = a + b;\n  return s;\n}\n\nint main(void)\
+    \ {\n  int r = suma(4, 5);\n  printf(\"%d\\n\", r);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint sum(int a, int b) {\n  int s = a + b;\n  return s;\n}\n\nint main(void)\
+    \ {\n  int r = sum(4, 5);\n  printf(\"%d\\n\", r);\n  return 0;\n}\n"
+pistas:
+- es: ¿Qué pasa con `s` cuando termina la función?
+  en: What happens to `s` when the function ends?
+explicacion:
+  es: '`s` desaparece al terminar, y su dirección ya no vale. Hay que devolver el valor.'
+  en: '`s` disappears at the end, and its address is no longer valid. The value must be returned.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- parametros-de-salida
+enunciado:
+  es: 'Una acción de pseudocódigo hace `n := n + 1;` con un parámetro `out n: integer`. ¿Qué está mal?'
+  en: 'A pseudocode action does `n := n + 1;` with a parameter `out n: integer`. What is wrong?'
+opciones:
+- texto:
+    es: Que una acción no puede cambiar enteros
+    en: That an action cannot change integers
+  porque:
+    es: Puede, con `out` o `inout`.
+    en: It can, with `out` or `inout`.
+- texto:
+    es: Que `n` no tiene valor al entrar
+    en: That `n` has no value on entering
+  correcta: true
+  porque:
+    es: Tendría que ser `inout`.
+    en: It should be `inout`.
+- texto:
+    es: Que falta el `return`
+    en: That the `return` is missing
+  porque:
+    es: Las acciones no devuelven nada.
+    en: Actions return nothing.
+- texto:
+    es: Que `n` es una copia
+    en: That `n` is a copy
+  porque:
+    es: Con `out` sale el valor.
+    en: With `out` the value comes out.
+pistas:
+- es: ¿Qué hay en `n` antes de esa línea?
+  en: What is in `n` before that line?
+explicacion:
+  es: A un parámetro `out` hay que darle un valor antes de leerlo.
+  en: An `out` parameter must be given a value before it is read.

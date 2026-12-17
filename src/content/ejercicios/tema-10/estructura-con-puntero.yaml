@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- dos-punteros-un-dato
+- copiar-y-comparar-estructuras
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int *dato;\n  int n;\n} tNota;\n\nint main(void) {\n  int\
+    \ x = 5;\n  tNota a = {&x, 1}, b;\n  b = a;\n  *(b.dato) = 7;\n  b.n = 9;\n  printf(\"%d %d %d\\n\"\
+    , x, *(a.dato), a.n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int *item;\n  int n;\n} tNote;\n\nint main(void) {\n  int\
+    \ x = 5;\n  tNote a = {&x, 1}, b;\n  b = a;\n  *(b.item) = 7;\n  b.n = 9;\n  printf(\"%d %d %d\\n\"\
+    , x, *(a.item), a.n);\n  return 0;\n}\n"
+pistas:
+- es: Al copiar la estructura se copian sus dos campos. ¿Qué es cada uno?
+  en: Copying the structure copies both fields. What is each one?
+explicacion:
+  es: Se copia la dirección, así que las dos apuntan a `x`, que pasa a 7. `n` sí es independiente.
+  en: The address is copied, so both point to `x`, which becomes 7. `n` is independent.

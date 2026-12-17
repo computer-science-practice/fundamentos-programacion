@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- puntero-no-valido
+enunciado:
+  es: ¿Cuál de estas direcciones se puede devolver con seguridad desde una función de C?
+  en: Which of these addresses can safely be returned from a C function?
+opciones:
+- texto:
+    es: La de un parámetro entero
+    en: That of an integer parameter
+  porque:
+    es: Es una copia, también local.
+    en: It is a copy, local as well.
+- texto:
+    es: La de una variable declarada dentro
+    en: That of a variable declared inside
+  porque:
+    es: Desaparece al terminar.
+    en: It disappears at the end.
+- texto:
+    es: La de un vector declarado dentro
+    en: That of an array declared inside
+  porque:
+    es: Es igual de local.
+    en: It is just as local.
+- texto:
+    es: La de una casilla de un vector recibido como parámetro
+    en: That of a box of an array received as a parameter
+  correcta: true
+  porque:
+    es: El vector es de quien llama y sigue ahí.
+    en: The array belongs to the caller and is still there.
+pistas:
+- es: ¿Qué sigue existiendo cuando la función termina?
+  en: What still exists when the function ends?
+explicacion:
+  es: 'Vale lo que existía antes de la llamada. En el tema 11 se ve otra opción: reservar memoria.'
+  en: 'What existed before the call is fine. Topic 11 shows another option: reserving memory.'

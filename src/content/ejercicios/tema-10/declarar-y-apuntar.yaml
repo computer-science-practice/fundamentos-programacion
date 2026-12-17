@@ -1,0 +1,29 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- puntero
+- direccion-de-memoria
+enunciado:
+  es: Completa el programa para que ponga un 1 en `n` a través de `p`.
+  en: Complete the program so that it puts a 1 in `n` through `p`.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n = 0;\n  int ____;\n  p = ____;\n  ____ = 1;\n \
+    \ printf(\"%d\\n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n = 0;\n  int ____;\n  p = ____;\n  ____ = 1;\n \
+    \ printf(\"%d\\n\", n);\n  return 0;\n}\n"
+huecos:
+  es:
+  - '*p'
+  - '&n'
+  - '*p'
+  en:
+  - '*p'
+  - '&n'
+  - '*p'
+pistas:
+- es: Declarar, apuntar y usar lo que hay.
+  en: Declare, point and use what is there.
+explicacion:
+  es: '`*` al declarar, `&` para la dirección y `*` para llegar al dato.'
+  en: '`*` when declaring, `&` for the address and `*` to reach the data.'

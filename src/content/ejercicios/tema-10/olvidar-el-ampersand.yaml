@@ -1,0 +1,24 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- paso-por-referencia
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba 0.
+  en: This program has a mistake. Find it and fix it so that it writes 0.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid borrar(int *x) {\n  *x = 0;\n}\n\nint main(void) {\n  int n = 9;\n  borrar(n);\n\
+    \  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid clear(int *x) {\n  *x = 0;\n}\n\nint main(void) {\n  int n = 9;\n  clear(n);\n\
+    \  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nvoid borrar(int *x) {\n  *x = 0;\n}\n\nint main(void) {\n  int n = 9;\n  borrar(&n);\n\
+    \  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid clear(int *x) {\n  *x = 0;\n}\n\nint main(void) {\n  int n = 9;\n  clear(&n);\n\
+    \  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+pistas:
+- es: '¿Qué necesita la función: el 9 o saber dónde está?'
+  en: 'What does the function need: the 9 or to know where it is?'
+explicacion:
+  es: 'Espera una dirección: `borrar(&n)`.'
+  en: 'It expects an address: `clear(&n)`.'

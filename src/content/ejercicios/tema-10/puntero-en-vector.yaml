@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- punteros-y-vectores
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {10, 20, 30, 40, 50};\n  int *p = v;\n  printf(\"\
+    %d %d %d\\n\", *p, *(p + 3), *p + 3);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {10, 20, 30, 40, 50};\n  int *p = v;\n  printf(\"\
+    %d %d %d\\n\", *p, *(p + 3), *p + 3);\n  return 0;\n}\n"
+pistas:
+- es: ¿El 3 se suma a la dirección o al valor?
+  en: Is the 3 added to the address or to the value?
+explicacion:
+  es: '`*p` es `v[0]`, `*(p + 3)` es `v[3]` y `*p + 3` es 10 + 3.'
+  en: '`*p` is `v[0]`, `*(p + 3)` is `v[3]` and `*p + 3` is 10 + 3.'

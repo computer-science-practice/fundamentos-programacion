@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- punteros-y-vectores
+- contenido-de-un-puntero
+enunciado:
+  es: Con `int v[3] = {5, 7, 9}; int *p = &v[1];`, ¿cuánto vale `*(p - 1) + *p`?
+  en: With `int v[3] = {5, 7, 9}; int *p = &v[1];`, what is `*(p - 1) + *p`?
+opciones:
+- texto:
+    es: Vale trece
+    en: It is thirteen
+  porque:
+    es: Sería `*p - 1 + *p`.
+    en: That would be `*p - 1 + *p`.
+- texto:
+    es: 'Es un error: no se puede restar'
+    en: 'It is an error: you cannot subtract'
+  porque:
+    es: Se puede, mientras no se salga del vector.
+    en: You can, as long as you stay inside the array.
+- texto:
+    es: Vale doce
+    en: It is twelve
+  correcta: true
+  porque:
+    es: '`v[0]` más `v[1]`: 5 + 7.'
+    en: '`v[0]` plus `v[1]`: 5 + 7.'
+- texto:
+    es: Vale dieciséis
+    en: It is sixteen
+  porque:
+    es: Serían la segunda y la tercera.
+    en: That would be the second and third.
+pistas:
+- es: ¿A qué casilla lleva `p - 1`?
+  en: Which box does `p - 1` lead to?
+explicacion:
+  es: '`p` apunta al 7, y un paso atrás está el 5.'
+  en: '`p` points to the 7, and one step back is the 5.'

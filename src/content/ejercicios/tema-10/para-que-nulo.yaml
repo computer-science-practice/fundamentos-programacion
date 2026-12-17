@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- puntero-nulo
+enunciado:
+  es: ¿Para qué sirve `NULL`?
+  en: What is `NULL` for?
+opciones:
+- texto:
+    es: Para decir que un puntero no apunta a nada
+    en: To say that a pointer points to nothing
+  correcta: true
+  porque:
+    es: Se puede comprobar con `p == NULL`.
+    en: It can be checked with `p == NULL`.
+- texto:
+    es: Para apuntar a la primera posición libre
+    en: To point to the first free position
+  porque:
+    es: No busca ningún sitio.
+    en: It does not look for any place.
+- texto:
+    es: Para poner a 0 la variable a la que apunta
+    en: To set the variable it points to to 0
+  porque:
+    es: Eso es `*p = 0;`.
+    en: That is `*p = 0;`.
+- texto:
+    es: Para borrar el puntero del programa
+    en: To delete the pointer from the program
+  porque:
+    es: El puntero sigue existiendo.
+    en: The pointer still exists.
+pistas:
+- es: ¿Y si todavía no hay a quién apuntar?
+  en: What if there is nothing to point to yet?
+explicacion:
+  es: Es mejor que dejarlo sin valor, porque se puede comprobar.
+  en: It is better than leaving it without a value, because it can be checked.

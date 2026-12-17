@@ -1,0 +1,34 @@
+tipo: completar
+dificultad: media
+conceptos:
+- paso-por-referencia
+enunciado:
+  es: Completa el programa para que intercambie los dos números leídos.
+  en: Complete the program so that it swaps the two numbers read.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid cambiar(int *a, int *b) {\n  int t = ____;\n  *a = *b;\n  ____ = t;\n\
+    }\n\nint main(void) {\n  int x, y;\n  scanf(\"%d %d\", &x, &y);\n  cambiar(____);\n  printf(\"%d %d\\\
+    n\", x, y);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid swap(int *a, int *b) {\n  int t = ____;\n  *a = *b;\n  ____ = t;\n}\n\n\
+    int main(void) {\n  int x, y;\n  scanf(\"%d %d\", &x, &y);\n  swap(____);\n  printf(\"%d %d\\n\",\
+    \ x, y);\n  return 0;\n}\n"
+huecos:
+  es:
+  - '*a'
+  - '*b'
+  - '&x, &y'
+  en:
+  - '*a'
+  - '*b'
+  - '&x, &y'
+casos:
+- 3 8
+- 0 -1
+- 5 5
+pistas:
+- es: Puntero en la cabecera, `*` dentro y `&` en la llamada.
+  en: Pointer in the header, `*` inside and `&` in the call.
+explicacion:
+  es: '`t` guarda el valor, no la dirección. En la llamada van las direcciones.'
+  en: '`t` stores the value, not the address. The call takes the addresses.'

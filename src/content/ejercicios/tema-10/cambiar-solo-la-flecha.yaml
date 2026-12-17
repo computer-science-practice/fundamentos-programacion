@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- paso-por-referencia
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid cambiar(int *a, int *b) {\n  int *t = a;\n  a = b;\n  b = t;\n  *a = *a\
+    \ + 10;\n}\n\nint main(void) {\n  int x = 1, y = 2;\n  cambiar(&x, &y);\n  printf(\"%d %d\\n\", x,\
+    \ y);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid swap(int *a, int *b) {\n  int *t = a;\n  a = b;\n  b = t;\n  *a = *a +\
+    \ 10;\n}\n\nint main(void) {\n  int x = 1, y = 2;\n  swap(&x, &y);\n  printf(\"%d %d\\n\", x, y);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: '¿Qué se intercambia: las variables o las flechas de la función?'
+  en: 'What is swapped: the variables or the arrows of the function?'
+explicacion:
+  es: Se intercambian las copias de las direcciones, no los valores. Ahora `a` apunta a `y`, que pasa
+    a 12.
+  en: The copies of the addresses are swapped, not the values. Now `a` points to `y`, which becomes 12.

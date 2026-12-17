@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- parametros-de-salida
+enunciado:
+  es: Una acción recibe el saldo de una cuenta y le resta una compra. ¿Cómo es el parámetro del saldo?
+  en: An action receives the balance of an account and subtracts a purchase. What kind of parameter is
+    the balance?
+opciones:
+- texto:
+    es: Da igual, si se llama igual
+    en: It does not matter, if the name is the same
+  porque:
+    es: Los nombres no cuentan.
+    en: Names do not count.
+- texto:
+    es: De tipo `inout`
+    en: It is `inout`
+  correcta: true
+  porque:
+    es: Hace falta el valor de antes y sale cambiado.
+    en: The earlier value is needed and it comes out changed.
+- texto:
+    es: De tipo `out`
+    en: It is `out`
+  porque:
+    es: Perdería el saldo que había.
+    en: It would lose the balance there was.
+- texto:
+    es: De tipo `in`
+    en: It is `in`
+  porque:
+    es: No podría cambiarlo.
+    en: It could not change it.
+pistas:
+- es: ¿Se lee su valor antes de cambiarlo?
+  en: Is its value read before it is changed?
+explicacion:
+  es: '`in` entra, `out` sale e `inout` hace las dos cosas.'
+  en: '`in` goes in, `out` comes out and `inout` does both.'

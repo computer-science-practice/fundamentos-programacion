@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- puntero-constante
+enunciado:
+  es: ¿Por qué se escribe `const tTabla *t` en una función que solo busca?
+  en: Why do you write `const tTable *t` in a function that only searches?
+opciones:
+- texto:
+    es: Para no copiar la tabla ni poder cambiarla
+    en: To avoid copying the table or being able to change it
+  correcta: true
+  porque:
+    es: El puntero evita la copia y `const`, el cambio.
+    en: The pointer avoids the copy and `const`, the change.
+- texto:
+    es: Para que la tabla no pueda cambiar en `main`
+    en: So that the table cannot change in `main`
+  porque:
+    es: Solo limita a la función.
+    en: It only restricts the function.
+- texto:
+    es: Para poder llamarla con `NULL`
+    en: To be able to call it with `NULL`
+  porque:
+    es: Se podría igual sin `const`.
+    en: That would be possible without `const` too.
+- texto:
+    es: Para que la búsqueda vaya en orden
+    en: So that the search goes in order
+  porque:
+    es: El orden lo pone el bucle.
+    en: The loop sets the order.
+pistas:
+- es: Hay dos palabras, y cada una hace una cosa.
+  en: There are two words, and each does one thing.
+explicacion:
+  es: Es lo habitual con datos grandes que solo se leen.
+  en: It is the usual way with large data that are only read.

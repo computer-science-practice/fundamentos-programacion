@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- punteros-y-vectores
+enunciado:
+  es: '`p` apunta a una casilla de un vector de `double`, que ocupan 8 bytes cada uno. ¿Qué hace `p++`?'
+  en: '`p` points to a box of an array of `double`, which take up 8 bytes each. What does `p++` do?'
+opciones:
+- texto:
+    es: Avanza un solo byte
+    en: It moves a single byte forward
+  porque:
+    es: Avanza lo que ocupa una casilla.
+    en: It moves the size of a box.
+- texto:
+    es: Crea una casilla más
+    en: It creates one more box
+  porque:
+    es: El vector no cambia.
+    en: The array does not change.
+- texto:
+    es: Lleva `p` a la casilla siguiente
+    en: It takes `p` to the next box
+  correcta: true
+  porque:
+    es: Avanza 8 bytes sin que haya que pensarlo.
+    en: It moves 8 bytes forward without you having to think about it.
+- texto:
+    es: Suma 1 al valor de la casilla
+    en: It adds 1 to the value in the box
+  porque:
+    es: Eso es `(*p)++`.
+    en: That is `(*p)++`.
+pistas:
+- es: El puntero sabe de qué tipo son las casillas.
+  en: The pointer knows what type the boxes are.
+explicacion:
+  es: Por eso `*(p + i)` es lo mismo que `p[i]`.
+  en: That is why `*(p + i)` is the same as `p[i]`.

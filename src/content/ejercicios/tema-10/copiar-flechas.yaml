@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- dos-punteros-un-dato
+enunciado:
+  es: Después de `q = p;`, ¿cuántos datos hay?
+  en: After `q = p;`, how many pieces of data are there?
+opciones:
+- texto:
+    es: Uno, al que apuntan los dos
+    en: One, which both point to
+  correcta: true
+  porque:
+    es: Se ha copiado la dirección.
+    en: The address has been copied.
+- texto:
+    es: Ninguno, porque `p` se vacía
+    en: None, because `p` is emptied
+  porque:
+    es: Copiar no borra el original.
+    en: Copying does not erase the original.
+- texto:
+    es: Depende del tipo de dato
+    en: It depends on the type of data
+  porque:
+    es: Pasa igual con todos.
+    en: It is the same with all of them.
+- texto:
+    es: Dos, con el mismo valor
+    en: Two, with the same value
+  porque:
+    es: Para eso haría falta `*q = *p;`.
+    en: That would need `*q = *p;`.
+pistas:
+- es: Dibuja las dos flechas.
+  en: Draw the two arrows.
+explicacion:
+  es: Lo que se cambie con `*q` se verá con `*p`.
+  en: Whatever is changed with `*q` will be seen with `*p`.

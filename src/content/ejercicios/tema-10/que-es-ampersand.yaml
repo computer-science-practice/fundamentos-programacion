@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- direccion-de-memoria
+enunciado:
+  es: Si `n` vale 12, ¿qué es `&n`?
+  en: If `n` is 12, what is `&n`?
+opciones:
+- texto:
+    es: El lugar donde está `n`
+    en: The place where `n` is
+  correcta: true
+  porque:
+    es: Lo mismo que le damos a `scanf`.
+    en: The same thing we give `scanf`.
+- texto:
+    es: Un puntero que se llama `n`
+    en: A pointer called `n`
+  porque:
+    es: '`n` sigue siendo un entero.'
+    en: '`n` is still an integer.'
+- texto:
+    es: Una copia nueva de `n`
+    en: A new copy of `n`
+  porque:
+    es: No se crea ninguna variable.
+    en: No variable is created.
+- texto:
+    es: El valor 12
+    en: The value 12
+  porque:
+    es: Eso es `n`.
+    en: That is `n`.
+pistas:
+- es: ¿Dentro o dónde?
+  en: Inside or where?
+explicacion:
+  es: '`n` es lo que hay; `&n`, dónde está.'
+  en: '`n` is what is there; `&n`, where it is.'

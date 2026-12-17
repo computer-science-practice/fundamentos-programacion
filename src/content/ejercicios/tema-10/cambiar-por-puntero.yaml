@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- contenido-de-un-puntero
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n = 4;\n  int *p = &n;\n  *p = 10;\n  printf(\"%d\\\
+    n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n = 4;\n  int *p = &n;\n  *p = 10;\n  printf(\"%d\\\
+    n\", n);\n  return 0;\n}\n"
+pistas:
+- es: ¿A quién apunta `p`?
+  en: What does `p` point to?
+explicacion:
+  es: '`*p` es `n`: al cambiar uno cambia el otro.'
+  en: '`*p` is `n`: changing one changes the other.'

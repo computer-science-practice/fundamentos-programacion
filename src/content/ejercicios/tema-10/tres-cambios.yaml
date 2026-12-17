@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- paso-por-referencia
+enunciado:
+  es: Una función de C tiene que cambiar un entero de `main`. ¿Qué hace falta?
+  en: A C function has to change an integer in `main`. What is needed?
+opciones:
+- texto:
+    es: '`int *n` en la cabecera, `*n` dentro y `&x` al llamar'
+    en: '`int *n` in the header, `*n` inside and `&x` in the call'
+  correcta: true
+  porque:
+    es: Las tres van juntas.
+    en: All three go together.
+- texto:
+    es: '`int n` en la cabecera, `*n` dentro y `*x` al llamar'
+    en: '`int n` in the header, `*n` inside and `*x` in the call'
+  porque:
+    es: '`n` sería un entero, y `x` también.'
+    en: '`n` would be an integer, and so would `x`.'
+- texto:
+    es: '`int &n` en la cabecera, `n` dentro y `x` al llamar'
+    en: '`int &n` in the header, `n` inside and `x` in the call'
+  porque:
+    es: Eso no es de C.
+    en: That is not C.
+- texto:
+    es: '`int *n` en la cabecera, `n` dentro y `x` al llamar'
+    en: '`int *n` in the header, `n` inside and `x` in the call'
+  porque:
+    es: Falta ir al dato y dar la dirección.
+    en: Going to the data and giving the address are missing.
+pistas:
+- es: Dirección al llamar, puntero al recibir.
+  en: Address on calling, pointer on receiving.
+explicacion:
+  es: Si falla una de las tres, o no compila o no cambia nada.
+  en: If one of the three is missing, either it does not compile or nothing changes.

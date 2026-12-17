@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- puntero-a-estructura
+enunciado:
+  es: Una función recibe `tCasa *c`. ¿Cómo llega a su campo `metros`?
+  en: A function receives `tHouse *c`. How does it reach its field `metres`?
+opciones:
+- texto:
+    es: Con `c->metros`
+    en: With `c->metres`
+  correcta: true
+  porque:
+    es: '`c` es un puntero.'
+    en: '`c` is a pointer.'
+- texto:
+    es: Con `&c.metros`
+    en: With `&c.metres`
+  porque:
+    es: Eso busca una dirección.
+    en: That looks for an address.
+- texto:
+    es: Con `c.metros`
+    en: With `c.metres`
+  porque:
+    es: El punto es para la estructura.
+    en: The dot is for the structure.
+- texto:
+    es: Con `*c->metros`
+    en: With `*c->metres`
+  porque:
+    es: La flecha ya va hasta el dato.
+    en: The arrow already goes to the data.
+pistas:
+- es: ¿Se tiene la estructura o dónde está?
+  en: Do you have the structure or where it is?
+explicacion:
+  es: '`c->metros` es lo mismo que `(*c).metros`.'
+  en: '`c->metres` is the same as `(*c).metres`.'

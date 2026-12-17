@@ -1,0 +1,29 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- puntero-a-estructura
+enunciado:
+  es: 'Este programa tiene un error. Encuéntralo y arréglalo para que cambie el punto de sitio: (3, 1).'
+  en: 'This program has a mistake. Find it and fix it so that it swaps the coordinates of the point: (3,
+    1).'
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPunto;\n\nvoid girar(tPunto *p) {\n\
+    \  p->x = p->y;\n  p->y = p->x;\n}\n\nint main(void) {\n  tPunto a = {1, 3};\n  girar(&a);\n  printf(\"\
+    %d %d\\n\", a.x, a.y);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPoint;\n\nvoid turn(tPoint *p) {\n\
+    \  p->x = p->y;\n  p->y = p->x;\n}\n\nint main(void) {\n  tPoint a = {1, 3};\n  turn(&a);\n  printf(\"\
+    %d %d\\n\", a.x, a.y);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPunto;\n\nvoid girar(tPunto *p) {\n\
+    \  int t = p->x;\n  p->x = p->y;\n  p->y = t;\n}\n\nint main(void) {\n  tPunto a = {1, 3};\n  girar(&a);\n\
+    \  printf(\"%d %d\\n\", a.x, a.y);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPoint;\n\nvoid turn(tPoint *p) {\n\
+    \  int t = p->x;\n  p->x = p->y;\n  p->y = t;\n}\n\nint main(void) {\n  tPoint a = {1, 3};\n  turn(&a);\n\
+    \  printf(\"%d %d\\n\", a.x, a.y);\n  return 0;\n}\n"
+pistas:
+- es: Sigue los dos campos línea a línea.
+  en: Follow both fields line by line.
+explicacion:
+  es: La primera línea pierde el 1. Para intercambiar hace falta una variable que lo guarde.
+  en: The first line loses the 1. To swap them you need a variable to keep it.

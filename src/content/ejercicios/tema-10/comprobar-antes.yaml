@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- puntero-nulo
+enunciado:
+  es: ¿Por qué está bien escrita la condición `p != NULL && *p > 0`?
+  en: Why is the condition `p != NULL && *p > 0` well written?
+opciones:
+- texto:
+    es: Porque `NULL` es menor que cualquier número
+    en: Because `NULL` is less than any number
+  porque:
+    es: No se compara como un número.
+    en: It is not compared as a number.
+- texto:
+    es: Porque el orden no importa con `&&`
+    en: Because the order does not matter with `&&`
+  porque:
+    es: 'Sí importa: al revés fallaría.'
+    en: 'It does: the other way round it would fail.'
+- texto:
+    es: Porque si `p` es nulo no llega a mirar `*p`
+    en: Because if `p` is null it never looks at `*p`
+  correcta: true
+  porque:
+    es: '`&&` para en cuanto algo es falso.'
+    en: '`&&` stops as soon as something is false.'
+- texto:
+    es: Porque `*p` vale 0 si `p` es nulo
+    en: Because `*p` is 0 if `p` is null
+  porque:
+    es: 'No vale nada: usarlo es un error.'
+    en: 'It is nothing: using it is an error.'
+pistas:
+- es: ¿Qué parte se mira primero?
+  en: Which part is checked first?
+explicacion:
+  es: Con las dos partes cambiadas, el programa fallaría con un puntero nulo.
+  en: With the two parts swapped, the program would fail with a null pointer.

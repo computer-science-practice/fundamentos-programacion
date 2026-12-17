@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- puntero
+enunciado:
+  es: Después de `int *p, q;`, ¿de qué tipo es `q`?
+  en: After `int *p, q;`, what type is `q`?
+opciones:
+- texto:
+    es: Es un vector de enteros
+    en: It is an array of integers
+  porque:
+    es: No hay corchetes.
+    en: There are no brackets.
+- texto:
+    es: Es un puntero a un entero
+    en: It is a pointer to an integer
+  porque:
+    es: Haría falta `*q`.
+    en: That would need `*q`.
+- texto:
+    es: Es un entero
+    en: It is an integer
+  correcta: true
+  porque:
+    es: El `*` solo va con `p`.
+    en: The `*` only goes with `p`.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Es correcto, aunque engañe.
+    en: It is valid, even if misleading.
+pistas:
+- es: ¿A qué nombre va pegado el `*`?
+  en: Which name does the `*` go with?
+explicacion:
+  es: Uno por línea evita la confusión.
+  en: One per line avoids the confusion.

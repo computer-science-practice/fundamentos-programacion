@@ -1,0 +1,37 @@
+tipo: completar
+dificultad: media
+conceptos:
+- parametros-de-salida
+enunciado:
+  es: Completa el programa para que pase los minutos leídos a horas y minutos.
+  en: Complete the program so that it turns the minutes read into hours and minutes.
+lenguaje: pseudocodigo
+programa:
+  es: "action partir(total: integer, ____ h: integer, ____ m: integer)\n  h := total div 60;\n  m := ____;\n\
+    end action\n\nalgorithm prueba\n  var\n    n, h, m: integer;\n  end var\n  n := readInteger();\n \
+    \ partir(n, h, m);\n  writeInteger(h);\n  writeString(\" \");\n  writeInteger(m);\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+  en: "action split(total: integer, ____ h: integer, ____ m: integer)\n  h := total div 60;\n  m := ____;\n\
+    end action\n\nalgorithm test\n  var\n    n, h, m: integer;\n  end var\n  n := readInteger();\n  split(n,\
+    \ h, m);\n  writeInteger(h);\n  writeString(\" \");\n  writeInteger(m);\n  writeString(\"\\n\");\n\
+    end algorithm\n"
+huecos:
+  es:
+  - out
+  - out
+  - total mod 60
+  en:
+  - out
+  - out
+  - total mod 60
+casos:
+- '135'
+- '59'
+- '60'
+- '0'
+pistas:
+- es: ¿Entra algún valor en `h`, o solo sale?
+  en: Does any value go into `h`, or does it only come out?
+explicacion:
+  es: '`h` y `m` solo salen: son `out`. Los minutos que sobran son el resto.'
+  en: '`h` and `m` only come out: they are `out`. The minutes left over are the remainder.'

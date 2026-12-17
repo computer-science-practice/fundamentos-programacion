@@ -1,0 +1,31 @@
+tipo: completar
+dificultad: media
+conceptos:
+- puntero-a-estructura
+- paso-por-referencia
+enunciado:
+  es: Completa el programa para que mueva el punto tres lugares a la derecha.
+  en: Complete the program so that it moves the point three places to the right.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPunto;\n\nvoid mover(tPunto ____,\
+    \ int d) {\n  ____ = p->x + d;\n}\n\nint main(void) {\n  tPunto a = {2, 5};\n  mover(____, 3);\n \
+    \ printf(\"%d %d\\n\", a.x, a.y);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPoint;\n\nvoid move(tPoint ____, int\
+    \ d) {\n  ____ = p->x + d;\n}\n\nint main(void) {\n  tPoint a = {2, 5};\n  move(____, 3);\n  printf(\"\
+    %d %d\\n\", a.x, a.y);\n  return 0;\n}\n"
+huecos:
+  es:
+  - '*p'
+  - p->x
+  - '&a'
+  en:
+  - '*p'
+  - p->x
+  - '&a'
+pistas:
+- es: Si dentro se usa la flecha, ¿qué es `p`?
+  en: If the arrow is used inside, what is `p`?
+explicacion:
+  es: '`p` es un puntero: `*p` en la cabecera, `p->x` dentro y `&a` en la llamada.'
+  en: '`p` is a pointer: `*p` in the header, `p->x` inside and `&a` in the call.'

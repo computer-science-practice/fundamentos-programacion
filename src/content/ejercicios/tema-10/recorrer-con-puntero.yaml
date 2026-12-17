@@ -1,0 +1,30 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- punteros-y-vectores
+enunciado:
+  es: Completa el programa para que cuente los ceros del vector.
+  en: Complete the program so that it counts the zeros in the array.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[6] = {0, 4, 0, 0, 7, 0};\n  int *p, n = 0;\n  for\
+    \ (p = ____; p < ____; p++) {\n    if (____ == 0) {\n      n++;\n    }\n  }\n  printf(\"%d\\n\", n);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[6] = {0, 4, 0, 0, 7, 0};\n  int *p, n = 0;\n  for\
+    \ (p = ____; p < ____; p++) {\n    if (____ == 0) {\n      n++;\n    }\n  }\n  printf(\"%d\\n\", n);\n\
+    \  return 0;\n}\n"
+huecos:
+  es:
+  - v
+  - v + 6
+  - '*p'
+  en:
+  - v
+  - v + 6
+  - '*p'
+pistas:
+- es: ¿Cuál es la dirección que va detrás de la última casilla?
+  en: What is the address right after the last box?
+explicacion:
+  es: '`p` empieza en la primera casilla y para justo detrás de la última. `*p` es el valor.'
+  en: '`p` starts at the first box and stops right after the last one. `*p` is the value.'

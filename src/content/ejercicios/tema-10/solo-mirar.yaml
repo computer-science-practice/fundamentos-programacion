@@ -1,0 +1,28 @@
+tipo: completar
+dificultad: media
+conceptos:
+- puntero-constante
+enunciado:
+  es: Completa el programa para que escriba cuántos libros hay, sin copiar la tabla.
+  en: Complete the program so that it writes how many books there are, without copying the table.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int v[500];\n  int n;\n} tTabla;\n\nint cuantos(____ tTabla\
+    \ *t) {\n  return ____;\n}\n\nint main(void) {\n  tTabla t;\n  t.n = 12;\n  printf(\"%d\\n\", cuantos(&t));\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int v[500];\n  int n;\n} tTable;\n\nint howMany(____ tTable\
+    \ *t) {\n  return ____;\n}\n\nint main(void) {\n  tTable t;\n  t.n = 12;\n  printf(\"%d\\n\", howMany(&t));\n\
+    \  return 0;\n}\n"
+huecos:
+  es:
+  - const
+  - t->n
+  en:
+  - const
+  - t->n
+pistas:
+- es: Una palabra promete que la función no la va a cambiar.
+  en: One word promises that the function is not going to change it.
+explicacion:
+  es: '`const` deja leer pero no cambiar. Con un puntero se usa la flecha.'
+  en: '`const` allows reading but not changing. With a pointer you use the arrow.'

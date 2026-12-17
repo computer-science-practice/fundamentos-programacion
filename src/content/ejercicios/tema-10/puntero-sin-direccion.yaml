@@ -1,0 +1,28 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- puntero-no-valido
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que lea un número y escriba su doble.
+  en: This program has a mistake. Find it and fix it so that it reads a number and writes its double.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int *p;\n  scanf(\"%d\", p);\n  printf(\"%d\\n\", *p\
+    \ * 2);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int *p;\n  scanf(\"%d\", p);\n  printf(\"%d\\n\", *p\
+    \ * 2);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  int *p = &n;\n  scanf(\"%d\", p);\n  printf(\"\
+    %d\\n\", *p * 2);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n;\n  int *p = &n;\n  scanf(\"%d\", p);\n  printf(\"\
+    %d\\n\", *p * 2);\n  return 0;\n}\n"
+casos:
+- '7'
+- '0'
+- '-3'
+pistas:
+- es: ¿Dónde se guarda el número leído?
+  en: Where is the number read stored?
+explicacion:
+  es: '`p` no apunta a ningún sitio. Hace falta una variable: `int n; int *p = &n;`.'
+  en: '`p` does not point anywhere. A variable is needed: `int n; int *p = &n;`.'

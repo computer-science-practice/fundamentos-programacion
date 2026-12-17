@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- puntero-a-estructura
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPunto;\n\nint main(void) {\n  tPunto\
+    \ a = {1, 2};\n  tPunto *p = &a;\n  p->x = 8;\n  printf(\"%d %d\\n\", a.x, p->y);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPoint;\n\nint main(void) {\n  tPoint\
+    \ a = {1, 2};\n  tPoint *p = &a;\n  p->x = 8;\n  printf(\"%d %d\\n\", a.x, p->y);\n  return 0;\n}\n"
+pistas:
+- es: '`p->x` es el campo `x` de `a`.'
+  en: '`p->x` is the `x` field of `a`.'
+explicacion:
+  es: Solo cambia `a.x`. `p->y` es `a.y`, que vale 2.
+  en: Only `a.x` changes. `p->y` is `a.y`, which is 2.

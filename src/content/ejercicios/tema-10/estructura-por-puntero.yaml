@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: media
+conceptos:
+- puntero-a-estructura
+- paso-por-valor
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPunto;\n\nvoid uno(tPunto p) {\n \
+    \ p.x = 50;\n}\n\nvoid dos(tPunto *p) {\n  p->y = p->x + 4;\n}\n\nint main(void) {\n  tPunto a = {1,\
+    \ 1};\n  uno(a);\n  dos(&a);\n  printf(\"%d %d\\n\", a.x, a.y);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct {\n  int x;\n  int y;\n} tPoint;\n\nvoid one(tPoint p) {\n \
+    \ p.x = 50;\n}\n\nvoid two(tPoint *p) {\n  p->y = p->x + 4;\n}\n\nint main(void) {\n  tPoint a = {1,\
+    \ 1};\n  one(a);\n  two(&a);\n  printf(\"%d %d\\n\", a.x, a.y);\n  return 0;\n}\n"
+pistas:
+- es: Solo una de las dos recibe la original.
+  en: Only one of the two receives the original.
+explicacion:
+  es: '`uno` cambia una copia. `dos` cambia `a`, con `x` todavía en 1.'
+  en: '`one` changes a copy. `two` changes `a`, with `x` still at 1.'

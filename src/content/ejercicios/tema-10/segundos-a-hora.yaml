@@ -1,0 +1,46 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- parametros-de-salida
+enunciado:
+  es: Escribe en pseudocódigo la acción `convertir`, que recibe unos segundos y da las horas, los minutos
+    y los segundos que son. 3725 segundos son 1 hora, 2 minutos y 5 segundos.
+  en: Write in pseudocode the action `convert`, which receives some seconds and gives the hours, minutes
+    and seconds they make. 3725 seconds are 1 hour, 2 minutes and 5 seconds.
+lenguaje: pseudocodigo
+programa:
+  es: "action convertir(total: integer, out h: integer, out m: integer, out s: integer)\n  { escribe aqui\
+    \ }\nend action\n\nalgorithm prueba\n  var\n    n, h, m, s: integer;\n  end var\n  n := readInteger();\n\
+    \  convertir(n, h, m, s);\n  writeInteger(h);\n  writeString(\" \");\n  writeInteger(m);\n  writeString(\"\
+    \ \");\n  writeInteger(s);\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "action convert(total: integer, out h: integer, out m: integer, out s: integer)\n  { write here\
+    \ }\nend action\n\nalgorithm test\n  var\n    n, h, m, s: integer;\n  end var\n  n := readInteger();\n\
+    \  convert(n, h, m, s);\n  writeInteger(h);\n  writeString(\" \");\n  writeInteger(m);\n  writeString(\"\
+    \ \");\n  writeInteger(s);\n  writeString(\"\\n\");\nend algorithm\n"
+solucion:
+  es: "action convertir(total: integer, out h: integer, out m: integer, out s: integer)\n  h := total\
+    \ div 3600;\n  m := total mod 3600 div 60;\n  s := total mod 60;\nend action\n\nalgorithm prueba\n\
+    \  var\n    n, h, m, s: integer;\n  end var\n  n := readInteger();\n  convertir(n, h, m, s);\n  writeInteger(h);\n\
+    \  writeString(\" \");\n  writeInteger(m);\n  writeString(\" \");\n  writeInteger(s);\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+  en: "action convert(total: integer, out h: integer, out m: integer, out s: integer)\n  h := total div\
+    \ 3600;\n  m := total mod 3600 div 60;\n  s := total mod 60;\nend action\n\nalgorithm test\n  var\n\
+    \    n, h, m, s: integer;\n  end var\n  n := readInteger();\n  convert(n, h, m, s);\n  writeInteger(h);\n\
+    \  writeString(\" \");\n  writeInteger(m);\n  writeString(\" \");\n  writeInteger(s);\n  writeString(\"\
+    \\n\");\nend algorithm\n"
+casos:
+- '3725'
+- '59'
+- '3600'
+- '0'
+- '86399'
+pistas:
+- es: Una hora son 3600 segundos.
+  en: One hour is 3600 seconds.
+- es: Los minutos salen de lo que sobra después de quitar las horas.
+  en: The minutes come from what is left after removing the hours.
+explicacion:
+  es: Con `div` se saca cuántas enteras hay y con `mod`, lo que sobra. Los tres parámetros de salida tienen
+    que recibir un valor.
+  en: '`div` gives how many whole ones there are and `mod`, what is left over. All three output parameters
+    must be given a value.'

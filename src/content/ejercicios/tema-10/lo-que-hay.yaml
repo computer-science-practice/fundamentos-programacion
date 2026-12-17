@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contenido-de-un-puntero
+enunciado:
+  es: '`p` apunta a `n`. ¿Cuál de estas instrucciones pone `n` a 0?'
+  en: '`p` points to `n`. Which of these statements sets `n` to 0?'
+opciones:
+- texto:
+    es: La instrucción `p = 0;`
+    en: The statement `p = 0;`
+  porque:
+    es: Cambia el puntero, no `n`.
+    en: It changes the pointer, not `n`.
+- texto:
+    es: La instrucción `*p = 0;`
+    en: The statement `*p = 0;`
+  correcta: true
+  porque:
+    es: Va hasta donde apunta `p`.
+    en: It goes to where `p` points.
+- texto:
+    es: La instrucción `n = *p;`
+    en: The statement `n = *p;`
+  porque:
+    es: Deja `n` igual.
+    en: It leaves `n` the same.
+- texto:
+    es: La instrucción `&p = 0;`
+    en: The statement `&p = 0;`
+  porque:
+    es: Una dirección no se puede cambiar.
+    en: An address cannot be changed.
+pistas:
+- es: ¿Con qué símbolo se llega al dato?
+  en: Which symbol gets you to the data?
+explicacion:
+  es: Sin `*` se cambia la flecha; con `*`, el dato.
+  en: Without `*` you change the arrow; with `*`, the data.

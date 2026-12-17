@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- contenido-de-un-puntero
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    n: integer;\n    p: pointer to integer;\n  end var\n  n := 6;\n  p\
+    \ := address(n);\n  n := n + 1;\n  writeInteger(p^);\n  writeString(\"\\n\");\nend algorithm\n"
+  en: "algorithm test\n  var\n    n: integer;\n    p: pointer to integer;\n  end var\n  n := 6;\n  p :=\
+    \ address(n);\n  n := n + 1;\n  writeInteger(p^);\n  writeString(\"\\n\");\nend algorithm\n"
+pistas:
+- es: '`p^` no guarda una copia: mira la variable.'
+  en: '`p^` does not keep a copy: it looks at the variable.'
+explicacion:
+  es: '`n` cambia a 7 y `p` sigue apuntando a ella.'
+  en: '`n` changes to 7 and `p` still points to it.'

@@ -1,0 +1,37 @@
+tipo: escribir
+dificultad: media
+conceptos:
+- paso-por-referencia
+enunciado:
+  es: 'Escribe en C la función `ordenar`, que recibe las direcciones de dos enteros y los deja de menor
+    a mayor: el pequeño en el primero. `main` ya está hecho.'
+  en: 'Write in C the function `sort`, which receives the addresses of two integers and leaves them from
+    smallest to largest: the small one in the first. `main` is already done.'
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid ordenar(int *a, int *b) {\n  /* escribe aqui */\n}\n\nint main(void) {\n\
+    \  int x, y;\n  scanf(\"%d %d\", &x, &y);\n  ordenar(&x, &y);\n  printf(\"%d %d\\n\", x, y);\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\nvoid sort(int *a, int *b) {\n  /* write here */\n}\n\nint main(void) {\n  int\
+    \ x, y;\n  scanf(\"%d %d\", &x, &y);\n  sort(&x, &y);\n  printf(\"%d %d\\n\", x, y);\n  return 0;\n\
+    }\n"
+solucion:
+  es: "#include <stdio.h>\nvoid ordenar(int *a, int *b) {\n  int t;\n  if (*a > *b) {\n    t = *a;\n \
+    \   *a = *b;\n    *b = t;\n  }\n}\n\nint main(void) {\n  int x, y;\n  scanf(\"%d %d\", &x, &y);\n\
+    \  ordenar(&x, &y);\n  printf(\"%d %d\\n\", x, y);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid sort(int *a, int *b) {\n  int t;\n  if (*a > *b) {\n    t = *a;\n    *a\
+    \ = *b;\n    *b = t;\n  }\n}\n\nint main(void) {\n  int x, y;\n  scanf(\"%d %d\", &x, &y);\n  sort(&x,\
+    \ &y);\n  printf(\"%d %d\\n\", x, y);\n  return 0;\n}\n"
+casos:
+- 8 3
+- 3 8
+- 5 5
+- -1 -9
+pistas:
+- es: Solo hay que hacer algo si están al revés.
+  en: Something only has to be done if they are the wrong way round.
+- es: Compara los valores, `*a` y `*b`, no las direcciones.
+  en: Compare the values, `*a` and `*b`, not the addresses.
+explicacion:
+  es: Es un intercambio dentro de un condicional. `if (a > b)` compararía dónde están las variables.
+  en: It is a swap inside a conditional. `if (a > b)` would compare where the variables are.

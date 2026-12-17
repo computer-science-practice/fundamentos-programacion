@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: media
+conceptos:
+- paso-por-referencia
+- paso-por-valor
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid f(int x, int *y) {\n  x = x + 5;\n  *y = *y + x;\n}\n\nint main(void)\
+    \ {\n  int a = 1, b = 1;\n  f(a, &b);\n  f(a, &b);\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid f(int x, int *y) {\n  x = x + 5;\n  *y = *y + x;\n}\n\nint main(void)\
+    \ {\n  int a = 1, b = 1;\n  f(a, &b);\n  f(a, &b);\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n}\n"
+pistas:
+- es: '`x` es una copia; `y`, una dirección.'
+  en: '`x` is a copy; `y`, an address.'
+explicacion:
+  es: '`a` no cambia, y en cada llamada `x` vale 6. `b` pasa de 1 a 7 y a 13.'
+  en: '`a` does not change, and in each call `x` is 6. `b` goes from 1 to 7 and to 13.'

@@ -1,0 +1,25 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- paso-por-referencia
+- contenido-de-un-puntero
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que deje en `x` el valor de `y`.
+  en: This program has a mistake. Find it and fix it so that it leaves in `x` the value of `y`.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid copiar(int *a, int *b) {\n  a = b;\n}\n\nint main(void) {\n  int x = 1,\
+    \ y = 6;\n  copiar(&x, &y);\n  printf(\"%d\\n\", x);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid copy(int *a, int *b) {\n  a = b;\n}\n\nint main(void) {\n  int x = 1,\
+    \ y = 6;\n  copy(&x, &y);\n  printf(\"%d\\n\", x);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nvoid copiar(int *a, int *b) {\n  *a = *b;\n}\n\nint main(void) {\n  int x =\
+    \ 1, y = 6;\n  copiar(&x, &y);\n  printf(\"%d\\n\", x);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid copy(int *a, int *b) {\n  *a = *b;\n}\n\nint main(void) {\n  int x = 1,\
+    \ y = 6;\n  copy(&x, &y);\n  printf(\"%d\\n\", x);\n  return 0;\n}\n"
+pistas:
+- es: ¿Qué cambia `a = b;`?
+  en: What does `a = b;` change?
+explicacion:
+  es: '`a = b;` solo mueve la flecha de la función. Para copiar el valor, `*a = *b;`.'
+  en: '`a = b;` only moves the arrow of the function. To copy the value, `*a = *b;`.'
