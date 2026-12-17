@@ -1,0 +1,37 @@
+tipo: escribir
+dificultad: media
+conceptos:
+- vector-dinamico
+- liberar-memoria
+enunciado:
+  es: Escribe un programa en C que lea `n` y después `n` enteros, y los escriba del último al primero,
+    uno por línea. Usa un vector dinámico y no dejes memoria sin liberar.
+  en: Write a C program that reads `n` and then `n` integers, and writes them from last to first, one
+    per line. Use a dynamic array and leave no memory unfreed.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v, n, i;\n  scanf(\"%d\", &n);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v, n, i;\n  scanf(\"%d\", &n);\n\
+    \  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v, n, i;\n  scanf(\"%d\", &n);\n\
+    \  v = malloc(n * sizeof(int));\n  if (v == NULL) {\n    return 1;\n  }\n  for (i = 0; i < n; i++)\
+    \ {\n    scanf(\"%d\", &v[i]);\n  }\n  for (i = n - 1; i >= 0; i--) {\n    printf(\"%d\\n\", v[i]);\n\
+    \  }\n  free(v);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v, n, i;\n  scanf(\"%d\", &n);\n\
+    \  v = malloc(n * sizeof(int));\n  if (v == NULL) {\n    return 1;\n  }\n  for (i = 0; i < n; i++)\
+    \ {\n    scanf(\"%d\", &v[i]);\n  }\n  for (i = n - 1; i >= 0; i--) {\n    printf(\"%d\\n\", v[i]);\n\
+    \  }\n  free(v);\n  return 0;\n}\n"
+casos:
+- 3 7 1 9
+- 1 4
+- 5 1 2 3 4 5
+pistas:
+- es: Reserva `n * sizeof(int)` bytes.
+  en: Reserve `n * sizeof(int)` bytes.
+- es: Un recorrido para leer y otro, hacia atrás, para escribir.
+  en: One traversal to read and another, backwards, to write.
+explicacion:
+  es: 'Reservar, comprobar, usar y liberar: siempre en ese orden.'
+  en: 'Reserve, check, use and free: always in that order.'

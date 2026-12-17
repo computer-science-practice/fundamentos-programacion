@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cambiar-el-tamano
+- fuga-de-memoria
+enunciado:
+  es: ¿Qué problema tiene `v = realloc(v, 100 * sizeof(int));`?
+  en: What is the problem with `v = realloc(v, 100 * sizeof(int));`?
+opciones:
+- texto:
+    es: Que antes hay que llamar a `free(v)`
+    en: That `free(v)` must be called first
+  porque:
+    es: Entonces no habría nada que ampliar.
+    en: Then there would be nothing to enlarge.
+- texto:
+    es: Que borra siempre los datos que había
+    en: That it always erases the data there was
+  porque:
+    es: Los conserva.
+    en: It keeps them.
+- texto:
+    es: Que el tamaño tiene que ser el doble
+    en: That the size has to be double
+  porque:
+    es: Puede ser cualquiera.
+    en: It can be anything.
+- texto:
+    es: Si falla, se pierde el bloque viejo
+    en: If it fails, the old block is lost
+  correcta: true
+  porque:
+    es: '`v` pasa a ser `NULL` y lo de antes sigue reservado.'
+    en: '`v` becomes `NULL` and what was there is still reserved.'
+pistas:
+- es: ¿Qué devuelve si no hay memoria?
+  en: What does it return if there is no memory?
+explicacion:
+  es: Se guarda en otra variable y solo se cambia `v` si no es `NULL`.
+  en: It is stored in another variable and `v` only changes if it is not `NULL`.

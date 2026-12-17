@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: media
+conceptos:
+- memoria-dinamica
+- dos-punteros-un-dato
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *p = malloc(sizeof(int));\n\
+    \  int *q = p;\n  *p = 5;\n  *q = *q + 3;\n  printf(\"%d\\n\", *p);\n  free(p);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *p = malloc(sizeof(int));\n\
+    \  int *q = p;\n  *p = 5;\n  *q = *q + 3;\n  printf(\"%d\\n\", *p);\n  free(p);\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuántas reservas hay?
+  en: How many allocations are there?
+explicacion:
+  es: Solo se ha reservado un entero, y los dos apuntan a él. Por eso hay un solo `free`.
+  en: Only one integer has been reserved, and both point to it. That is why there is a single `free`.

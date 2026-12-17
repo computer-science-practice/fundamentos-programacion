@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- memoria-dinamica
+enunciado:
+  es: ¿Hasta cuándo dura la memoria reservada con `malloc`?
+  en: How long does memory reserved with `malloc` last?
+opciones:
+- texto:
+    es: Hasta que el puntero cambia
+    en: Until the pointer changes
+  porque:
+    es: Sigue reservada, aunque no se pueda llegar a ella.
+    en: It is still reserved, even if it cannot be reached.
+- texto:
+    es: Hasta que se libera con `free`
+    en: Until it is freed with `free`
+  correcta: true
+  porque:
+    es: O hasta que acaba el programa.
+    en: Or until the program ends.
+- texto:
+    es: Hasta que termina la función que la pidió
+    en: Until the function that asked for it ends
+  porque:
+    es: Eso les pasa a las variables locales.
+    en: That is what happens to local variables.
+- texto:
+    es: Hasta la siguiente llamada a `malloc`
+    en: Until the next call to `malloc`
+  porque:
+    es: Cada reserva es independiente.
+    en: Each allocation is independent.
+pistas:
+- es: ¿Quién la devuelve?
+  en: Who gives it back?
+explicacion:
+  es: Por eso una función puede devolver su dirección.
+  en: That is why a function can return its address.

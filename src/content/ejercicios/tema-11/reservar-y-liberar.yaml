@@ -1,0 +1,27 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- reservar-memoria
+- liberar-memoria
+enunciado:
+  es: Completa el programa para que escriba 15 sin dejar memoria reservada.
+  en: Complete the program so that it writes 15 without leaving any memory reserved.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *p = ____(sizeof(int));\n  *p\
+    \ = 15;\n  printf(\"%d\\n\", *p);\n  ____;\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *p = ____(sizeof(int));\n  *p\
+    \ = 15;\n  printf(\"%d\\n\", *p);\n  ____;\n  return 0;\n}\n"
+huecos:
+  es:
+  - malloc
+  - free(p)
+  en:
+  - malloc
+  - free(p)
+pistas:
+- es: Una función reserva y otra libera.
+  en: One function reserves and another frees.
+explicacion:
+  es: Por cada `malloc`, un `free`.
+  en: For each `malloc`, one `free`.

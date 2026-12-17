@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- tamano-en-bytes
+enunciado:
+  es: '`int *v = malloc(50 * sizeof(int));`. ¿Qué da `sizeof(v)`?'
+  en: '`int *v = malloc(50 * sizeof(int));`. What does `sizeof(v)` give?'
+opciones:
+- texto:
+    es: El número 50
+    en: The number 50
+  porque:
+    es: Las casillas no se pueden preguntar.
+    en: The boxes cannot be asked for.
+- texto:
+    es: Lo que ocupa un entero
+    en: What an integer takes up
+  porque:
+    es: Eso es `sizeof(int)`.
+    en: That is `sizeof(int)`.
+- texto:
+    es: Lo que ocupa una dirección
+    en: What an address takes up
+  correcta: true
+  porque:
+    es: '`v` es un puntero, no un vector.'
+    en: '`v` is a pointer, not an array.'
+- texto:
+    es: Los bytes de los 50 enteros
+    en: The bytes of the 50 integers
+  porque:
+    es: Eso daría un vector normal.
+    en: An ordinary array would give that.
+pistas:
+- es: ¿De qué tipo es `v`?
+  en: What type is `v`?
+explicacion:
+  es: Hay que guardar el tamaño en otra variable.
+  en: The size has to be kept in another variable.

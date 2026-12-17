@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: media
+conceptos:
+- estructuras-dinamicas
+- reservar-memoria
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n  char *s = malloc(8\
+    \ * sizeof(char));\n  strcpy(s, \"sol\");\n  strcat(s, \"ar\");\n  s[0] = 'm';\n  printf(\"%s\\n\"\
+    , s);\n  free(s);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n  char *s = malloc(8\
+    \ * sizeof(char));\n  strcpy(s, \"sol\");\n  strcat(s, \"ar\");\n  s[0] = 'm';\n  printf(\"%s\\n\"\
+    , s);\n  free(s);\n  return 0;\n}\n"
+pistas:
+- es: Es un texto como los del tema 8, en memoria reservada.
+  en: It is a string like those in topic 8, in reserved memory.
+explicacion:
+  es: '"sol" y "ar" hacen "solar". Después cambia la primera letra.'
+  en: '"sol" and "ar" make "solar". Then the first letter changes.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- usar-tras-liberar
+enunciado:
+  es: ¿Qué le pasa al puntero `p` al ejecutar `free(p);`?
+  en: What happens to the pointer `p` on running `free(p);`?
+opciones:
+- texto:
+    es: 'Nada: sigue guardando la misma dirección'
+    en: 'Nothing: it still holds the same address'
+  correcta: true
+  porque:
+    es: Por eso es fácil usarla por error.
+    en: That is why it is easy to use it by mistake.
+- texto:
+    es: Desaparece
+    en: It disappears
+  porque:
+    es: Es una variable como las demás.
+    en: It is a variable like any other.
+- texto:
+    es: Pasa a valer `NULL`
+    en: It becomes `NULL`
+  porque:
+    es: Eso lo tienes que hacer tú.
+    en: You have to do that yourself.
+- texto:
+    es: Apunta a la siguiente reserva
+    en: It points to the next allocation
+  porque:
+    es: Nadie lo cambia.
+    en: Nobody changes it.
+pistas:
+- es: '`free` recibe una copia del puntero.'
+  en: '`free` receives a copy of the pointer.'
+explicacion:
+  es: 'Costumbre útil: `free(p); p = NULL;`.'
+  en: 'Useful habit: `free(p); p = NULL;`.'

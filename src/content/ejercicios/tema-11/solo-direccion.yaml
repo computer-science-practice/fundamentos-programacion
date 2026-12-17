@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- fuga-de-memoria
+- dos-punteros-un-dato
+enunciado:
+  es: '`p` y `q` apuntan al mismo bloque reservado. Se hace `p = NULL;`. ¿Hay una fuga?'
+  en: '`p` and `q` point to the same reserved block. `p = NULL;` is run. Is there a leak?'
+opciones:
+- texto:
+    es: Sí, porque ahora hay dos bloques
+    en: Yes, because now there are two blocks
+  porque:
+    es: Sigue habiendo uno.
+    en: There is still one.
+- texto:
+    es: No, porque `NULL` libera el bloque
+    en: No, because `NULL` frees the block
+  porque:
+    es: '`NULL` no libera nada.'
+    en: '`NULL` frees nothing.'
+- texto:
+    es: No, porque `q` conserva la dirección
+    en: No, because `q` keeps the address
+  correcta: true
+  porque:
+    es: Se puede liberar con `free(q)`.
+    en: It can be freed with `free(q)`.
+- texto:
+    es: Sí, porque `p` la ha perdido
+    en: Yes, because `p` has lost it
+  porque:
+    es: Queda otro camino.
+    en: There is another way left.
+pistas:
+- es: ¿Se puede llegar todavía al bloque?
+  en: Can the block still be reached?
+explicacion:
+  es: Hay fuga cuando se pierde el **último** camino, o cuando nadie libera.
+  en: There is a leak when the **last** way is lost, or when nobody frees it.

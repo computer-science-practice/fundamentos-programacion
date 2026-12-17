@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reservar-memoria
+enunciado:
+  es: ¿Qué `#include` hace falta para usar `malloc` y `free`?
+  en: Which `#include` is needed to use `malloc` and `free`?
+opciones:
+- texto:
+    es: El de `string.h`
+    en: The one for `string.h`
+  porque:
+    es: Es el de los textos.
+    en: That is the one for strings.
+- texto:
+    es: 'Ninguno: son parte del lenguaje'
+    en: 'None: they are part of the language'
+  porque:
+    es: Son funciones de biblioteca.
+    en: They are library functions.
+- texto:
+    es: El de `stdio.h`
+    en: The one for `stdio.h`
+  porque:
+    es: Es el de `printf` y `scanf`.
+    en: That is the one for `printf` and `scanf`.
+- texto:
+    es: El de `stdlib.h`
+    en: The one for `stdlib.h`
+  correcta: true
+  porque:
+    es: También están ahí `realloc` y `abs`.
+    en: '`realloc` and `abs` are there too.'
+pistas:
+- es: No es la de leer y escribir.
+  en: It is not the one for reading and writing.
+explicacion:
+  es: Las funciones de memoria dinámica están en `stdlib.h`.
+  en: The dynamic memory functions are in `stdlib.h`.

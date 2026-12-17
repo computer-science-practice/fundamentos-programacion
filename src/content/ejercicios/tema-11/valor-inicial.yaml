@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- reservar-memoria
+enunciado:
+  es: Justo después de `int *v = malloc(3 * sizeof(int));`, ¿qué hay en `v[0]`?
+  en: Right after `int *v = malloc(3 * sizeof(int));`, what is in `v[0]`?
+opciones:
+- texto:
+    es: El número 0
+    en: The number 0
+  porque:
+    es: Puede salir por casualidad, pero no es seguro.
+    en: It may come up by chance, but there is no guarantee.
+- texto:
+    es: La dirección de `v[1]`
+    en: The address of `v[1]`
+  porque:
+    es: Las casillas son enteros.
+    en: The boxes are integers.
+- texto:
+    es: '`NULL`'
+    en: The value `NULL`
+  porque:
+    es: Ese valor es para punteros.
+    en: That value is for pointers.
+- texto:
+    es: Un valor que no se puede saber
+    en: A value that cannot be known
+  correcta: true
+  porque:
+    es: Lo que hubiera en esa memoria.
+    en: Whatever was in that memory.
+pistas:
+- es: ¿Pasa algo distinto que con una variable normal?
+  en: Is it any different from an ordinary variable?
+explicacion:
+  es: Hay que dar un valor a cada casilla antes de leerla.
+  en: Each box must be given a value before being read.

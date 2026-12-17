@@ -1,0 +1,26 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- vector-dinamico
+- quien-libera
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint *juntar(const int a[], int n, const int b[], int\
+    \ m) {\n  int *r = malloc((n + m) * sizeof(int));\n  int i;\n  for (i = 0; i < n; i++) {\n    r[i]\
+    \ = a[i];\n  }\n  for (i = 0; i < m; i++) {\n    r[n + i] = b[i];\n  }\n  return r;\n}\n\nint main(void)\
+    \ {\n  int x[3] = {1, 5, 9}, y[2] = {2, 6};\n  int *r = juntar(x, 3, y, 2);\n  printf(\"%d %d %d\\\
+    n\", r[0], r[3], r[4]);\n  free(r);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint *join(const int a[], int n, const int b[], int m)\
+    \ {\n  int *r = malloc((n + m) * sizeof(int));\n  int i;\n  for (i = 0; i < n; i++) {\n    r[i] =\
+    \ a[i];\n  }\n  for (i = 0; i < m; i++) {\n    r[n + i] = b[i];\n  }\n  return r;\n}\n\nint main(void)\
+    \ {\n  int x[3] = {1, 5, 9}, y[2] = {2, 6};\n  int *r = join(x, 3, y, 2);\n  printf(\"%d %d %d\\n\"\
+    , r[0], r[3], r[4]);\n  free(r);\n  return 0;\n}\n"
+pistas:
+- es: ¿En qué casilla se guarda el primer dato de `b`?
+  en: In which box is the first item of `b` stored?
+explicacion:
+  es: Queda 1, 5, 9, 2, 6. Los de `b` empiezan en la casilla `n`.
+  en: You get 1, 5, 9, 2, 6. Those of `b` start at box `n`.

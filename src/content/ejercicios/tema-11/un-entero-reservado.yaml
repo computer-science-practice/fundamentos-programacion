@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- reservar-memoria
+- liberar-memoria
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *p = malloc(sizeof(int));\n\
+    \  *p = 6;\n  *p = *p * *p;\n  printf(\"%d\\n\", *p);\n  free(p);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *p = malloc(sizeof(int));\n\
+    \  *p = 6;\n  *p = *p * *p;\n  printf(\"%d\\n\", *p);\n  free(p);\n  return 0;\n}\n"
+pistas:
+- es: '`*p` se usa como una variable entera.'
+  en: '`*p` is used like an integer variable.'
+explicacion:
+  es: 'El valor está en la memoria reservada: 6 · 6.'
+  en: 'The value is in the reserved memory: 6 · 6.'

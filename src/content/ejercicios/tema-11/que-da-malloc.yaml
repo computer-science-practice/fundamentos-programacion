@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reservar-memoria
+enunciado:
+  es: ¿Qué devuelve `malloc`?
+  en: What does `malloc` return?
+opciones:
+- texto:
+    es: Un vector lleno de ceros
+    en: An array full of zeros
+  porque:
+    es: No la pone a 0.
+    en: It does not set it to 0.
+- texto:
+    es: La dirección de la memoria reservada
+    en: The address of the reserved memory
+  correcta: true
+  porque:
+    es: Se guarda en un puntero.
+    en: It is stored in a pointer.
+- texto:
+    es: El número de bytes reservados
+    en: The number of bytes reserved
+  porque:
+    es: Eso se lo dices tú.
+    en: You tell it that.
+- texto:
+    es: Un 1 si ha ido bien
+    en: A 1 if it went well
+  porque:
+    es: Si va mal, da `NULL`.
+    en: If it goes wrong, it gives `NULL`.
+pistas:
+- es: ¿En qué tipo de variable se guarda?
+  en: In what type of variable is it stored?
+explicacion:
+  es: Sin esa dirección no se puede usar la memoria ni liberarla.
+  en: Without that address the memory can be neither used nor freed.

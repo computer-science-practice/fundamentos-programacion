@@ -1,0 +1,29 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- fuga-de-memoria
+- liberar-memoria
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba 10 sin ninguna fuga.
+  en: This program has a mistake. Find it and fix it so that it writes 10 without any leak.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v = malloc(4 * sizeof(int));\n\
+    \  int i, s = 0;\n  for (i = 0; i < 4; i++) {\n    v[i] = i + 1;\n    s = s + v[i];\n  }\n  printf(\"\
+    %d\\n\", s);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v = malloc(4 * sizeof(int));\n\
+    \  int i, s = 0;\n  for (i = 0; i < 4; i++) {\n    v[i] = i + 1;\n    s = s + v[i];\n  }\n  printf(\"\
+    %d\\n\", s);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v = malloc(4 * sizeof(int));\n\
+    \  int i, s = 0;\n  for (i = 0; i < 4; i++) {\n    v[i] = i + 1;\n    s = s + v[i];\n  }\n  printf(\"\
+    %d\\n\", s);\n  free(v);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v = malloc(4 * sizeof(int));\n\
+    \  int i, s = 0;\n  for (i = 0; i < 4; i++) {\n    v[i] = i + 1;\n    s = s + v[i];\n  }\n  printf(\"\
+    %d\\n\", s);\n  free(v);\n  return 0;\n}\n"
+pistas:
+- es: Cuenta los `malloc` y los `free`.
+  en: Count the `malloc` and `free` calls.
+explicacion:
+  es: Falta `free(v);` cuando ya no se necesita el vector.
+  en: '`free(v);` is missing once the array is no longer needed.'

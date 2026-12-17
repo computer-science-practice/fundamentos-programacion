@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- quien-libera
+enunciado:
+  es: Una función devuelve un vector que ha reservado ella. ¿Quién lo libera?
+  en: A function returns an array it has reserved. Who frees it?
+opciones:
+- texto:
+    es: Quien la ha llamado, cuando ya no lo necesite
+    en: Whoever called it, once it is no longer needed
+  correcta: true
+  porque:
+    es: Es el único que sabe cuándo.
+    en: They are the only one who knows when.
+- texto:
+    es: 'Nadie: se libera al devolverlo'
+    en: 'Nobody: it is freed on being returned'
+  porque:
+    es: Nada se libera solo.
+    en: Nothing is freed by itself.
+- texto:
+    es: La propia función, antes del `return`
+    en: The function itself, before the `return`
+  porque:
+    es: Devolvería memoria ya liberada.
+    en: It would return memory that is already freed.
+- texto:
+    es: La propia función, después del `return`
+    en: The function itself, after the `return`
+  porque:
+    es: Esa línea no se ejecuta.
+    en: That line is not run.
+pistas:
+- es: ¿Cuándo deja de hacer falta?
+  en: When does it stop being needed?
+explicacion:
+  es: Se escribe en el comentario de la función.
+  en: It is written in the comment of the function.

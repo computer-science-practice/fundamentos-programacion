@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- reservar-memoria
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *a = malloc(sizeof(int));\n\
+    \  int *b = malloc(sizeof(int));\n  *a = 2;\n  *b = *a + 1;\n  *a = 10;\n  printf(\"%d %d\\n\", *a,\
+    \ *b);\n  free(a);\n  free(b);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *a = malloc(sizeof(int));\n\
+    \  int *b = malloc(sizeof(int));\n  *a = 2;\n  *b = *a + 1;\n  *a = 10;\n  printf(\"%d %d\\n\", *a,\
+    \ *b);\n  free(a);\n  free(b);\n  return 0;\n}\n"
+pistas:
+- es: Son dos reservas distintas.
+  en: They are two different allocations.
+explicacion:
+  es: '`*b` se calcula cuando `*a` vale 2. Cambiar `*a` después no la afecta.'
+  en: '`*b` is calculated when `*a` is 2. Changing `*a` afterwards does not affect it.'

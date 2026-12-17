@@ -1,0 +1,35 @@
+tipo: completar
+dificultad: media
+conceptos:
+- vector-dinamico
+- liberar-memoria
+enunciado:
+  es: Completa el programa para que escriba la suma de los `n` números leídos.
+  en: Complete the program so that it writes the sum of the `n` numbers read.
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    v: pointer to integer;\n    n, i, s: integer;\n  end var\n  n := readInteger();\n\
+    \  alloc(____);\n  s := 0;\n  for i := 1 to n do\n    v[i] := readInteger();\n    s := s + ____;\n\
+    \  end for\n  writeInteger(s);\n  writeString(\"\\n\");\n  ____;\nend algorithm\n"
+  en: "algorithm test\n  var\n    v: pointer to integer;\n    n, i, s: integer;\n  end var\n  n := readInteger();\n\
+    \  alloc(____);\n  s := 0;\n  for i := 1 to n do\n    v[i] := readInteger();\n    s := s + ____;\n\
+    \  end for\n  writeInteger(s);\n  writeString(\"\\n\");\n  ____;\nend algorithm\n"
+huecos:
+  es:
+  - v, n
+  - v[i]
+  - free(v)
+  en:
+  - v, n
+  - v[i]
+  - free(v)
+casos:
+- 3 5 4 3
+- 1 9
+- 4 1 1 1 1
+pistas:
+- es: Se reserva diciendo el puntero y cuántos.
+  en: You reserve by giving the pointer and how many.
+explicacion:
+  es: '`alloc(v, n)` reserva las casillas y `free(v)` las devuelve todas de una vez.'
+  en: '`alloc(v, n)` reserves the boxes and `free(v)` gives them all back at once.'

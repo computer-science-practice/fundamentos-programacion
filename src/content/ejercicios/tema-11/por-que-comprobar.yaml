@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- comprobar-la-reserva
+enunciado:
+  es: ¿Qué puede pasar si no se comprueba lo que da `malloc`?
+  en: What may happen if what `malloc` gives is not checked?
+opciones:
+- texto:
+    es: Que se reserve menos de lo pedido
+    en: Less than requested may be reserved
+  porque:
+    es: O lo reserva todo o da `NULL`.
+    en: It either reserves it all or gives `NULL`.
+- texto:
+    es: Que las casillas empiecen en 1
+    en: The boxes may start at 1
+  porque:
+    es: En C empiezan en 0.
+    en: In C they start at 0.
+- texto:
+    es: Que se use un puntero nulo
+    en: A null pointer may be used
+  correcta: true
+  porque:
+    es: El programa se interrumpiría.
+    en: The program would stop.
+- texto:
+    es: Que no compile
+    en: It may not compile
+  porque:
+    es: Compila igual.
+    en: It compiles all the same.
+pistas:
+- es: ¿Qué da si no hay memoria?
+  en: What does it give if there is no memory?
+explicacion:
+  es: El `if` va justo después de la reserva.
+  en: The `if` goes right after the allocation.

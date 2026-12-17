@@ -1,0 +1,24 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- tamano-en-bytes
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba 7 y 9.
+  en: This program has a mistake. Find it and fix it so that it writes 7 and 9.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v = malloc(2);\n  v[0] = 7;\n\
+    \  v[1] = 9;\n  printf(\"%d %d\\n\", v[0], v[1]);\n  free(v);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v = malloc(2);\n  v[0] = 7;\n\
+    \  v[1] = 9;\n  printf(\"%d %d\\n\", v[0], v[1]);\n  free(v);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v = malloc(2 * sizeof(int));\n\
+    \  v[0] = 7;\n  v[1] = 9;\n  printf(\"%d %d\\n\", v[0], v[1]);\n  free(v);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v = malloc(2 * sizeof(int));\n\
+    \  v[0] = 7;\n  v[1] = 9;\n  printf(\"%d %d\\n\", v[0], v[1]);\n  free(v);\n  return 0;\n}\n"
+pistas:
+- es: ¿En qué unidad se le pide la memoria a `malloc`?
+  en: In which unit is memory asked of `malloc`?
+explicacion:
+  es: Ha pedido 2 bytes, y no cabe ni un entero. Son `2 * sizeof(int)`.
+  en: It has asked for 2 bytes, and not even one integer fits. It is `2 * sizeof(int)`.

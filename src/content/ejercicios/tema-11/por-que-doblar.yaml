@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cambiar-el-tamano
+- capacidad-y-ocupacion
+enunciado:
+  es: Un vector dinámico se llena. ¿Por qué se suele pedir el doble, y no una casilla más?
+  en: A dynamic array fills up. Why do you usually ask for twice as much, and not one more box?
+opciones:
+- texto:
+    es: Para gastar menos memoria
+    en: To use less memory
+  porque:
+    es: Gasta más, a cambio de tiempo.
+    en: It uses more, in exchange for time.
+- texto:
+    es: Para que los datos no cambien de sitio
+    en: So that the data do not move
+  porque:
+    es: Pueden cambiar igual.
+    en: They may move all the same.
+- texto:
+    es: Para copiar los datos muchas menos veces
+    en: To copy the data far fewer times
+  correcta: true
+  porque:
+    es: Con 1000 datos, unas 10 veces en lugar de 1000.
+    en: With 1000 items, some 10 times instead of 1000.
+- texto:
+    es: Porque `realloc` solo acepta el doble
+    en: Because `realloc` only accepts double
+  porque:
+    es: Acepta cualquier tamaño.
+    en: It accepts any size.
+pistas:
+- es: ¿Qué puede tener que hacer `realloc` cada vez?
+  en: What may `realloc` have to do each time?
+explicacion:
+  es: Cada cambio de tamaño puede obligar a copiarlo todo.
+  en: Each resize may require copying everything.

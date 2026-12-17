@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estructuras-dinamicas
+- usar-tras-liberar
+enunciado:
+  es: '`p` apunta a una estructura reservada que tiene dentro `p->texto`, también reservado. ¿Qué pasa
+    con `free(p); free(p->texto);`?'
+  en: '`p` points to a reserved structure that holds `p->text`, also reserved. What happens with `free(p);
+    free(p->text);`?'
+opciones:
+- texto:
+    es: 'Nada: el orden no importa'
+    en: 'Nothing: the order does not matter'
+  porque:
+    es: Sí importa.
+    en: It does matter.
+- texto:
+    es: Que libera dos veces lo mismo
+    en: It frees the same thing twice
+  porque:
+    es: Son dos bloques distintos.
+    en: They are two different blocks.
+- texto:
+    es: Que el texto se libera solo con `free(p)`
+    en: The text is freed by itself with `free(p)`
+  porque:
+    es: Se quedaría sin liberar.
+    en: It would be left unfreed.
+- texto:
+    es: Que usa `p` después de haberlo liberado
+    en: It uses `p` after having freed it
+  correcta: true
+  porque:
+    es: Para leer `p->texto` hay que mirar dentro de `p`.
+    en: To read `p->text` you have to look inside `p`.
+pistas:
+- es: ¿Dónde está guardada la dirección del texto?
+  en: Where is the address of the text stored?
+explicacion:
+  es: Primero lo de dentro y después lo que lo contiene.
+  en: First what is inside and then what contains it.

@@ -1,0 +1,24 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- usar-tras-liberar
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba 42.
+  en: This program has a mistake. Find it and fix it so that it writes 42.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *p = malloc(sizeof(int));\n\
+    \  *p = 42;\n  free(p);\n  printf(\"%d\\n\", *p);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *p = malloc(sizeof(int));\n\
+    \  *p = 42;\n  free(p);\n  printf(\"%d\\n\", *p);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *p = malloc(sizeof(int));\n\
+    \  *p = 42;\n  printf(\"%d\\n\", *p);\n  free(p);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *p = malloc(sizeof(int));\n\
+    \  *p = 42;\n  printf(\"%d\\n\", *p);\n  free(p);\n  return 0;\n}\n"
+pistas:
+- es: ¿De quién es la memoria en la última línea?
+  en: Whose memory is it on the last line?
+explicacion:
+  es: Se lee después de liberar. Hay que cambiar el orden de las dos últimas líneas.
+  en: It is read after being freed. The last two lines must be swapped.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- liberar-memoria
+enunciado:
+  es: Un programa llama a `malloc` 12 veces. ¿Cuántas llamadas a `free` hacen falta?
+  en: A program calls `malloc` 12 times. How many calls to `free` are needed?
+opciones:
+- texto:
+    es: Doce, una por reserva
+    en: Twelve, one per allocation
+  correcta: true
+  porque:
+    es: Cada bloque se libera por separado.
+    en: Each block is freed separately.
+- texto:
+    es: Tantas como casillas tengan
+    en: As many as they have boxes
+  porque:
+    es: '`free` devuelve el bloque entero.'
+    en: '`free` gives back the whole block.'
+- texto:
+    es: Una, al final
+    en: One, at the end
+  porque:
+    es: Solo libera un bloque.
+    en: It only frees one block.
+- texto:
+    es: Ninguna, si el programa es corto
+    en: None, if the program is short
+  porque:
+    es: Funcionaría, pero con fugas.
+    en: It would work, but with leaks.
+pistas:
+- es: ¿Qué devuelve un `free`?
+  en: What does one `free` give back?
+explicacion:
+  es: 'Van emparejados: un `free` por cada `malloc`.'
+  en: 'They come in pairs: one `free` for each `malloc`.'

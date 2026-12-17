@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- liberar-memoria
+- punteros-y-vectores
+enunciado:
+  es: ¿Qué falla en `p = malloc(5 * sizeof(int)); p = p + 1; free(p);`?
+  en: What is wrong with `p = malloc(5 * sizeof(int)); p = p + 1; free(p);`?
+opciones:
+- texto:
+    es: Que `free` necesita la dirección del principio
+    en: That `free` needs the address of the beginning
+  correcta: true
+  porque:
+    es: '`p` ya no es lo que dio `malloc`.'
+    en: '`p` is no longer what `malloc` gave.'
+- texto:
+    es: Que no se puede sumar 1 a un puntero
+    en: That you cannot add 1 to a pointer
+  porque:
+    es: 'Se puede: va a la casilla siguiente.'
+    en: 'You can: it goes to the next box.'
+- texto:
+    es: 'Nada: es correcto'
+    en: 'Nothing: it is correct'
+  porque:
+    es: Es un error, aunque compile.
+    en: It is an error, even though it compiles.
+- texto:
+    es: Que solo libera las cuatro últimas casillas
+    en: That it only frees the last four boxes
+  porque:
+    es: No se puede liberar una parte.
+    en: A part cannot be freed.
+pistas:
+- es: ¿Qué dirección hay en `p` al llegar a `free`?
+  en: Which address is in `p` on reaching `free`?
+explicacion:
+  es: Para moverse por el vector se usa otro puntero, y se guarda el primero.
+  en: To move along the array you use another pointer, and keep the first one.

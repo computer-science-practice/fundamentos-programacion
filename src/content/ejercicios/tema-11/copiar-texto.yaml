@@ -1,0 +1,37 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- reservar-memoria
+- texto-que-no-cabe
+enunciado:
+  es: Completa el programa para que haga una copia nueva de la palabra y la escriba.
+  en: Complete the program so that it makes a new copy of the word and writes it.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nchar *copia(const char s[]) {\n\
+    \  char *t = malloc((____) * sizeof(char));\n  ____;\n  return ____;\n}\n\nint main(void) {\n  char\
+    \ s[30], *t;\n  scanf(\"%29s\", s);\n  t = copia(s);\n  printf(\"%s\\n\", t);\n  free(t);\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nchar *copy(const char s[]) {\n\
+    \  char *t = malloc((____) * sizeof(char));\n  ____;\n  return ____;\n}\n\nint main(void) {\n  char\
+    \ s[30], *t;\n  scanf(\"%29s\", s);\n  t = copy(s);\n  printf(\"%s\\n\", t);\n  free(t);\n  return\
+    \ 0;\n}\n"
+huecos:
+  es:
+  - strlen(s) + 1
+  - strcpy(t, s)
+  - t
+  en:
+  - strlen(s) + 1
+  - strcpy(t, s)
+  - t
+casos:
+- nube
+- a
+- extraordinario
+pistas:
+- es: Cuenta también lo que no se ve.
+  en: Count what cannot be seen too.
+explicacion:
+  es: Hacen falta las letras más la marca. Se devuelve la dirección de la copia.
+  en: You need the letters plus the null terminator. The address of the copy is returned.

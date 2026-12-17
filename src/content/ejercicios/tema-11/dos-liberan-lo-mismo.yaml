@@ -1,0 +1,29 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- liberar-memoria
+- dos-punteros-un-dato
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba 5 y 6.
+  en: This program has a mistake. Find it and fix it so that it writes 5 and 6.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *p = malloc(sizeof(int));\n\
+    \  int *q = p;\n  *p = 5;\n  printf(\"%d \", *p);\n  *q = 6;\n  printf(\"%d\\n\", *q);\n  free(p);\n\
+    \  free(q);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *p = malloc(sizeof(int));\n\
+    \  int *q = p;\n  *p = 5;\n  printf(\"%d \", *p);\n  *q = 6;\n  printf(\"%d\\n\", *q);\n  free(p);\n\
+    \  free(q);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *p = malloc(sizeof(int));\n\
+    \  int *q = p;\n  *p = 5;\n  printf(\"%d \", *p);\n  *q = 6;\n  printf(\"%d\\n\", *q);\n  free(p);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *p = malloc(sizeof(int));\n\
+    \  int *q = p;\n  *p = 5;\n  printf(\"%d \", *p);\n  *q = 6;\n  printf(\"%d\\n\", *q);\n  free(p);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: ¿Cuántas veces se ha reservado?
+  en: How many times has memory been reserved?
+explicacion:
+  es: Solo hay una reserva, aunque dos punteros la miren. Sobra un `free`.
+  en: There is only one allocation, even though two pointers look at it. One `free` is too many.

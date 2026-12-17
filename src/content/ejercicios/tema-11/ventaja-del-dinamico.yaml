@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vector-dinamico
+enunciado:
+  es: ¿Cuándo conviene un vector dinámico?
+  en: When is a dynamic array a good choice?
+opciones:
+- texto:
+    es: Si el tamaño es siempre 7
+    en: If the size is always 7
+  porque:
+    es: Basta con un vector normal.
+    en: An ordinary array is enough.
+- texto:
+    es: Si el tamaño solo se sabe al ejecutar
+    en: If the size is only known when running
+  correcta: true
+  porque:
+    es: Se reserva justo lo que hace falta.
+    en: Exactly what is needed is reserved.
+- texto:
+    es: Si hay que guardar valores de distinto tipo
+    en: If values of different types must be stored
+  porque:
+    es: Para eso están las estructuras.
+    en: Structures are for that.
+- texto:
+    es: Si se quiere que C compruebe los índices
+    en: If you want C to check the indices
+  porque:
+    es: Tampoco los comprueba.
+    en: It does not check them either.
+pistas:
+- es: ¿Qué no se podía hacer con `int v[n]` en esta asignatura?
+  en: What could not be done with `int v[n]` in this subject?
+explicacion:
+  es: A cambio, hay que comprobar la reserva y liberarla.
+  en: In exchange, the allocation must be checked and freed.

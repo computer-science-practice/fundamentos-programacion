@@ -1,0 +1,34 @@
+tipo: completar
+dificultad: media
+conceptos:
+- vector-dinamico
+enunciado:
+  es: Completa el programa para que escriba cuántos de los `n` números son mayores que el primero.
+  en: Complete the program so that it writes how many of the `n` numbers are greater than the first one.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v, n, i, cuantos = 0;\n  scanf(\"\
+    %d\", &n);\n  v = malloc(n * sizeof(int));\n  for (i = 0; i < n; i++) {\n    scanf(\"%d\", ____);\n\
+    \  }\n  for (i = 1; i < ____; i++) {\n    if (v[i] > v[0]) {\n      cuantos++;\n    }\n  }\n  printf(\"\
+    %d\\n\", cuantos);\n  free(v);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v, n, i, many = 0;\n  scanf(\"\
+    %d\", &n);\n  v = malloc(n * sizeof(int));\n  for (i = 0; i < n; i++) {\n    scanf(\"%d\", ____);\n\
+    \  }\n  for (i = 1; i < ____; i++) {\n    if (v[i] > v[0]) {\n      many++;\n    }\n  }\n  printf(\"\
+    %d\\n\", many);\n  free(v);\n  return 0;\n}\n"
+huecos:
+  es:
+  - '&v[i]'
+  - n
+  en:
+  - '&v[i]'
+  - n
+casos:
+- 4 5 9 2 6
+- 1 3
+- 3 1 2 3
+pistas:
+- es: Se usa como un vector de `n` casillas.
+  en: It is used like an array of `n` boxes.
+explicacion:
+  es: '`&v[i]` es la dirección de la casilla. También vale `v + i`.'
+  en: '`&v[i]` is the address of the box. `v + i` works too.'

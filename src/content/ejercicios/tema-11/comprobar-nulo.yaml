@@ -1,0 +1,33 @@
+tipo: completar
+dificultad: media
+conceptos:
+- comprobar-la-reserva
+- quien-libera
+enunciado:
+  es: Completa el programa para que escriba 0 y libere la memoria.
+  en: Complete the program so that it writes 0 and frees the memory.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint *ceros(int n) {\n  int *v = malloc(n * sizeof(int));\n\
+    \  int i;\n  if (v != ____) {\n    for (i = 0; i < n; i++) {\n      v[i] = 0;\n    }\n  }\n  return\
+    \ v;\n}\n\nint main(void) {\n  int *v = ceros(4);\n  if (____) {\n    return 1;\n  }\n  printf(\"\
+    %d\\n\", v[3]);\n  ____;\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint *zeros(int n) {\n  int *v = malloc(n * sizeof(int));\n\
+    \  int i;\n  if (v != ____) {\n    for (i = 0; i < n; i++) {\n      v[i] = 0;\n    }\n  }\n  return\
+    \ v;\n}\n\nint main(void) {\n  int *v = zeros(4);\n  if (____) {\n    return 1;\n  }\n  printf(\"\
+    %d\\n\", v[3]);\n  ____;\n  return 0;\n}\n"
+huecos:
+  es:
+  - 'NULL'
+  - v == NULL
+  - free(v)
+  en:
+  - 'NULL'
+  - v == NULL
+  - free(v)
+pistas:
+- es: ¿Qué devuelve `malloc` si no hay memoria?
+  en: What does `malloc` return if there is no memory?
+explicacion:
+  es: Se comprueba con `NULL` antes de usarlo. Quien llama a la función libera el vector.
+  en: It is checked against `NULL` before being used. The caller of the function frees the array.

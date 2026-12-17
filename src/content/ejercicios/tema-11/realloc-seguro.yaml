@@ -1,0 +1,32 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- cambiar-el-tamano
+enunciado:
+  es: Completa el programa para que haga sitio para otros dos datos y escriba la suma.
+  en: Complete the program so that it makes room for two more items and writes the sum.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v = malloc(2 * sizeof(int)),\
+    \ *mas;\n  v[0] = 4;\n  v[1] = 6;\n  mas = realloc(____, ____ * sizeof(int));\n  if (mas == NULL)\
+    \ {\n    free(v);\n    return 1;\n  }\n  v = ____;\n  v[2] = 1;\n  v[3] = 2;\n  printf(\"%d\\n\",\
+    \ v[0] + v[1] + v[2] + v[3]);\n  free(v);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v = malloc(2 * sizeof(int)),\
+    \ *bigger;\n  v[0] = 4;\n  v[1] = 6;\n  bigger = realloc(____, ____ * sizeof(int));\n  if (bigger\
+    \ == NULL) {\n    free(v);\n    return 1;\n  }\n  v = ____;\n  v[2] = 1;\n  v[3] = 2;\n  printf(\"\
+    %d\\n\", v[0] + v[1] + v[2] + v[3]);\n  free(v);\n  return 0;\n}\n"
+huecos:
+  es:
+  - v
+  - '4'
+  - mas
+  en:
+  - v
+  - '4'
+  - bigger
+pistas:
+- es: El segundo dato es el tamaño total, no lo que se añade.
+  en: The second item is the total size, not what is added.
+explicacion:
+  es: Se piden 4 casillas en total. Desde entonces vale la dirección que ha dado `realloc`.
+  en: 4 boxes are asked for in total. From then on, the address given by `realloc` is the valid one.

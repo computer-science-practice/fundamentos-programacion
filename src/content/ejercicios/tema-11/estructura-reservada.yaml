@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: media
+conceptos:
+- estructuras-dinamicas
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  int alto;\n  int ancho;\n} tCaja;\n\
+    \nint main(void) {\n  tCaja *a = malloc(sizeof(tCaja));\n  tCaja b;\n  a->alto = 3;\n  a->ancho =\
+    \ 4;\n  b = *a;\n  a->alto = 10;\n  printf(\"%d %d\\n\", a->alto * a->ancho, b.alto * b.ancho);\n\
+    \  free(a);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  int height;\n  int width;\n} tBox;\n\
+    \nint main(void) {\n  tBox *a = malloc(sizeof(tBox));\n  tBox b;\n  a->height = 3;\n  a->width = 4;\n\
+    \  b = *a;\n  a->height = 10;\n  printf(\"%d %d\\n\", a->height * a->width, b.height * b.width);\n\
+    \  free(a);\n  return 0;\n}\n"
+pistas:
+- es: '`b = *a;` copia la estructura entera.'
+  en: '`b = *a;` copies the whole structure.'
+explicacion:
+  es: '`b` es una copia hecha antes del cambio: 10 · 4 y 3 · 4.'
+  en: '`b` is a copy made before the change: 10 · 4 and 3 · 4.'

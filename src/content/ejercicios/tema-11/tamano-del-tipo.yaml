@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- tamano-en-bytes
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n = 12 * sizeof(char);\n  printf(\"%d\\n\", n);\n\
+    \  if (sizeof(int) == 3 * sizeof(int) - 2 * sizeof(int)) {\n    printf(\"ok\\n\");\n  }\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n = 12 * sizeof(char);\n  printf(\"%d\\n\", n);\n\
+    \  if (sizeof(int) == 3 * sizeof(int) - 2 * sizeof(int)) {\n    printf(\"ok\\n\");\n  }\n  return\
+    \ 0;\n}\n"
+pistas:
+- es: Un `char` ocupa 1 byte.
+  en: A `char` takes up 1 byte.
+explicacion:
+  es: '12 caracteres son 12 bytes. Lo segundo se cumple ocupe lo que ocupe un `int`: una vez su tamaño.'
+  en: '12 characters are 12 bytes. The second one holds whatever an `int` takes up: once its size.'

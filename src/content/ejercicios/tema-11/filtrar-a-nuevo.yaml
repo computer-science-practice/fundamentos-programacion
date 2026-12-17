@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: media
+conceptos:
+- vector-dinamico
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int v[6] = {3, 12, 7, 20, 15, 1};\n\
+    \  int *r = malloc(6 * sizeof(int));\n  int i, n = 0;\n  for (i = 0; i < 6; i++) {\n    if (v[i] >\
+    \ 10) {\n      r[n] = v[i];\n      n++;\n    }\n  }\n  printf(\"%d %d\\n\", n, r[n - 1]);\n  free(r);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int v[6] = {3, 12, 7, 20, 15, 1};\n\
+    \  int *r = malloc(6 * sizeof(int));\n  int i, n = 0;\n  for (i = 0; i < 6; i++) {\n    if (v[i] >\
+    \ 10) {\n      r[n] = v[i];\n      n++;\n    }\n  }\n  printf(\"%d %d\\n\", n, r[n - 1]);\n  free(r);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: '`n` cuenta los que se guardan.'
+  en: '`n` counts the ones stored.'
+explicacion:
+  es: Se guardan 12, 20 y 15. El último es el 15.
+  en: 12, 20 and 15 are stored. The last one is 15.

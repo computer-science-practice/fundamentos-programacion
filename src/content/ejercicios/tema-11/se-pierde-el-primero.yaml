@@ -1,0 +1,29 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- fuga-de-memoria
+- quien-libera
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba 3 y después 4, sin fugas.
+  en: This program has a mistake. Find it and fix it so that it writes 3 and then 4, with no leaks.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint *nuevo(int x) {\n  int *p = malloc(sizeof(int));\n\
+    \  *p = x;\n  return p;\n}\n\nint main(void) {\n  int *p = nuevo(3);\n  printf(\"%d\\n\", *p);\n \
+    \ p = nuevo(4);\n  printf(\"%d\\n\", *p);\n  free(p);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint *fresh(int x) {\n  int *p = malloc(sizeof(int));\n\
+    \  *p = x;\n  return p;\n}\n\nint main(void) {\n  int *p = fresh(3);\n  printf(\"%d\\n\", *p);\n \
+    \ p = fresh(4);\n  printf(\"%d\\n\", *p);\n  free(p);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint *nuevo(int x) {\n  int *p = malloc(sizeof(int));\n\
+    \  *p = x;\n  return p;\n}\n\nint main(void) {\n  int *p = nuevo(3);\n  printf(\"%d\\n\", *p);\n \
+    \ free(p);\n  p = nuevo(4);\n  printf(\"%d\\n\", *p);\n  free(p);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint *fresh(int x) {\n  int *p = malloc(sizeof(int));\n\
+    \  *p = x;\n  return p;\n}\n\nint main(void) {\n  int *p = fresh(3);\n  printf(\"%d\\n\", *p);\n \
+    \ free(p);\n  p = fresh(4);\n  printf(\"%d\\n\", *p);\n  free(p);\n  return 0;\n}\n"
+pistas:
+- es: ¿Qué pasa con la dirección del 3 al guardar la otra?
+  en: What happens to the address of the 3 when the other one is stored?
+explicacion:
+  es: La segunda llamada pisa la dirección de la primera reserva. Hay que liberarla antes.
+  en: The second call overwrites the address of the first allocation. It must be freed first.

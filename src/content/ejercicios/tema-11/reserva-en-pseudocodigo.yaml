@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- vector-dinamico
+- reservar-memoria
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "algorithm prueba\n  var\n    v: pointer to integer;\n  end var\n  alloc(v, 3);\n  v[1] := 4;\n\
+    \  v[2] := v[1] + 1;\n  v[3] := v[1] * v[2];\n  writeInteger(v[3]);\n  writeString(\"\\n\");\n  free(v);\n\
+    end algorithm\n"
+  en: "algorithm test\n  var\n    v: pointer to integer;\n  end var\n  alloc(v, 3);\n  v[1] := 4;\n  v[2]\
+    \ := v[1] + 1;\n  v[3] := v[1] * v[2];\n  writeInteger(v[3]);\n  writeString(\"\\n\");\n  free(v);\n\
+    end algorithm\n"
+pistas:
+- es: En pseudocódigo, las casillas van de 1 a 3.
+  en: In pseudocode, the boxes go from 1 to 3.
+explicacion:
+  es: 4, 5 y 4 · 5 = 20.
+  en: 4, 5 and 4 · 5 = 20.

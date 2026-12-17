@@ -1,0 +1,26 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- cambiar-el-tamano
+- capacidad-y-ocupacion
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v = malloc(sizeof(int)), *mas;\n\
+    \  int i, cap = 1, veces = 0;\n  for (i = 0; i < 9; i++) {\n    if (i == cap) {\n      cap = cap *\
+    \ 2;\n      mas = realloc(v, cap * sizeof(int));\n      if (mas != NULL) {\n        v = mas;\n   \
+    \   }\n      veces++;\n    }\n    v[i] = i;\n  }\n  printf(\"%d %d %d\\n\", cap, veces, v[8]);\n \
+    \ free(v);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v = malloc(sizeof(int)), *bigger;\n\
+    \  int i, cap = 1, times = 0;\n  for (i = 0; i < 9; i++) {\n    if (i == cap) {\n      cap = cap *\
+    \ 2;\n      bigger = realloc(v, cap * sizeof(int));\n      if (bigger != NULL) {\n        v = bigger;\n\
+    \      }\n      times++;\n    }\n    v[i] = i;\n  }\n  printf(\"%d %d %d\\n\", cap, times, v[8]);\n\
+    \  free(v);\n  return 0;\n}\n"
+pistas:
+- es: 'La capacidad se dobla cuando está lleno: 1, 2, 4…'
+  en: 'The capacity doubles when it is full: 1, 2, 4…'
+explicacion:
+  es: 'Crece con `i` igual a 1, 2, 4 y 8: la capacidad llega a 16 con 4 cambios.'
+  en: 'It grows when `i` is 1, 2, 4 and 8: the capacity reaches 16 with 4 changes.'

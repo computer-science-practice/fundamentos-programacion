@@ -1,0 +1,33 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- tamano-en-bytes
+- vector-dinamico
+enunciado:
+  es: Completa el programa para que lea `n` y escriba los `n` primeros cuadrados.
+  en: Complete the program so that it reads `n` and writes the first `n` squares.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v, n, i;\n  scanf(\"%d\", &n);\n\
+    \  v = malloc(____ * ____);\n  for (i = 0; i < n; i++) {\n    v[i] = (i + 1) * (i + 1);\n  }\n  for\
+    \ (i = 0; i < n; i++) {\n    printf(\"%d\\n\", v[i]);\n  }\n  free(v);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v, n, i;\n  scanf(\"%d\", &n);\n\
+    \  v = malloc(____ * ____);\n  for (i = 0; i < n; i++) {\n    v[i] = (i + 1) * (i + 1);\n  }\n  for\
+    \ (i = 0; i < n; i++) {\n    printf(\"%d\\n\", v[i]);\n  }\n  free(v);\n  return 0;\n}\n"
+huecos:
+  es:
+  - n
+  - sizeof(int)
+  en:
+  - n
+  - sizeof(int)
+casos:
+- '3'
+- '1'
+- '5'
+pistas:
+- es: '`malloc` quiere bytes, no casillas.'
+  en: '`malloc` wants bytes, not boxes.'
+explicacion:
+  es: Hacen falta `n` casillas, y cada una ocupa `sizeof(int)`.
+  en: '`n` boxes are needed, and each takes up `sizeof(int)`.'

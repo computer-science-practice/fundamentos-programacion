@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- comprobar-la-reserva
+- estructuras-dinamicas
+enunciado:
+  es: Una función reserva una estructura y, después, su texto. La segunda reserva falla. ¿Qué tiene que
+    hacer?
+  en: A function reserves a structure and, then, its text. The second allocation fails. What must it do?
+opciones:
+- texto:
+    es: Liberar el texto y devolver la estructura
+    en: Free the text and return the structure
+  porque:
+    es: El texto no se ha llegado a reservar.
+    en: The text was never reserved.
+- texto:
+    es: Devolver `NULL` sin más
+    en: Just return `NULL`
+  porque:
+    es: 'La estructura se perdería: una fuga.'
+    en: 'The structure would be lost: a leak.'
+- texto:
+    es: Liberar la estructura y devolver `NULL`
+    en: Free the structure and return `NULL`
+  correcta: true
+  porque:
+    es: Así no queda nada a medias.
+    en: That way nothing is left half done.
+- texto:
+    es: Devolver la estructura sin el texto
+    en: Return the structure without the text
+  porque:
+    es: Quien la use no sabrá que falta.
+    en: Whoever uses it will not know it is missing.
+pistas:
+- es: ¿Qué está reservado en ese momento?
+  en: What is reserved at that point?
+explicacion:
+  es: Antes de salir por un error, se libera lo que ya se había reservado.
+  en: Before leaving because of an error, whatever had already been reserved is freed.

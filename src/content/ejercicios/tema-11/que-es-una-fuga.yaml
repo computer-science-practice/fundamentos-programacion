@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fuga-de-memoria
+enunciado:
+  es: ¿Qué es una fuga de memoria?
+  en: What is a memory leak?
+opciones:
+- texto:
+    es: Memoria reservada que no se libera
+    en: Reserved memory that is not freed
+  correcta: true
+  porque:
+    es: Queda ocupada sin servir para nada.
+    en: It stays in use for no purpose.
+- texto:
+    es: Un dato que se borra solo
+    en: Data that erases itself
+  porque:
+    es: La memoria no se borra sola.
+    en: Memory does not erase itself.
+- texto:
+    es: Un vector al que le sobran casillas
+    en: An array with boxes to spare
+  porque:
+    es: No es un error.
+    en: It is not a mistake.
+- texto:
+    es: Memoria que se usa sin reservarla
+    en: Memory that is used without being reserved
+  porque:
+    es: Eso es un puntero no válido.
+    en: That is an invalid pointer.
+pistas:
+- es: ¿Qué se pierde?
+  en: What is lost?
+explicacion:
+  es: En un programa que no para nunca, se acumulan hasta agotarla.
+  en: In a program that never stops, they pile up until it runs out.

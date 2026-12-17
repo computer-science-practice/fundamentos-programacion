@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tamano-en-bytes
+enunciado:
+  es: ¿Cómo se reserva sitio para 30 estructuras de tipo `tAlumno`?
+  en: How do you reserve room for 30 structures of type `tStudent`?
+opciones:
+- texto:
+    es: Con `malloc(30)`
+    en: With `malloc(30)`
+  porque:
+    es: Son 30 bytes.
+    en: That is 30 bytes.
+- texto:
+    es: Con `malloc(30 * sizeof(tAlumno))`
+    en: With `malloc(30 * sizeof(tStudent))`
+  correcta: true
+  porque:
+    es: Treinta veces lo que ocupa una.
+    en: Thirty times what one takes up.
+- texto:
+    es: Con `malloc(sizeof(30 tAlumno))`
+    en: With `malloc(sizeof(30 tStudent))`
+  porque:
+    es: '`sizeof` recibe un tipo.'
+    en: '`sizeof` takes a type.'
+- texto:
+    es: Con `malloc(tAlumno[30])`
+    en: With `malloc(tStudent[30])`
+  porque:
+    es: '`malloc` recibe un número de bytes.'
+    en: '`malloc` takes a number of bytes.'
+pistas:
+- es: Cuántas, por lo que ocupa cada una.
+  en: How many, times what each one takes up.
+explicacion:
+  es: Sirve igual para enteros, textos o estructuras.
+  en: It works the same for integers, strings or structures.

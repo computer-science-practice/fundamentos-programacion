@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- vector-dinamico
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *f[3];\n  int i, j;\n  for (i\
+    \ = 0; i < 3; i++) {\n    f[i] = malloc((i + 1) * sizeof(int));\n    for (j = 0; j <= i; j++) {\n\
+    \      f[i][j] = i * 10 + j;\n    }\n  }\n  printf(\"%d %d %d\\n\", f[0][0], f[1][1], f[2][1]);\n\
+    \  for (i = 0; i < 3; i++) {\n    free(f[i]);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *f[3];\n  int i, j;\n  for (i\
+    \ = 0; i < 3; i++) {\n    f[i] = malloc((i + 1) * sizeof(int));\n    for (j = 0; j <= i; j++) {\n\
+    \      f[i][j] = i * 10 + j;\n    }\n  }\n  printf(\"%d %d %d\\n\", f[0][0], f[1][1], f[2][1]);\n\
+    \  for (i = 0; i < 3; i++) {\n    free(f[i]);\n  }\n  return 0;\n}\n"
+pistas:
+- es: Es un vector de tres punteros, cada uno con su fila.
+  en: It is an array of three pointers, each with its own row.
+explicacion:
+  es: Las filas tienen 1, 2 y 3 casillas. La casilla `[i][j]` vale `i * 10 + j`.
+  en: The rows have 1, 2 and 3 boxes. Box `[i][j]` holds `i * 10 + j`.

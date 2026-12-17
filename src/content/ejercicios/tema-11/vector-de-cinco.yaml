@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- vector-dinamico
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v = malloc(5 * sizeof(int));\n\
+    \  int i;\n  for (i = 0; i < 5; i++) {\n    v[i] = 10 - i;\n  }\n  printf(\"%d %d\\n\", v[0], v[4]);\n\
+    \  free(v);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n  int *v = malloc(5 * sizeof(int));\n\
+    \  int i;\n  for (i = 0; i < 5; i++) {\n    v[i] = 10 - i;\n  }\n  printf(\"%d %d\\n\", v[0], v[4]);\n\
+    \  free(v);\n  return 0;\n}\n"
+pistas:
+- es: Se usa igual que un vector normal.
+  en: It is used just like an ordinary array.
+explicacion:
+  es: Las casillas tienen 10, 9, 8, 7 y 6.
+  en: The boxes hold 10, 9, 8, 7 and 6.

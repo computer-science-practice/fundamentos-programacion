@@ -1,0 +1,31 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- estructuras-dinamicas
+- liberar-memoria
+enunciado:
+  es: Completa el programa para que escriba la suma y libere toda la memoria.
+  en: Complete the program so that it writes the sum and frees all the memory.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  int *v;\n  int n;\n} tLista;\n\n\
+    int main(void) {\n  tLista *t = malloc(sizeof(tLista));\n  t->n = 2;\n  t->v = malloc(t->n * sizeof(int));\n\
+    \  t->v[0] = 8;\n  t->v[1] = 9;\n  printf(\"%d\\n\", t->v[0] + t->v[1]);\n  free(____);\n  free(____);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  int *v;\n  int n;\n} tList;\n\n\
+    int main(void) {\n  tList *t = malloc(sizeof(tList));\n  t->n = 2;\n  t->v = malloc(t->n * sizeof(int));\n\
+    \  t->v[0] = 8;\n  t->v[1] = 9;\n  printf(\"%d\\n\", t->v[0] + t->v[1]);\n  free(____);\n  free(____);\n\
+    \  return 0;\n}\n"
+huecos:
+  es:
+  - t->v
+  - t
+  en:
+  - t->v
+  - t
+pistas:
+- es: Si se libera `t` primero, ¿cómo se llega a `t->v`?
+  en: If `t` is freed first, how do you reach `t->v`?
+explicacion:
+  es: Primero lo de dentro, `t->v`, y después la estructura.
+  en: First what is inside, `t->v`, and then the structure.
