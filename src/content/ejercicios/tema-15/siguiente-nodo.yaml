@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recorrer-una-lista
+enunciado:
+  es: '`p` apunta a un nodo. ¿Cómo se pasa al siguiente en C?'
+  en: '`p` points to a node. How do you go to the next one in C?'
+opciones:
+- texto:
+    es: Con `p++;`
+    en: With `p++;`
+  porque:
+    es: Eso avanza por la memoria, no por la lista.
+    en: That moves through memory, not through the list.
+- texto:
+    es: Con `p->sig = p;`
+    en: With `p->next = p;`
+  porque:
+    es: Haría que el nodo se apuntara a sí mismo.
+    en: It would make the node point to itself.
+- texto:
+    es: Con `p = p->dato;`
+    en: With `p = p->item;`
+  porque:
+    es: El dato no es una dirección.
+    en: The item is not an address.
+- texto:
+    es: Con `p = p->sig;`
+    en: With `p = p->next;`
+  correcta: true
+  porque:
+    es: El nodo dice dónde está el otro.
+    en: The node says where the other one is.
+pistas:
+- es: ¿Qué campo guarda la dirección del siguiente?
+  en: Which field keeps the address of the next?
+explicacion:
+  es: Es lo que hace el papel de `i++` en un vector.
+  en: It plays the part of `i++` in an array.

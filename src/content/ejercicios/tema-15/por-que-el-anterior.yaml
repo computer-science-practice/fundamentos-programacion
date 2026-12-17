@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- borrar-un-nodo
+enunciado:
+  es: Para quitar un nodo de en medio, ¿por qué hace falta saber cuál es el anterior?
+  en: To remove a node from the middle, why do you need to know the previous one?
+opciones:
+- texto:
+    es: Porque desde él se llega al primero
+    en: Because the first can be reached from it
+  porque:
+    es: Los punteros solo van hacia delante.
+    en: Pointers only go forwards.
+- texto:
+    es: Porque hay que liberarlo también
+    en: Because it has to be freed too
+  porque:
+    es: Solo se libera el que se quita.
+    en: Only the one removed is freed.
+- texto:
+    es: Porque guarda el dato del que se quita
+    en: Because it holds the item of the one removed
+  porque:
+    es: Cada nodo tiene el suyo.
+    en: Each node has its own.
+- texto:
+    es: Porque es su puntero el que hay que cambiar
+    en: Because it is its pointer that has to change
+  correcta: true
+  porque:
+    es: Tiene que saltarse el nodo que se quita.
+    en: It has to skip the node being removed.
+pistas:
+- es: Dibuja tres nodos y quita el segundo.
+  en: Draw three nodes and remove the second.
+explicacion:
+  es: Por eso se avanza con dos punteros, uno un paso por detrás.
+  en: That is why you move along with two pointers, one a step behind.

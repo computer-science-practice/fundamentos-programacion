@@ -1,0 +1,30 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- recorrer-una-lista
+- lista-enlazada
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  n->dato = x;\n\
+    \  n->sig = l;\n  return n;\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n  \
+    \  p = l;\n    l = l->sig;\n    free(p);\n  }\n}\n\nint main(void) {\n  tNodo *l = NULL, *p;\n  int\
+    \ i, n = 0;\n  for (i = 0; i < 7; i++) {\n    if (i % 3 == 0) {\n      l = meter(l, i);\n    }\n \
+    \ }\n  for (p = l; p != NULL; p = p->sig) {\n    n++;\n  }\n  printf(\"%d %d\\n\", n, l->dato);\n\
+    \  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  n->item = x;\n \
+    \ n->next = l;\n  return n;\n}\n\nvoid clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n   \
+    \ p = l;\n    l = l->next;\n    free(p);\n  }\n}\n\nint main(void) {\n  tNode *l = NULL, *p;\n  int\
+    \ i, n = 0;\n  for (i = 0; i < 7; i++) {\n    if (i % 3 == 0) {\n      l = add(l, i);\n    }\n  }\n\
+    \  for (p = l; p != NULL; p = p->next) {\n    n++;\n  }\n  printf(\"%d %d\\n\", n, l->item);\n  clear(l);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: ¿Con qué valores de `i` se añade un nodo?
+  en: For which values of `i` is a node added?
+explicacion:
+  es: 'Con 0, 3 y 6: tres nodos. El último que entra, el 6, es el primero.'
+  en: 'With 0, 3 and 6: three nodes. The last one in, 6, is the first.'

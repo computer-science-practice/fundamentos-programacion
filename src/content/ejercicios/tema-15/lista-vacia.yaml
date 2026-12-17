@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lista-enlazada
+enunciado:
+  es: ¿Cómo se representa en C una lista vacía?
+  en: How is an empty list represented in C?
+opciones:
+- texto:
+    es: Dejando el primer puntero sin valor
+    en: Leaving the first pointer without a value
+  porque:
+    es: Apuntaría a cualquier sitio.
+    en: It would point anywhere.
+- texto:
+    es: Con un vector de 0 casillas
+    en: With an array of 0 boxes
+  porque:
+    es: Una lista no usa vectores.
+    en: A list does not use arrays.
+- texto:
+    es: Con un nodo cuyo dato es 0
+    en: With a node whose item is 0
+  porque:
+    es: Esa lista tiene un nodo.
+    en: That list has one node.
+- texto:
+    es: Con el primer puntero a `NULL`
+    en: With the first pointer at `NULL`
+  correcta: true
+  porque:
+    es: No hay ningún nodo.
+    en: There are no nodes.
+pistas:
+- es: ¿A dónde apunta el primero si no hay nadie?
+  en: Where does the first pointer lead if there is nobody?
+explicacion:
+  es: 'Es lo primero que hay que poner: `l.primero = NULL;`.'
+  en: 'It is the first thing to set: `l.first = NULL;`.'

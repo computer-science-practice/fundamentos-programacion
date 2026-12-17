@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- recorrer-una-lista
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint main(void)\
+    \ {\n  tNodo c = {30, NULL};\n  tNodo b = {20, &c};\n  tNodo a = {10, &b};\n  tNodo *p;\n  int s =\
+    \ 0;\n  for (p = &a; p != NULL; p = p->sig) {\n    s = s + p->dato;\n  }\n  printf(\"%d\\n\", s);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint main(void)\
+    \ {\n  tNode c = {30, NULL};\n  tNode b = {20, &c};\n  tNode a = {10, &b};\n  tNode *p;\n  int s =\
+    \ 0;\n  for (p = &a; p != NULL; p = p->next) {\n    s = s + p->item;\n  }\n  printf(\"%d\\n\", s);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: Pasa por los tres nodos.
+  en: It goes through all three nodes.
+explicacion:
+  es: 10 + 20 + 30 = 60.
+  en: 10 + 20 + 30 = 60.

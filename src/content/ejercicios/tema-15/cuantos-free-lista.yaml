@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- vaciar-una-lista
+enunciado:
+  es: Una lista tiene 20 nodos creados con `malloc`. ¿Qué hace `free(l->primero);` sin nada más?
+  en: A list has 20 nodes created with `malloc`. What does `free(l->first);` do on its own?
+opciones:
+- texto:
+    es: Libera uno y pierde los otros 19
+    en: It frees one and loses the other 19
+  correcta: true
+  porque:
+    es: El camino al segundo estaba en el primero.
+    en: The way to the second was in the first.
+- texto:
+    es: No hace nada
+    en: It does nothing
+  porque:
+    es: Libera el primer nodo.
+    en: It frees the first node.
+- texto:
+    es: Libera el último
+    en: It frees the last one
+  porque:
+    es: Libera el que se le da.
+    en: It frees the one it is given.
+- texto:
+    es: Libera los 20
+    en: It frees all 20
+  porque:
+    es: '`free` no sigue los punteros.'
+    en: '`free` does not follow pointers.'
+pistas:
+- es: ¿Cuántos `malloc` hubo?
+  en: How many `malloc` calls were there?
+explicacion:
+  es: Hace falta un `free` por nodo, guardando antes el siguiente.
+  en: One `free` per node is needed, keeping the next one first.

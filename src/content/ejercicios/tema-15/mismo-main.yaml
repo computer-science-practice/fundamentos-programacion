@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- tipo-abstracto
+- cola-enlazada
+enunciado:
+  es: Un programa usa una cola hecha con un vector, solo con sus operaciones. Se cambia por una hecha
+    con nodos. ¿Qué hay que cambiar en el programa que la usa?
+  en: A program uses a queue made with an array, only through its operations. It is replaced by one made
+    with nodes. What has to change in the program that uses it?
+opciones:
+- texto:
+    es: El tipo de los datos guardados
+    en: The type of the items stored
+  porque:
+    es: Siguen siendo los mismos.
+    en: They are still the same.
+- texto:
+    es: Todas las llamadas a encolar
+    en: All the calls that add items
+  porque:
+    es: Reciben los mismos datos.
+    en: They receive the same data.
+- texto:
+    es: Nada, si las operaciones se llaman igual
+    en: Nothing, if the operations have the same names
+  correcta: true
+  porque:
+    es: Nunca miraba lo de dentro.
+    en: It never looked inside.
+- texto:
+    es: Los bucles que recorren el vector
+    en: The loops that go through the array
+  porque:
+    es: Si solo usa las operaciones, no los tiene.
+    en: If it only uses the operations, it has none.
+pistas:
+- es: ¿Qué sabe el programa de cómo está hecha la cola?
+  en: What does the program know about how the queue is made?
+explicacion:
+  es: Es la razón de ser de los tipos abstractos.
+  en: It is the whole point of abstract types.

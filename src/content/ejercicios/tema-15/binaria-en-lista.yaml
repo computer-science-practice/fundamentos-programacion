@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- lista-o-vector
+- busqueda-binaria
+enunciado:
+  es: Una lista enlazada está ordenada. ¿Por qué no se hace en ella una búsqueda binaria?
+  en: A linked list is sorted. Why is binary search not used on it?
+opciones:
+- texto:
+    es: Porque daría un resultado incorrecto
+    en: Because it would give a wrong result
+  porque:
+    es: Sería correcto, pero lento.
+    en: It would be right, but slow.
+- texto:
+    es: Porque una lista no puede estar ordenada
+    en: Because a list cannot be sorted
+  porque:
+    es: Sí puede.
+    en: It can.
+- texto:
+    es: Porque no se llega directo al centro
+    en: Because you cannot go straight to the middle
+  correcta: true
+  porque:
+    es: Se pierde toda la ventaja.
+    en: The whole advantage is lost.
+- texto:
+    es: Porque los nodos no se pueden comparar
+    en: Because nodes cannot be compared
+  porque:
+    es: Se comparan sus datos.
+    en: Their items are compared.
+pistas:
+- es: ¿Cómo se llega al nodo número 500?
+  en: How do you get to node number 500?
+explicacion:
+  es: En un vector, `v[m]` es inmediato; en una lista, no.
+  en: In an array, `v[m]` is immediate; in a list, it is not.

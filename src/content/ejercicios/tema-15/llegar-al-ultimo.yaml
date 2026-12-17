@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- recorrer-una-lista
+enunciado:
+  es: ¿Con qué condición se queda `p` en el último nodo de una lista que no está vacía?
+  en: With which condition does `p` stay at the last node of a list that is not empty?
+opciones:
+- texto:
+    es: Con `while (p->dato != NULL)`
+    en: With `while (p->item != NULL)`
+  porque:
+    es: El dato es un entero, no un puntero.
+    en: The item is an integer, not a pointer.
+- texto:
+    es: Con `while (p->sig != NULL)`
+    en: With `while (p->next != NULL)`
+  correcta: true
+  porque:
+    es: Para cuando no hay siguiente.
+    en: It stops when there is no next one.
+- texto:
+    es: Con `while (p->sig->sig != NULL)`
+    en: With `while (p->next->next != NULL)`
+  porque:
+    es: Se queda en el penúltimo.
+    en: It stays at the second to last.
+- texto:
+    es: Con `while (p != NULL)`
+    en: With `while (p != NULL)`
+  porque:
+    es: Acaba fuera de la lista, con `p` a `NULL`.
+    en: It ends outside the list, with `p` at `NULL`.
+pistas:
+- es: ¿Qué tiene de especial el último nodo?
+  en: What is special about the last node?
+explicacion:
+  es: Para añadir al final hace falta estar en el último, no detrás.
+  en: To add at the end you need to be at the last one, not past it.

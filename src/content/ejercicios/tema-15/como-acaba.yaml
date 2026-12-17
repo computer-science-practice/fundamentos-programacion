@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lista-enlazada
+enunciado:
+  es: ¿Cómo se sabe que un nodo es el último de la lista?
+  en: How do you know that a node is the last in the list?
+opciones:
+- texto:
+    es: Está en la última posición de memoria
+    en: It is in the last memory position
+  porque:
+    es: Los nodos están en cualquier sitio.
+    en: Nodes can be anywhere.
+- texto:
+    es: Su dato es 0
+    en: Its item is 0
+  porque:
+    es: El 0 puede ser un dato.
+    en: 0 can be an item.
+- texto:
+    es: Su puntero al siguiente es `NULL`
+    en: Its pointer to the next is `NULL`
+  correcta: true
+  porque:
+    es: No hay nadie detrás.
+    en: There is nobody behind.
+- texto:
+    es: Apunta al primero
+    en: It points to the first
+  porque:
+    es: Entonces daría vueltas sin fin.
+    en: Then it would go round for ever.
+pistas:
+- es: ¿Qué valor tiene un puntero que no apunta a nada?
+  en: What value does a pointer that points to nothing have?
+explicacion:
+  es: Por eso los recorridos acaban con `p != NULL`.
+  en: That is why traversals end with `p != NULL`.

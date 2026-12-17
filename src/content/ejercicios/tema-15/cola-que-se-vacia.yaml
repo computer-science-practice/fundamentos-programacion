@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cola-enlazada
+enunciado:
+  es: En una cola con punteros al primero y al último, se saca el único nodo. ¿Qué hay que hacer además
+    de liberar?
+  en: In a queue with pointers to the first and the last, the only node is taken out. What has to be done
+    besides freeing?
+opciones:
+- texto:
+    es: Reservar un nodo nuevo vacío
+    en: Reserve a new empty node
+  porque:
+    es: 'No hace falta: la vacía no tiene nodos.'
+    en: 'There is no need: the empty one has no nodes.'
+- texto:
+    es: Poner a `NULL` solo el primero
+    en: Set only the first to `NULL`
+  porque:
+    es: El último quedaría apuntando a memoria liberada.
+    en: The last would be left pointing to freed memory.
+- texto:
+    es: Nada más
+    en: Nothing else
+  porque:
+    es: Los punteros no cambian solos.
+    en: Pointers do not change by themselves.
+- texto:
+    es: Poner los dos punteros a `NULL`
+    en: Set both pointers to `NULL`
+  correcta: true
+  porque:
+    es: Si no, el último apuntaría a un nodo liberado.
+    en: Otherwise, the last would point to a freed node.
+pistas:
+- es: ¿A qué apunta el último después de `free`?
+  en: What does the last point to after `free`?
+explicacion:
+  es: Es el caso que más se olvida.
+  en: It is the case most often forgotten.

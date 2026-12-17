@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cola-enlazada
+- insertar-al-principio
+enunciado:
+  es: ¿Por qué extremo de una lista enlazada sencilla conviene apilar y desapilar?
+  en: At which end of a simple linked list is it best to push and pop?
+opciones:
+- texto:
+    es: Por el final
+    en: At the back
+  porque:
+    es: Al quitar habría que buscar el penúltimo.
+    en: On removing you would have to find the second to last.
+- texto:
+    es: Por el principio
+    en: At the front
+  correcta: true
+  porque:
+    es: Las dos operaciones son inmediatas.
+    en: Both operations are immediate.
+- texto:
+    es: Por el centro
+    en: In the middle
+  porque:
+    es: Hay que recorrer media lista.
+    en: You have to go through half the list.
+- texto:
+    es: Apilar por el principio y desapilar por el final
+    en: Push at the front and pop at the back
+  porque:
+    es: Eso sería una cola.
+    en: That would be a queue.
+pistas:
+- es: ¿A qué nodo se llega sin recorrer nada?
+  en: Which node is reached without going through anything?
+explicacion:
+  es: La cima de la pila es el primer nodo.
+  en: The top of the stack is the first node.

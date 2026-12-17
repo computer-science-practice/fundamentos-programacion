@@ -1,0 +1,59 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- borrar-un-nodo
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que quite de la lista el número leído,
+    si está, y la escriba.
+  en: This program has a mistake. Find it and fix it so that it removes from the list the number read,
+    if it is there, and writes it.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  n->dato = x;\n\
+    \  n->sig = l;\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while (l != NULL) {\n    printf(\"\
+    %d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo\
+    \ *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n  }\n}\n\nint main(void)\
+    \ {\n  tNodo *l = NULL, *ant = NULL, *p;\n  int x;\n  l = meter(l, 3);\n  l = meter(l, 2);\n  l =\
+    \ meter(l, 1);\n  scanf(\"%d\", &x);\n  p = l;\n  while (p != NULL && p->dato != x) {\n    ant = p;\n\
+    \    p = p->sig;\n  }\n  if (p != NULL) {\n    ant->sig = p->sig;\n    free(p);\n  }\n  ver(l);\n\
+    \  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  n->item = x;\n \
+    \ n->next = l;\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l != NULL) {\n    printf(\"\
+    %d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid clear(tNode *l) {\n  tNode\
+    \ *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n  }\n}\n\nint main(void)\
+    \ {\n  tNode *l = NULL, *prev = NULL, *p;\n  int x;\n  l = add(l, 3);\n  l = add(l, 2);\n  l = add(l,\
+    \ 1);\n  scanf(\"%d\", &x);\n  p = l;\n  while (p != NULL && p->item != x) {\n    prev = p;\n    p\
+    \ = p->next;\n  }\n  if (p != NULL) {\n    prev->next = p->next;\n    free(p);\n  }\n  show(l);\n\
+    \  clear(l);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  n->dato = x;\n\
+    \  n->sig = l;\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while (l != NULL) {\n    printf(\"\
+    %d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo\
+    \ *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n  }\n}\n\nint main(void)\
+    \ {\n  tNodo *l = NULL, *ant = NULL, *p;\n  int x;\n  l = meter(l, 3);\n  l = meter(l, 2);\n  l =\
+    \ meter(l, 1);\n  scanf(\"%d\", &x);\n  p = l;\n  while (p != NULL && p->dato != x) {\n    ant = p;\n\
+    \    p = p->sig;\n  }\n  if (p != NULL) {\n    if (ant == NULL) {\n      l = p->sig;\n    } else {\n\
+    \      ant->sig = p->sig;\n    }\n    free(p);\n  }\n  ver(l);\n  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  n->item = x;\n \
+    \ n->next = l;\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l != NULL) {\n    printf(\"\
+    %d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid clear(tNode *l) {\n  tNode\
+    \ *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n  }\n}\n\nint main(void)\
+    \ {\n  tNode *l = NULL, *prev = NULL, *p;\n  int x;\n  l = add(l, 3);\n  l = add(l, 2);\n  l = add(l,\
+    \ 1);\n  scanf(\"%d\", &x);\n  p = l;\n  while (p != NULL && p->item != x) {\n    prev = p;\n    p\
+    \ = p->next;\n  }\n  if (p != NULL) {\n    if (prev == NULL) {\n      l = p->next;\n    } else {\n\
+    \      prev->next = p->next;\n    }\n    free(p);\n  }\n  show(l);\n  clear(l);\n  return 0;\n}\n"
+casos:
+- '2'
+- '1'
+- '3'
+- '7'
+pistas:
+- es: ¿Qué vale `ant` si hay que quitar el primero?
+  en: What is `prev` if the first one has to be removed?
+explicacion:
+  es: 'Si es el primero no hay anterior. Entonces lo que cambia es el principio: `l = p->sig;`.'
+  en: 'If it is the first there is no previous one. Then what changes is the start: `l = p->next;`.'

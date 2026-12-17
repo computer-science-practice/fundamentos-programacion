@@ -1,0 +1,31 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- borrar-un-nodo
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  n->dato = x;\n\
+    \  n->sig = l;\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while (l != NULL) {\n    printf(\"\
+    %d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo\
+    \ *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n  }\n}\n\nint main(void)\
+    \ {\n  tNodo *l = NULL, *p, *q;\n  int i;\n  for (i = 6; i >= 1; i--) {\n    l = meter(l, i);\n  }\n\
+    \  p = l;\n  while (p != NULL && p->sig != NULL) {\n    q = p->sig;\n    p->sig = q->sig;\n    free(q);\n\
+    \    p = p->sig;\n  }\n  ver(l);\n  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  n->item = x;\n \
+    \ n->next = l;\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l != NULL) {\n    printf(\"\
+    %d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid clear(tNode *l) {\n  tNode\
+    \ *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n  }\n}\n\nint main(void)\
+    \ {\n  tNode *l = NULL, *p, *q;\n  int i;\n  for (i = 6; i >= 1; i--) {\n    l = add(l, i);\n  }\n\
+    \  p = l;\n  while (p != NULL && p->next != NULL) {\n    q = p->next;\n    p->next = q->next;\n  \
+    \  free(q);\n    p = p->next;\n  }\n  show(l);\n  clear(l);\n  return 0;\n}\n"
+pistas:
+- es: En cada vuelta quita el siguiente a `p` y avanza.
+  en: In each iteration it removes the one after `p` and moves on.
+explicacion:
+  es: La lista es 1 2 3 4 5 6. Quita el 2, el 4 y el 6.
+  en: The list is 1 2 3 4 5 6. It removes 2, 4 and 6.

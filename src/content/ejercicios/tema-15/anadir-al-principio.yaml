@@ -1,0 +1,42 @@
+tipo: completar
+dificultad: media
+conceptos:
+- insertar-al-principio
+enunciado:
+  es: Completa el programa para que escriba los números leídos, hasta el 0, en orden contrario.
+  en: Complete the program so that it writes the numbers read, up to the 0, in reverse order.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\nvoid ver(const tNodo *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->dato);\n   \
+    \ l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo *p;\n  while (l !=\
+    \ NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n  }\n}\n\nint main(void) {\n  tNodo *l = NULL,\
+    \ *n;\n  int x;\n  scanf(\"%d\", &x);\n  while (x != 0) {\n    n = malloc(____);\n    n->dato = x;\n\
+    \    n->sig = ____;\n    l = ____;\n    scanf(\"%d\", &x);\n  }\n  ver(l);\n  vaciar(l);\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\nvoid show(const tNode *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->item);\n  \
+    \  l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid clear(tNode *l) {\n  tNode *p;\n  while (l\
+    \ != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n  }\n}\n\nint main(void) {\n  tNode *l =\
+    \ NULL, *n;\n  int x;\n  scanf(\"%d\", &x);\n  while (x != 0) {\n    n = malloc(____);\n    n->item\
+    \ = x;\n    n->next = ____;\n    l = ____;\n    scanf(\"%d\", &x);\n  }\n  show(l);\n  clear(l);\n\
+    \  return 0;\n}\n"
+huecos:
+  es:
+  - sizeof(tNodo)
+  - l
+  - n
+  en:
+  - sizeof(tNode)
+  - l
+  - n
+casos:
+- 5 8 3 0
+- '0'
+- 1 0
+pistas:
+- es: Primero se engancha el nuevo y después se cambia el principio.
+  en: First the new one is hooked up and then the start is changed.
+explicacion:
+  es: El nuevo apunta al que era el primero, y pasa a serlo él.
+  en: The new one points to what was the first, and becomes the first itself.

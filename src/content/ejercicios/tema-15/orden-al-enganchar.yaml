@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- insertar-en-una-lista
+enunciado:
+  es: Se quiere meter el nodo `n` detrás de `p`. ¿Cuál es el orden correcto?
+  en: You want to put node `n` after `p`. Which is the right order?
+opciones:
+- texto:
+    es: '`p->sig = n;` y después `n->sig = p->sig;`'
+    en: '`p->next = n;` and then `n->next = p->next;`'
+  porque:
+    es: '`n` acabaría apuntándose a sí mismo.'
+    en: '`n` would end up pointing to itself.'
+- texto:
+    es: '`p = n;` y después `n->sig = p;`'
+    en: '`p = n;` and then `n->next = p;`'
+  porque:
+    es: Solo cambia la variable `p`.
+    en: It only changes the variable `p`.
+- texto:
+    es: Da igual el orden
+    en: The order does not matter
+  porque:
+    es: Uno de los dos pierde el resto de la lista.
+    en: One of the two loses the rest of the list.
+- texto:
+    es: '`n->sig = p->sig;` y después `p->sig = n;`'
+    en: '`n->next = p->next;` and then `p->next = n;`'
+  correcta: true
+  porque:
+    es: El nuevo se engancha antes de soltar nada.
+    en: The new one is hooked up before anything is let go.
+pistas:
+- es: Después de `p->sig = n`, ¿quién sabe dónde está el resto?
+  en: After `p->next = n`, who knows where the rest is?
+explicacion:
+  es: Primero se engancha lo nuevo y después se suelta lo viejo.
+  en: First hook up the new and then let go of the old.

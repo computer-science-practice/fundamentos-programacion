@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- nodo
+enunciado:
+  es: ¿Por qué no compila `typedef struct nodo { int dato; struct nodo sig; } tNodo;`?
+  en: Why does `typedef struct node { int item; struct node next; } tNode;` not compile?
+opciones:
+- texto:
+    es: Porque falta un valor inicial
+    en: Because an initial value is missing
+  porque:
+    es: Los campos no lo llevan.
+    en: Fields do not take one.
+- texto:
+    es: Porque el nombre `sig` no se puede usar
+    en: Because the name `next` cannot be used
+  porque:
+    es: Es un nombre normal.
+    en: It is an ordinary name.
+- texto:
+    es: Porque no cabe dentro de sí misma
+    en: Because it does not fit inside itself
+  correcta: true
+  porque:
+    es: Necesitaría un tamaño infinito.
+    en: It would need an infinite size.
+- texto:
+    es: Porque `struct` no se puede repetir
+    en: Because `struct` cannot be repeated
+  porque:
+    es: Con un puntero se repite igual.
+    en: With a pointer it is repeated just the same.
+pistas:
+- es: ¿Cuánto ocuparía un nodo con otro nodo dentro, que tiene otro dentro…?
+  en: How much would a node take up with another node inside, which has another inside…?
+explicacion:
+  es: Con `struct nodo *sig` solo guarda una dirección.
+  en: With `struct node *next` it only stores an address.

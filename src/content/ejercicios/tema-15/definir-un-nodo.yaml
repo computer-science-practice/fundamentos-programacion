@@ -1,0 +1,29 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- nodo
+enunciado:
+  es: Completa el programa para que escriba el dato del segundo nodo.
+  en: Complete the program so that it writes the item of the second node.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  ____ *sig;\n} tNodo;\n\nint main(void)\
+    \ {\n  tNodo b = {8, NULL};\n  tNodo a = {3, ____};\n  printf(\"%d\\n\", a.sig->dato);\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  ____ *next;\n} tNode;\n\nint main(void)\
+    \ {\n  tNode b = {8, NULL};\n  tNode a = {3, ____};\n  printf(\"%d\\n\", a.next->item);\n  return\
+    \ 0;\n}\n"
+huecos:
+  es:
+  - struct nodo
+  - '&b'
+  en:
+  - struct node
+  - '&b'
+pistas:
+- es: Al escribir el campo, `tNodo` todavía no existe.
+  en: When the field is written, the type name at the end does not exist yet.
+explicacion:
+  es: Dentro se usa el nombre del principio, `struct nodo`. El primer nodo guarda la dirección del segundo.
+  en: Inside, the name at the beginning is used, `struct node`. The first node keeps the address of the
+    second.

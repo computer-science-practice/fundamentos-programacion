@@ -1,0 +1,38 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- buscar-en-una-lista
+- puntero-nulo
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que diga 1 si el número está y 0 si no.
+  en: This program has a mistake. Find it and fix it so that it says 1 if the number is there and 0 if
+    not.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint main(void)\
+    \ {\n  tNodo c = {30, NULL};\n  tNodo b = {20, &c};\n  tNodo a = {10, &b};\n  tNodo *p = &a;\n  int\
+    \ x;\n  scanf(\"%d\", &x);\n  while (p->dato != x && p != NULL) {\n    p = p->sig;\n  }\n  printf(\"\
+    %d\\n\", p != NULL);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint main(void)\
+    \ {\n  tNode c = {30, NULL};\n  tNode b = {20, &c};\n  tNode a = {10, &b};\n  tNode *p = &a;\n  int\
+    \ x;\n  scanf(\"%d\", &x);\n  while (p->item != x && p != NULL) {\n    p = p->next;\n  }\n  printf(\"\
+    %d\\n\", p != NULL);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint main(void)\
+    \ {\n  tNodo c = {30, NULL};\n  tNodo b = {20, &c};\n  tNodo a = {10, &b};\n  tNodo *p = &a;\n  int\
+    \ x;\n  scanf(\"%d\", &x);\n  while (p != NULL && p->dato != x) {\n    p = p->sig;\n  }\n  printf(\"\
+    %d\\n\", p != NULL);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint main(void)\
+    \ {\n  tNode c = {30, NULL};\n  tNode b = {20, &c};\n  tNode a = {10, &b};\n  tNode *p = &a;\n  int\
+    \ x;\n  scanf(\"%d\", &x);\n  while (p != NULL && p->item != x) {\n    p = p->next;\n  }\n  printf(\"\
+    %d\\n\", p != NULL);\n  return 0;\n}\n"
+casos:
+- '20'
+- '10'
+- '99'
+pistas:
+- es: Prueba con un número que no esté.
+  en: Try with a number that is not there.
+explicacion:
+  es: Al llegar al final mira `p->dato` con `p` igual a `NULL`. La comprobación va primero.
+  en: On reaching the end it looks at `p->item` with `p` equal to `NULL`. The check goes first.

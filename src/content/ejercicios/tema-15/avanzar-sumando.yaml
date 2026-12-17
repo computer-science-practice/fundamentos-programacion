@@ -1,0 +1,28 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- recorrer-una-lista
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba 10, 20 y 30.
+  en: This program has a mistake. Find it and fix it so that it writes 10, 20 and 30.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint main(void)\
+    \ {\n  tNodo c = {30, NULL};\n  tNodo b = {20, &c};\n  tNodo a = {10, &b};\n  tNodo *p;\n  for (p\
+    \ = &a; p != NULL; p++) {\n    printf(\"%d\\n\", p->dato);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint main(void)\
+    \ {\n  tNode c = {30, NULL};\n  tNode b = {20, &c};\n  tNode a = {10, &b};\n  tNode *p;\n  for (p\
+    \ = &a; p != NULL; p++) {\n    printf(\"%d\\n\", p->item);\n  }\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint main(void)\
+    \ {\n  tNodo c = {30, NULL};\n  tNodo b = {20, &c};\n  tNodo a = {10, &b};\n  tNodo *p;\n  for (p\
+    \ = &a; p != NULL; p = p->sig) {\n    printf(\"%d\\n\", p->dato);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint main(void)\
+    \ {\n  tNode c = {30, NULL};\n  tNode b = {20, &c};\n  tNode a = {10, &b};\n  tNode *p;\n  for (p\
+    \ = &a; p != NULL; p = p->next) {\n    printf(\"%d\\n\", p->item);\n  }\n  return 0;\n}\n"
+pistas:
+- es: ¿Están los nodos seguidos en la memoria?
+  en: Are the nodes next to each other in memory?
+explicacion:
+  es: '`p++` va a la posición de al lado, que no es el siguiente nodo. Se salta con `p = p->sig`.'
+  en: '`p++` goes to the position next door, which is not the next node. You jump with `p = p->next`.'

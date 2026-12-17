@@ -1,0 +1,37 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- vaciar-una-lista
+- usar-tras-liberar
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que libere la lista y escriba `vacia`.
+  en: This program has a mistake. Find it and fix it so that it frees the list and writes `empty`.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  n->dato = x;\n\
+    \  n->sig = l;\n  return n;\n}\n\nint main(void) {\n  tNodo *l = NULL, *p;\n  l = meter(l, 1);\n \
+    \ l = meter(l, 2);\n  for (p = l; p != NULL; p = p->sig) {\n    free(p);\n  }\n  printf(\"vacia\\\
+    n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  n->item = x;\n \
+    \ n->next = l;\n  return n;\n}\n\nint main(void) {\n  tNode *l = NULL, *p;\n  l = add(l, 1);\n  l\
+    \ = add(l, 2);\n  for (p = l; p != NULL; p = p->next) {\n    free(p);\n  }\n  printf(\"empty\\n\"\
+    );\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  n->dato = x;\n\
+    \  n->sig = l;\n  return n;\n}\n\nint main(void) {\n  tNodo *l = NULL, *p;\n  l = meter(l, 1);\n \
+    \ l = meter(l, 2);\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n  }\n  printf(\"\
+    vacia\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  n->item = x;\n \
+    \ n->next = l;\n  return n;\n}\n\nint main(void) {\n  tNode *l = NULL, *p;\n  l = add(l, 1);\n  l\
+    \ = add(l, 2);\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n  }\n  printf(\"\
+    empty\\n\");\n  return 0;\n}\n"
+pistas:
+- es: ¿Qué lee `p = p->sig` justo después de `free(p)`?
+  en: What does `p = p->next` read right after `free(p)`?
+explicacion:
+  es: Lee un nodo ya liberado. Hay que guardar a dónde apunta antes de liberarlo.
+  en: It reads a node already freed. Where it points must be kept before freeing it.

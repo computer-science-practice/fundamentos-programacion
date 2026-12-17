@@ -1,0 +1,26 @@
+tipo: salida
+dificultad: media
+conceptos:
+- insertar-al-principio
+- recorrer-una-lista
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "type\n  tNodo = record\n    dato: integer;\n    sig: pointer to tNodo;\n  end record\nend type\n\
+    \nalgorithm prueba\n  var\n    l, n: pointer to tNodo;\n    i: integer;\n  end var\n  l := null;\n\
+    \  for i := 1 to 3 do\n    alloc(n);\n    n^.dato := i * i;\n    n^.sig := l;\n    l := n;\n  end\
+    \ for\n  while l ≠ null do\n    writeInteger(l^.dato);\n    writeString(\" \");\n    n := l;\n   \
+    \ l := l^.sig;\n    free(n);\n  end while\n  writeString(\"fin\\n\");\nend algorithm\n"
+  en: "type\n  tNode = record\n    item: integer;\n    next: pointer to tNode;\n  end record\nend type\n\
+    \nalgorithm test\n  var\n    l, n: pointer to tNode;\n    i: integer;\n  end var\n  l := null;\n \
+    \ for i := 1 to 3 do\n    alloc(n);\n    n^.item := i * i;\n    n^.next := l;\n    l := n;\n  end\
+    \ for\n  while l ≠ null do\n    writeInteger(l^.item);\n    writeString(\" \");\n    n := l;\n   \
+    \ l := l^.next;\n    free(n);\n  end while\n  writeString(\"end\\n\");\nend algorithm\n"
+pistas:
+- es: Cada nodo nuevo va delante.
+  en: Each new node goes in front.
+explicacion:
+  es: Se guardan 1, 4 y 9, cada uno delante del anterior. Se escriben y se liberan a la vez.
+  en: 1, 4 and 9 are stored, each in front of the one before. They are written and freed at the same time.

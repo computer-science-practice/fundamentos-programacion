@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lista-enlazada
+enunciado:
+  es: ¿Cuántos datos caben en una lista enlazada?
+  en: How many items fit in a linked list?
+opciones:
+- texto:
+    es: Los que se indiquen al declararla
+    en: As many as stated when declaring it
+  porque:
+    es: Eso es un vector.
+    en: That is an array.
+- texto:
+    es: Los que permita la memoria
+    en: As many as memory allows
+  correcta: true
+  porque:
+    es: Cada nodo se reserva al llegar.
+    en: Each node is reserved on arrival.
+- texto:
+    es: Como mucho 100
+    en: At most 100
+  porque:
+    es: No hay ningún límite fijo.
+    en: There is no fixed limit.
+- texto:
+    es: Los que ocupen una línea de memoria
+    en: As many as fit on one line of memory
+  porque:
+    es: Los nodos están repartidos.
+    en: The nodes are spread out.
+pistas:
+- es: ¿Se dice en algún sitio el tamaño?
+  en: Is the size stated anywhere?
+explicacion:
+  es: 'Es una de sus ventajas: no hay que adivinar el máximo.'
+  en: 'It is one of its advantages: there is no need to guess the maximum.'

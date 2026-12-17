@@ -1,0 +1,49 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- insertar-en-una-lista
+enunciado:
+  es: 'Completa el programa para que deje la lista ordenada. El primer nodo, con un 0, no se escribe:
+    sirve para que siempre haya uno anterior.'
+  en: 'Complete the program so that it leaves the list sorted. The first node, with a 0, is not written:
+    it is there so that there is always a previous one.'
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  n->dato = x;\n\
+    \  n->sig = l;\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while (l != NULL) {\n    printf(\"\
+    %d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo\
+    \ *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n  }\n}\n\nint main(void)\
+    \ {\n  tNodo *l = meter(NULL, 0), *p, *n;\n  int x;\n  scanf(\"%d\", &x);\n  while (x != 0) {\n  \
+    \  p = l;\n    while (p->sig != NULL && ____) {\n      p = p->sig;\n    }\n    n = meter(____, x);\n\
+    \    ____ = n;\n    scanf(\"%d\", &x);\n  }\n  ver(l->sig);\n  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  n->item = x;\n \
+    \ n->next = l;\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l != NULL) {\n    printf(\"\
+    %d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid clear(tNode *l) {\n  tNode\
+    \ *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n  }\n}\n\nint main(void)\
+    \ {\n  tNode *l = add(NULL, 0), *p, *n;\n  int x;\n  scanf(\"%d\", &x);\n  while (x != 0) {\n    p\
+    \ = l;\n    while (p->next != NULL && ____) {\n      p = p->next;\n    }\n    n = add(____, x);\n\
+    \    ____ = n;\n    scanf(\"%d\", &x);\n  }\n  show(l->next);\n  clear(l);\n  return 0;\n}\n"
+huecos:
+  es:
+  - p->sig->dato < x
+  - p->sig
+  - p->sig
+  en:
+  - p->next->item < x
+  - p->next
+  - p->next
+casos:
+- 5 9 2 0
+- 1 2 3 0
+- 3 2 1 0
+- '0'
+pistas:
+- es: '`p` tiene que quedarse en el último que es menor que `x`.'
+  en: '`p` must stay at the last one that is less than `x`.'
+explicacion:
+  es: El nuevo apunta al siguiente de `p`, y `p`, al nuevo. Con el nodo de ayuda no hay que tratar aparte
+    el primero.
+  en: The new one points to the one after `p`, and `p`, to the new one. With the helper node the first
+    needs no special treatment.

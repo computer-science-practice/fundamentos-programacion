@@ -1,0 +1,34 @@
+tipo: completar
+dificultad: media
+conceptos:
+- vaciar-una-lista
+enunciado:
+  es: Completa el programa para que libere todos los nodos y escriba cuántos eran.
+  en: Complete the program so that it frees all the nodes and writes how many there were.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  n->dato = x;\n\
+    \  n->sig = l;\n  return n;\n}\n\nint main(void) {\n  tNodo *l = NULL, *p;\n  int i, n = 0;\n  for\
+    \ (i = 0; i < 5; i++) {\n    l = meter(l, i);\n  }\n  while (____) {\n    p = l;\n    l = ____;\n\
+    \    free(____);\n    n++;\n  }\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  n->item = x;\n \
+    \ n->next = l;\n  return n;\n}\n\nint main(void) {\n  tNode *l = NULL, *p;\n  int i, n = 0;\n  for\
+    \ (i = 0; i < 5; i++) {\n    l = add(l, i);\n  }\n  while (____) {\n    p = l;\n    l = ____;\n  \
+    \  free(____);\n    n++;\n  }\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+huecos:
+  es:
+  - l != NULL
+  - l->sig
+  - p
+  en:
+  - l != NULL
+  - l->next
+  - p
+pistas:
+- es: Antes de liberar un nodo hay que saber dónde está el siguiente.
+  en: Before freeing a node you have to know where the next one is.
+explicacion:
+  es: Se guarda el nodo, se avanza y entonces se libera. Nunca se mira un nodo ya liberado.
+  en: The node is kept, you move on and then it is freed. You never look at a node already freed.

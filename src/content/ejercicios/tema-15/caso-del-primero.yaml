@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- insertar-en-una-lista
+- borrar-un-nodo
+enunciado:
+  es: ¿Por qué las operaciones en medio de una lista tratan aparte el primer nodo?
+  en: Why do operations in the middle of a list treat the first node separately?
+opciones:
+- texto:
+    es: Porque no se puede liberar
+    en: Because it cannot be freed
+  porque:
+    es: Se libera igual.
+    en: It is freed just the same.
+- texto:
+    es: Porque está en otra clase de memoria
+    en: Because it is in another kind of memory
+  porque:
+    es: Se reserva igual que los demás.
+    en: It is reserved like the others.
+- texto:
+    es: Porque no tiene un nodo anterior
+    en: Because it has no previous node
+  correcta: true
+  porque:
+    es: Quien apunta a él es la propia lista.
+    en: What points to it is the list itself.
+- texto:
+    es: Porque su dato no cuenta
+    en: Because its item does not count
+  porque:
+    es: Es un dato como los demás.
+    en: It is an item like the others.
+pistas:
+- es: ¿Quién guarda la dirección del primero?
+  en: What keeps the address of the first one?
+explicacion:
+  es: Con el primero cambia `l->primero`; con los demás, `ant->sig`.
+  en: With the first, `l->first` changes; with the others, `prev->next`.

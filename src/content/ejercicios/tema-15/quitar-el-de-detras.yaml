@@ -1,0 +1,38 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- borrar-un-nodo
+enunciado:
+  es: Completa el programa para que quite el segundo nodo y libere su memoria.
+  en: Complete the program so that it removes the second node and frees its memory.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  n->dato = x;\n\
+    \  n->sig = l;\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while (l != NULL) {\n    printf(\"\
+    %d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo\
+    \ *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n  }\n}\n\nint main(void)\
+    \ {\n  tNodo *l = NULL, *q;\n  l = meter(l, 3);\n  l = meter(l, 2);\n  l = meter(l, 1);\n  q = ____;\n\
+    \  l->sig = ____;\n  ____;\n  ver(l);\n  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  n->item = x;\n \
+    \ n->next = l;\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l != NULL) {\n    printf(\"\
+    %d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid clear(tNode *l) {\n  tNode\
+    \ *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n  }\n}\n\nint main(void)\
+    \ {\n  tNode *l = NULL, *q;\n  l = add(l, 3);\n  l = add(l, 2);\n  l = add(l, 1);\n  q = ____;\n \
+    \ l->next = ____;\n  ____;\n  show(l);\n  clear(l);\n  return 0;\n}\n"
+huecos:
+  es:
+  - l->sig
+  - q->sig
+  - free(q)
+  en:
+  - l->next
+  - q->next
+  - free(q)
+pistas:
+- es: Guarda cuál es, haz que el anterior se lo salte y libéralo.
+  en: Keep which one it is, make the previous one skip it and free it.
+explicacion:
+  es: Se lee `q->sig` antes de liberar `q`.
+  en: '`q->next` is read before freeing `q`.'

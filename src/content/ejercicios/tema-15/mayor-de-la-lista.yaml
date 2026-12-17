@@ -1,0 +1,24 @@
+tipo: salida
+dificultad: media
+conceptos:
+- recorrer-una-lista
+- buscar-en-una-lista
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint main(void)\
+    \ {\n  tNodo d = {5, NULL}, c = {18, &d}, b = {7, &c}, a = {12, &b};\n  tNodo *p, *m = &a;\n  for\
+    \ (p = a.sig; p != NULL; p = p->sig) {\n    if (p->dato > m->dato) {\n      m = p;\n    }\n  }\n \
+    \ printf(\"%d %d\\n\", m->dato, m->sig->dato);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint main(void)\
+    \ {\n  tNode d = {5, NULL}, c = {18, &d}, b = {7, &c}, a = {12, &b};\n  tNode *p, *m = &a;\n  for\
+    \ (p = a.next; p != NULL; p = p->next) {\n    if (p->item > m->item) {\n      m = p;\n    }\n  }\n\
+    \  printf(\"%d %d\\n\", m->item, m->next->item);\n  return 0;\n}\n"
+pistas:
+- es: '`m` apunta al nodo del mayor hasta ahora.'
+  en: '`m` points to the node with the largest so far.'
+explicacion:
+  es: El mayor es el 18, y detrás va el 5.
+  en: The largest is 18, and 5 comes after it.

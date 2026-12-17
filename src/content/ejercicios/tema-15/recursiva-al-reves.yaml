@@ -1,0 +1,24 @@
+tipo: salida
+dificultad: media
+conceptos:
+- recorrer-una-lista
+- antes-y-despues
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nvoid f(const\
+    \ tNodo *p) {\n  if (p != NULL) {\n    f(p->sig);\n    printf(\"%d \", p->dato);\n  }\n}\n\nint main(void)\
+    \ {\n  tNodo c = {30, NULL};\n  tNodo b = {20, &c};\n  tNodo a = {10, &b};\n  f(&a);\n  printf(\"\
+    fin\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nvoid\
+    \ f(const tNode *p) {\n  if (p != NULL) {\n    f(p->next);\n    printf(\"%d \", p->item);\n  }\n}\n\
+    \nint main(void) {\n  tNode c = {30, NULL};\n  tNode b = {20, &c};\n  tNode a = {10, &b};\n  f(&a);\n\
+    \  printf(\"end\\n\");\n  return 0;\n}\n"
+pistas:
+- es: Se escribe después de la llamada.
+  en: It writes after the call.
+explicacion:
+  es: Cada nodo espera a que se escriban los de detrás. Así se escribe una lista al revés sin otra lista.
+  en: Each node waits for those after it to be written. This writes a list backwards without another list.

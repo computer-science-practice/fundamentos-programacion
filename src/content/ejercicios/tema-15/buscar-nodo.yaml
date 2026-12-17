@@ -1,0 +1,36 @@
+tipo: completar
+dificultad: media
+conceptos:
+- buscar-en-una-lista
+enunciado:
+  es: Completa el programa para que diga 1 si el número está en la lista y 0 si no.
+  en: Complete the program so that it says 1 if the number is in the list and 0 if not.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint esta(const\
+    \ tNodo *p, int x) {\n  while (____ && p->dato != x) {\n    p = p->sig;\n  }\n  return ____;\n}\n\n\
+    int main(void) {\n  tNodo c = {30, NULL};\n  tNodo b = {20, &c};\n  tNodo a = {10, &b};\n  int x;\n\
+    \  scanf(\"%d\", &x);\n  printf(\"%d\\n\", esta(&a, x));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint contains(const\
+    \ tNode *p, int x) {\n  while (____ && p->item != x) {\n    p = p->next;\n  }\n  return ____;\n}\n\
+    \nint main(void) {\n  tNode c = {30, NULL};\n  tNode b = {20, &c};\n  tNode a = {10, &b};\n  int x;\n\
+    \  scanf(\"%d\", &x);\n  printf(\"%d\\n\", contains(&a, x));\n  return 0;\n}\n"
+huecos:
+  es:
+  - p != NULL
+  - p != NULL
+  en:
+  - p != NULL
+  - p != NULL
+casos:
+- '20'
+- '10'
+- '30'
+- '25'
+pistas:
+- es: Al salir del bucle, ¿qué quiere decir que `p` no sea `NULL`?
+  en: On leaving the loop, what does it mean if `p` is not `NULL`?
+explicacion:
+  es: Antes de mirar el dato hay que saber que hay nodo. Si al salir queda nodo, es el que se buscaba.
+  en: Before looking at the item you must know there is a node. If there is one left on leaving, it is
+    the one wanted.

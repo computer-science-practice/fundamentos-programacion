@@ -1,0 +1,55 @@
+tipo: escribir
+dificultad: media
+conceptos:
+- recorrer-una-lista
+enunciado:
+  es: Escribe en C la función `mayores`, que dice cuántos datos de la lista son mayores que `x`. `main`
+    ya está hecho.
+  en: Write in C the function `greater`, which says how many items of the list are greater than `x`. `main`
+    is already done.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  n->dato = x;\n\
+    \  n->sig = l;\n  return n;\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n  \
+    \  p = l;\n    l = l->sig;\n    free(p);\n  }\n}\n\nint mayores(const tNodo *l, int x) {\n  /* escribe\
+    \ aquí */\n}\n\nint main(void) {\n  tNodo *l = NULL;\n  int i, x;\n  for (i = 1; i <= 6; i++) {\n\
+    \    l = meter(l, i * 10);\n  }\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", mayores(l, x));\n  vaciar(l);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  n->item = x;\n \
+    \ n->next = l;\n  return n;\n}\n\nvoid clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n   \
+    \ p = l;\n    l = l->next;\n    free(p);\n  }\n}\n\nint greater(const tNode *l, int x) {\n  /* write\
+    \ here */\n}\n\nint main(void) {\n  tNode *l = NULL;\n  int i, x;\n  for (i = 1; i <= 6; i++) {\n\
+    \    l = add(l, i * 10);\n  }\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", greater(l, x));\n  clear(l);\n\
+    \  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  n->dato = x;\n\
+    \  n->sig = l;\n  return n;\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n  \
+    \  p = l;\n    l = l->sig;\n    free(p);\n  }\n}\n\nint mayores(const tNodo *l, int x) {\n  const\
+    \ tNodo *p;\n  int n = 0;\n  for (p = l; p != NULL; p = p->sig) {\n    if (p->dato > x) {\n      n++;\n\
+    \    }\n  }\n  return n;\n}\n\nint main(void) {\n  tNodo *l = NULL;\n  int i, x;\n  for (i = 1; i\
+    \ <= 6; i++) {\n    l = meter(l, i * 10);\n  }\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", mayores(l,\
+    \ x));\n  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  n->item = x;\n \
+    \ n->next = l;\n  return n;\n}\n\nvoid clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n   \
+    \ p = l;\n    l = l->next;\n    free(p);\n  }\n}\n\nint greater(const tNode *l, int x) {\n  const\
+    \ tNode *p;\n  int n = 0;\n  for (p = l; p != NULL; p = p->next) {\n    if (p->item > x) {\n     \
+    \ n++;\n    }\n  }\n  return n;\n}\n\nint main(void) {\n  tNode *l = NULL;\n  int i, x;\n  for (i\
+    \ = 1; i <= 6; i++) {\n    l = add(l, i * 10);\n  }\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", greater(l,\
+    \ x));\n  clear(l);\n  return 0;\n}\n"
+casos:
+- '30'
+- '0'
+- '60'
+- '15'
+pistas:
+- es: Es un recorrido con un contador.
+  en: It is a traversal with a counter.
+- es: Avanza con `p = p->sig` hasta llegar a `NULL`.
+  en: Move on with `p = p->next` until you reach `NULL`.
+explicacion:
+  es: Es el mismo recorrido de siempre, con un `if` dentro. También se puede hacer con recursión.
+  en: It is the usual traversal, with an `if` inside. It can also be done with recursion.

@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: media
+conceptos:
+- recorrer-una-lista
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint main(void)\
+    \ {\n  tNodo c = {30, NULL};\n  tNodo b = {20, &c};\n  tNodo a = {10, &b};\n  tNodo *p = &a;\n  while\
+    \ (p->sig != NULL) {\n    p = p->sig;\n  }\n  p->dato = 99;\n  printf(\"%d %d %d\\n\", a.dato, b.dato,\
+    \ c.dato);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint main(void)\
+    \ {\n  tNode c = {30, NULL};\n  tNode b = {20, &c};\n  tNode a = {10, &b};\n  tNode *p = &a;\n  while\
+    \ (p->next != NULL) {\n    p = p->next;\n  }\n  p->item = 99;\n  printf(\"%d %d %d\\n\", a.item, b.item,\
+    \ c.item);\n  return 0;\n}\n"
+pistas:
+- es: Se para cuando no hay siguiente, no cuando no hay nodo.
+  en: It stops when there is no next one, not when there is no node.
+explicacion:
+  es: '`p` se queda en el último, `c`, y cambia su dato.'
+  en: '`p` stays at the last one, `c`, and changes its item.'

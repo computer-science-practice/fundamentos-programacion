@@ -1,0 +1,25 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- insertar-en-una-lista
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint main(void)\
+    \ {\n  tNodo c = {9, NULL}, b = {6, &c}, a = {2, &b};\n  tNodo n = {7, NULL};\n  tNodo *p = &a;\n\
+    \  int pasos = 0;\n  while (p->sig != NULL && p->sig->dato < n.dato) {\n    p = p->sig;\n    pasos++;\n\
+    \  }\n  n.sig = p->sig;\n  p->sig = &n;\n  printf(\"%d %d %d\\n\", pasos, p->dato, n.sig->dato);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint main(void)\
+    \ {\n  tNode c = {9, NULL}, b = {6, &c}, a = {2, &b};\n  tNode n = {7, NULL};\n  tNode *p = &a;\n\
+    \  int steps = 0;\n  while (p->next != NULL && p->next->item < n.item) {\n    p = p->next;\n    steps++;\n\
+    \  }\n  n.next = p->next;\n  p->next = &n;\n  printf(\"%d %d %d\\n\", steps, p->item, n.next->item);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: Mira el dato del siguiente, sin moverse de `p`.
+  en: It looks at the item of the next one, without moving from `p`.
+explicacion:
+  es: Avanza un paso, hasta el 6, porque el siguiente, el 9, ya no es menor que 7.
+  en: It moves one step, to 6, because the next one, 9, is no longer less than 7.

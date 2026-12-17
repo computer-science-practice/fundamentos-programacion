@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recorrer-una-lista
+- fuga-de-memoria
+enunciado:
+  es: Un programa recorre la lista con `while (l->primero != NULL) { … l->primero = l->primero->sig; }`
+    sin liberar nada. ¿Qué pasa?
+  en: A program goes through the list with `while (l->first != NULL) { … l->first = l->first->next; }`
+    without freeing anything. What happens?
+opciones:
+- texto:
+    es: Que se pierden todos los nodos
+    en: That all the nodes are lost
+  correcta: true
+  porque:
+    es: La lista queda vacía y la memoria, sin liberar.
+    en: The list is left empty and the memory, unfreed.
+- texto:
+    es: Que la lista queda del revés
+    en: That the list is left reversed
+  porque:
+    es: No se cambia ningún enlace.
+    en: No link is changed.
+- texto:
+    es: Que no termina nunca
+    en: That it never ends
+  porque:
+    es: Llega a `NULL`.
+    en: It reaches `NULL`.
+- texto:
+    es: 'Nada malo: es el recorrido normal'
+    en: 'Nothing bad: it is the normal traversal'
+  porque:
+    es: El normal usa otro puntero.
+    en: The normal one uses another pointer.
+pistas:
+- es: ¿Qué vale `l->primero` al final?
+  en: What is `l->first` at the end?
+explicacion:
+  es: Para recorrer se usa un puntero aparte, `p`.
+  en: To traverse you use a separate pointer, `p`.

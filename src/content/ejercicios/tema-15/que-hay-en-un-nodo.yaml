@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- nodo
+enunciado:
+  es: ¿Qué guarda un nodo de una lista enlazada?
+  en: What does a node of a linked list store?
+opciones:
+- texto:
+    es: Un dato y dónde está el siguiente
+    en: An item and where the next one is
+  correcta: true
+  porque:
+    es: Con eso se llega a todos.
+    en: With that you can reach them all.
+- texto:
+    es: Un dato y su posición en la lista
+    en: An item and its position in the list
+  porque:
+    es: Las posiciones no se guardan.
+    en: Positions are not stored.
+- texto:
+    es: Solo un puntero al primero
+    en: Only a pointer to the first
+  porque:
+    es: Eso lo guarda la lista.
+    en: The list keeps that.
+- texto:
+    es: Todos los datos de la lista
+    en: All the items of the list
+  porque:
+    es: Cada nodo tiene el suyo.
+    en: Each node has its own.
+pistas:
+- es: Piensa en las pistas de una búsqueda del tesoro.
+  en: Think of the clues in a treasure hunt.
+explicacion:
+  es: El dato puede ser un entero, un texto o una estructura entera.
+  en: The item can be an integer, a string or a whole structure.

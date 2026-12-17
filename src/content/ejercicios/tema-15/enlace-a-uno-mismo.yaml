@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- insertar-en-una-lista
+- recorrer-una-lista
+enunciado:
+  es: Por error, un nodo acaba con `p->sig = p`. ¿Qué pasa al recorrer la lista?
+  en: By mistake, a node ends up with `p->next = p`. What happens on traversing the list?
+opciones:
+- texto:
+    es: El recorrido no termina nunca
+    en: The traversal never ends
+  correcta: true
+  porque:
+    es: 'Siempre hay un siguiente: él mismo.'
+    en: 'There is always a next one: itself.'
+- texto:
+    es: Termina en ese nodo
+    en: It ends at that node
+  porque:
+    es: Para terminar haría falta un `NULL`.
+    en: To end it would need a `NULL`.
+- texto:
+    es: Da un error al compilar
+    en: It gives a compile error
+  porque:
+    es: Es una asignación correcta.
+    en: It is a valid assignment.
+- texto:
+    es: Se salta ese nodo
+    en: That node is skipped
+  porque:
+    es: Se queda en él.
+    en: It stays at it.
+pistas:
+- es: ¿Se llega alguna vez a `NULL`?
+  en: Is `NULL` ever reached?
+explicacion:
+  es: Pasa al enlazar en el orden equivocado. Si un recorrido se cuelga, mira los enlaces.
+  en: It happens when linking in the wrong order. If a traversal hangs, check the links.

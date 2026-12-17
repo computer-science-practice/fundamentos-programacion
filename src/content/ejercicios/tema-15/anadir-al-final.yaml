@@ -1,0 +1,59 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- insertar-en-una-lista
+- recorrer-una-lista
+enunciado:
+  es: Escribe en C la función `final`, que añade `x` al final de la lista y devuelve dónde empieza. Si
+    la lista está vacía, el nuevo es el primero. `main` ya está hecho.
+  en: Write in C the function `append`, which adds `x` at the end of the list and returns where it starts.
+    If the list is empty, the new one is the first. `main` is already done.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\nvoid ver(const tNodo *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->dato);\n   \
+    \ l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo *p;\n  while (l !=\
+    \ NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n  }\n}\n\ntNodo *final(tNodo *l, int x) {\n\
+    \  /* escribe aquí */\n}\n\nint main(void) {\n  tNodo *l = NULL;\n  int x;\n  scanf(\"%d\", &x);\n\
+    \  while (x != 0) {\n    l = final(l, x);\n    scanf(\"%d\", &x);\n  }\n  ver(l);\n  vaciar(l);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\nvoid show(const tNode *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->item);\n  \
+    \  l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid clear(tNode *l) {\n  tNode *p;\n  while (l\
+    \ != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n  }\n}\n\ntNode *append(tNode *l, int x)\
+    \ {\n  /* write here */\n}\n\nint main(void) {\n  tNode *l = NULL;\n  int x;\n  scanf(\"%d\", &x);\n\
+    \  while (x != 0) {\n    l = append(l, x);\n    scanf(\"%d\", &x);\n  }\n  show(l);\n  clear(l);\n\
+    \  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\nvoid ver(const tNodo *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->dato);\n   \
+    \ l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo *p;\n  while (l !=\
+    \ NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n  }\n}\n\ntNodo *final(tNodo *l, int x) {\n\
+    \  tNodo *p, *n = malloc(sizeof(tNodo));\n  if (n == NULL) {\n    return l;\n  }\n  n->dato = x;\n\
+    \  n->sig = NULL;\n  if (l == NULL) {\n    return n;\n  }\n  p = l;\n  while (p->sig != NULL) {\n\
+    \    p = p->sig;\n  }\n  p->sig = n;\n  return l;\n}\n\nint main(void) {\n  tNodo *l = NULL;\n  int\
+    \ x;\n  scanf(\"%d\", &x);\n  while (x != 0) {\n    l = final(l, x);\n    scanf(\"%d\", &x);\n  }\n\
+    \  ver(l);\n  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\nvoid show(const tNode *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->item);\n  \
+    \  l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid clear(tNode *l) {\n  tNode *p;\n  while (l\
+    \ != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n  }\n}\n\ntNode *append(tNode *l, int x)\
+    \ {\n  tNode *p, *n = malloc(sizeof(tNode));\n  if (n == NULL) {\n    return l;\n  }\n  n->item =\
+    \ x;\n  n->next = NULL;\n  if (l == NULL) {\n    return n;\n  }\n  p = l;\n  while (p->next != NULL)\
+    \ {\n    p = p->next;\n  }\n  p->next = n;\n  return l;\n}\n\nint main(void) {\n  tNode *l = NULL;\n\
+    \  int x;\n  scanf(\"%d\", &x);\n  while (x != 0) {\n    l = append(l, x);\n    scanf(\"%d\", &x);\n\
+    \  }\n  show(l);\n  clear(l);\n  return 0;\n}\n"
+casos:
+- 4 8 2 0
+- '0'
+- 7 0
+pistas:
+- es: 'Hay que llegar al último: el que tiene `NULL` en `sig`.'
+  en: 'You have to reach the last one: the one with `NULL` in `next`.'
+- es: Trata aparte la lista vacía, en la que no hay último.
+  en: 'Treat the empty list separately: it has no last one.'
+explicacion:
+  es: Se busca el último con `p->sig != NULL`, no con `p != NULL`, porque hace falta quedarse en él. El
+    nodo nuevo apunta a `NULL`.
+  en: The last one is found with `p->next != NULL`, not with `p != NULL`, because you need to stay at
+    it. The new node points to `NULL`.

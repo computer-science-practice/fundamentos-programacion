@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- buscar-en-una-lista
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint main(void)\
+    \ {\n  tNodo c = {30, NULL};\n  tNodo b = {20, &c};\n  tNodo a = {10, &b};\n  tNodo *p = &a;\n  int\
+    \ n = 0;\n  while (p != NULL && p->dato != 30) {\n    n++;\n    p = p->sig;\n  }\n  printf(\"%d\\\
+    n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint main(void)\
+    \ {\n  tNode c = {30, NULL};\n  tNode b = {20, &c};\n  tNode a = {10, &b};\n  tNode *p = &a;\n  int\
+    \ n = 0;\n  while (p != NULL && p->item != 30) {\n    n++;\n    p = p->next;\n  }\n  printf(\"%d\\\
+    n\", n);\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuántos saltos da antes de encontrar el 30?
+  en: How many jumps before finding the 30?
+explicacion:
+  es: Pasa por el 10 y el 20.
+  en: It goes past 10 and 20.

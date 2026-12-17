@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lista-o-vector
+enunciado:
+  es: ¿Qué hace mejor una lista enlazada que un vector?
+  en: What does a linked list do better than an array?
+opciones:
+- texto:
+    es: Gastar menos memoria por cada dato
+    en: Using less memory for each item
+  porque:
+    es: Gasta un puntero más.
+    en: It uses one extra pointer.
+- texto:
+    es: Añadir y quitar en medio sin mover los demás
+    en: Adding and removing in the middle without moving the rest
+  correcta: true
+  porque:
+    es: Solo cambian punteros.
+    en: Only pointers change.
+- texto:
+    es: Llegar directamente al dato número 100
+    en: Going straight to item number 100
+  porque:
+    es: Hay que saltar desde el principio.
+    en: You have to jump from the beginning.
+- texto:
+    es: Buscar un dato por la mitad
+    en: Searching for an item by halves
+  porque:
+    es: No se puede ir al centro de un salto.
+    en: You cannot jump to the middle.
+pistas:
+- es: ¿Qué pasaba al quitar uno de en medio en un vector?
+  en: What happened on removing one from the middle of an array?
+explicacion:
+  es: A cambio, para llegar a un sitio hay que recorrerla.
+  en: In exchange, you have to go through it to get anywhere.

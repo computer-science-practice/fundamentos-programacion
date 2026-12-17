@@ -1,0 +1,30 @@
+tipo: salida
+dificultad: media
+conceptos:
+- lista-enlazada
+- dos-punteros-un-dato
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  n->dato = x;\n\
+    \  n->sig = l;\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while (l != NULL) {\n    printf(\"\
+    %d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo\
+    \ *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n  }\n}\n\nint main(void)\
+    \ {\n  tNodo *l = NULL, *q;\n  l = meter(l, 1);\n  l = meter(l, 2);\n  q = l;\n  l = meter(l, 3);\n\
+    \  q->dato = 50;\n  ver(l);\n  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  n->item = x;\n \
+    \ n->next = l;\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l != NULL) {\n    printf(\"\
+    %d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid clear(tNode *l) {\n  tNode\
+    \ *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n  }\n}\n\nint main(void)\
+    \ {\n  tNode *l = NULL, *q;\n  l = add(l, 1);\n  l = add(l, 2);\n  q = l;\n  l = add(l, 3);\n  q->item\
+    \ = 50;\n  show(l);\n  clear(l);\n  return 0;\n}\n"
+pistas:
+- es: '`q` apunta al que era el primero al copiarlo.'
+  en: '`q` points to what was the first one when copied.'
+explicacion:
+  es: '`q` sigue apuntando al nodo del 2, que ahora es el segundo y pasa a 50.'
+  en: '`q` still points to the node with 2, which is now the second and becomes 50.'

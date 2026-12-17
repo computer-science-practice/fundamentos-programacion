@@ -1,0 +1,28 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- recorrer-una-lista
+enunciado:
+  es: Completa el programa para que escriba los tres datos.
+  en: Complete the program so that it writes the three items.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint main(void)\
+    \ {\n  tNodo c = {30, NULL};\n  tNodo b = {20, &c};\n  tNodo a = {10, &b};\n  tNodo *p;\n  for (p\
+    \ = &a; ____; p = ____) {\n    printf(\"%d\\n\", p->dato);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint main(void)\
+    \ {\n  tNode c = {30, NULL};\n  tNode b = {20, &c};\n  tNode a = {10, &b};\n  tNode *p;\n  for (p\
+    \ = &a; ____; p = ____) {\n    printf(\"%d\\n\", p->item);\n  }\n  return 0;\n}\n"
+huecos:
+  es:
+  - p != NULL
+  - p->sig
+  en:
+  - p != NULL
+  - p->next
+pistas:
+- es: ¿Qué hay detrás del último nodo?
+  en: What is there after the last node?
+explicacion:
+  es: Se sigue mientras haya nodo y se salta al siguiente. `p++` no sirve.
+  en: You go on while there is a node and jump to the next. `p++` is no use.

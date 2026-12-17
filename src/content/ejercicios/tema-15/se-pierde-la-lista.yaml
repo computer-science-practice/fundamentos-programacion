@@ -1,0 +1,40 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- insertar-al-principio
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba 2 y después 1.
+  en: This program has a mistake. Find it and fix it so that it writes 2 and then 1.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\nvoid ver(const tNodo *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->dato);\n   \
+    \ l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo *p;\n  while (l !=\
+    \ NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n  }\n}\n\nint main(void) {\n  tNodo *l = NULL,\
+    \ *n;\n  int i;\n  for (i = 1; i <= 2; i++) {\n    n = malloc(sizeof(tNodo));\n    n->dato = i;\n\
+    \    l = n;\n    n->sig = l->sig;\n  }\n  ver(l);\n  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\nvoid show(const tNode *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->item);\n  \
+    \  l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid clear(tNode *l) {\n  tNode *p;\n  while (l\
+    \ != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n  }\n}\n\nint main(void) {\n  tNode *l =\
+    \ NULL, *n;\n  int i;\n  for (i = 1; i <= 2; i++) {\n    n = malloc(sizeof(tNode));\n    n->item =\
+    \ i;\n    l = n;\n    n->next = l->next;\n  }\n  show(l);\n  clear(l);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\nvoid ver(const tNodo *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->dato);\n   \
+    \ l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo *p;\n  while (l !=\
+    \ NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n  }\n}\n\nint main(void) {\n  tNodo *l = NULL,\
+    \ *n;\n  int i;\n  for (i = 1; i <= 2; i++) {\n    n = malloc(sizeof(tNodo));\n    n->dato = i;\n\
+    \    n->sig = l;\n    l = n;\n  }\n  ver(l);\n  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\nvoid show(const tNode *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->item);\n  \
+    \  l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid clear(tNode *l) {\n  tNode *p;\n  while (l\
+    \ != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n  }\n}\n\nint main(void) {\n  tNode *l =\
+    \ NULL, *n;\n  int i;\n  for (i = 1; i <= 2; i++) {\n    n = malloc(sizeof(tNode));\n    n->item =\
+    \ i;\n    n->next = l;\n    l = n;\n  }\n  show(l);\n  clear(l);\n  return 0;\n}\n"
+pistas:
+- es: '¿Qué se cambia primero: el principio o el enlace del nuevo?'
+  en: 'What is changed first: the start or the link of the new one?'
+explicacion:
+  es: Al hacer antes `l = n` se pierde la lista vieja. Primero `n->sig = l;` y después `l = n;`.
+  en: Doing `l = n` first loses the old list. First `n->next = l;` and then `l = n;`.

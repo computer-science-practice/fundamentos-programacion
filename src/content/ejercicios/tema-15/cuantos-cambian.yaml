@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- lista-o-vector
+- insertar-en-una-lista
+enunciado:
+  es: Una lista tiene 5000 nodos y se mete uno detrás del décimo. ¿Cuántos punteros se escriben?
+  en: A list has 5000 nodes and one is put after the tenth. How many pointers are written?
+opciones:
+- texto:
+    es: Se escriben 5001
+    en: 5001 are written
+  porque:
+    es: Los demás no se tocan.
+    en: The others are not touched.
+- texto:
+    es: Se escriben 4990
+    en: 4990 are written
+  porque:
+    es: Esos moverían los de detrás en un vector.
+    en: That would be moving those behind in an array.
+- texto:
+    es: Se escriben dos
+    en: Two are written
+  correcta: true
+  porque:
+    es: El del nuevo y el del décimo.
+    en: That of the new one and that of the tenth.
+- texto:
+    es: Se escribe uno
+    en: One is written
+  porque:
+    es: Falta enlazar el nuevo con el resto.
+    en: Linking the new one to the rest is missing.
+pistas:
+- es: ¿Qué nodos apuntan a otro sitio después?
+  en: Which nodes point elsewhere afterwards?
+explicacion:
+  es: Antes hay que llegar al décimo, que son 9 saltos.
+  en: First you have to get to the tenth, which is 9 jumps.

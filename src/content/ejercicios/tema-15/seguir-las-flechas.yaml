@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- nodo
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint main(void)\
+    \ {\n  tNodo c = {30, NULL};\n  tNodo b = {20, &c};\n  tNodo a = {10, &b};\n  printf(\"%d %d\\n\"\
+    , a.sig->dato, a.sig->sig->dato);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint main(void)\
+    \ {\n  tNode c = {30, NULL};\n  tNode b = {20, &c};\n  tNode a = {10, &b};\n  printf(\"%d %d\\n\"\
+    , a.next->item, a.next->next->item);\n  return 0;\n}\n"
+pistas:
+- es: Cada `sig` es un salto.
+  en: Each `next` is one jump.
+explicacion:
+  es: Un salto lleva a `b` y dos, a `c`.
+  en: One jump leads to `b` and two, to `c`.

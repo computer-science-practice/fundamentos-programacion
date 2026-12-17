@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: media
+conceptos:
+- borrar-un-nodo
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint main(void)\
+    \ {\n  tNodo c = {30, NULL};\n  tNodo b = {20, &c};\n  tNodo a = {10, &b};\n  tNodo *p;\n  a.sig =\
+    \ a.sig->sig;\n  for (p = &a; p != NULL; p = p->sig) {\n    printf(\"%d \", p->dato);\n  }\n  printf(\"\
+    %d\\n\", b.dato);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint main(void)\
+    \ {\n  tNode c = {30, NULL};\n  tNode b = {20, &c};\n  tNode a = {10, &b};\n  tNode *p;\n  a.next\
+    \ = a.next->next;\n  for (p = &a; p != NULL; p = p->next) {\n    printf(\"%d \", p->item);\n  }\n\
+    \  printf(\"%d\\n\", b.item);\n  return 0;\n}\n"
+pistas:
+- es: ¿A dónde apunta `a` ahora?
+  en: Where does `a` point now?
+explicacion:
+  es: '`a` apunta directamente a `c`. `b` ya no está en la lista, aunque sigue existiendo.'
+  en: '`a` points directly to `c`. `b` is no longer in the list, though it still exists.'
