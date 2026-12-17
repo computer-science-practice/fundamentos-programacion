@@ -1,0 +1,192 @@
+---
+title: 'Tema 12. Buscar y ordenar'
+description: Cómo encontrar un dato y cómo poner un vector en orden. Búsqueda lineal y binaria, ordenación por selección, inserción y burbuja, criterios de orden y mezcla.
+sidebar:
+  label: '12. Buscar y ordenar'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Paralelo from '../../../components/Paralelo.astro';
+import Programa from '../../../components/Programa.astro';
+
+Buscar y ordenar son dos de las tareas más repetidas en un ordenador. También son un buen sitio para practicar, porque el mismo problema tiene varias soluciones y cada una tiene su idea.
+
+## Mirar uno a uno
+
+<Explica concepto="busqueda-lineal">
+
+La forma directa: se miran las casillas en orden y se para al encontrar el dato.
+
+<Programa nombre="tema-12/lineal" />
+
+Ya la has usado en el tema 9. El `return` de dentro dice "aquí está"; el de fuera, "no está". Solo se puede decir que no después de mirarlas **todas**.
+
+Sirve siempre, esté como esté el vector. Su pega es que, si hay un millón de datos, puede tener que mirar un millón.
+
+</Explica>
+
+## Cuando hay un orden
+
+<Explica concepto="vector-ordenado">
+
+Nadie busca una palabra en un diccionario empezando por la primera página. Se abre por el medio, y según lo que haya se sigue hacia un lado o hacia el otro. Funciona porque el diccionario **está ordenado**.
+
+Un vector está en **orden creciente** si cada dato es menor o igual que el siguiente. Saberlo ya ayuda en la búsqueda lineal: al encontrar uno mayor que el que se busca, se puede parar.
+
+Que esté ordenado es una condición que hay que cuidar. Si se añade un dato al final sin más, deja de estarlo.
+
+</Explica>
+
+<Explica concepto="busqueda-binaria">
+
+La **búsqueda binaria** hace lo del diccionario. Guarda dónde empieza y dónde acaba la zona en la que puede estar el dato, mira el centro y **descarta la mitad**:
+
+<Paralelo nombre="tema-12/binaria" grupos="0:2 1:1 1:0 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:0 1:1 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:2" />
+
+Buscando el 35 entre 5, 10, 15, 20, 25, 30, 35, 40 y 45, en C:
+
+| `ini` | `fin` | `m` | `v[m]` | Qué se hace |
+|---|---|---|---|---|
+| 0 | 8 | 4 | 25 | Es menor que 35: sigue por la derecha |
+| 5 | 8 | 6 | 35 | Encontrado |
+
+Con cada paso, la zona queda en la mitad o menos. Con 1000 datos bastan 10 pasos; con un millón, 20.
+
+Los detalles que más fallan:
+
+- El bucle sigue mientras `ini <= fin`. Con `<` se dejaría sin mirar una zona de una sola casilla.
+- El centro ya se ha mirado, así que se quita: `m + 1` o `m - 1`. Si no, la zona podría no encoger y el bucle no acabaría.
+- Si `ini` pasa de `fin`, la zona está vacía: el dato no está.
+
+</Explica>
+
+## Ordenar por selección
+
+<Explica concepto="ordenacion-por-seleccion">
+
+Primer método: buscar el **menor de todos** y ponerlo el primero. Después, el menor de los que quedan, el segundo. Y así:
+
+<Programa nombre="tema-12/seleccion" />
+
+El programa escribe el vector después de cada pasada. Con 29 10 14 37 13:
+
+```text
+10 29 14 37 13
+10 13 14 37 29
+10 13 14 37 29
+10 13 14 29 37
+```
+
+El bucle de dentro es la búsqueda del menor del tema 7, empezando en `i`. Al acabar, un intercambio. Con `n` datos hacen falta `n - 1` pasadas: cuando todos los demás están en su sitio, el último también.
+
+</Explica>
+
+## Ordenar por inserción
+
+<Explica concepto="ordenacion-por-insercion">
+
+Segundo método: como se ordenan las cartas en la mano. Se coge la siguiente y se **mete en su sitio** entre las que ya están ordenadas:
+
+<Programa nombre="tema-12/insercion" />
+
+```text
+10 29 14 37 13
+10 14 29 37 13
+10 14 29 37 13
+10 13 14 29 37
+```
+
+El dato se guarda en `x`, y los mayores dan un paso a la derecha para dejar el hueco. Es el desplazamiento del tema 7.
+
+El orden de la condición importa: `j >= 0 && v[j] > x`. Primero se comprueba que la casilla existe y solo entonces se mira.
+
+Si el vector ya está casi ordenado, apenas hay que mover nada y acaba enseguida.
+
+</Explica>
+
+## Ordenar por burbuja
+
+<Explica concepto="ordenacion-por-burbuja">
+
+Tercer método: comparar **cada uno con su vecino** y cambiarlos si están al revés. Los grandes van subiendo hacia el final, como burbujas:
+
+<Programa nombre="tema-12/burbuja" />
+
+```text
+10 14 29 13 37
+10 14 13 29 37
+10 13 14 29 37
+10 13 14 29 37
+```
+
+La bandera `cambios` dice si ha hecho falta mover algo. Si una pasada entera no cambia nada, está ordenado y se para. La última línea es esa pasada de comprobación.
+
+Es fácil de recordar, pero mueve mucho más que los otros. En la práctica se usa poco.
+
+</Explica>
+
+## Qué tienen en común
+
+<Explica concepto="parte-ordenada">
+
+Los tres hacen crecer una **parte ordenada**. Cambia dónde está y qué se sabe de ella:
+
+| Método | Después de unas pasadas |
+|---|---|
+| Selección | Los primeros son los menores, en su sitio **definitivo** |
+| Inserción | Los primeros están ordenados **entre ellos**, pero puede entrar otro en medio |
+| Burbuja | Los últimos son los mayores, en su sitio definitivo |
+
+Tenerlo claro ayuda a escribir los límites de los bucles sin ir probando: el de fuera hace crecer esa parte y el de dentro trabaja en la otra.
+
+¿Cuál elegir? Para pocos datos, cualquiera; la inserción suele ir mejor. Para muchos datos hay métodos bastante más rápidos. Cuánto tarda cada uno se estudia en [Grafos y Complejidad](https://computer-science-practice.github.io/grafos/).
+
+</Explica>
+
+## Ordenar estructuras
+
+<Explica concepto="criterio-de-orden">
+
+¿Cuál de dos corredores va antes? El de menos tiempo. ¿Y si empatan? Hay que decidirlo. Eso es el **criterio de orden**, y lo más limpio es ponerlo en una función booleana:
+
+<Programa nombre="tema-12/corredores" />
+
+El método es el mismo. Solo cambia la comparación: donde decía `v[j] > x`, ahora pregunta `vaAntes(x, v[j])`. Para ordenar por otra cosa se cambia esa función y nada más.
+
+Se mueven las **estructuras enteras**. Si solo se movieran los tiempos, cada uno acabaría con el de otra persona.
+
+Para ordenar de mayor a menor, basta con dar la vuelta a la comparación.
+
+</Explica>
+
+<Explica concepto="ordenacion-estable">
+
+Una lista está por orden alfabético y la ordenas por edad. Las personas de la misma edad, ¿siguen por orden alfabético? Con una ordenación **estable**, sí: los que empatan conservan el orden que tenían.
+
+- La **inserción** y la **burbuja** son estables, porque solo mueven un dato si es mayor, no si es igual. Con `>=` dejarían de serlo.
+- La **selección** no lo es: su intercambio puede llevar un dato por encima de otro igual.
+
+</Explica>
+
+## Juntar dos listas ordenadas
+
+<Explica concepto="mezclar-vectores-ordenados">
+
+Hay dos listas ordenadas y se quiere una. No hace falta volver a ordenar: se comparan **los primeros** de cada una y se coge el menor.
+
+<Programa nombre="tema-12/mezcla" />
+
+Cuando una se acaba, se copia lo que queda de la otra. Para eso están los dos últimos bucles; de los dos, solo trabaja uno.
+
+Son tres índices: uno por cada vector. Esta idea es la base de uno de los métodos rápidos de ordenar.
+
+</Explica>
+
+## Para practicar
+
+1. Sigue a mano la búsqueda binaria del 36 en el ejemplo. ¿Cuántas casillas mira?
+2. Ordena 6 2 9 1 5 con los tres métodos y escribe cómo queda el vector después de cada pasada.
+3. Cambia la selección para ordenar de mayor a menor.
+4. Escribe una función que diga en qué posición habría que meter un dato en un vector ordenado para que lo siga estando.
+5. En el programa de los corredores, ordena por nombre. ¿Qué líneas cambian?

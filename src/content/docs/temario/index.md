@@ -30,7 +30,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican por b
 
 ## Algoritmos y estructuras de datos
 
-12. Buscar y ordenar
+12. [Buscar y ordenar](tema-12/)
 13. Recursividad
 14. Pilas y colas
 15. Listas

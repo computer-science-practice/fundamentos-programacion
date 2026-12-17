@@ -30,7 +30,7 @@ A full explanation of each topic of the subject. Topics are published block by b
 
 ## Algorithms and data structures
 
-12. Searching and sorting
+12. [Searching and sorting](tema-12/)
 13. Recursion
 14. Stacks and queues
 15. Lists

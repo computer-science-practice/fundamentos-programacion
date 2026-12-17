@@ -1,0 +1,192 @@
+---
+title: 'Topic 12. Searching and sorting'
+description: How to find an item and how to put an array in order. Linear and binary search, selection, insertion and bubble sort, sort orders and merging.
+sidebar:
+  label: '12. Searching and sorting'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Paralelo from '../../../../components/Paralelo.astro';
+import Programa from '../../../../components/Programa.astro';
+
+Searching and sorting are two of the most frequent tasks on a computer. They are also a good place to practise, because the same problem has several solutions and each has its own idea.
+
+## Looking one by one
+
+<Explica concepto="busqueda-lineal">
+
+The direct way: you look at the boxes in order and stop on finding the item.
+
+<Programa nombre="tema-12/lineal" />
+
+You already used it in topic 9. The inner `return` says "here it is"; the outer one, "it is not there". You can only say no after looking at **all** of them.
+
+It always works, whatever state the array is in. Its drawback is that, with a million items, it may have to look at a million.
+
+</Explica>
+
+## When there is an order
+
+<Explica concepto="vector-ordenado">
+
+Nobody looks up a word in a dictionary starting from the first page. You open it in the middle, and depending on what is there you go on to one side or the other. It works because the dictionary **is sorted**.
+
+An array is in **ascending order** if each item is less than or equal to the next. Knowing this already helps in a linear search: on finding one larger than the one you want, you can stop.
+
+Being sorted is a condition you have to look after. If an item is simply added at the end, it no longer holds.
+
+</Explica>
+
+<Explica concepto="busqueda-binaria">
+
+**Binary search** does what you do with the dictionary. It keeps where the zone in which the item may be starts and ends, looks at the middle and **discards half**:
+
+<Paralelo nombre="tema-12/binaria" grupos="0:2 1:1 1:0 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:0 1:1 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:2" />
+
+Looking for 35 among 5, 10, 15, 20, 25, 30, 35, 40 and 45, in C:
+
+| `low` | `high` | `m` | `v[m]` | What is done |
+|---|---|---|---|---|
+| 0 | 8 | 4 | 25 | It is less than 35: go on to the right |
+| 5 | 8 | 6 | 35 | Found |
+
+With each step, the zone is cut to half or less. With 1000 items 10 steps are enough; with a million, 20.
+
+The details that go wrong most often:
+
+- The loop goes on while `low <= high`. With `<` a zone of a single box would be left unchecked.
+- The middle has already been looked at, so it is removed: `m + 1` or `m - 1`. Otherwise the zone might not shrink and the loop would not end.
+- If `low` goes past `high`, the zone is empty: the item is not there.
+
+</Explica>
+
+## Selection sort
+
+<Explica concepto="ordenacion-por-seleccion">
+
+First method: find the **smallest of all** and put it first. Then, the smallest of those left, second. And so on:
+
+<Programa nombre="tema-12/seleccion" />
+
+The program writes the array after each pass. With 29 10 14 37 13:
+
+```text
+10 29 14 37 13
+10 13 14 37 29
+10 13 14 37 29
+10 13 14 29 37
+```
+
+The inner loop is the search for the smallest from topic 7, starting at `i`. At the end, one swap. With `n` items `n - 1` passes are needed: when all the others are in place, so is the last one.
+
+</Explica>
+
+## Insertion sort
+
+<Explica concepto="ordenacion-por-insercion">
+
+Second method: the way you sort the cards in your hand. You take the next one and **put it in its place** among those already sorted:
+
+<Programa nombre="tema-12/insercion" />
+
+```text
+10 29 14 37 13
+10 14 29 37 13
+10 14 29 37 13
+10 13 14 29 37
+```
+
+The item is kept in `x`, and the larger ones take a step to the right to leave the gap. It is the shifting of topic 7.
+
+The order of the condition matters: `j >= 0 && v[j] > x`. First you check that the box exists, and only then do you look at it.
+
+If the array is already almost sorted, hardly anything has to move and it ends at once.
+
+</Explica>
+
+## Bubble sort
+
+<Explica concepto="ordenacion-por-burbuja">
+
+Third method: compare **each one with its neighbour** and swap them if they are the wrong way round. The large ones rise towards the end, like bubbles:
+
+<Programa nombre="tema-12/burbuja" />
+
+```text
+10 14 29 13 37
+10 14 13 29 37
+10 13 14 29 37
+10 13 14 29 37
+```
+
+The flag `changes` says whether anything had to move. If a whole pass changes nothing, it is sorted and it stops. The last line is that checking pass.
+
+It is easy to remember, but it moves things far more than the others. In practice it is rarely used.
+
+</Explica>
+
+## What they have in common
+
+<Explica concepto="parte-ordenada">
+
+All three grow a **sorted part**. What changes is where it is and what is known about it:
+
+| Method | After a few passes |
+|---|---|
+| Selection | The first ones are the smallest, in their **final** place |
+| Insertion | The first ones are sorted **among themselves**, but another may still go in between |
+| Bubble | The last ones are the largest, in their final place |
+
+Being clear about this helps you write the limits of the loops without trial and error: the outer one grows that part and the inner one works on the other.
+
+Which one should you choose? For a few items, any; insertion sort usually does better. For many items there are considerably faster methods. How long each one takes is studied in [Graphs and Complexity](https://computer-science-practice.github.io/grafos/en/).
+
+</Explica>
+
+## Sorting structures
+
+<Explica concepto="criterio-de-orden">
+
+Which of two runners goes first? The one with the shortest time. And if they tie? You have to decide. That is the **sort order**, and the cleanest thing is to put it in a Boolean function:
+
+<Programa nombre="tema-12/corredores" />
+
+The method is the same. Only the comparison changes: where it said `v[j] > x`, it now asks `goesFirst(x, v[j])`. To sort by something else you change that function and nothing more.
+
+**Whole structures** are moved. If only the times moved, each person would end up with someone else's.
+
+To sort from largest to smallest, just turn the comparison round.
+
+</Explica>
+
+<Explica concepto="ordenacion-estable">
+
+A list is in alphabetical order and you sort it by age. Are people of the same age still in alphabetical order? With a **stable** sort, yes: those that tie keep the order they had.
+
+- **Insertion** and **bubble** sort are stable, because they only move an item if it is larger, not if it is equal. With `>=` they would stop being so.
+- **Selection** sort is not: its swap may take an item past another equal one.
+
+</Explica>
+
+## Joining two sorted lists
+
+<Explica concepto="mezclar-vectores-ordenados">
+
+There are two sorted lists and you want one. There is no need to sort again: compare **the first** of each and take the smaller.
+
+<Programa nombre="tema-12/mezcla" />
+
+When one runs out, what is left of the other is copied. That is what the last two loops are for; only one of them does any work.
+
+There are three indices: one for each array. This idea is the basis of one of the fast sorting methods.
+
+</Explica>
+
+## Practice
+
+1. Follow by hand the binary search for 36 in the example. How many boxes does it look at?
+2. Sort 6 2 9 1 5 with the three methods and write how the array looks after each pass.
+3. Change selection sort to sort from largest to smallest.
+4. Write a function that says at which position an item should be inserted in a sorted array so that it stays sorted.
+5. In the runners program, sort by name. Which lines change?
