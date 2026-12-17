@@ -22,3 +22,4 @@ dices qué muestra un programa o rellenas sus huecos, y se ejecuta para corregir
 6. [Funciones](tema-6/) · [examen](tema-6/examen/)
 7. [Vectores y matrices](tema-7/) · [examen](tema-7/examen/)
 8. [Cadenas de texto](tema-8/) · [examen](tema-8/examen/)
+9. [Estructuras y tablas](tema-9/) · [examen](tema-9/examen/)
