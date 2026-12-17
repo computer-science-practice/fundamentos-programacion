@@ -1,0 +1,222 @@
+---
+title: 'Tema 10. Punteros'
+description: Cómo se trabaja con direcciones de memoria. Punteros, contenido, puntero nulo, parámetros de entrada y de salida, punteros a estructuras y punteros y vectores.
+sidebar:
+  label: '10. Punteros'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '../../../components/Memoria.astro';
+import Paralelo from '../../../components/Paralelo.astro';
+import Programa from '../../../components/Programa.astro';
+
+Hay dos preguntas que los temas anteriores han dejado a medias. ¿Por qué `scanf` lleva `&`? ¿Y cómo hace una función para cambiar una variable de quien la llama, si solo recibe una copia?
+
+La respuesta es la misma: en lugar del valor, se le da **dónde está** la variable.
+
+## Dónde está cada cosa
+
+<Explica concepto="direccion-de-memoria">
+
+La memoria es una fila larguísima de posiciones numeradas, como los portales de una calle. Cada variable ocupa un sitio, y el número de ese sitio es su **dirección**.
+
+- `n` es lo que hay **dentro**.
+- `&n` es **dónde está**.
+
+El número concreto no importa y cambia de una ejecución a otra. Importa que, con la dirección, cualquiera puede llegar a la variable. Eso hace `scanf("%d", &n)`: con `n` le llegaría el valor, que no le sirve de nada.
+
+</Explica>
+
+## Guardar una dirección
+
+<Explica concepto="puntero">
+
+Un **puntero** es una variable que guarda una dirección. Se dice que **apunta** a la variable que está ahí:
+
+<Paralelo nombre="tema-10/primero" grupos="0:2 1:1 1:0 1:1 1:1 1:0 1:1 1:1 1:1 2:1 1:2" />
+
+<Memoria nombre="tema-10/primero" lenguaje="c" linea={8} pie="p no guarda un 5: guarda dónde está n. Se dibuja con una flecha." />
+
+El tipo dice a qué apunta: `int *p` es un puntero a un entero, y no puede apuntar a un `float`.
+
+Al declarar varios, el `*` va con cada nombre. En `int *p, q;` solo `p` es un puntero. Para no liarse, mejor uno por línea.
+
+</Explica>
+
+## Ir hasta el dato
+
+<Explica concepto="contenido-de-un-puntero">
+
+Con la dirección en la mano, se va a la variable: en C, `*p`; en pseudocódigo, `p^`. Es como usar `n`, tanto para leer como para cambiar. Por eso `*p = *p + 3;` deja un 8 en `n`, aunque `n` no salga en esa línea.
+
+El `*` hace dos papeles distintos:
+
+| Dónde | Qué significa |
+|---|---|
+| `int *p;` | Al declarar: "`p` es un puntero" |
+| `*p = 8;` | Al usarlo: "lo que hay donde apunta `p`" |
+
+Y `&` y `*` son contrarios: `*&n` es `n`.
+
+</Explica>
+
+## Cambiar el puntero o cambiar el dato
+
+<Explica concepto="dos-punteros-un-dato">
+
+No es lo mismo. Sigue este programa con el paso a paso y mira las flechas:
+
+<Programa nombre="tema-10/dos" />
+
+- `*p = *q;` **copia el valor**. Las flechas no se mueven; `a` pasa a valer 2.
+- `q = p;` **mueve la flecha**. Ahora las dos van a `a`, y `b` se queda como estaba.
+- `*q = 7;` cambia `a`, que es a quien apunta `q` ahora.
+
+Con dos punteros al mismo dato, lo que cambia uno lo ven los dos. No hay dos datos: hay uno, con dos caminos para llegar.
+
+</Explica>
+
+## No apuntar a nada
+
+<Explica concepto="puntero-nulo">
+
+A veces no hay a quién apuntar todavía. Para eso está `NULL`, en pseudocódigo `null`:
+
+```c
+int *p = NULL;
+if (p != NULL) {
+  *p = 0;
+}
+```
+
+`NULL` está en `stdio.h`, entre otras. Un puntero nulo se puede comparar, pero `*p` no tiene sentido, porque no hay nada ahí. El programa suele interrumpirse.
+
+</Explica>
+
+<Explica concepto="puntero-no-valido">
+
+Peor que un puntero nulo es uno que **parece** bueno. Hay dos casos:
+
+- **Sin valor**: `int *p; *p = 3;`. Tiene una dirección cualquiera y escribe en ella.
+- **Apunta a algo que ya no existe**. Una variable local desaparece al terminar su función, así que no se puede devolver su dirección:
+
+```c
+int *mala(void) {
+  int n = 3;
+  return &n;   /* n deja de existir aquí */
+}
+```
+
+C no lo detecta siempre, y puede parecer que funciona. Esta web sí para el programa y dice qué pasa. Costumbre sana: al declarar un puntero, dale una dirección o `NULL`.
+
+</Explica>
+
+## Parámetros que salen
+
+<Explica concepto="parametros-de-salida">
+
+El pseudocódigo lo dice sin hablar de direcciones. Cada parámetro de una **acción** lleva delante para qué es:
+
+| | Al entrar | Dentro | Al salir |
+|---|---|---|---|
+| `in` | Tiene un valor | Solo se lee | No cambia nada |
+| `out` | No tiene valor | Hay que dárselo | Quien llama lo recibe |
+| `inout` | Tiene un valor | Se lee y se cambia | Sale cambiado |
+
+Si no se pone nada, es `in`. Una función del pseudocódigo solo tiene parámetros de entrada: lo que sale es su resultado.
+
+Donde hay `out` o `inout`, en la llamada tiene que ir una **variable**. Un 8 no puede cambiar.
+
+</Explica>
+
+<Explica concepto="paso-por-referencia">
+
+C solo sabe pasar copias. Pero puede pasar una **copia de la dirección**, y con ella la función llega a la variable original:
+
+<Paralelo nombre="tema-10/intercambio" grupos="0:2 1:1 1:0 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:0 1:1 1:0 2:1 1:1 4:1 1:2" />
+
+<Memoria nombre="tema-10/intercambio" lenguaje="c" linea={6} pie="a y b apuntan a las variables de main." />
+
+Son tres cambios, y los tres hacen falta:
+
+1. En la cabecera, `int *a`.
+2. Dentro, `*a` en lugar de `a`.
+3. En la llamada, `&x`.
+
+Esto se llama **paso por referencia**. Sirve también para devolver varios resultados. Aquí salen dos:
+
+<Programa nombre="tema-10/reparto" />
+
+Dentro de una función que ya recibe un puntero, `scanf` va sin `&`: `scanf("%d", a);`, porque `a` ya es una dirección.
+
+En C no se distingue `out` de `inout`: los dos son punteros. Dilo en un comentario.
+
+</Explica>
+
+## Punteros a estructuras
+
+<Explica concepto="puntero-a-estructura">
+
+En el tema 9, para cambiar una estructura había que devolverla y guardarla. Con un puntero, la función cambia la original:
+
+<Paralelo nombre="tema-10/bateria" grupos="0:2 1:0 1:1 1:1 1:1 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:0 1:0 1:0 2:1 1:1 2:1 1:2" />
+
+Con un puntero, al campo se llega con una **flecha**, `m->carga`. Es una forma corta de `(*m).carga`.
+
+| Lo que tienes | Cómo se llega al campo |
+|---|---|
+| Una estructura, `mio` | `mio.carga` |
+| Un puntero, `m` | `m->carga` |
+
+Así se trabaja con las tablas. La acción de añadir queda `void insertar(tTabla *t, tProducto p)` y se llama con `insertar(&t, p);`.
+
+</Explica>
+
+<Explica concepto="puntero-constante">
+
+Hay otro motivo para pasar punteros: **no copiar**. Una tabla de 1000 productos puede ocupar decenas de miles de bytes, y su dirección, 8 en un ordenador de hoy.
+
+Pero entonces la función podría cambiarla sin querer. Con `const` solo puede mirar:
+
+```c
+int buscar(const tTabla *t, const char nombre[]);
+```
+
+Quien lee la cabecera sabe qué pasará con su tabla: con `const` no cambia; sin `const`, puede cambiar.
+
+</Explica>
+
+## Punteros y vectores
+
+<Explica concepto="punteros-y-vectores">
+
+Ahora se entiende lo del tema 7. El nombre de un vector da **la dirección de su primera casilla**. Al pasarlo a una función no llega el vector, llega esa dirección. `int v[]` y `int *v`, en una cabecera, son lo mismo.
+
+Sumar 1 a un puntero lo lleva a la **casilla siguiente**, ocupe lo que ocupe:
+
+| Con corchetes | Con puntero |
+|---|---|
+| `v[0]` | `*v` |
+| `v[i]` | `*(v + i)` |
+| `&v[i]` | `v + i` |
+
+Por eso se puede recorrer un vector moviendo un puntero:
+
+<Programa nombre="tema-10/recorrido" />
+
+`v + 4` es la dirección que va justo detrás del final. Se puede usar para comparar, pero no para leer lo que hay.
+
+Los corchetes se leen mejor. Úsalos mientras puedas; esta forma la verás en programas de otras personas.
+
+Y con los textos pasa lo mismo: `const char *s` es un puntero a la primera letra. `"hola"` se puede guardar en uno, pero no cambiar.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe una función de C que ponga a 0 la variable que se le da.
+2. Con `int a = 3, b = 4; int *p = &a, *q = &b;`, ¿qué valen `a` y `b` después de `*p = *q + 1; p = q; *p = 0;`?
+3. Escribe una función que reciba unos segundos y dé las horas, los minutos y los segundos con tres parámetros de salida.
+4. Cambia el programa de la tienda del tema 9 para que `insertar` reciba un puntero a la tabla y `buscar`, uno con `const`.
+5. Escribe una función que busque a la vez el menor y el mayor de un vector.

@@ -25,7 +25,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican por b
 
 ## La memoria
 
-10. Punteros
+10. [Punteros](tema-10/)
 11. Memoria dinámica
 
 ## Algoritmos y estructuras de datos

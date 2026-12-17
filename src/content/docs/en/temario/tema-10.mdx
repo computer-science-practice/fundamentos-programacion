@@ -1,0 +1,222 @@
+---
+title: 'Topic 10. Pointers'
+description: How to work with memory addresses. Pointers, dereferencing, the null pointer, input and output parameters, pointers to structures, and pointers and arrays.
+sidebar:
+  label: '10. Pointers'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '../../../../components/Memoria.astro';
+import Paralelo from '../../../../components/Paralelo.astro';
+import Programa from '../../../../components/Programa.astro';
+
+Earlier topics have left two questions half answered. Why does `scanf` take `&`? And how does a function change a variable of whoever calls it, if it only receives a copy?
+
+The answer is the same: instead of the value, it is given **where the variable is**.
+
+## Where everything is
+
+<Explica concepto="direccion-de-memoria">
+
+Memory is a very long row of numbered positions, like the house numbers on a street. Each variable takes up a place, and the number of that place is its **address**.
+
+- `n` is what is **inside**.
+- `&n` is **where it is**.
+
+The actual number does not matter and changes from one run to another. What matters is that, with the address, anyone can get to the variable. That is what `scanf("%d", &n)` does: with `n` it would get the value, which is of no use to it.
+
+</Explica>
+
+## Storing an address
+
+<Explica concepto="puntero">
+
+A **pointer** is a variable that stores an address. We say it **points** to the variable that is there:
+
+<Paralelo nombre="tema-10/primero" grupos="0:2 1:1 1:0 1:1 1:1 1:0 1:1 1:1 1:1 2:1 1:2" />
+
+<Memoria nombre="tema-10/primero" lenguaje="c" linea={8} pie="p does not store a 5: it stores where n is. It is drawn as an arrow." />
+
+The type says what it points to: `int *p` is a pointer to an integer, and it cannot point to a `float`.
+
+When declaring several, the `*` goes with each name. In `int *p, q;` only `p` is a pointer. To avoid confusion, one per line is better.
+
+</Explica>
+
+## Getting to the data
+
+<Explica concepto="contenido-de-un-puntero">
+
+With the address in hand, you go to the variable: in C, `*p`; in pseudocode, `p^`. This is called **dereferencing**. It is like using `n`, both to read and to change. That is why `*p = *p + 3;` leaves an 8 in `n`, even though `n` does not appear on that line.
+
+The `*` plays two different roles:
+
+| Where | What it means |
+|---|---|
+| `int *p;` | When declaring: "`p` is a pointer" |
+| `*p = 8;` | When using it: "what is where `p` points" |
+
+And `&` and `*` are opposites: `*&n` is `n`.
+
+</Explica>
+
+## Changing the pointer or changing the data
+
+<Explica concepto="dos-punteros-un-dato">
+
+They are not the same thing. Follow this program step by step and watch the arrows:
+
+<Programa nombre="tema-10/dos" />
+
+- `*p = *q;` **copies the value**. The arrows do not move; `a` becomes 2.
+- `q = p;` **moves the arrow**. Now both go to `a`, and `b` stays as it was.
+- `*q = 7;` changes `a`, which is what `q` points to now.
+
+With two pointers to the same data, what one changes both see. There are not two pieces of data: there is one, with two ways to reach it.
+
+</Explica>
+
+## Pointing to nothing
+
+<Explica concepto="puntero-nulo">
+
+Sometimes there is nothing to point to yet. That is what `NULL` is for, `null` in pseudocode:
+
+```c
+int *p = NULL;
+if (p != NULL) {
+  *p = 0;
+}
+```
+
+`NULL` is in `stdio.h`, among others. A null pointer can be compared, but `*p` makes no sense, because there is nothing there. The program usually stops.
+
+</Explica>
+
+<Explica concepto="puntero-no-valido">
+
+Worse than a null pointer is one that **looks** fine. There are two cases:
+
+- **Without a value**: `int *p; *p = 3;`. It holds some random address and writes to it.
+- **Pointing to something that no longer exists**. A local variable disappears when its function ends, so its address cannot be returned:
+
+```c
+int *bad(void) {
+  int n = 3;
+  return &n;   /* n stops existing here */
+}
+```
+
+C does not always detect it, and it may seem to work. This site does stop the program and says what is going on. A healthy habit: when declaring a pointer, give it an address or `NULL`.
+
+</Explica>
+
+## Parameters that go out
+
+<Explica concepto="parametros-de-salida">
+
+Pseudocode says it without mentioning addresses. Each parameter of an **action** is preceded by what it is for:
+
+| | On entering | Inside | On leaving |
+|---|---|---|---|
+| `in` | It has a value | It is only read | Nothing changes |
+| `out` | It has no value | It must be given one | The caller receives it |
+| `inout` | It has a value | It is read and changed | It comes out changed |
+
+If nothing is written, it is `in`. A pseudocode function only has input parameters: what comes out is its result.
+
+Where there is `out` or `inout`, the call must have a **variable**. An 8 cannot change.
+
+</Explica>
+
+<Explica concepto="paso-por-referencia">
+
+C only knows how to pass copies. But it can pass a **copy of the address**, and with it the function reaches the original variable:
+
+<Paralelo nombre="tema-10/intercambio" grupos="0:2 1:1 1:0 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:0 1:1 1:0 2:1 1:1 4:1 1:2" />
+
+<Memoria nombre="tema-10/intercambio" lenguaje="c" linea={6} pie="a and b point to the variables in main." />
+
+There are three changes, and all three are needed:
+
+1. In the header, `int *a`.
+2. Inside, `*a` instead of `a`.
+3. In the call, `&x`.
+
+This is called **pass by reference**. It is also useful for returning several results. Here two come out:
+
+<Programa nombre="tema-10/reparto" />
+
+Inside a function that already receives a pointer, `scanf` goes without `&`: `scanf("%d", a);`, because `a` is already an address.
+
+C does not tell `out` from `inout`: both are pointers. Say it in a comment.
+
+</Explica>
+
+## Pointers to structures
+
+<Explica concepto="puntero-a-estructura">
+
+In topic 9, to change a structure you had to return it and store it. With a pointer, the function changes the original:
+
+<Paralelo nombre="tema-10/bateria" grupos="0:2 1:0 1:1 1:1 1:1 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:0 1:0 1:0 2:1 1:1 2:1 1:2" />
+
+With a pointer, the field is reached with an **arrow**, `m->level`. It is a short form of `(*m).level`.
+
+| What you have | How to reach the field |
+|---|---|
+| A structure, `mine` | `mine.level` |
+| A pointer, `m` | `m->level` |
+
+This is how tables are handled. The action for adding becomes `void insert(tTable *t, tProduct p)` and is called with `insert(&t, p);`.
+
+</Explica>
+
+<Explica concepto="puntero-constante">
+
+There is another reason to pass pointers: **not copying**. A table of 1000 products may take up tens of thousands of bytes, and its address, 8 on today's computers.
+
+But then the function could change it by accident. With `const` it can only look:
+
+```c
+int find(const tTable *t, const char name[]);
+```
+
+Whoever reads the header knows what will happen to their table: with `const` it does not change; without `const`, it may.
+
+</Explica>
+
+## Pointers and arrays
+
+<Explica concepto="punteros-y-vectores">
+
+Now what we saw in topic 7 makes sense. The name of an array gives **the address of its first box**. When it is passed to a function, what arrives is not the array but that address. `int v[]` and `int *v`, in a header, are the same.
+
+Adding 1 to a pointer takes it to the **next box**, whatever its size:
+
+| With brackets | With a pointer |
+|---|---|
+| `v[0]` | `*v` |
+| `v[i]` | `*(v + i)` |
+| `&v[i]` | `v + i` |
+
+That is why you can go through an array by moving a pointer:
+
+<Programa nombre="tema-10/recorrido" />
+
+`v + 4` is the address right after the end. It can be used to compare, but not to read what is there.
+
+Brackets read better. Use them while you can; you will see this form in other people's programs.
+
+And the same happens with strings: `const char *s` is a pointer to the first letter. `"hello"` can be stored in one, but not changed.
+
+</Explica>
+
+## Practice
+
+1. Write a C function that sets to 0 the variable it is given.
+2. With `int a = 3, b = 4; int *p = &a, *q = &b;`, what are `a` and `b` after `*p = *q + 1; p = q; *p = 0;`?
+3. Write a function that receives some seconds and gives the hours, minutes and seconds through three output parameters.
+4. Change the shop program from topic 9 so that `insert` receives a pointer to the table and `find`, one with `const`.
+5. Write a function that finds the smallest and the largest of an array at the same time.
