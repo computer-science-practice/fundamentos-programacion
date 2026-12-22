@@ -27,30 +27,30 @@ Fifteen topics in four blocks:
 
 **First programs**
 
-1. From problem to program
-2. Variables and data types
-3. Expressions
-4. Conditionals
-5. Loops
+1. [From problem to program](https://computer-science-practice.github.io/fundamentos-programacion/en/temario/tema-1/)
+2. [Variables and data types](https://computer-science-practice.github.io/fundamentos-programacion/en/temario/tema-2/)
+3. [Expressions](https://computer-science-practice.github.io/fundamentos-programacion/en/temario/tema-3/)
+4. [Conditionals](https://computer-science-practice.github.io/fundamentos-programacion/en/temario/tema-4/)
+5. [Loops](https://computer-science-practice.github.io/fundamentos-programacion/en/temario/tema-5/)
 
 **Organizing code and data**
 
-6. Functions
-7. Arrays and matrices
-8. Strings
-9. Structures and tables
+6. [Functions](https://computer-science-practice.github.io/fundamentos-programacion/en/temario/tema-6/)
+7. [Arrays and matrices](https://computer-science-practice.github.io/fundamentos-programacion/en/temario/tema-7/)
+8. [Strings](https://computer-science-practice.github.io/fundamentos-programacion/en/temario/tema-8/)
+9. [Structures and tables](https://computer-science-practice.github.io/fundamentos-programacion/en/temario/tema-9/)
 
 **Memory**
 
-10. Pointers
-11. Dynamic memory
+10. [Pointers](https://computer-science-practice.github.io/fundamentos-programacion/en/temario/tema-10/)
+11. [Dynamic memory](https://computer-science-practice.github.io/fundamentos-programacion/en/temario/tema-11/)
 
 **Algorithms and data structures**
 
-12. Searching and sorting
-13. Recursion
-14. Stacks and queues
-15. Lists
+12. [Searching and sorting](https://computer-science-practice.github.io/fundamentos-programacion/en/temario/tema-12/)
+13. [Recursion](https://computer-science-practice.github.io/fundamentos-programacion/en/temario/tema-13/)
+14. [Stacks and queues](https://computer-science-practice.github.io/fundamentos-programacion/en/temario/tema-14/)
+15. [Lists](https://computer-science-practice.github.io/fundamentos-programacion/en/temario/tema-15/)
 
 ## Structure
 

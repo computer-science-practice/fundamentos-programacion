@@ -28,30 +28,30 @@ Quince temas en cuatro bloques:
 
 **Primeros programas**
 
-1. Del problema al programa
-2. Variables y tipos de datos
-3. Expresiones
-4. Condicionales
-5. Bucles
+1. [Del problema al programa](https://computer-science-practice.github.io/fundamentos-programacion/temario/tema-1/)
+2. [Variables y tipos de datos](https://computer-science-practice.github.io/fundamentos-programacion/temario/tema-2/)
+3. [Expresiones](https://computer-science-practice.github.io/fundamentos-programacion/temario/tema-3/)
+4. [Condicionales](https://computer-science-practice.github.io/fundamentos-programacion/temario/tema-4/)
+5. [Bucles](https://computer-science-practice.github.io/fundamentos-programacion/temario/tema-5/)
 
 **Organizar el código y los datos**
 
-6. Funciones
-7. Vectores y matrices
-8. Cadenas de texto
-9. Estructuras y tablas
+6. [Funciones](https://computer-science-practice.github.io/fundamentos-programacion/temario/tema-6/)
+7. [Vectores y matrices](https://computer-science-practice.github.io/fundamentos-programacion/temario/tema-7/)
+8. [Cadenas de texto](https://computer-science-practice.github.io/fundamentos-programacion/temario/tema-8/)
+9. [Estructuras y tablas](https://computer-science-practice.github.io/fundamentos-programacion/temario/tema-9/)
 
 **La memoria**
 
-10. Punteros
-11. Memoria dinámica
+10. [Punteros](https://computer-science-practice.github.io/fundamentos-programacion/temario/tema-10/)
+11. [Memoria dinámica](https://computer-science-practice.github.io/fundamentos-programacion/temario/tema-11/)
 
 **Algoritmos y estructuras de datos**
 
-12. Buscar y ordenar
-13. Recursividad
-14. Pilas y colas
-15. Listas
+12. [Buscar y ordenar](https://computer-science-practice.github.io/fundamentos-programacion/temario/tema-12/)
+13. [Recursividad](https://computer-science-practice.github.io/fundamentos-programacion/temario/tema-13/)
+14. [Pilas y colas](https://computer-science-practice.github.io/fundamentos-programacion/temario/tema-14/)
+15. [Listas](https://computer-science-practice.github.io/fundamentos-programacion/temario/tema-15/)
 
 ## Estructura
 
